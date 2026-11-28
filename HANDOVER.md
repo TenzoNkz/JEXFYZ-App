@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Current Handover
 
-Last reconciled: 2026-11-29T00:47:28+07:00 (Asia/Jakarta). Authority: MASTER_PROMPT.md.
+Last reconciled: 2026-11-29T01:50:08+07:00 (Asia/Jakarta). Authority: MASTER_PROMPT.md.
 
 ## CODE_FULL / WP10 FINAL CLOSURE — COMPLETED — 2026-11-29
 
@@ -13,6 +13,22 @@ Last reconciled: 2026-11-29T00:47:28+07:00 (Asia/Jakarta). Authority: MASTER_PRO
 - **Physical and protected scope:** cooler BLE discovery/session, commands, telemetry, Firmware interaction, thermal/electrical behavior and OTA remain DEFERRED / NOT TESTED. BLE identity/security and protected assets remain blocked/protected. No Firmware/BIN/P1 wire/OTA/Firebase production/signing/flash/device operation occurred.
 - **Changes in WP10:** documentation/status/register/handover only; no App source, tests, workflow or protected paths changed. No new Validation Only run was expected because the Markdown-only changes are excluded by the workflow path filter; #339 remains applicable to the unchanged exact source/test tree.
 - **Next work:** NONE within WP0–WP10. WP10 is COMPLETED; any new scope requires a fresh owner command in the correct workspace.
+
+
+
+## Post-WP10 Firmware safety/security audit — DISKUSI — 2026-11-29
+
+- **Active sketch reviewed:** `firmware/JEXFYZ-V7.2.ino`, current blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`. Static source and contract-test review only. No Arduino compile, BIN, eFuse inspection, OTA, Firebase, flashing, or physical-device operation was performed.
+- **High-priority security findings:** Local OTA relies on a fixed SoftAP passphrase stored in the sketch and has no separate HTTP request authentication; Online OTA uses `cloudClient.setInsecure()`; neither visible OTA handler has a sketch-level signed manifest/publisher hash check; actual ESP32-C3 Secure Boot/eFuse state is unknown; firmware version checks do not enforce semantic anti-rollback. OTA remains protected/frozen pending a separate owner-authorized security scope.
+- **BLE identity:** encrypted Just Works bonding + `SYNC_READY` does not authenticate the official App. A third-party bonded client may be able to issue normal P1 commands. `BLE_APP_AUTH.md` remains BLOCKED / NOT IMPLEMENTED.
+- **High-priority thermal gap:** the explicit rapid Hotside-rise/rate-of-rise shutdown remains NOT IMPLEMENTED in V7.2. Peltier interlock checks the logical Fan flag, not actual RPM/airflow; no fan tach input was found in the sketch. Verify whether a physical tach/independent thermal cutout exists.
+- **Sensor/measurement gap:** single 10 kΩ / Beta-3950 NTC at 1 sample/s, with no repository calibration/placement evidence. Firmware-reported Voltage/Fan/Peltier are software-selected/command states, not measured rail voltage/current/RPM. Power-path schematic, current sensors, exact component datasheets and thermal measurements were not located in the reviewed repository.
+- **Additional OTA/reliability note:** the 60-second Local OTA hard-limit timer is measured from SoftAP start, not first client interaction as the older prose indicated. OTA safe outputs disable both Fan and Peltier, and OTA priority suspends ordinary NTC scheduling; the thermal behavior during prolonged OTA remains unverified.
+- **Existing safeguards retained:** invalid NTC forces Peltier OFF/Fan 100%/Adaptive OFF/safe 5V; absolute Hotside threshold/manual stable re-arm, fail-closed Voltage Lock persistence, 200ms break-before-make, 1s settle, active-only Peltier ramp pause/resume and cooperative timing are present.
+- **Validation boundary:** `test/firmware_qc_contract_test.dart` is a Flutter source-contract test, not a Firmware C++ compile or runtime test. No current exact-Core 3.3.7 compile log, source-to-BIN hash, Secure Boot/eFuse evidence, NTC calibration, fan RPM/current trace, rail waveform or physical thermal record is available. Build #174/Validation Only #339 validate the App, not Firmware.
+- **Documentation-only closeout:** `FIRMWARE_NOTES.md`, `firmware/FIRMWARE_TECHNICAL_REFERENCE.md`, `OTA_PROTECTION.md`, `OTA_REGRESSION_MEMORY.md`, `BLE_APP_AUTH.md` and `VOLTAGE_TRANSITION_MEMORY.md` were reconciled with the live V7.2 source pointer and audit. No executable source or protected behavior changed. WP0–WP10 remains CLOSED; this audit does not reopen it.
+- **Recommended next physical phase:** when the cooler is available, capture installed Firmware VERSION/PROTOCOL, reset reason, NTC reference calibration, Fan behavior, rail voltage/current and Hotside thermal response. Separately authorize any BLE/OTA or Firmware safety modifications before compile/BIN/OTA work.
+
 
 
 ## BUILD_APP — Build #174 COMPLETED SUCCESS — 2026-11-28
