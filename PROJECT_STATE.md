@@ -53,6 +53,30 @@ The 2026-11-29 Discussion review found no failing current-source Validation Only
 
 **Disposition:** no mandatory App source repair is identified from the current evidence. Any native-test, toolchain, packaging/security or BLE identity follow-up is a new separately scoped work item requiring a fresh explicit owner command in the appropriate workspace.
 
+## Post-WP10 Firmware safety/security audit — 2026-11-29
+
+**Scope:** static source review in Diskusi of active `firmware/JEXFYZ-V7.2.ino` (blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`), source-contract tests and the canonical Firmware/OTA/BLE/rail notes. This is not an Arduino build, firmware binary review, eFuse readout, OTA run or hardware inspection. No executable source or protected Firmware/OTA behavior was changed.
+
+### High-priority findings
+
+- **OTA trust chain:** Local OTA uses a fixed SoftAP passphrase stored in the sketch and exposes `/update` without a separate HTTP request-auth check. Online OTA uses `cloudClient.setInsecure()`, so server certificate identity is not authenticated. The sketch performs URL/redirect/status/length/size/image-magic/stream checks but no app-level signed manifest or publisher digest check. ESP32-C3 Secure Boot V2 may enforce signed images if enabled/provisioned; actual device eFuse/bootloader state and signed BIN provenance are **UNKNOWN / UNVERIFIED**. Online version validation is syntax plus exact equality; the sketch has no semantic anti-rollback rule, and Local OTA has no source-level version ordering check. OTA remains protected/frozen.
+- **BLE App identity:** encrypted bonded Just Works pairing and `SYNC_READY` do not prove the peer is the official App. The source has no per-install key proof, firmware-pinned App trust anchor, challenge-response, authenticated enrollment or replay protection. A third-party bonded BLE client may be able to issue normal commands; `BLE_APP_AUTH.md` remains BLOCKED.
+- **Thermal rise requirement:** rapid Hotside-rise/rate-of-rise shutdown is an explicit owner requirement but is **NOT IMPLEMENTED** in V7.2. The absolute limit is the only thermal authority; NTC is sampled once per second. Do not invent a slope threshold or add averaging contrary to the owner's instruction; derive it from measured thermal response/noise.
+- **Fan failure detection:** Peltier gating checks the logical `fanOn` state, not tach/RPM or airflow. No fan feedback input was found in the sketch. A physical fan stall/disconnect may not be detected if the software command remains ON. Confirm the actual fan wiring/tach capability and any independent thermal cutout before claiming fan-failure safety.
+- **Sensor and power observability:** the code assumes a 10 kΩ / Beta-3950 NTC, 10 kΩ divider and 3.3 V reference, with no in-repository calibration/placement record or second sensor. `currentVoltage` is the selector's software state; Fan/Peltier telemetry is control state, not measured RPM/current/output voltage. No power-path schematic, current/voltage sensor data, thermal-fuse specification or complete component datasheet set was found in the reviewed repository evidence.
+- **OTA timing/output concerns:** the Local OTA 60-second hard-limit timer is measured from SoftAP start, not reset on first client connection, despite earlier “after interaction” prose. OTA safe outputs turn both Peltier and Fan OFF, and OTA priority pre-empts the ordinary NTC scheduler. This is the current protected contract, but cooldown/thermal behavior during a prolonged update remains unverified.
+
+### Existing controls confirmed
+
+Invalid NTC forces Peltier OFF, Fan 100%, Adaptive OFF and requests 5 V safe state. Absolute Hotside limit, stable-below-limit re-arm, fail-closed persistent Voltage Lock, 200 ms break-before-make, 1 second rail guard, active-only 5 second Peltier soft-start pause/resume and cooperative `millis()` scheduling are present in source. Online OTA retains its allowlist, redirect, status, size, stream and image-magic checks. These strengths do not resolve the authentication, measured-feedback or physical-validation gaps above.
+
+### Evidence limitations and recommended sequence
+
+- `test/firmware_qc_contract_test.dart` is an App-side Flutter test reading Firmware source text. It does not compile or execute the C++ state machine. It also asserts the current SoftAP password literal; revisit that assertion only as part of an approved credential redesign.
+- No exact Arduino-ESP32 Core 3.3.7 compile log, source-to-BIN checksum, eFuse/Secure Boot state, independent signed-image report, reset waveform, NTC calibration, fan RPM/current measurement, power-path schematic or physical thermal trace is recorded.
+- Priorities for a separately authorized workstream: (1) inspect actual Secure Boot/eFuse/flash-encryption provisioning and design OTA image/publisher authentication, local-update auth and anti-rollback; (2) design BLE trusted-App enrollment and challenge-response; (3) design and bench-validate rapid Hotside-rise protection, fan-failure detection and NTC calibration/independent cutoff; (4) add host-side Firmware state-machine tests and exact Arduino compile/BIN provenance; (5) verify rail/reset/OTA thermal behavior on the physical cooler.
+- **No implementation or operation was performed:** no Firmware source, BIN, Firebase production, OTA, P1 wire, signing material, App source, Build, flash or device operation changed or ran. Keep OTA and Firmware authorization boundaries intact. WP0–WP10 App rework remains COMPLETED; this is a new static audit, not a reopening of that sequence.
+
 ## Current disposition
 
 BUILD_APP work item #174 is COMPLETED_SUCCESS. Live Actions reconciliation found no active run, retry or pending Release publication. WP0–WP10 App rework is COMPLETED; no next WP is pending in this sequence. Any new Build requires a fresh explicit owner command.
