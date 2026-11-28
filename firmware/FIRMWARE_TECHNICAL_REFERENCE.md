@@ -1,12 +1,12 @@
 # JE X FYZ — Firmware Technical Reference
 
-Last reconciled: 2026-11-13 (Asia/Jakarta). Source identity and behavior are rechecked against live main before every task. This is the current technical reference; previous-version algorithms belong in CHANGELOG.md.
+Last reconciled: 2026-11-29 (Asia/Jakarta). Source identity and behavior are rechecked against live main before every task. This is the current technical reference; previous-version algorithms belong in CHANGELOG.md.
 
 ## Current source and evidence
 
 - Active source: firmware/JEXFYZ-V7.2.ino.
 - Embedded version: FW_VERSION="V7.2".
-- Current source blob: 140e758e7101cadc3ccc58cc5c52e49534b0032c.
+- Current source blob: 842e2a3952739001b232a3d9e327c592ff9a6b5a.
 - The owner reported on 2026-11-13 that Firmware V7.2 has been updated and the latest App Build #159 installed safely (USER-REPORTED). Exact installed BIN-to-source identity, independent compile logs, NVS/rail/Touch/LED verification and thermal/electrical behavior remain UNVERIFIED.
 - Target toolchain: ESP32-C3 Super Mini / ESP32-C3 Dev Module; Arduino-ESP32 Core 3.3.7.
 - Build #124 is Android App release evidence only, not a Firmware compile.
@@ -72,7 +72,7 @@ See VOLTAGE_TRANSITION_MEMORY.md for the two separate reset incidents and full s
 
 Read OTA_PROTECTION.md and OTA_REGRESSION_MEMORY.md before any authorized OTA change.
 
-- Local OTA boot SoftAP: ten-second no-client timeout, 60-second hard limit after interaction, and existing 160 ms Wi-Fi-off settle before BLE starts. Preserve current source semantics.
+- Local OTA boot SoftAP: ten-second no-client timeout; the 60-second hard-limit clock is currently measured from `bootApStartedAt` (SoftAP start) and is not reset on first client connection; existing Wi-Fi-off settle precedes BLE restart. This differs from the earlier prose description of a hard limit after interaction; confirm intended semantics before any protected OTA change.
 - Online OTA currently uses cloudClient.setInsecure(). This does not authenticate server certificate identity. Keep the raw GitHub allowlist, redirect blocking, status/length/size/image-magic checks, streaming Update lifecycle, safe outputs, failure recovery and restart semantics.
 - Firebase metadata is version + link only; no custom firmware hash/signature requirement without explicit approval.
 - App protocol order: OTAENTER → SSID → PASS → URL → VERSION → CLOUDOTA. A timeout/disconnect ACK is ambiguous; normal P1 synchronization is required after reconnect.
@@ -87,5 +87,5 @@ Static source contracts can verify strings, constants and code ordering. They do
 - Touch single tap advances from actual currentVoltage as V5→V9→V12→V5. The old direction flag is removed.
 - VOLTAGE_LOCK:ON|OFF is additive P1 using existing UUID/framing. VOLTAGE_LOCK and VOLTAGE_LOCK_SAVED are state telemetry. ACK/persistence does not replace actual VOLTAGE transition telemetry.
 - Denial feedback is a nonblocking two-pulse red LED state machine; OTA/Hotside/NTC safety overrides it.
-- This source description is not Arduino compile, BIN, NVS power-cycle, physical LED, rail/thermal or BLE validation. The opening source comment still says `V7.1 Firmware` although `FW_VERSION` is `V7.2`; this is a non-functional documentation mismatch to correct in an authorized source edit.
+- This source description is not Arduino compile, BIN, NVS power-cycle, physical LED, rail/thermal or BLE validation. The active sketch header now says `V7.2 Firmware`, consistent with `FW_VERSION="V7.2"`; the earlier source-comment mismatch was corrected in a later comment-only source update. The live source blob is recorded above; no Firmware compile is implied.
 - Build #151 / run `43080954412` passed the hosted Flutter suite 171/171, including V7.2 source-contract tests against the same Firmware blob SHA. These Dart tests do not compile or run the Arduino sketch.
