@@ -1,3 +1,13 @@
+## Post-WP10 Firmware safety/security review — Diskusi — 2026-11-29
+
+- Reviewed active `firmware/JEXFYZ-V7.2.ino` at blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`, Firmware contract tests, current OTA/BLE/voltage notes and official Espressif ESP32-C3 Secure Boot/OTA semantics.
+- **High-priority source-level gaps recorded:** BLE encrypted Just Works bonding + `SYNC_READY` does not establish official-App identity; Online OTA uses `cloudClient.setInsecure()`; Local OTA relies on a fixed source-defined SoftAP passphrase without separate HTTP authentication; the sketch does not provide a signed-manifest/hash check or semantic anti-rollback rule; device Secure Boot/eFuse state is unknown.
+- **High-priority thermal gap recorded:** rapid Hotside-rise/rate-of-rise shutdown remains an owner requirement but is absent in V7.2. Peltier interlock checks logical `fanOn`, not physical fan RPM/airflow; no tach input was found in the sketch. NTC model/divider/placement calibration and independent thermal cutout are not evidenced in the repository.
+- **Additional verification risks:** commanded voltage/Fan/Peltier states are not independently measured rail/current/RPM feedback; OTA safe-output state disables both Fan and Peltier while normal NTC scheduling is pre-empted; Local OTA hard-limit clock is based on SoftAP startup rather than first interaction; two reset incidents remain without captured reset diagnostics; no Arduino Core 3.3.7 compile, BIN provenance, eFuse report or physical test is available.
+- **Strengths preserved:** invalid NTC forces Peltier OFF/Fan 100%/Adaptive OFF/safe 5V; absolute Hotside threshold and manual re-arm behavior; fail-closed persistent Voltage Lock; 200ms selector break-before-make, 1s guard and active-only Peltier soft-start pause/resume; cooperative loop; URL/redirect/size/stream/image checks and OTA recovery sequence.
+- **Test limitation:** `test/firmware_qc_contract_test.dart` is an App-side Flutter source-contract test that reads Firmware source text; it is not a C++ firmware compile or runtime test. It also pins the current SoftAP password constant and should be reviewed when an authorized security design changes that interface.
+- **Disposition:** documentation-only review. No Firmware source, BIN, Firebase, OTA, BLE protocol, App source, tests, workflow, signing material, flash or physical-device operation changed. OTA and Firmware protections remain in force; WP0–WP10 App sequence stays closed. See `FIRMWARE_NOTES.md`, `OTA_PROTECTION.md`, `BLE_APP_AUTH.md` and `firmware/FIRMWARE_TECHNICAL_REFERENCE.md` for detailed findings.
+
 ## Latest CODE_FULL checkpoint — WP10 FINAL CLOSURE COMPLETED — 2026-11-29
 
 **Disposition: WP10 COMPLETED.** The explicit owner command authorized this one final work package only. No subsequent WP was started.
@@ -312,26 +322,26 @@ A failed gate blocks dependent work. Retry only after classifying root cause (so
 | `APP_BUILD_REPORT.md` | Append-only evidence ledger | APPEND-ONLY / NO REWRITE | APPEND-ONLY / READ-ONLY / REVIEWED (2026-11-26) |
 | `APP_NOTES.md` | App behavior, architecture and UI contract reference | APP NOTES — CURRENT + HISTORICAL SNAPSHOTS | UPGRADE / CURRENT — WP8 boundary + exact Validation Only #327 SUCCESS (359/359); native renderer and device evidence remain distinct |
 | `APP_PREBUILD_AUDIT.md` | Current App rework and acceptance plan | APP PREBUILD AUDIT — WP0–WP10 AUTHORITY | WP0–WP10 FINAL CHECKPOINT — WP10 COMPLETED; 139/139 live blob dispositions; #339 exact source/test SHA remains valid; visual/hardware limits explicit. |
-| `BLE_APP_AUTH.md` | Project/configuration file | REVIEW REQUIRED | BLOCKED / PROTECTED — REQUIRES FIRMWARE + TRUSTED BACKEND SECURITY WORK |
+| `BLE_APP_AUTH.md` | BLE trusted-App identity and enrollment design | BLOCKED / PROTECTED — REQUIRES FIRMWARE + TRUSTED BACKEND SECURITY WORK | STATIC SOURCE LIMITATION RECONFIRMED; ACTIVE V7.2 POINTER RECONCILED (2026-11-29) |
 | `BUILD_NOTES.md` | Project/configuration file | REVIEW REQUIRED | KEEP / VERIFIED — BUILD #167 HISTORICAL; NO CURRENT BUILD |
 | `CHANGELOG.md` | Append-only evidence ledger | APPEND-ONLY / NO REWRITE | APPEND-ONLY / UPDATED — CLEAR HISTORY P1 FRESHNESS FIX (#82) |
 | `CHAT_RULES.md` | Compatibility pointer to canonical operating policy | ACTIVE POLICY POINTER | KEEP / VERIFIED (2026-11-26) |
 | `CHAT_TRANSFER.md` | Rolling active continuation checkpoint | ACTIVE CODE_FULL CHECKPOINT | ACTIVE CHECKPOINT — CODE_FULL / WP10 COMPLETED; 139/139 live blob inventory; exact #339 source/test evidence; no next WP in the current sequence. |
 | `CHAT_TRANSFER_PROMPTS.md` | Three dedicated workspace LOAD + CONTINUE templates | ACTIVE WORKSPACE TEMPLATES | UPGRADE — CLOSED / READ-BACK VERIFIED (2026-11-26) |
 | `DESIGN_NOTES.md` | Owner-approved screen-specific visual contracts | ACTIVE DESIGN SUBJECT REFERENCE | WP8 boundary recorded; no composition/renderer visual change claimed; VISUAL NOT VERIFIED |
-| `FIRMWARE_NOTES.md` | Firmware and hardware requirements reference | PROTECTED — OUTSIDE APP-ONLY SCOPE | PROTECTED — NO CHANGE (2026-11-26) |
+| `FIRMWARE_NOTES.md` | Firmware and hardware requirements reference | PROTECTED FIRMWARE CONTRACT | DISKUSI STATIC SAFETY/SECURITY AUDIT RECORDED (2026-11-29); NO EXECUTABLE FIRMWARE CHANGE |
 | `HANDOVER.md` | Immediate next-action handover | ACTIVE CURRENT HANDOVER | WP10 COMPLETED — final App/code repository closeout; no pending WP0–WP10 item; hardware and broader visual evidence remain deferred/unverified. |
 | `MASTER_PROMPT.md` | Operating governance | CANONICAL GOVERNANCE | UPGRADE / REVIEWED — FULL-CYCLE EKSEKUSI CODE POLICY |
 | `MEMORY_INDEX.md` | Documentation map and retention policy | CANONICAL GOVERNANCE | UPGRADE / CURRENT — WP10 closure; 139/139 unique live-blob dispositions; 12 formatter-touched files independently reviewed. |
-| `OTA_PROTECTION.md` | Project/configuration file | REVIEW REQUIRED | PROTECTED / REVIEWED — NO TRANSPORT CHANGES |
-| `OTA_REGRESSION_MEMORY.md` | Project/configuration file | REVIEW REQUIRED | PROTECTED / REVIEWED — HISTORICAL SECURITY TRADE-OFF |
+| `OTA_PROTECTION.md` | Protected OTA contract and safety gates | PROTECTED OTA SECURITY CONTRACT | STATIC AUTHENTICITY / LOCAL AP RISKS RECORDED (2026-11-29); NO TRANSPORT OR SOURCE CHANGE |
+| `OTA_REGRESSION_MEMORY.md` | Online OTA regression and historical security trade-off | PROTECTED OTA REGRESSION RECORD | ACTIVE V7.2 SOURCE POINTER RECONCILED (2026-11-29); NO OTA BEHAVIOR CHANGE |
 | `PRODUCT_DESIGN_CONSTITUTION.md` | Project/configuration file | REVIEW REQUIRED | KEEP / VERIFIED — EXISTING BRAND / DESIGN AUTHORITY |
 | `PROJECT_STATE.md` | Current-only product/source/release/validation truth | CANONICAL CURRENT STATE | WP10 COMPLETED — exact #339 source/test SHA validated; Build #174 external release remains successful; physical hardware/whole-App visual limits retained. |
 | `README.md` | Project entrypoint / navigation index | ACTIVE PROJECT INDEX | KEEP / VERIFIED (2026-11-26) |
-| `REPOSITORY_UPGRADE_PLAN.md` | Repository-wide upgrade register | CANONICAL PER-FILE AUDIT REGISTER | WP10 COMPLETED — 139/139 live tracked blobs reconciled; exact #339 source/test evidence remains valid; no pending WP0–WP10 item. |
+| `REPOSITORY_UPGRADE_PLAN.md` | Repository-wide upgrade register | CANONICAL PER-FILE AUDIT REGISTER | WP10 CLOSED; POST-WP10 FIRMWARE STATIC AUDIT RECORDED (2026-11-29); 139 LIVE PATH DISPOSITIONS MAINTAINED; WP0–WP10 REMAIN CLOSED. |
 | `SKILLS_INDEX.md` | Reusable skill and capability catalogue | ACTIVE CAPABILITY INDEX | UPGRADE — CLOSED / READ-BACK VERIFIED (2026-11-26) |
 | `VISUAL_QUALITY_GATE.md` | Project/configuration file | REVIEW REQUIRED | KEEP / VERIFIED — ACTUAL SCREENSHOTS STILL REQUIRED |
-| `VOLTAGE_TRANSITION_MEMORY.md` | Project/configuration file | REVIEW REQUIRED | PROTECTED / REVIEWED — FIRMWARE-OWNED RAIL / SAFETY CONTRACT |
+| `VOLTAGE_TRANSITION_MEMORY.md` | Firmware-owned rail/transition safety contract | PROTECTED FIRMWARE SAFETY CONTRACT | ACTIVE V7.2 POINTER AND RAPID-RISE STATUS RECONCILED (2026-11-29); NO SOURCE CHANGE |
 | `analysis_options.yaml` | Dart analyzer policy | QUALITY CONFIG — ANALYZER GATE | KEEP / VERIFIED — 2026-11-26 (WP1) |
 | `android/app/build.gradle` | Android build configuration | BUILD CONFIG — COMPATIBILITY GATED | KEEP / VERIFIED (2026-11-26) |
 | `android/app/google-services.json` | Firebase Android config | PROTECTED — SENSITIVE CONFIGURATION | PROTECTED — NO CHANGE (METADATA ONLY; CONTENT NOT OPENED) |
@@ -352,7 +362,7 @@ A failed gate blocks dependent work. Retry only after classifying root cause (so
 | `archive/LEGACY_TRANSFER_HISTORY_2026-10-14.md` | Immutable archive | IMMUTABLE / HISTORICAL | IMMUTABLE / HISTORICAL / REVIEWED (2026-11-26; never current truth) |
 | `assets/jexfyzcooler.png` | Binary visual asset | BINARY ASSET — VISUAL / INTEGRITY REVIEW | PROTECTED / NO CHANGE — BINARY VISUAL REVIEW BLOCKED (bytes unavailable in Code workspace) |
 | `assets/jexfyzicon.png` | Binary visual asset | BINARY ASSET — VISUAL / INTEGRITY REVIEW | PROTECTED / NO CHANGE — OPAQUE RGB / TRANSPARENCY MISMATCH; OWNER REVIEW |
-| `firmware/FIRMWARE_TECHNICAL_REFERENCE.md` | Firmware source-level architecture and safety reference | PROTECTED — OUTSIDE APP-ONLY SCOPE | PROTECTED — NO CHANGE (2026-11-26) |
+| `firmware/FIRMWARE_TECHNICAL_REFERENCE.md` | Firmware source-level architecture and safety reference | PROTECTED FIRMWARE CONTRACT | SOURCE POINTER / V7.2 HEADER / LOCAL OTA TIMER DOCUMENTATION RECONCILED (2026-11-29); NO SOURCE CHANGE |
 | `firmware/JEXFYZ-V7.2.ino` | Active versioned Firmware source | PROTECTED — EXPLICIT FIRMWARE AUTHORIZATION REQUIRED | PROTECTED — NO CHANGE (2026-11-26) |
 | `lib/app_bootstrap.dart` | Flutter App ordered startup/security/Firebase/App Check orchestration and explicit restored FloatingConfig publication | APP SOURCE — WP2 BOOTSTRAP / WP8 STATE COMPOSITION | WP8 VERIFIED CI #327 — load result explicitly published to floatingConfigNotifier; official gate and startup ordering preserved; blob cf6b86076f21a417fbbff45f5ea1c303e290ab6e |
 | `lib/app_root.dart` | Flutter App root composition; receives the Dashboard widget from the entry point | APP SOURCE — WP2 / APP ROOT SHELL | UPGRADE / VERIFIED CI #142 — INJECTED DASHBOARD, SHARED THEME/LOCALE; NO SECOND BLE OWNER |
