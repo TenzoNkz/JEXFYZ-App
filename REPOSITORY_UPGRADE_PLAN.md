@@ -1,3 +1,16 @@
+## WP-REPO-0 — DOCUMENTATION CLEANUP — COMPLETED — 2026-11-29
+
+- **Scope:** owner-authorized repository documentation consolidation, link/reference verification, retention review and checkpoint. No other WP was started.
+- **Live inventory:** 185 recursive entries / 139 blobs / 46 tree nodes, `truncated=false`; 54 Markdown files. The existing file inventory retains 139 unique path rows matching all 139 live blobs; no path was added, removed, renamed or moved.
+- **Consolidated in place:** README.md, AGENTS.md, CHAT_RULES.md, MEMORY_INDEX.md, PROJECT_STATE.md, HANDOVER.md, BUILD_NOTES.md and SKILLS_INDEX.md. CHAT_TRANSFER.md now contains one active WP-REPO-0 checkpoint.
+- **History ownership:** APP_BUILD_REPORT.md remains unchanged and authoritative for all attempt-level Build/Validation evidence. BUILD_NOTES.md now contains only the current package baseline and guarded procedure. CHANGELOG.md received this dated entry; previous entries remain intact.
+- **Retention:** all four archive/*.md snapshots, APP_BUILD_REPORT.md, CHANGELOG.md and all Firmware/BLE/P1/safety/OTA contracts remain present. No archive, ledger, protected reference or source path was moved, renamed or deleted.
+- **Link review:** relative Markdown links in every revised entrypoint, state/handover, skills and Build procedure file were checked against the live recursive tree before commit; no missing internal targets were found. Existing paths remain stable, so no inbound link required modification.
+- **Protected boundary:** no executable App/Firmware source, tests, dependency, configuration, workflow, BIN, P1 wire/security, OTA behavior, Firebase production, signing, APK/Release, flashing or device operation changed or ran.
+- **Acceptance:** all modified documents, retained file SHAs, exact commit and final tree were read back and verified. The complete 139-path inventory still matches the final live tree.
+
+---
+
 ## Post-WP10 Firmware safety/security review — Diskusi — 2026-11-29
 
 - Reviewed active `firmware/JEXFYZ-V7.2.ino` at blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`, Firmware contract tests, current OTA/BLE/voltage notes and official Espressif ESP32-C3 Secure Boot/OTA semantics.

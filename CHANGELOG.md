@@ -1,3 +1,12 @@
+## 2026-11-29 — WP-REPO-0 documentation cleanup
+
+- Consolidated repository entrypoints, current-state summaries, handover, skills index and App Build procedure around canonical document roles.
+- Centralized attempt-level Build and Validation evidence in the preserved APP_BUILD_REPORT.md; BUILD_NOTES.md now holds only the current release baseline and guarded procedure.
+- Retained all archive snapshots, APP_BUILD_REPORT, existing CHANGELOG history, Firmware/BLE/P1 safety contracts and all OTA references.
+- No Markdown path was moved, renamed or deleted. Internal links in revised active documents were checked against the live repository tree. No executable source, tests, configuration, workflows, Firmware or OTA behavior changed.
+
+---
+
 ## 2026-11-28 — WP9 locked submenu CTA removal / Validation Only #339
 
 - Removed the Connect/Hubungkan action and injected callback from the disconnected Dashboard locked submenu. Home top-left Bluetooth remains the sole Home entry point to the existing guarded manual Connection flow. BLE/session ownership and Connection sheet implementation are unchanged.
