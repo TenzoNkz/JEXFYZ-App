@@ -97,7 +97,7 @@ Durable hardware/user requirements live here. The source-level architecture and 
 - HOTSIDE is the Adaptive startup default. HOTSIDE_BATTERY is runtime selectable, not persisted. If phone Battery data is stale/missing, control falls back to HOTSIDE without rewriting the selected profile.
 - Adaptive Fan targets at 12 V use floored whole-degree temperature categories relative to the configured limit: delta ≤2°C→100%; 3–4°C→90%; 5–6°C→80%; 7–8°C→70%; 9–10°C→60%; ≥11°C→50%. At 40°C: 40/39/38→100%, 37/36→90%, 35/34→80%, 33/32→70%, 31/30→60%, ≤29→50%. Bands move with the configured limit.
 - PWM moves in 10-point increments: up every 1 second and down every 10 seconds. Direction changes start a fresh clock. Adaptive 5 V/9 V remain at Fan 100%. Raw-decimal safety is independent of these target bands.
-- RAPID HOTSIDE RISE / RATE-OF-RISE SHUTDOWN + MANUAL RE-ARM is a USER REQUIREMENT, still NOT IMPLEMENTED in V7.1. Do not imply Adaptive Fan trends or ordinary limit protection satisfy it. Any future implementation must be separately scoped, version-bumped and safety-tested.
+- RAPID HOTSIDE RISE / RATE-OF-RISE SHUTDOWN + MANUAL RE-ARM is a USER REQUIREMENT, still NOT IMPLEMENTED in V7.2. Do not imply Adaptive Fan target bands or the ordinary absolute-temperature limit satisfy it. Any future implementation must be separately scoped, version-bumped and safety-tested.
 
 ## Touch, LEDs and durable indicator decisions
 
@@ -170,7 +170,7 @@ Durable hardware/user requirements live here. The source-level architecture and 
 - Do not implement a standalone Firmware timer or add a Firmware timer telemetry protocol for this request. The current direction is App-only collection from existing phone Battery readings and Firmware Hotside / Voltage / Adaptive / Fan Speed telemetry.
 - See `APP_NOTES.md` and `DESIGN_NOTES.md` for the Usage Statistics data model, chart hierarchy, local SQLite proposal, retention, gaps and acceptance criteria.
 - The App can collect only when it receives valid telemetry in a synchronized BLE/P1 session. Disconnected/App-stopped periods must be shown as data gaps rather than inferred runtime.
-- This deferral does not remove or modify the earlier independent Touch one-way Voltage cycle request. That remains pending and requires its own implementation scope.
+- Historical deferral wording superseded: the independent Touch one-way Voltage cycle is implemented in the V7.2 sketch (`V5 → V9 → V12 → V5`) and has App-side source-contract coverage. Exact Arduino compile/BIN provenance and physical Touch/rail validation remain unverified; do not describe the source implementation as still pending.
 
 ## Telemetry and phone Battery
 
@@ -183,7 +183,7 @@ Durable hardware/user requirements live here. The source-level architecture and 
 
 - OTA is protected/frozen except for a demonstrated defect and explicit prior authorization. Read OTA_PROTECTION.md and OTA_REGRESSION_MEMORY.md before related source changes.
 - ESP32-C3 has one radio path. Wi-Fi must be fully shut down and allowed to settle before BLE becomes active.
-- Local OTA uses a 10-second no-client SoftAP window and a 60-second hard limit after interaction, with existing 160 ms radio-settle delay before BLE starts. Preserve exact source semantics and inspect live source before any authorized adjustment.
+- Local OTA uses a 10-second no-client SoftAP window. The 60-second hard-limit timer is currently measured from `bootApStartedAt` at SoftAP start; the sketch does not reset it on first client connection. This differs from earlier 'after interaction' wording and may shorten the upload-start window for a client that connects late. Preserve the protected flow until intended semantics are explicitly reviewed.
 - Online OTA currently uses cloudClient.setInsecure(); TLS encrypts transport but does not authenticate server certificate identity. Preserve the raw GitHub BIN allowlist, redirect blocking, HTTP status/length/size/image checks, streaming Update lifecycle, safe outputs, recovery and restart contract.
 - Firebase OTA metadata is version + link. Do not add custom Firmware hash/signature fields without explicit user approval.
 
