@@ -1,60 +1,14 @@
-## Reconciliation — 2026-11-29 — WP10 Final Closure COMPLETED
-
-- A fresh explicit owner command authorized exactly WP10 in CODE_FULL. WP10 is COMPLETED; no subsequent package was started.
-- Canonical preflight main HEAD: 98c4273e688aa4902c9e11a0a1815c5c451826c7. Recursive tree: 185 entries / 139 tracked blobs / 46 trees, truncated=false. REPOSITORY_UPGRADE_PLAN has 139 unique live path dispositions, with no missing, stale or duplicate rows.
-- Latest exact App source/test evidence remains Validation Only #339 / run 46127470525 / job 140925152695 on c6206989cb0e30c94578c95b4d9c13bde5d36d71: dependencies PASS, formatter 63 files / 0 changed, analyzer 157 info / zero warnings/errors, Flutter 362/362 PASS. Current WP10 preflight differs from the #339 tree only in 11 Markdown files; source/test/config/workflow/Gradle/asset blobs are identical.
-- All 12 Dart files touched by the earlier formatter diagnostic were re-opened at current live blob SHAs and individually reviewed. No semantic source change was needed. Version comments for P1 V3.1/V3.2 handshake and V6.6+ LED_SYNC describe compatibility milestones; Firmware notes record current source FW_VERSION V7.2.
-- Current widget_test.dart coverage map: 120 declarations (17 widget + 103 regular), 89 source reads across 45 test bodies and 10 whitespace-normalized source-fragment assertions. Those checks are lexical structural contracts, not AST-aware independent behavior proofs; this limitation is now explicitly classified rather than left as an unreviewed brittleness item. No assertion was weakened or removed.
-- Build App #174 remains terminal SUCCESS on immutable source c1408fff0fae10bf6b98237c4485c2c5fb77c368; it predates WP10. WP10 changed documentation/status/register/handover only and did not start a Build or Validation Only run.
-- Whole-App VISUAL NOT VERIFIED. The owner-provided Home locked-card screenshot is reviewed for that state only; additional screens and native Canvas/WindowManager overlay remain without full visual evidence. SQLite v1→v2 runtime fixture and Usage Statistics 1h/6h/24h profiles are NOT RUN; local Flutter/Dart/Gradle/ADB/emulator checks BLOCKED / NOT RUN.
-- Cooler BLE discovery/session, commands, telemetry, Firmware interaction, thermal/electrical behavior and OTA remain DEFERRED / NOT TESTED. BLE identity/security and owner-review assets remain protected.
-- The WP0–WP10 App rework sequence is complete through WP10. No next WP is pending; a new scope requires a fresh owner command in its appropriate workspace.
-
----
-
-## Reconciliation — 2026-11-28 — WP8 Floating Monitor boundary COMPLETED
-
-- Fresh `@Thinking Eksekusi Code!` authorized exactly WP8. WP8 is COMPLETED; next pending WP9 is WAITING_OWNER for a fresh explicit command. This CODE_FULL workspace retains one-WP-per-command cadence; do not begin WP9 in the WP8 session.
-- Exact validated source/test SHA: `048c22ba4722848b962dc58d5b3e9dc7fe994961`. Validation Only #327 / run 46113283625 / job 140881362489, terminal SUCCESS: locked dependencies PASS; Dart formatter 62 files / 0 changed; analyzer 159 info / 0 warnings / 0 errors; full Flutter suite 359/359 PASS.
-- WP8 source boundaries: immutable models/runtime DTO (`floating_monitor_models.dart`); process-local notifiers (`floating_monitor_state.dart`); secure configuration storage (`floating_monitor_store.dart`); existing typed MethodChannel adapter (`floating_monitor_bridge.dart`); stateless Settings renderer (`floating_monitor_settings_view.dart`); permission/lifecycle/native-runtime controller (`floating_monitor.dart`). AppBootstrap explicitly publishes restored config, Dashboard captures App language in the authoritative telemetry value and retains the only BLE/GATT/P1/session/command ownership.
-- Compatibility retained: schema v2/v1 metric migration, storage keys, six metric IDs, size/opacity ranges/defaults, native channel/method/JSON contract and service lifecycle. Native FloatingMonitorService.kt, MainActivity.kt and Manifest remain byte-identical to pre-WP8 baseline. Native Canvas/WindowManager stays a distinct renderer; no automatic recovery behavior added.
-- Tests include pure store/notifier boundary and failure cases, typed bridge/current+legacy runtime key compatibility, explicit locale, 350/420-dp × EN/ID × Light/Dark slider semantics and layout/ownership source contracts. CI repair history #324–#326 is retained in APP_NOTES/APP_PREBUILD_AUDIT; #327 is final green exact-SHA result.
-- Current tree at validated code SHA: 184 recursive entries / 138 tracked blobs / 46 trees, `truncated=false`. REPOSITORY_UPGRADE_PLAN reconciled to 138 unique live blob dispositions, no missing/stale/duplicate paths.
-- Local Flutter/Dart/Gradle/ADB BLOCKED / NOT RUN. Android/Kotlin compilation, native overlay runtime, device/OEM screenshots and physical-device behavior NOT RUN; Flutter widget/hosted CI evidence is not native-renderer or screenshot proof. Whole-App visual remains VISUAL NOT VERIFIED. No App package built; no Firmware/BIN, P1 wire/security, OTA, Firebase production, Build App, signing, Release, flashing or device operation.
-- **Next pending WP9:** Visual/regression evidence. Obtain actual Android/OEM rendered evidence separately from widget/golden/CI and execute only after a new owner command.
-
----
-
-## Reconciliation — 2026-11-28 — WP7 Usage Statistics audit COMPLETED
-
-- Fresh `@Thinking Eksekusi Code!` authorized exactly WP7. The current Usage Statistics source/test and Dashboard recording boundary were reviewed; no code/test/schema/workflow change was necessary.
-- Live blobs: source `lib/usage_statistics.dart` `3ec69d21305226bf06983b86dc4ef6b330dd4163`; tests `test/usage_statistics_test.dart` `ca3ba978d750bd9c33fe5584e9ae2d24f981640f`; Dashboard caller `lib/main.dart` `68c3d2b0dc5307ea5c9496d67a9c8851a49846f3`. These blobs equal the source/test blobs tested in Validation Only #303 on `6bdb6cc6d712120bb7afa1bd3d4ba4f31e733a0`.
-- Static audit covers SQLite schema v2/v1→v2 migration shape, 30-day retention, raw 1-Hz samples, cooler/session/timestamp boundary, HOT-only freshness, explicit null gaps, gap-safe 1,600-point decimation and the 64+8+1 bounded FIFO writer. Twenty-nine Usage Statistics tests were reviewed.
-- Migration/retention source-contract tests do not execute SQLite upgrade/prune behavior. Runtime v1→v2 fixture, 1h/6h/24h profiling, writer-pressure/long-session soak and Android/OEM screenshot/device evidence remain NOT RUN. Local Flutter/Dart/Gradle/ADB unavailable. Whole-App visual remains VISUAL NOT VERIFIED.
-- Validation Only #303 / run 46107526220 / job 140863506688 SUCCESS on the exact source/test SHA: dependencies PASS; formatter 57/0; analyzer 159 infos / 0 warnings/errors; 358/358 Flutter tests PASS. Subsequent current-main commits are documentation-only and do not trigger the Validation Only path filter.
-- WP7 left production state unchanged. A possible queued state-event timestamp drift under backlog remains unmeasured, not a confirmed defect; profile before any optimization. Next pending WP8 is the Floating Monitor boundary, WAITING_OWNER for a fresh command.
-- Current recursive inventory before documentation close: 179 entries / 133 tracked blobs / 46 trees, truncated=false; REPOSITORY_UPGRADE_PLAN has 133 unique current-path dispositions.
-
----
-
 # JE X FYZ / JE Cooler — Documentation Map & Retention Policy
 
-## Reconciliation — 2026-11-28 — WP4 semantic canvas / Validation Only #267 SUCCESS
+Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta).
 
-- Canonical repository TenzoNkz/JEXFYZ-App / main; tested App source/test SHA f69bc4915f946c7e1dfca1c545ded6e102eea3e7. Latest verified path inventory: 175 recursive entries / 129 blobs / 46 tree nodes, truncated=false; register covers 129/129 tracked blob paths. Twelve skill metadata rows are not repository paths.
-- Validation Only #267 / run 46070875101 / job 140747239194, exact SHA above, terminal SUCCESS: locked dependencies PASS; formatter 53 files / 0 changed; analyzer 139 info-level diagnostics, zero warnings/errors; Flutter suite 340/340 PASS.
-- WP4 fix commit 1a004c08fee6d39ec2d7e0eca9534277e39d67fc maps jexCanvas to ThemeData.scaffoldBackgroundColor, makes JexSemanticColors.from accept ThemeData, migrates the compact theme and Settings factory callsites, and tests distinct canvas/surface with custom ThemeData and Default/Light/Dark presets. Formatter-only follow-up f69bc4915f946c7e1dfca1c545ded6e102eea3e7 applies the exact CI canonical format.
-- No palette HEX, Home composition, 360×420 geometry, touch dimensions, status colors, preference/storage schema, BLE/P1 ownership/wire or native Floating Monitor renderer changed. No production semantic.canvas consumer was found; no pixel change is claimed.
-- WP3: battery heartbeat uses BLE/RX/P1-session eligibility; pure telemetry-row parser is extracted. Dashboard retains BLE/GATT/P1/frame/SYNC/SYNC_READY/ACK/session/telemetry/command authority.
-- Historical WP4 test-map counts at that checkpoint were 117 test bodies (14 widget + 103 regular) and 84 source reads across 45 bodies. WP10 re-counted the current live widget_test.dart blob: 120 declarations (17 widget + 103 regular), 89 source reads across 45 test bodies and 10 whitespace-only containsDartFragment assertions. The source-fragment checks are lexical structural contracts, not AST-aware behavior proofs; their false-positive limitation is reviewed and documented, not an open unreviewed disposition.
-- Usage Statistics static audit covers schema v2, v1→v2 migration design, 30-day retention, timestamp/session semantics, HOT-only freshness, explicit null gaps, gap-safe decimation and 64+8+1 bounded queue. Runtime SQLite migration fixture and 1h/6h/24h profile NOT RUN.
-- Local Flutter/Dart/Gradle/ADB are absent; local formatter/analyzer/test/Gradle checks BLOCKED / NOT RUN. No Android/Kotlin build, screenshots, OEM/device validation, runtime DB fixture or performance profile. Whole-App visual remains VISUAL NOT VERIFIED. Protected App Build/Firmware/BIN/P1-wire/security/OTA/Firebase-production/signing/device scopes remain excluded.
-- Next: complete WP4 role-based typography/spacing/shape classification, then continue bounded WP5–WP9 presentation work and WP10 closure.
+## WP-REPO-0 documentation audit — 2026-11-29
 
-## Historical checkpoint — WP3 command gate + telemetry parser / Validation Only #261 SUCCESS
-
-- Validation Only #261 / run 46068234248 / exact source SHA fa2dcb976395fade0eb0034db5a83b0f12fe4ed6, terminal SUCCESS: dependencies PASS; analyzer 139 info, zero warnings/errors; 336/336 tests PASS.
-- WP3 heartbeat readiness gate and pure telemetry parser are detailed below in the archived per-session context.
+- Live `main` inventory: 185 recursive entries / 139 blobs / 46 tree nodes; `truncated=false`.
+- The repository contains 54 Markdown files: 12 canonical project skills, 12 synchronized mirrors, four immutable archive snapshots, one Firmware technical reference and the root-level project references/ledgers.
+- The 139-row file inventory remains path-complete. No Markdown file was moved, renamed or deleted; all existing path-based references remain stable.
+- Root entrypoints, state summaries and build procedure are consolidated around their canonical roles. Detailed Build chronology remains in APP_BUILD_REPORT.md; CHANGELOG.md remains append-only project history.
+- APP_BUILD_REPORT.md, CHANGELOG.md, archive/*.md, Firmware/BLE/P1/safety contracts and all OTA references remain retained. Archive and protected contract files were not edited.
 
 ## Authority order
 
