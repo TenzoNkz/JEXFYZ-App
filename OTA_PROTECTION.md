@@ -24,12 +24,25 @@ Change protected OTA only for a demonstrated defect after discussion and explici
 
 ## Current Firmware baseline pointer
 
-- Active editable source: firmware/JEXFYZ-V7.2.ino, FW_VERSION="V7.2", source blob 140e758e7101cadc3ccc58cc5c52e49534b0032c.
+- Active editable source: firmware/JEXFYZ-V7.2.ino, FW_VERSION="V7.2", source blob 842e2a3952739001b232a3d9e327c592ff9a6b5a.
 - V7.2 changes Lock Voltage and Touch progression only. OTA state machines, radio handoff, URL validation, TLS choice, download checks, Update lifecycle, result/recovery and App disconnect/reconnect flow are unchanged. The previous V7.1 owner-reported compile/Online OTA remains historical, not evidence for V7.2.
 - Build #124 is App-only CI evidence; it does not validate Firmware compilation or field OTA behavior.
 - Current Firmware's Online OTA path uses cloudClient.setInsecure(). TLS transport is encrypted, but server certificate identity is not authenticated. The CA certificate and OTA-only NTP/TIME_SYNCING gate are absent. Do not silently restore that path or conceal the security trade-off.
 - Allowlisted raw URL prefix remains https://raw.githubusercontent.com/TenzoNkz/JEXFYZ-Firmware/. Preserve redirect blocking, HTTP status/length, download-size and ESP image-magic (0xE9) checks.
 - Preserve OTA-safe output sequence, streaming Update lifecycle, failure recovery and restart semantics. Check current source before making any statement about exact LED signaling or stage timing.
+
+## 2026-11-29 static OTA security review — no behavior change
+
+The active V7.2 source was reviewed at blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`. This is a documentation finding only; the OTA contract remains protected/frozen and no Firmware source, BIN, Firebase metadata, OTA run or device operation was changed.
+
+- Local SoftAP uses a fixed passphrase stored in the Firmware sketch. The `/` and `/update` HTTP handlers do not show a separate per-request authentication check; access relies on the shared AP credential. The current Flutter source-contract test also pins that credential literal. Do not repeat the literal in additional documentation or logs.
+- Local upload validates filename suffix, size/free space, ESP image magic, byte count and `Update.end(true)`; Online OTA validates the allowlisted raw URL, redirect policy, HTTP status, Content-Length/size, stream and image magic before `Update.end()`. Neither handler contains an application-level signed manifest or cryptographic digest/publisher check.
+- Online OTA still uses `cloudClient.setInsecure()`: transport encryption does not authenticate the server certificate.
+- ESP32-C3 Secure Boot V2 may enforce image signatures during OTA finalization when enabled and correctly provisioned, but no device eFuse/bootloader security report or signed Firmware artifact evidence is available in this repository checkpoint. Secure Boot and Flash Encryption state must be recorded as **UNVERIFIED**, not presumed enabled or disabled. The ESP-IDF OTA API documents signature validation as conditional on Secure Boot configuration. <https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/system/ota.html>
+- Online version validation is syntactic plus exact-version equality; a semantic version ordering/anti-rollback policy is not present in the visible handler. Local OTA has no sketch-level version ordering check. Actual hardware anti-rollback/eFuse configuration is unknown.
+- Boot SoftAP's hard-limit timer is based on `bootApStartedAt` set when the AP starts, not a reset timestamp on first client interaction. This differs from the earlier “after interaction” wording in the technical reference; clarify before any authorized OTA change.
+
+**Disposition:** retain this record as an open security/availability risk. No OTA changes are authorized by this note. A future fix requires a separate explicit owner scope, exact logs/reproduction where relevant, device Secure Boot/eFuse evidence, a signing/verification and anti-rollback design, per-device local-update authorization, plus full rollback, recovery, single-radio and thermal-safe validation. Do not treat URL allowlisting or ESP image magic as firmware authenticity.
 
 ## App-side contract
 
