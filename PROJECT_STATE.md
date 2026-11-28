@@ -40,6 +40,19 @@ The updated Home locked card has now been captured and reviewed in the owner-pro
 - **Remaining limitations:** Whole-App visual status is VISUAL NOT VERIFIED; only the updated Home locked-card screenshot and earlier owner-accepted individual views are reviewed. Android/OEM/native Floating Monitor runtime, SQLite v1→v2 fixture and Usage Statistics 1h/6h/24h profiles were not run. Local Flutter/Dart/Gradle/ADB/emulator checks are BLOCKED / NOT RUN. Cooler BLE, commands, telemetry, Firmware interaction, thermal/electrical behavior and OTA remain DEFERRED / NOT TESTED. Protected BLE App identity/security and owner-review assets remain unchanged.
 - **Next App work package:** NONE within WP0–WP10. WP10 is the final planned package and is COMPLETED. Any new work requires a new explicit owner command in the correct workspace.
 
+## Post-WP10 maintenance assessment — no immediate source repair identified
+
+The 2026-11-29 Discussion review found no failing current-source Validation Only gate or specific functional source defect requiring an immediate patch. The App Code WP0–WP10 sequence remains closed; this assessment does not reopen it.
+
+- **Native Android test coverage:** Build #174's `:app:testDebugUnitTest` reported `NO-SOURCE`; no native JUnit test sources ran. This is a coverage gap, not evidence that the APK build failed. Consider adding deterministic JVM tests for pure Kotlin/native contracts when a separate native-maintenance scope is authorized; hardware/service integration still needs its own runtime evidence.
+- **Toolchain/dependency maintenance:** Build #174 recorded 157 analyzer info-level diagnostics (zero warnings/errors), 31 dependency versions newer but outside current constraints, and Android/Kotlin DSL/Gradle deprecation notices. Kotlin Gradle Plugin 2.2.20 was noted as approaching the Flutter 3.47.2 supported floor. Do not perform a bulk dependency or toolchain upgrade; plan a separate compatibility-matrix migration with locked dependency and full regression gates.
+- **Packaging/signature warnings:** three generated ELF libraries contain DWARF debug information; JAR verification notes missing signing timestamp and META-INF entries outside its JarInputStream signature view. APK V1/V2/V3 verification and the pinned signer check passed. Review/mitigate these warnings only through a separately scoped packaging/security assessment; do not alter signing configuration based on warnings alone.
+- **Security boundary:** BLE App identity/authentication remains protected/blocked pending a separately owner-approved trusted-device design. Do not infer cryptographic peer authentication from the P1 protocol or the current successful build.
+- **Visual/platform boundary:** the owner-provided Home lock-card screenshot is reviewed and accepted for that state; whole-App visual status remains VISUAL NOT VERIFIED because other surfaces and native Floating Monitor rendering were not all evidenced. This is an evidence limitation, not a demonstrated visual defect. Cooler BLE/commands/telemetry/Firmware/thermal/electrical/OTA remain DEFERRED / NOT TESTED.
+- **Documentation correction:** BUILD_NOTES.md's current Build #174 summary has been updated to reflect the later owner-provided Home screenshot; APP_BUILD_REPORT.md remains a historical Build-time ledger and its original timestamped statement is retained.
+
+**Disposition:** no mandatory App source repair is identified from the current evidence. Any native-test, toolchain, packaging/security or BLE identity follow-up is a new separately scoped work item requiring a fresh explicit owner command in the appropriate workspace.
+
 ## Current disposition
 
 BUILD_APP work item #174 is COMPLETED_SUCCESS. Live Actions reconciliation found no active run, retry or pending Release publication. WP0–WP10 App rework is COMPLETED; no next WP is pending in this sequence. Any new Build requires a fresh explicit owner command.
