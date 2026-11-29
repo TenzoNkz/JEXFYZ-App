@@ -29,7 +29,7 @@
 
 ### Code work package — WP-REPO-1 — Repository Hygiene & Documentation CI
 
-**Historical status:** Diskusi restored READY_FOR_EXECUTION_COMMAND after verifying the recursive-tree retrieval path. This historical dispatch was consumed by the subsequent owner command; WP-REPO-1 is now COMPLETED as recorded below.
+**Status: COMPLETED — 2026-11-29.** The unique READY_FOR_EXECUTION_COMMAND dispatch was consumed by the owner's command. WP-REPO-1's scoped implementation, exact-SHA validation and durable read-back are complete; no subsequent WP is authorized.
 
 **Objective:** establish a low-maintenance, deterministic repository hygiene gate for Markdown references and generated Kotlin/Gradle files, without changing App or Firmware runtime behavior.
 
