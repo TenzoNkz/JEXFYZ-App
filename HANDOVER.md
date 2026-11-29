@@ -1,13 +1,13 @@
 # JE X FYZ / JE Cooler — Current Handover
 
-Last reconciled: 2026-11-29T12:31:48.079+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29T12:37:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
 ## Current execution routing
 
 Diskusi is the sole planning/decision authority. The full repository on `main` is the shared persistent project brain for all three chats. Their transcripts are not shared; the complete active WP, decisions, constraints and next action must be stored in canonical repository files. Every workspace loads `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded checkpoint in `CHAT_TRANSFER.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and this handover, then reads relevant subject notes. Do not rely on a private transcript or model recollection.
 
-- **Code:** WP-REPO-1 — Repository Hygiene & Documentation CI — COMPLETED / VERIFIED CI. Implementation commits: `382fc519defce13ef6a2cd5e720cd9d57ba3ce98` and repair `08adb285fdec12d8128cff909609acba9398c396`. Documentation Validation #2 / run `46229235677` is terminal SUCCESS on the exact repair SHA; 19/19 tests and 54/54 Markdown files are clean. No subsequent Code WP is ready; next candidate is DRAFT — DISKUSI DECISION REQUIRED.
-- **Build App:** no `BUILD_APP_TASK` is ready. Build App #174 remains the latest recorded successful release; do not run a new Build without a task marked `READY_FOR_BUILD_COMMAND` by Diskusi.
+- **Code:** WP-REPO-1 — Repository Hygiene & Documentation CI — COMPLETED / VERIFIED CI. Implementation commits: `382fc519defce13ef6a2cd5e720cd9d57ba3ce98` and repair `08adb285fdec12d8128cff909609acba9398c396`. Documentation Validation #2 / run `46229235677` is terminal SUCCESS on the exact repair SHA; 19/19 tests and 54/54 Markdown files are clean. No subsequent Code WP is selected or authorized. All further JE Cooler work is PAUSED until the owner has the physical hardware in hand for testing.
+- **Build App:** no `BUILD_APP_TASK` is ready. Build App #174 remains the latest recorded successful release. The project-wide hardware hold also suspends new Build App work; do not prepare or run a new Build during the pause.
 
 ## Completed work
 
@@ -24,7 +24,11 @@ That Diskusi decision restored WP-REPO-1 to `READY_FOR_EXECUTION_COMMAND` at the
 
 ## WP-REPO-1 completion — 2026-11-29T12:31:48.079+07:00
 
-The four authorized implementation paths are committed and read back. Exact-SHA Documentation Validation run #2 / 46229235677 / job 141241094726 on 08adb285fdec12d8128cff909609acba9398c396 passed: 19/19 unit tests and 54 tracked Markdown files with zero broken local paths or heading fragments. Initial run #1 failed on one false positive; the parser was repaired in-scope and the failed attempt retained in the checkpoint. Local Python compilation, 19/19 tests, YAML/workflow review, diff check and Kotlin ignore checks passed. No App package, Build, Firmware, OTA, Firebase production, signing, Release or device action occurred. The next Code WP is not selected; Diskusi must decide and publish a fresh bounded task.
+The four authorized implementation paths are committed and read back. Exact-SHA Documentation Validation run #2 / 46229235677 / job 141241094726 on 08adb285fdec12d8128cff909609acba9398c396 passed: 19/19 unit tests and 54 tracked Markdown files with zero broken local paths or heading fragments. Initial run #1 failed on one false positive; the parser was repaired in-scope and the failed attempt retained in the checkpoint. Local Python compilation, 19/19 tests, YAML/workflow review, diff check and Kotlin ignore checks passed. No App package, Build, Firmware, OTA, Firebase production, signing, Release or device action occurred. No subsequent Code WP was selected. The owner has since paused all further JE Cooler work pending physical hardware availability, as recorded below.
+
+## Owner decision — JE Cooler paused pending physical hardware testing — 2026-11-29
+
+The owner has directed that the entire JE Cooler project stop until the physical cooler hardware is in their possession and available for testing. Status: **PAUSED — WAITING_FOR_HARDWARE**. WP-REPO-1 remains COMPLETED / VERIFIED CI; this pause does not undo any completed repository work or its validation evidence. Do not create or dispatch another Code WP, start Build App, change Firmware/BIN, modify BLE/P1 or OTA behavior, or initiate physical/device operations during the hold. When the owner confirms the hardware is in hand, return to Diskusi to agree the hardware-aware test plan, scope, safety prerequisites and required evidence before considering any further work. No operation is pre-authorized by this pause decision.
 
 ## Shared memory save rule
 
@@ -36,4 +40,4 @@ OTA remains frozen/protected. No Firmware compile/BIN, BLE/P1 security/wire chan
 
 ## Next action
 
-Return to Diskusi. WP-REPO-1 is complete; Diskusi must select and publish the next bounded Code WP as DRAFT pending its decision, then explicitly promote one unique task to READY_FOR_EXECUTION_COMMAND before a fresh owner command. No next Code WP is authorized yet.
+Wait for the owner to confirm that the physical JE Cooler hardware is in hand and available for testing. Until then, keep the entire JE Cooler project paused: no new Code WP, Build App task or hardware/device operation. Once hardware is available, resume in Diskusi to define the test plan and next decision. A separate new-project discussion may proceed without changing this hold.
