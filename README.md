@@ -15,6 +15,10 @@ Flutter Android companion App and ESP32-C3 Firmware source for the JE X FYZ ther
 7. [SKILLS_INDEX.md](SKILLS_INDEX.md) — project skill catalogue and capability boundaries.
 8. [AGENTS.md](AGENTS.md) and [CHAT_RULES.md](CHAT_RULES.md) — compatibility entrypoints.
 
+## Shared project brain
+
+The full repository on `main` is the one persistent project memory shared by Diskusi, Eksekusi Code and Eksekusi Build App. Chat transcripts do not synchronize. All three chats load the same core records—`00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded checkpoint in `CHAT_TRANSFER.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`—then read relevant subject references. Every durable decision, task, result and blocker must be saved in its canonical file and verified before handoff. See [MEMORY_INDEX.md](MEMORY_INDEX.md) for file ownership and retention rules.
+
 ## Fast chat-load path
 
 Follow the exact load and status lifecycle in [MASTER_PROMPT.md](MASTER_PROMPT.md). The active checkpoint is limited to the two markers in CHAT_TRANSFER.md; archived history is not routine chat context.

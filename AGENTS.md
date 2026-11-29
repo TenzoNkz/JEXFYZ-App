@@ -6,12 +6,17 @@ This is a lightweight interoperability entrypoint, not a second policy document.
 
 Follow MASTER_PROMPT.md Section 2B for user-facing Bahasa Indonesia and English repository narrative.
 
+## Shared project memory
+
+The canonical repository on `main` is the single durable project brain for Diskusi, Eksekusi Code and Eksekusi Build App. Their private transcripts are not shared. Always reload the live shared memory and persist durable facts/results in canonical repository files; never rely on model recollection as project truth.
+
 ## Before work
 
 1. Read [00_WORK_STATUS.md](00_WORK_STATUS.md) first and persist the incoming project interaction as IN_PROGRESS.
 2. Read MASTER_PROMPT.md completely and obey the selected workspace's exact authorization boundary.
 3. Read only the bounded active checkpoint in [CHAT_TRANSFER.md](CHAT_TRANSFER.md).
-4. Verify live `main` and its recursive tree; read [PROJECT_STATE.md](PROJECT_STATE.md), [HANDOVER.md](HANDOVER.md), and only relevant subject references.
+4. Read [MEMORY_INDEX.md](MEMORY_INDEX.md), [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md); use the index to load relevant subject references.
+5. Verify live `main` and its recursive tree.
 5. Load the smallest relevant project skill from SKILLS_INDEX.md and read its canonical `.agents/skills/<name>/SKILL.md`.
 
 ## Non-negotiable boundaries

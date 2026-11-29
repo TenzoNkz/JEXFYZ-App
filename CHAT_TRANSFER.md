@@ -11,6 +11,15 @@
 - After a Code WP completes, record its outcome and the next candidate as `DRAFT — DISKUSI DECISION REQUIRED`. Only Diskusi may promote one candidate to `READY_FOR_EXECUTION_COMMAND`.
 - The three workspaces remain isolated: Diskusi handles decisions; Code handles one bounded implementation WP; Build App handles the guarded APK/QC/Release workflow only.
 
+### Shared project-memory contract — owner requirement — 2026-11-29
+
+- The canonical `TenzoNkz/JEXFYZ-App` repository on `main` is the single persistent shared project brain. The three chat transcripts are not shared and must never be treated as the handoff source.
+- Every workspace loads `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, this bounded checkpoint, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md` before continuing, then reads the relevant subject references and verifies live evidence.
+- Diskusi persists decisions, scope, accepted/rejected alternatives, constraints and ready tasks. Code persists changed paths, commits, tests/CI, failures, blockers and next drafts. Build App persists every actual Build/Validation attempt, run/job, artifact/checksum and Release result in `APP_BUILD_REPORT.md`.
+- Update the checkpoint and relevant subject note after each meaningful milestone. Refresh current-state/handover/index files only when their truth or role changes. Do not leave any durable project decision or result only in a chat.
+- Save project knowledge, not raw transcript dumps. Never commit credentials, access tokens, signing keys, passwords or unrelated sensitive information. If repository access/read-back fails, report the memory synchronization blocker.
+- The global status marker is event-driven and not a lock; serialize writes to `main` and re-fetch the latest HEAD before each change.
+
 ### Completed work retained
 
 - **WP0–WP10 App rework:** COMPLETED. Validation Only #339 remains historical exact-SHA SUCCESS on `c6206989cb0e30c94578c95b4d9c13bde5d36d71`, 362/362 Flutter tests.

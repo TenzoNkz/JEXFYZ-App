@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Current Project State
 
-Last reconciled: 2026-11-29T03:10:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29T07:14:18+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
 ## Current App source and validation
 
@@ -22,6 +22,10 @@ The owner-authorized App rework sequence closed at WP10 on 2026-11-29. No next p
 ## Post-WP10 Firmware safety/security audit — 2026-11-29
 
 The V7.2 review was static only. It identified unresolved OTA trust/authentication and anti-rollback questions, unverified device Secure Boot/eFuse state, missing authenticated BLE App identity, absent rapid Hotside-rise protection and physical fan feedback, and unverified sensor/power calibration. Existing source safeguards and evidence limits are detailed in [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md), [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md), [BLE_APP_AUTH.md](BLE_APP_AUTH.md), [OTA_PROTECTION.md](OTA_PROTECTION.md), [OTA_REGRESSION_MEMORY.md](OTA_REGRESSION_MEMORY.md) and [VOLTAGE_TRANSITION_MEMORY.md](VOLTAGE_TRANSITION_MEMORY.md). OTA remains protected/frozen; actual device provisioning and physical validation remain UNKNOWN / NOT TESTED.
+
+## Shared project memory — canonical source for all three workspaces
+
+The complete `TenzoNkz/JEXFYZ-App` repository on `main` is the persistent shared project brain. Diskusi, Eksekusi Code and Eksekusi Build App have separate transcripts, so every durable project decision, task, result, failure, risk and next action must be committed to its canonical repository record and read back before another chat relies on it. The minimum shared load is `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the active `CHAT_TRANSFER.md` checkpoint, `MEMORY_INDEX.md`, this file, and `HANDOVER.md`, plus task-relevant subject notes and live evidence. Do not use private transcript or model recollection as project truth; do not store credentials, signing keys or unrelated sensitive data.
 
 ## Current repository task and three-chat routing
 
