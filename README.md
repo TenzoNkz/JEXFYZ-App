@@ -74,6 +74,16 @@ Gemini is an optional manual second opinion. The owner supplies a self-contained
 
 The App and Firmware source repository is TenzoNkz/JEXFYZ-App. Preserve project boundaries, BLE/P1 ownership, safe-output rules, version identity and protected OTA contracts defined by MASTER_PROMPT.md and canonical subject references.
 
+## Documentation validation scope
+
+| Check | What it covers | What it does not prove |
+|---|---|---|
+| Repository checker tests | Behavior of the Markdown reference checker | App or Firmware behavior |
+| Markdown link validation | Local file targets and heading fragments across tracked Markdown | Runtime rendering or visual acceptance |
+| Hosted CI result | Terminal result for the exact commit SHA shown by GitHub Actions | Build, release, signing or hardware validation |
+
+For the current run, inspect the exact commit and terminal job result rather than relying on a badge alone.
+
 ## Current status
 
 See [PROJECT_STATE.md](PROJECT_STATE.md) for current App, package, validation and device-evidence state. See [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) and [OTA_PROTECTION.md](OTA_PROTECTION.md) for Firmware and OTA safety context.
