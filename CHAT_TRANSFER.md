@@ -1,48 +1,49 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Active checkpoint — WP-AGENT-1 — IMPLEMENTED / VALIDATION PENDING — 2026-11-29
+## Active checkpoint — WP-AGENT-1 — COMPLETED — 2026-11-29
 
 ### Owner authorization and scope
 
-- Owner command received: @Thinking Eksekusi Code! on 2026-11-29. This command consumed exactly one active Code WP: WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration.
-- Diskusi is the single planning authority. This package was the one owner-authorized tooling exception while JE Cooler hardware/product work remains **PAUSED — WAITING_FOR_HARDWARE**.
-- Exact allowed paths for this WP were: CODEX_AGENT_TOOLING.md, THIRD_PARTY_NOTICES.md; four canonical skill files and their four .github/skills/ mirrors; SKILLS_INDEX.md, AGENTS.md, README.md, MEMORY_INDEX.md, .gitignore, PROJECT_STATE.md, HANDOVER.md, 00_WORK_STATUS.md, CHAT_TRANSFER.md and CHANGELOG.md. No other paths are authorized.
-- No Build App task exists. No subsequent Code WP is selected.
+- Owner command: @Thinking Eksekusi Code! on 2026-11-29. Exactly one active Code WP was executed: WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration.
+- The package was a narrow, owner-authorized repository tooling exception while JE Cooler hardware/product work remained PAUSED — WAITING_FOR_HARDWARE.
+- Authorized paths: CODEX_AGENT_TOOLING.md, THIRD_PARTY_NOTICES.md; four canonical skill files and four .github/skills/ mirrors; SKILLS_INDEX.md, AGENTS.md, README.md, MEMORY_INDEX.md, .gitignore, PROJECT_STATE.md, HANDOVER.md, 00_WORK_STATUS.md, CHAT_TRANSFER.md and CHANGELOG.md. The implementation commit changed exactly these 20 files, with no deletions.
+- No Build App task existed. No other Code WP has been selected or authorized.
 
-### Verified base and implementation
+### Completed implementation and commit
 
-- Verified base main HEAD: 282106ce5a494c7ff6ac56f64160d90882590a60; base tree 812bb83216d7115b857ead90ffb2c6d027594144.
-- Base recursive tree: 191 entries / 144 blobs / 47 tree nodes, truncated=false; 56 tracked Markdown files; 12 canonical skills and 12 byte-identical mirrors. All 12 existing skill pairs had matching Git blob SHAs.
-- This checkpoint is committed together with the WP-AGENT-1 content change. Read the containing commit metadata to establish its implementation SHA; the branch ref is advanced only after exact tree/diff review.
-- Added exactly four canonical skill files and four Copilot mirrors: flutter-design-polish, android-emulator-qa, patrol-native-e2e, flutter-golden-qa. Each mirror reuses the exact canonical Git blob.
-- Updated pinned Codex plugin setup, limitations and attribution; added .dev/ to .gitignore; reconciled catalogue/index/readme/agent entry/project state/handover/changelog.
+- Verified base main HEAD/tree: 282106ce5a494c7ff6ac56f64160d90882590a60 / 812bb83216d7115b857ead90ffb2c6d027594144.
+- Implementation commit: f3ef00dc142ee4026b39cf9addec20e532ad9c44 — feat(agents): add JE Cooler Flutter QA skills and pinned tooling. Direct-main update used expected HEAD lease 282106ce5a494c7ff6ac56f64160d90882590a60.
+- Diff: 20 scoped files; 878 total changed lines (696 additions, 182 deletions). Eight new skill files (four canonical plus four mirrors) and 12 existing documentation/status files. No extra file paths or deletions.
+- Final implementation tree: 207 entries / 152 blobs / 55 tree nodes; truncated=false; 64 tracked Markdown files. Sixteen canonical .agents/skills workflows and 16 .github/skills mirrors were present; all 16 corresponding pairs had identical blob SHAs.
+- All 20 changed paths were fetched at the exact implementation commit after push. Every returned blob SHA matched its committed tree SHA. The diff and readback path set matched the WP allowlist exactly.
 
-### Acceptance and evidence
+### Validation evidence — exact implementation SHA
 
-1. Four canonical skill definitions plus four mirrors: implemented; exact blob equality and final paths are checked from the proposed/pushed tree.
-2. Skill catalogue: 16 canonical + 16 mirrors. Expected resulting tracked Markdown inventory: 64 files; verify from live recursive tree and Documentation Validation.
-3. Flutter design polish: governed by PRODUCT_DESIGN_CONSTITUTION.md, VISUAL_QUALITY_GATE.md, DESIGN_NOTES.md, current Home/360-dp/DPI contracts, 350/420-dp, EN/ID, theme, telemetry truth and screenshot rules.
-4. Android emulator QA: documents actual toolchain/device admission and real screenshot evidence; no emulator was available or operated in this run.
-5. Patrol and Alchemist: conditional only; no package, lockfile, Gradle, Android configuration, emulator setup or golden baseline changes.
-6. Plugin refs and manifest identifiers: Ponytail 5.3.3 / ponytail@ponytail / ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10; EGM 0.1.1 / egm@egm / 46933754e63c0424daa9c270d7e0734245d79560; Dart/Flutter 1.0.8 / dart-flutter@dart-flutter / ff6d472ee66dbed566c4500edee460c94fde0a02.
-7. EGM scratch path is .dev/docs, and .dev/ is ignored. No draft was promoted; no fresh-context review is claimed because no isolated executor/subagent was available.
-8. Attribution covers Unslop (Damir Sokolovsky, CC BY 4.0), Chunky Tofu Studios Flutter Skills (MIT), Ponytail (MIT), EGM (Apache-2.0) and Dart/Flutter Agent Plugins (BSD-3-Clause). No upstream images, binaries or scripts were copied.
-9. Documentation Validation is the applicable read-only repository gate. Exact push SHA/run/jobs/logs and terminal result are pending inspection. Local Python checker/unit test execution is BLOCKED / NOT RUN because there is no local checkout (GitHub DNS unavailable); do not claim it ran locally.
-10. Full diff, allowed paths, links, license notices, recursive tree and read-back are pending final post-push review.
-11. Stop after this WP. Do not create a Build App task or start another Code WP.
+- Documentation Validation run #46243937088, job #141286714359, event push, exact head SHA f3ef00dc142ee4026b39cf9addec20e532ad9c44, terminal SUCCESS.
+- Unit tests: 19/19 Markdown checker tests passed.
+- Markdown audit: checked 64 tracked Markdown files; no broken local links or heading fragments found.
+- The job's two validation steps and the job itself concluded SUCCESS. This is the applicable repository gate for this documentation/skill-only WP; it is not Flutter Validation Only and not an App Build.
+- Local checkout was unavailable because the runtime could not resolve github.com. Local Python checker/unit-test invocation is therefore BLOCKED / NOT RUN; the remote exact-SHA Actions run supplies the executed evidence.
 
-### Environment limitations
+### Deliverables and constraints
 
-- codex, flutter, dart and adb are absent from the current runtime. Codex plugin installation, codex plugin list --json, Ponytail runtime-hook behavior, Dart MCP handshake, Flutter tests/analyzer and emulator screenshots are BLOCKED / NOT RUN.
-- The local container cannot resolve github.com for a checkout; GitHub API reads/writes work through the connected integration. Remote Documentation Validation is the available Markdown checker/unit-test execution evidence.
-- No app package was built. No App runtime, dependency, existing test, Android native/configuration, Validation Only workflow, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, Release, flashing or physical device operation changed or ran.
+1. Added flutter-design-polish, android-emulator-qa, patrol-native-e2e and flutter-golden-qa as project-owned Codex-compatible workflows. Each has an exact byte-identical GitHub Copilot mirror.
+2. Updated SKILLS_INDEX.md to 16 skills, AGENTS.md loading sequence and README.md catalogue count.
+3. Updated CODEX_AGENT_TOOLING.md with exact pinned plugin refs, identifiers, install commands, Ponytail hook review and environment limitations.
+4. Updated THIRD_PARTY_NOTICES.md with authors, licenses, pinned sources and adaptation boundaries for Unslop, ChunkyTofu Flutter Skills and the three Codex plugins.
+5. Added .dev/ to .gitignore for local EGM drafts. No draft was promoted to docs/designs/.
+6. EGM manifest requires a local executor. No fresh-context EGM review occurred or is claimed. Ponytail hooks received a limited static inspection of the three configured entrypoints, not a full security audit or runtime test.
+7. Codex CLI, Flutter, Dart and ADB were absent. Plugin install, codex plugin list, Dart MCP handshake, Flutter formatter/analyzer/tests and Android emulator QA remain BLOCKED / NOT RUN. No floating plugin refs were used.
+8. Patrol and Alchemist remain conditional and uninstalled; no package, lockfile, Gradle, Android configuration, test source or golden baseline changed.
+9. No UI rendering changed, so no visual pass is claimed. No App runtime/source/test, dependencies, Validation Only workflow, Android native/config, Firmware/BIN, BLE/P1, OTA, Firebase production, secrets/signing, APK/Release, flashing or physical device operation changed or ran.
+10. No app package was built.
 
-### Current queue state
+### Queue and stop condition
 
-- CODE_WP: WP-AGENT-1 — IN PROGRESS / VALIDATION PENDING.
-- NEXT CODE WP: NONE — DRAFT / DISKUSI DECISION REQUIRED. A fresh owner command alone does not revive a draft; Diskusi must publish a new unique ready WP first.
+- CODE_WP: WP-AGENT-1 — COMPLETED.
+- NEXT CODE WP: NONE — no package is READY_FOR_EXECUTION_COMMAND. A future package requires Diskusi to define and publish a new unique bounded WP, followed by a fresh explicit owner command.
 - BUILD_APP_TASK: NONE.
-- Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE.
+- Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE. Return to Diskusi; do not start another WP in this execution.
 
 <!-- ACTIVE_CHECKPOINT_END -->
 

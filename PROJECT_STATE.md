@@ -1,15 +1,16 @@
 # JE X FYZ / JE Cooler — Current Project State
 
-Last reconciled: 2026-11-29 15:34 Asia/Jakarta. Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29 15:46 Asia/Jakarta. Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
-## Agent Tooling — WP-AGENT-1 — implementation complete; environment install blocked
+## Agent Tooling — WP-AGENT-1 — COMPLETED / VERIFIED CI
 
-- **WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration:** repository integration is implemented on main. Four project-owned Flutter skills and four exact Copilot mirrors bring the catalogue to 16 skills.
-- Added flutter-design-polish, android-emulator-qa, patrol-native-e2e and flutter-golden-qa. The skills defer to the existing Constitution, Visual Quality Gate, screen-specific contracts and safety boundaries.
-- **Codex plugin installation: BLOCKED / NOT RUN.** The current execution runtime has no Codex CLI, Flutter, Dart or ADB. No plugin list or Dart MCP handshake is available; exact pinned commands and source commits are documented in CODEX_AGENT_TOOLING.md. No floating install was used.
-- Ponytail's pinned hook configuration and referenced entrypoints received a limited static review only. EGM's local executor/fresh isolated review was unavailable; no independent EGM review is claimed.
-- Patrol and Alchemist remain conditional and uninstalled. No pubspec, lockfile, Gradle, Android, test source, App runtime, workflow, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, Release or device behavior changed.
-- The workspace-level validation gate is the read-only Documentation Validation workflow. Its exact-SHA run and final Markdown count are recorded in CHAT_TRANSFER.md. Local script execution is not claimed where the repository checkout/tooling was unavailable.
+- **WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration:** completed directly on main at implementation commit `f3ef00dc142ee4026b39cf9addec20e532ad9c44`.
+- Added four project-owned Flutter skills and four byte-identical GitHub Copilot mirrors: `flutter-design-polish`, `android-emulator-qa`, `patrol-native-e2e` and `flutter-golden-qa`. The final catalogue contains 16 canonical skills and 16 mirrors.
+- Documentation Validation run `46243937088` / job `141286714359` passed on the exact implementation SHA: **19/19** Markdown checker unit tests passed; all **64** tracked Markdown files were scanned with zero broken local links or heading fragments.
+- **Codex plugin installation: BLOCKED / NOT RUN.** Codex CLI, Flutter, Dart and ADB are not present in the execution runtime. No plugin-list output or Dart MCP handshake exists. The exact pinned sources/commands are in `CODEX_AGENT_TOOLING.md`; no floating install was used.
+- Ponytail's three configured hook entrypoints received a limited static review; this is not a full security audit or runtime test. EGM's local executor/fresh isolated review was unavailable and is not claimed.
+- Patrol and Alchemist remain conditional and uninstalled. No dependency, lockfile, Gradle, Android configuration, test source, App runtime, workflow, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, Release or device behavior changed.
+- Flutter formatter/analyzer/tests and emulator evidence are BLOCKED / NOT RUN. The WP changes agent instructions/documentation only; no visual acceptance is claimed. Local markdown tests were not run because a local GitHub checkout was blocked by DNS; the remote exact-SHA Documentation Validation is the executed evidence.
 
 ## Current App source and validation
 
@@ -39,7 +40,7 @@ The complete `TenzoNkz/JEXFYZ-App` repository on `main` is the persistent shared
 ## Current repository task and three-chat routing
 
 - WP-REPO-0 Documentation Cleanup is COMPLETED.
-- WP-REPO-1 Repository Hygiene & Documentation CI is **COMPLETED / VERIFIED CI** in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). Documentation Validation run #2 / 46229235677 / job 141241094726 passed on the exact repair SHA 08adb285fdec12d8128cff909609acba9398c396: 19/19 unit tests and 54 tracked Markdown files with zero broken local links or heading fragments. The initial parser false positive and in-scope repair are retained as evidence. No subsequent Code WP has been selected.
+- WP-REPO-1 Repository Hygiene & Documentation CI is **COMPLETED / VERIFIED CI** in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). Documentation Validation run #2 / 46229235677 / job 141241094726 passed on the exact repair SHA 08adb285fdec12d8128cff909609acba9398c396: 19/19 unit tests and 54 tracked Markdown files with zero broken local links or heading fragments. The initial parser false positive and in-scope repair are retained as evidence. WP-AGENT-1 is COMPLETED / VERIFIED CI. No subsequent Code WP has been selected or authorized; no BUILD_APP_TASK is ready.
 - No `BUILD_APP_TASK` is ready. The owner sends only `@Thinking Eksekusi Build App!` when Diskusi has placed a distinct Build task in the active checkpoint as `READY_FOR_BUILD_COMMAND`.
 - Diskusi is the planning authority. Execution chats do not share transcripts and must use the live checkpoint; they must not ask the owner to repeat task details already recorded there.
 
