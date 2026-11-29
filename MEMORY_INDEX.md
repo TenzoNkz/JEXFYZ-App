@@ -1,6 +1,41 @@
 # JE X FYZ / JE Cooler — Documentation Map & Retention Policy
 
-Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta).
+Last reconciled: 2026-11-29T07:14:18+07:00 (Asia/Jakarta).
+
+## Shared project brain — owner decision — 2026-11-29
+
+**The full `TenzoNkz/JEXFYZ-App` repository on `main` is the one persistent shared project memory for Diskusi, Eksekusi Code and Eksekusi Build App.** The three chat transcripts/private contexts are separate; repository records are the common source of truth. Information not saved and verified in its canonical repository location is not yet shared or authoritative across chats.
+
+### Core files every workspace must load
+
+1. `00_WORK_STATUS.md` — latest interaction, workspace, work item and external-operation status.
+2. `MASTER_PROMPT.md` — sole authorization, safety, memory and operating policy.
+3. `CHAT_TRANSFER.md` — exactly one bounded active checkpoint and any ready task dispatch.
+4. `MEMORY_INDEX.md` — document authority, role and retention map.
+5. `PROJECT_STATE.md` — current product/source/release/validation truth.
+6. `HANDOVER.md` — immediate next action and blockers.
+7. Relevant canonical subject notes plus live source/tests/Actions/Release evidence where the task requires them.
+
+### Durable memory ownership
+
+- Owner decisions, requirements, task definitions, accepted/rejected options, invariants, risks, unresolved questions and ready-state changes: `CHAT_TRANSFER.md` plus the relevant subject note.
+- Current product, source, release and validation facts: `PROJECT_STATE.md`, corroborated by live repository evidence.
+- Immediate next action: `HANDOVER.md`.
+- Document map, authority, retention and evidence labels: `MEMORY_INDEX.md`.
+- Code WP source changes, diffs, tests, CI, failures, static findings and file dispositions: relevant subject notes and `REPOSITORY_UPGRADE_PLAN.md`; record the bounded checkpoint in `CHAT_TRANSFER.md`.
+- Build/Validation attempts, source SHAs, run/job IDs, gates, artifacts, checksums and Release/tag outcomes: append-only `APP_BUILD_REPORT.md`; current procedure/baseline in `BUILD_NOTES.md`.
+- Dated project decisions and chronology: append-only `CHANGELOG.md`.
+- Historical/forensic material: `archive/`, immutable unless the owner explicitly changes its retention rule.
+
+### Rules
+
+- Save project-relevant durable facts and outcomes; do not dump raw transcripts or duplicate full histories.
+- Never commit credentials, passwords, signing keys, access tokens or unrelated private/sensitive data.
+- Do not rely on assistant model memory as project truth. Reload live `main` at every new chat/interaction and after any handoff.
+- Serialize writes to shared `main`; the global work-status marker is a pointer, not a lock. Verify each commit/read-back before another workspace consumes it.
+- If a chat cannot access the repository, it must report the sync blocker and must not claim shared memory is current.
+
+This section supersedes older operational wording about how the three workspaces share context; historical reconciliation entries below remain unchanged as history.
 
 ## WP-REPO-0 documentation audit — 2026-11-29
 
@@ -15,8 +50,9 @@ Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta).
 1. Owner's explicit requirements and decisions determine intent and authorization.
 2. Live main source, tests, configuration, workflow, Actions/jobs/logs and Release/tag/artifacts establish implementation and release facts.
 3. Canonical subject notes establish durable contracts and design intent, but current implementation must still be checked against source.
-4. `00_WORK_STATUS.md` records every JE X FYZ project interaction with separate SESSION STATUS, WORK STATUS and EXTERNAL OPERATION STATUS; it is timestamped/event-driven, not a live heartbeat, and does not establish product implementation truth. PROJECT_STATE.md summarizes current state; CHAT_TRANSFER.md and HANDOVER.md provide continuation context only.
-5. CHANGELOG.md and APP_BUILD_REPORT.md preserve history/evidence. archive/*.md is immutable forensic material and never current truth.
+4. `MASTER_PROMPT.md` defines the shared-memory and authorization rules. `00_WORK_STATUS.md` records every JE X FYZ interaction and external-operation state; it is event-driven, not a live heartbeat or lock.
+5. `CHAT_TRANSFER.md` is the shared active task/checkpoint; `PROJECT_STATE.md` is current product/release truth; `HANDOVER.md` is the immediate next action; `MEMORY_INDEX.md` maps all canonical memory and retention.
+6. Subject notes own detailed contracts. `CHANGELOG.md` and `APP_BUILD_REPORT.md` preserve dated decisions and Build/Validation evidence. `archive/*.md` is immutable forensic material and never current truth.
 
 ## Canonical file map
 
@@ -97,12 +133,13 @@ Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta).
 
 ## Fast chat-load path
 
-1. Read `00_WORK_STATUS.md` and persist the incoming message as `IN_PROGRESS`.
-2. Read `MASTER_PROMPT.md` for the command mode and authorization boundary.
-3. Read only the bounded active checkpoint in `CHAT_TRANSFER.md` between its two HTML markers.
-4. Read `PROJECT_STATE.md` and `HANDOVER.md` for concise current truth and the next action.
-5. Use this index to fetch only the subject note, skill, source and test files relevant to the task.
-6. Open `archive/`, `APP_BUILD_REPORT.md` or `CHANGELOG.md` only for a specific historical investigation; never load them wholesale during routine continuation.
+1. Read `00_WORK_STATUS.md` first and open the incoming interaction as `IN_PROGRESS` for the correct workspace.
+2. Read `MASTER_PROMPT.md` fully; it is the only operating and authorization ruleset.
+3. Read exactly the bounded active checkpoint in `CHAT_TRANSFER.md`; use its ready task packet, not another chat's transcript.
+4. Read `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md` for shared memory roles, current truth and next action.
+5. Read relevant canonical subject notes and inspect live source/tests/config/workflow/Actions/Release evidence required by the task.
+6. Before closing, persist durable decisions/results/blockers in the canonical files defined above, verify read-back, update the status marker and leave one clear next action.
+7. Open `archive/`, `APP_BUILD_REPORT.md` or `CHANGELOG.md` only for targeted historical investigation; Build App must consult the relevant latest ledger entry for any current Build task.
 
 `archive/CHAT_TRANSFER_PRE_COMPACTION_2026-11-15.md` retains the exact pre-compaction 723-line checkpoint so history is not lost while routine chat boot stays small.
 
