@@ -83,6 +83,15 @@ class MarkdownLinkCheckerTest(unittest.TestCase):
         self._write("README.md", "Use \x60[missing](no.md)\x60 as an example.\n")
         self.assertEqual(self._check(), [])
 
+    def test_flutter_keyed_text_notation_is_not_a_markdown_link(self) -> None:
+        self._write(
+            "README.md",
+            "Text-[<'usage-session-elapsed'>]('00:10') is widget notation.\n"
+            "[Guide](guide.md)\n",
+        )
+        self._write("guide.md", "# Guide\n")
+        self.assertEqual(self._check(), [])
+
     def test_reference_and_image_links_are_checked(self) -> None:
         self._write(
             "README.md",

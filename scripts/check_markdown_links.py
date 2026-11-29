@@ -21,7 +21,7 @@ REFERENCE_DEFINITION_RE = re.compile(
     r"^ {0,3}\[([^\]]+)\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))", re.MULTILINE
 )
 INLINE_LINK_RE = re.compile(
-    r"!?\[[^\]]*\]\([ \t]*"
+    r"!?\[(?P<label>[^\]]*)\]\([ \t]*"
     r"(?:<(?P<angle>(?:\\.|[^>\n])*)>|(?P<bare>(?:\\.|[^()\s]|\([^()\s]*\))+))"
     r"(?:[ \t]+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?[ \t]*\)"
 )
@@ -120,7 +120,17 @@ def extract_links(source_path: str, text: str) -> list[LinkReference]:
 
     for match in INLINE_LINK_RE.finditer(working):
         destination = match.group("angle") or match.group("bare")
-        if destination:
+        label = match.group("label")
+        prefix = working[max(0, match.start() - 32) : match.start()]
+        is_flutter_keyed_text_notation = (
+            label.startswith("<'")
+            and label.endswith("'>")
+            and re.search(r"\bText-$", prefix) is not None
+        )
+        # APP_BUILD_REPORT records Flutter's Text-[<'key'>]('value') debug
+        # notation. Its brackets are not Markdown link delimiters and must not
+        # be interpreted as a repository path or anchor.
+        if destination and not is_flutter_keyed_text_notation:
             line = working.count("\n", 0, match.start()) + 1
             links.append(
                 LinkReference(source_path, line, _unescape_destination(destination))
