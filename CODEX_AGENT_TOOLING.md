@@ -44,6 +44,15 @@ These are environment-level Codex installations; they do not add third-party plu
 
 EGM is an open-source project hosted under the Google GitHub organization; its own plugin manifest states it is **not an officially supported Google product**.
 
+
+
+## Adaptation source pins
+
+| Reference | Upstream commit | Adapted source |
+|---|---|---|
+| Unslop | 620163eedb3529d9cd23a3994ed8d287d06f760d | skills/unslop/SKILL.md |
+| ChunkyTofu Flutter Skills | 5db2b8ca817b0163deac5c5a09adda80dc62652c | skills/design-polish/SKILL.md and skills/android-emulator/SKILL.md |
+
 ## Project-owned skills
 
 Canonical definitions live in .agents/skills/<name>/SKILL.md. GitHub Copilot mirrors live in .github/skills/<name>/SKILL.md; each pair must be byte-identical.
