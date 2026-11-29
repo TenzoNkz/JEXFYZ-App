@@ -1,6 +1,6 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Active checkpoint — DISKUSI → CODE DISPATCH — WP-REPO-1 — READY_FOR_EXECUTION_COMMAND — 2026-11-29
+## Active checkpoint — DISKUSI → CODE DISPATCH — WP-REPO-1 — BLOCKED — 2026-11-29
 
 ### Three-workspace synchronization contract
 
@@ -27,9 +27,9 @@
 - **WP-REPO-0 Documentation Cleanup:** COMPLETED. It consolidated active documentation, retained all four archive snapshots plus APP_BUILD_REPORT and CHANGELOG, verified all 139 tracked paths, and found no missing internal links. No executable source, tests, dependency, workflow, Firmware, BIN, BLE/P1, OTA or Release behavior changed.
 - **Firmware V7.2 review:** static audit only; findings are recorded in FIRMWARE_NOTES.md, OTA_PROTECTION.md and BLE_APP_AUTH.md. No Firmware or OTA implementation was authorized or changed.
 
-### Next Code work package — WP-REPO-1 — Repository Hygiene & Documentation CI
+### Code work package — WP-REPO-1 — Repository Hygiene & Documentation CI
 
-**Status: READY_FOR_EXECUTION_COMMAND.** The next `@Thinking Eksekusi Code!` command authorizes exactly this WP; do not require the owner to repeat its name or description.
+**Status: BLOCKED — NOT READY FOR EXECUTION.** The implementation scope below remains reserved, but no new Code command may proceed until Diskusi clears the mandatory repository-tree preflight blocker.
 
 **Objective:** establish a low-maintenance, deterministic repository hygiene gate for Markdown references and generated Kotlin/Gradle files, without changing App or Firmware runtime behavior.
 
@@ -52,6 +52,18 @@
 - OTA and Firmware remain protected/frozen. No change to existing Build App or Validation Only semantics.
 - Preserve APP_BUILD_REPORT.md, CHANGELOG.md, all archive snapshots and canonical safety/security contracts.
 
+
+### Latest execution attempt — 2026-11-29T07:41:04.856+07:00 — BLOCKED BEFORE IMPLEMENTATION
+
+- **Owner command:** `@Thinking Eksekusi Code!` — exactly one ready Code WP was identified: WP-REPO-1.
+- **Outcome:** BLOCKED during mandatory startup/pre-flight. No WP implementation or acceptance test was started.
+- **Blocking requirement:** the operating prompt requires a live recursive repository tree and an explicit `truncated` value before implementation. The connected GitHub toolset exposes repository metadata, file reads, commit metadata and status checks, but no tree-fetch/list-tree operation. The direct GitHub API tree endpoint was also inaccessible through the available web retrieval path.
+- **Verified Git state:** `main` was the default branch; the latest commit was `fc476d0731297910576fff60840fc8b032d6036c`. Its only diff is the session-start update to `00_WORK_STATUS.md`. The previous repository inventory records 139 tracked blobs, but it cannot substitute for a fresh recursive tree response or establish the live `truncated` flag.
+- **Tree verification:** NOT RUN / BLOCKED. Live path count, recursive tree contents and `truncated` status remain UNKNOWN.
+- **Implementation:** NONE. No changes were made to `.gitignore`, `scripts/check_markdown_links.py`, `scripts/test_check_markdown_links.py` or `.github/workflows/documentation-validation.yml`. No implementation commit, Validation Only run or documentation-validation run was created.
+- **External operations:** NONE. No Build App, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, flashing or device operation occurred.
+- **Resume condition:** Diskusi must provide a supported way to retrieve and verify the live recursive tree (including `truncated`) or explicitly revise the mandatory pre-flight procedure. Diskusi must then re-confirm the WP state before a fresh owner command.
+
 ### Build App task queue
 
 - `BUILD_APP_TASK: NONE — NO BUILD REQUEST READY.`
@@ -59,6 +71,6 @@
 
 ### Stop condition
 
-No task beyond WP-REPO-1 is authorized. Once it is complete or blocked, execution must stop and return to Diskusi for the next decision.
+WP-REPO-1 is blocked before implementation. No subsequent Code WP is selected or authorized. Execution must stop and return to Diskusi; only Diskusi may clear this blocker and later promote a Code WP to READY_FOR_EXECUTION_COMMAND.
 
 <!-- ACTIVE_CHECKPOINT_END -->
