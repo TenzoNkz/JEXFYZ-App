@@ -33,7 +33,7 @@ ChatGPT-facing conversation uses standard Bahasa Indonesia. Explanatory reposito
 
 ## Reusable engineering skills
 
-Sixteen focused workflows are catalogued in [SKILLS_INDEX.md](SKILLS_INDEX.md). Canonical Codex-compatible files are under `.agents/skills/`; synchronized GitHub Copilot mirrors are under `.github/skills/`.
+Twelve existing workflows are catalogued in [SKILLS_INDEX.md](SKILLS_INDEX.md), with four additional skills approved for WP-AGENT-1. The full catalogue will contain 16 workflows after that Code package creates the canonical `.agents/skills/` files and synchronized GitHub Copilot mirrors under `.github/skills/`.
 
 ## Codex agent tooling
 

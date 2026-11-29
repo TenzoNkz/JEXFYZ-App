@@ -28,6 +28,12 @@ Last reconciled: 2026-11-29 (Asia/Jakarta). The operating authority remains [MAS
 | Technical research and second opinion | Official documentation, datasheets, standards and Gemini handoff | `.agents/skills/technical-research-and-second-opinion/SKILL.md` |
 | Documentation and memory governance | Markdown classification, source-of-truth, link and checkpoint/ledger hygiene | `.agents/skills/documentation-memory-governance/SKILL.md` |
 
+## WP-AGENT-1 approved skill additions — pending Code
+
+These four skills are approved and fully specified in the active checkpoint, but their canonical files and Copilot mirrors are not yet present. Only Eksekusi Code may create them under WP-AGENT-1.
+
+| Skill | Primary use | Planned canonical path |
+|---|---|---|
 | Flutter design polish | Flutter-specific anti-AI-slop audit and targeted visual refinement | `.agents/skills/flutter-design-polish/SKILL.md` |
 | Android emulator QA | Real emulator inspection, accessibility-tree interaction, screenshot and log evidence | `.agents/skills/android-emulator-qa/SKILL.md` |
 | Patrol native E2E | Conditional Android-native permission, notification and lifecycle E2E testing | `.agents/skills/patrol-native-e2e/SKILL.md` |
