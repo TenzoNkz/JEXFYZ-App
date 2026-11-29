@@ -33,16 +33,26 @@ The owner-authorized App rework sequence closed at WP10 on 2026-11-29. No next p
 
 The V7.2 review was static only. It identified unresolved OTA trust/authentication and anti-rollback questions, unverified device Secure Boot/eFuse state, missing authenticated BLE App identity, absent rapid Hotside-rise protection and physical fan feedback, and unverified sensor/power calibration. Existing source safeguards and evidence limits are detailed in [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md), [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md), [BLE_APP_AUTH.md](BLE_APP_AUTH.md), [OTA_PROTECTION.md](OTA_PROTECTION.md), [OTA_REGRESSION_MEMORY.md](OTA_REGRESSION_MEMORY.md) and [VOLTAGE_TRANSITION_MEMORY.md](VOLTAGE_TRANSITION_MEMORY.md). OTA remains protected/frozen; actual device provisioning and physical validation remain UNKNOWN / NOT TESTED.
 
-## Shared project memory — canonical source for all three workspaces
+## Shared project memory — one continuing conversation
 
-The complete `TenzoNkz/JEXFYZ-App` repository on `main` is the persistent shared project brain. Diskusi, Eksekusi Code and Eksekusi Build App have separate transcripts, so every durable project decision, task, result, failure, risk and next action must be committed to its canonical repository record and read back before another chat relies on it. The minimum shared load is `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the active `CHAT_TRANSFER.md` checkpoint, `MEMORY_INDEX.md`, this file, and `HANDOVER.md`, plus task-relevant subject notes and live evidence. Do not use private transcript or model recollection as project truth; do not store credentials, signing keys or unrelated sensitive data.
+JE X FYZ participates in Tenzo Brain-Memory through [BRAIN_MEMORY.md](BRAIN_MEMORY.md). The global Brain owns reusable cross-project rules, shared bug/tool intelligence and common engineering standards. This repository remains authoritative for JE App/Firmware source, BLE/P1, OTA, product requirements, release evidence and physical validation.
 
-## Current repository task and three-chat routing
+One continuing conversation uses exactly two modes: `Diskusi!` and `Eksekusi!`. The live repository checkpoint and canonical project records are durable memory; private transcripts are not synchronized. At each project load, read `00_WORK_STATUS.md`, `BRAIN_MEMORY.md`, `MASTER_PROMPT.md`, the active `CHAT_TRANSFER.md` section, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, then inspect task-relevant evidence.
 
-- WP-REPO-0 Documentation Cleanup is COMPLETED.
-- WP-REPO-1 Repository Hygiene & Documentation CI is **COMPLETED / VERIFIED CI** in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). Documentation Validation run #2 / 46229235677 / job 141241094726 passed on the exact repair SHA 08adb285fdec12d8128cff909609acba9398c396: 19/19 unit tests and 54 tracked Markdown files with zero broken local links or heading fragments. The initial parser false positive and in-scope repair are retained as evidence. WP-AGENT-1 is COMPLETED / VERIFIED CI. No subsequent Code WP has been selected or authorized; no BUILD_APP_TASK is ready.
-- No `BUILD_APP_TASK` is ready. The owner sends only `@Thinking Eksekusi Build App!` when Diskusi has placed a distinct Build task in the active checkpoint as `READY_FOR_BUILD_COMMAND`.
-- Diskusi is the planning authority. Execution chats do not share transcripts and must use the live checkpoint; they must not ask the owner to repeat task details already recorded there.
+## Current task routing
+
+| Work item | Current state |
+|---|---|
+| WP-REPO-0 — Documentation Cleanup | COMPLETED |
+| WP-REPO-1 — Repository Hygiene & Documentation CI | COMPLETED / VERIFIED CI |
+| WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration | COMPLETED / VERIFIED CI |
+| Next App/Firmware execution task | NONE — no task is READY |
+| Build / release task | NONE — no task is READY |
+| Hardware-dependent JE Cooler work | PAUSED — WAITING_FOR_HARDWARE |
+
+The completed WP-REPO-1 validation remains recorded in [CHAT_TRANSFER.md](CHAT_TRANSFER.md): run 46229235677, job 141241094726, exact repair SHA 08adb285fdec12d8128cff909609acba9398c396, 19/19 unit tests and 54 Markdown files passed. This is historical completion evidence, not current execution authorization.
+
+Only the active checkpoint can authorize the next task. A new task must be scoped in Diskusi! and then explicitly dispatched with Eksekusi! after it is uniquely marked READY.
 
 ## Historical WP-REPO-1 recursive-tree preflight resolution — 2026-11-29T12:05:00+07:00
 
@@ -63,21 +73,15 @@ The four authorized paths are implemented directly on main: .gitignore, scripts/
 Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. The owner has placed the entire JE Cooler project on HOLD until the physical hardware is in their possession and available for testing. No further Code WP is selected or authorized; no BUILD_APP_TASK is ready. Physical cooler BLE, telemetry, Firmware interaction, thermal/electrical behavior and whole-App/device acceptance remain unverified or deferred. Resume only after the owner confirms hardware availability and Diskusi defines the next safe test plan. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.
 
 
-## Global Shared Brain integration — 2026-11-30
+## Tenzo Shared Brain integration — verified 2026-11-30
 
-- Brain repository: `TenzoNkz/Brain-Memory`.
-- Pinned global revision: `a4a96884bec9964010686cbc16d87afaac218c7e` (see `BRAIN_MEMORY.md`).
-- Shared operating model: one conversation with `Diskusi!` and `Eksekusi!` only.
-- Shared global duties: record reusable bugs/findings, evaluate shared tools/plugins, and apply common anti-AI-slop, minimal-correct, evidence, checkpoint and review standards.
-- JE product source, Firmware, BLE/P1, OTA and release evidence remain locally authoritative.
-- Migration scope was documentation/governance only. No App/Firmware source or physical operation was changed.
+| Field | Current record |
+|---|---|
+| Global Brain | [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory) |
+| Adopted policy pin | a4a96884bec9964010686cbc16d87afaac218c7e ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
+| Conversation model | One continuing conversation; Diskusi! and Eksekusi! only |
+| Validated governance/content commit | 79afa0ee66863045c617781d8b5e784d04b67aad |
+| Documentation Validation | SUCCESS — run 46310241970, job 141494757098; 19/19 checker tests and 65 tracked Markdown files passed |
+| Source/physical scope | No App/Firmware source, build, release, flashing or physical operation was part of this migration |
 
-
-## Tenzo Shared Brain integration — 2026-11-30
-
-- Global Brain repository: `TenzoNkz/Brain-Memory`.
-- Adopted global policy pin: `a4a96884bec9964010686cbc16d87afaac218c7e` through `BRAIN_MEMORY.md`.
-- Current operating model: one continuing conversation with `Diskusi!` and `Eksekusi!` modes.
-- Shared duties: reuse engineering standards, evaluate global bug/tool findings across LOGOS S10, and preserve source/evidence links for reusable lessons.
-- Current integration commit: `e01d938b00f3829b88092156a42395e7b64a4d58`; Documentation Validation run `46310062246` completed SUCCESS on this exact SHA.
-- No App/Firmware source, build, release, flashing or device operation was part of the shared-brain migration.
+Shared duties include reusable bug applicability, tool/plugin evaluation and common anti-AI-slop, minimal-correct, evidence, checkpoint and review standards. JE product, Firmware, BLE/P1, OTA and release evidence remain locally authoritative.
