@@ -1,6 +1,6 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Active checkpoint — DISKUSI → CODE DISPATCH — WP-REPO-1 — READY_FOR_EXECUTION_COMMAND — 2026-11-29
+## Active checkpoint — CODE EXECUTION RESULT — WP-REPO-1 — COMPLETED — 2026-11-29
 
 ### Three-workspace synchronization contract
 
@@ -29,7 +29,7 @@
 
 ### Code work package — WP-REPO-1 — Repository Hygiene & Documentation CI
 
-**Status: READY_FOR_EXECUTION_COMMAND.** Diskusi has resolved the recursive-tree access blocker with a verified read-only GitHub connector path. A fresh owner command in the separate Eksekusi Code chat is still required; this Diskusi update does not authorize or execute implementation.
+**Historical status:** Diskusi restored READY_FOR_EXECUTION_COMMAND after verifying the recursive-tree retrieval path. This historical dispatch was consumed by the subsequent owner command; WP-REPO-1 is now COMPLETED as recorded below.
 
 **Objective:** establish a low-maintenance, deterministic repository hygiene gate for Markdown references and generated Kotlin/Gradle files, without changing App or Firmware runtime behavior.
 
@@ -71,7 +71,24 @@
 - **Verified result at review base:** branch `main` HEAD and recursive tree SHA both equalled `408d66ce19edafcfaacac456aafa511d7b17bdc6`; 185 entries = 139 blobs + 46 tree nodes; `truncated=false`.
 - **Implementation-path presence check:** `.gitignore` exists at blob `d5c04d9c03a160f52b101d6c2aa27b7672e78532`; `scripts/check_markdown_links.py`, `scripts/test_check_markdown_links.py` and `.github/workflows/documentation-validation.yml` were absent from that verified tree. This is tree evidence only; no implementation was performed.
 - **Mandatory Code preflight:** re-fetch the live `main` branch, call the same GitHub connector `fetch` GET for the recursive tree, and proceed only when the tree SHA equals the freshly fetched branch HEAD and the response explicitly has `truncated === false`. Record the exact HEAD, tree SHA, entry/blob/tree counts and truncated value. If generic GitHub `fetch` is not exposed in the Code workspace, stop before implementation and report that specific tool-availability blocker to Diskusi. Do not substitute the historic 139-blob inventory or infer a false truncated value.
-- **Authorization boundary:** WP-REPO-1 is now marked ready for one fresh `@Thinking Eksekusi Code!` command in the separate Code conversation. This Diskusi review did not execute implementation, tests, workflows, builds or releases.
+- **Authorization boundary (historical):** this Diskusi review restored WP-REPO-1 to READY_FOR_EXECUTION_COMMAND at the time. The subsequent owner command consumed that dispatch and the Code result recorded in this checkpoint is COMPLETED; no subsequent task is authorized.
+
+### WP-REPO-1 completion evidence — 2026-11-29T12:31:48.079+07:00 — COMPLETED
+
+- **Implementation commits:** 382fc519defce13ef6a2cd5e720cd9d57ba3ce98 added the four scoped files/updates; 08adb285fdec12d8128cff909609acba9398c396 repaired a single evidence-based Markdown-parser false positive by recognising Flutter Text-[<'key'>]('value') notation and adding a dedicated regression. Both commits were made directly on main; no branch or PR was created.
+- **Final implementation paths and blobs:** .gitignore 0ddca8db1c96b97a9a08e300294de387fe32b166; scripts/check_markdown_links.py 42c21ce55354c530dc74e1b435182553d7173574; scripts/test_check_markdown_links.py 5c18f1402d4ddf056afbc7fb348d6ecace81c1c9; .github/workflows/documentation-validation.yml db16115a4564b96a3328dfbdde5867642b670549.
+- **Hosted exact-SHA validation:** Documentation Validation run #2 / run ID 46229235677 / job ID 141241094726, event push, exact tested SHA 08adb285fdec12d8128cff909609acba9398c396, terminal completed / success. Runner setup, pinned checkout, Python runtime, all unit tests and repository-wide Markdown scan passed. Log evidence: Ran 19 tests / OK; Checked 54 tracked Markdown files; no broken local links or heading fragments found. The job observed contents: read permission.
+- **Initial CI failure and repair history:** Documentation Validation run #1 / 46228927649 / job 141240134394 failed after 18/18 tests passed because the checker treated Flutter widget debug notation in immutable APP_BUILD_REPORT.md as a Markdown target. The report was not modified; the in-scope parser/test correction above fixed the false positive, and run #2 passed on the exact repair SHA. The failed first attempt remains recorded.
+- **Local checks actually run:** Python bytecode compilation PASS; Python unittest suite 19/19 PASS; YAML parse and workflow policy review PASS; git diff --check PASS; .kotlin ignore check PASS for root and android/.kotlin/. A local whole-repository link scan was not run because the scratch workspace did not contain the full repository corpus; the hosted run checked all 54 tracked Markdown files.
+- **Workflow contract:** read-only contents: read, pinned checkout action, persist-credentials: false, bounded concurrency and five-minute timeout, no secrets or write permissions, no Build/Release/Firmware/OTA side effects. The operational 00_WORK_STATUS.md path is excluded from triggering to prevent recursive CI; all Markdown files remain scanned whenever the workflow runs.
+- **Final tree at the validated implementation commit:** tree ce30ad6a1f45b248eb99d03ef88f7774e6c500c7, 189 recursive entries / 142 blobs / 47 tree nodes, truncated=false.
+- **Excluded behavior:** no App/Dart/Kotlin production code, BLE/P1, Firmware/BIN, Firebase production, OTA, signing, Build App/APK/Release, flashing or device behavior was changed or invoked. No App package was built.
+- **Disposition:** WP-REPO-1 COMPLETED. No subsequent Code WP was started.
+
+### Next Code WP — DRAFT — DISKUSI DECISION REQUIRED
+
+- No subsequent Code WP has been defined or selected in this checkpoint. Diskusi must determine priority, objective, bounded paths, invariants and acceptance criteria, then publish exactly one WP as READY_FOR_EXECUTION_COMMAND.
+- This draft is not authorization. No next Code work may start until Diskusi selects it and the owner sends a fresh @Thinking Eksekusi Code! command.
 
 ### Build App task queue
 
@@ -80,6 +97,6 @@
 
 ### Stop condition
 
-WP-REPO-1 is the single ready Code WP. A fresh owner command in the dedicated Eksekusi Code chat is required to dispatch exactly this WP. No subsequent Code WP is selected or authorized. Build App remains not ready.
+WP-REPO-1 is COMPLETED. No subsequent Code WP has been selected or authorized; the next Code WP remains DRAFT — DISKUSI DECISION REQUIRED. Return to Diskusi and stop. Build App remains not ready.
 
 <!-- ACTIVE_CHECKPOINT_END -->

@@ -9,16 +9,30 @@
 
 ---
 
-## Workspace synchronization decision and next repository WP — 2026-11-29
+## Workspace synchronization decision and WP-REPO-1 completion — 2026-11-29
 
 - **Owner-approved operating model:** Diskusi is the sole planning/decision authority. The three chats share GitHub memory/checkpoints, not transcripts. Diskusi records a complete bounded task in the active CHAT_TRANSFER.md checkpoint; the owner then sends only the corresponding short command. No WP identifier or extra task text is required in the execution command.
 - **Code dispatch:** exactly one WP marked `READY_FOR_EXECUTION_COMMAND` may be consumed by one `@Thinking Eksekusi Code!` command. If none or multiple are marked ready, stop and return to Diskusi. After completion, execution records the next candidate as `DRAFT — DISKUSI DECISION REQUIRED` and stops.
 - **Build dispatch:** exactly one `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND` may be consumed by one `@Thinking Eksekusi Build App!` command. No Build task is currently ready; Build App #174 remains the latest recorded release.
-- **WP-REPO-1 — Repository Hygiene & Documentation CI:** READY_FOR_EXECUTION_COMMAND. Its authoritative scope, allowed paths, acceptance criteria, invariants and stop conditions are in the active checkpoint in CHAT_TRANSFER.md. Do not start any later WP in the same command.
+- **WP-REPO-1 — Repository Hygiene & Documentation CI:** COMPLETED. Its implementation scope, exact-SHA CI evidence, failure repair and one-WP stop outcome are recorded in the active checkpoint. No next Code WP has been selected; the next candidate is DRAFT — DISKUSI DECISION REQUIRED.
 - This synchronization is documentation-only. It does not change source, tests, dependencies, workflow runtime, App behavior, Firmware, BIN, BLE/P1, OTA, Firebase, signing, APK/Release, flashing or device state.
 
 ---
 
+
+## WP-REPO-1 — REPOSITORY HYGIENE & DOCUMENTATION CI — COMPLETED — 2026-11-29T12:31:48.079+07:00
+
+- **Scope:** added a standard-library-only checker for tracked repository-local Markdown links and heading fragments, deterministic unit fixtures, a read-only main-push workflow, and a Kotlin Gradle local-data ignore rule. No App/Firmware runtime or release behavior changed.
+- **Exact implementation commits:** initial implementation 382fc519defce13ef6a2cd5e720cd9d57ba3ce98; evidence-based parser/test repair 08adb285fdec12d8128cff909609acba9398c396. Both are direct-main commits with expected-HEAD protection.
+- **Changed implementation paths:** .gitignore; scripts/check_markdown_links.py; scripts/test_check_markdown_links.py; .github/workflows/documentation-validation.yml. Their exact blob SHAs and full outcomes are in CHAT_TRANSFER.md.
+- **Validation Only workflow compatibility:** existing jexfyz-app-validation.yml and guarded jexfyz-app-build-trigger.yml were inspected and left unchanged. Documentation CI uses contents: read, pinned checkout, no secrets/write permission, bounded concurrency/timeout and no publishing operations.
+- **First hosted attempt:** Documentation Validation run #1 / 46228927649, exact initial implementation SHA 382fc519defce13ef6a2cd5e720cd9d57ba3ce98, terminal FAILURE. The 18/18 tests passed; scan found one parser false positive on Flutter Text notation in immutable APP_BUILD_REPORT.md. The report was not changed.
+- **Repair and final exact-SHA evidence:** run #2 / 46229235677 / job 141241094726, exact source/test/workflow SHA 08adb285fdec12d8128cff909609acba9398c396, terminal SUCCESS. Hosted logs show 19/19 unit tests PASS and 54 tracked Markdown files scanned with zero broken local paths or heading fragments.
+- **Local checks:** Python bytecode compilation PASS; unit tests 19/19 PASS; YAML parse/workflow security review PASS; git diff --check PASS; root and Android Kotlin Gradle ignore checks PASS. Local full-repository link scanning was NOT RUN because the scratch workspace lacked the full tracked Markdown corpus; hosted CI completed that acceptance.
+- **Final implementation tree:** ce30ad6a1f45b248eb99d03ef88f7774e6c500c7; 189 recursive entries / 142 blobs / 47 tree nodes; truncated=false. No App package was built. No Build App, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, flashing or device operation occurred.
+- **Disposition:** WP-REPO-1 COMPLETED. The inventory below is reconciled to the 142 live tracked blobs. No subsequent WP is started or self-authorized.
+
+---
 ## WP-REPO-0 — DOCUMENTATION CLEANUP — COMPLETED — 2026-11-29
 
 - **Scope:** owner-authorized repository documentation consolidation, link/reference verification, retention review and checkpoint. No other WP was started.
@@ -348,10 +362,11 @@ A failed gate blocks dependent work. Retry only after classifying root cause (so
 | `.github/skills/product-design-and-visual-quality/SKILL.md` | Copilot skill mirror | MIRROR — MUST MATCH CANONICAL | KEEP / VERIFIED (2026-11-26) |
 | `.github/skills/repository-forensics/SKILL.md` | Copilot skill mirror | MIRROR — MUST MATCH CANONICAL | KEEP / VERIFIED (2026-11-26) |
 | `.github/skills/technical-research-and-second-opinion/SKILL.md` | Copilot skill mirror | MIRROR — MUST MATCH CANONICAL | KEEP / VERIFIED (2026-11-26) |
+| `.github/workflows/documentation-validation.yml` | Read-only repository-local Markdown link and fragment validation workflow | WORKFLOW — CONTENTS: READ ONLY / NO RELEASE | ADDED / VERIFIED CI #2 — EXACT SHA `08adb285`; 19/19 tests and 54 Markdown files clean |
 | `.github/workflows/jexfyz-app-build-trigger.yml` | Guarded release workflow | WORKFLOW — SECURITY / SCOPE GATED | PROTECTED — NO CHANGE (2026-11-26) |
 | `.github/workflows/jexfyz-app-validation.yml` | Main-only read-only Validation Only workflow | WORKFLOW — LEAST PRIVILEGE / CI GATE | UPGRADE / VERIFIED CI #187 — MAIN-ONLY READ-ONLY VALIDATION; ON-FAILURE FORMAT DIAGNOSTIC |
-| `.gitignore` | Repository ignore policy | REPOSITORY CONFIG | KEEP / VERIFIED (2026-11-26) |
-| `00_WORK_STATUS.md` | Session continuity and external-operation lifecycle marker | ACTIVE STATUS / CODE_FULL CHECKPOINT | COMPLETED — WP10 Final Closure; CODE_FULL session complete; live preflight inventory 139/139 and exact #339 source/test evidence reconciled. |
+| `.gitignore` | Repository ignore policy | REPOSITORY CONFIG | UPGRADE / VERIFIED CI #2 — added only `.kotlin/` local Kotlin Gradle data ignore; existing rules preserved |
+| `00_WORK_STATUS.md` | Session continuity and external-operation lifecycle marker | ACTIVE STATUS / CODE_FULL CHECKPOINT | IN_PROGRESS — WP-REPO-1 completed; exact-SHA Documentation Validation #2 SUCCESS; final documentation-checkpoint CI is pending before session close. |
 | `AGENTS.md` | Operating governance | CANONICAL GOVERNANCE | KEEP / VERIFIED (2026-11-26) |
 | `APP_BUILD_REPORT.md` | Append-only evidence ledger | APPEND-ONLY / NO REWRITE | APPEND-ONLY / READ-ONLY / REVIEWED (2026-11-26) |
 | `APP_NOTES.md` | App behavior, architecture and UI contract reference | APP NOTES — CURRENT + HISTORICAL SNAPSHOTS | UPGRADE / CURRENT — WP8 boundary + exact Validation Only #327 SUCCESS (359/359); native renderer and device evidence remain distinct |
@@ -360,19 +375,19 @@ A failed gate blocks dependent work. Retry only after classifying root cause (so
 | `BUILD_NOTES.md` | Project/configuration file | REVIEW REQUIRED | KEEP / VERIFIED — BUILD #167 HISTORICAL; NO CURRENT BUILD |
 | `CHANGELOG.md` | Append-only evidence ledger | APPEND-ONLY / NO REWRITE | APPEND-ONLY / UPDATED — CLEAR HISTORY P1 FRESHNESS FIX (#82) |
 | `CHAT_RULES.md` | Compatibility pointer to canonical operating policy | ACTIVE POLICY POINTER | KEEP / VERIFIED (2026-11-26) |
-| `CHAT_TRANSFER.md` | Rolling active continuation checkpoint | ACTIVE CODE_FULL CHECKPOINT | ACTIVE CHECKPOINT — CODE_FULL / WP10 COMPLETED; 139/139 live blob inventory; exact #339 source/test evidence; no next WP in the current sequence. |
+| `CHAT_TRANSFER.md` | Rolling active continuation checkpoint | ACTIVE CODE_FULL CHECKPOINT | ACTIVE CHECKPOINT — WP-REPO-1 COMPLETED; exact-SHA Documentation Validation #2 SUCCESS; next Code WP is DRAFT — DISKUSI DECISION REQUIRED. |
 | `CHAT_TRANSFER_PROMPTS.md` | Three dedicated workspace LOAD + CONTINUE templates | ACTIVE WORKSPACE TEMPLATES | UPGRADE — CLOSED / READ-BACK VERIFIED (2026-11-26) |
 | `DESIGN_NOTES.md` | Owner-approved screen-specific visual contracts | ACTIVE DESIGN SUBJECT REFERENCE | WP8 boundary recorded; no composition/renderer visual change claimed; VISUAL NOT VERIFIED |
 | `FIRMWARE_NOTES.md` | Firmware and hardware requirements reference | PROTECTED FIRMWARE CONTRACT | DISKUSI STATIC SAFETY/SECURITY AUDIT RECORDED (2026-11-29); NO EXECUTABLE FIRMWARE CHANGE |
-| `HANDOVER.md` | Immediate next-action handover | ACTIVE CURRENT HANDOVER | WP10 COMPLETED — final App/code repository closeout; no pending WP0–WP10 item; hardware and broader visual evidence remain deferred/unverified. |
+| `HANDOVER.md` | Immediate next-action handover | ACTIVE CURRENT HANDOVER | WP-REPO-1 COMPLETED — Diskusi to select the next bounded WP; no subsequent Code task is ready. |
 | `MASTER_PROMPT.md` | Operating governance | CANONICAL GOVERNANCE | UPGRADE / REVIEWED — FULL-CYCLE EKSEKUSI CODE POLICY |
-| `MEMORY_INDEX.md` | Documentation map and retention policy | CANONICAL GOVERNANCE | UPGRADE / CURRENT — WP10 closure; 139/139 unique live-blob dispositions; 12 formatter-touched files independently reviewed. |
+| `MEMORY_INDEX.md` | Documentation map and retention policy | CANONICAL GOVERNANCE | KEEP / VERIFIED — no Markdown paths added or reclassified by WP-REPO-1; current tracked-blob inventory is maintained in REPOSITORY_UPGRADE_PLAN.md. |
 | `OTA_PROTECTION.md` | Protected OTA contract and safety gates | PROTECTED OTA SECURITY CONTRACT | STATIC AUTHENTICITY / LOCAL AP RISKS RECORDED (2026-11-29); NO TRANSPORT OR SOURCE CHANGE |
 | `OTA_REGRESSION_MEMORY.md` | Online OTA regression and historical security trade-off | PROTECTED OTA REGRESSION RECORD | ACTIVE V7.2 SOURCE POINTER RECONCILED (2026-11-29); NO OTA BEHAVIOR CHANGE |
 | `PRODUCT_DESIGN_CONSTITUTION.md` | Project/configuration file | REVIEW REQUIRED | KEEP / VERIFIED — EXISTING BRAND / DESIGN AUTHORITY |
-| `PROJECT_STATE.md` | Current-only product/source/release/validation truth | CANONICAL CURRENT STATE | WP10 COMPLETED — exact #339 source/test SHA validated; Build #174 external release remains successful; physical hardware/whole-App visual limits retained. |
+| `PROJECT_STATE.md` | Current-only product/source/release/validation truth | CANONICAL CURRENT STATE | WP-REPO-1 COMPLETED — Documentation Validation #2 exact SHA SUCCESS; no next Code WP ready; Build App #174 unchanged. |
 | `README.md` | Project entrypoint / navigation index | ACTIVE PROJECT INDEX | KEEP / VERIFIED (2026-11-26) |
-| `REPOSITORY_UPGRADE_PLAN.md` | Repository-wide upgrade register | CANONICAL PER-FILE AUDIT REGISTER | WP10 CLOSED; POST-WP10 FIRMWARE STATIC AUDIT RECORDED (2026-11-29); 139 LIVE PATH DISPOSITIONS MAINTAINED; WP0–WP10 REMAIN CLOSED. |
+| `REPOSITORY_UPGRADE_PLAN.md` | Repository-wide upgrade register | CANONICAL PER-FILE AUDIT REGISTER | WP-REPO-1 COMPLETED; 142 unique path dispositions match all 142 live tracked blobs; 54 Markdown files; no next Code WP selected. |
 | `SKILLS_INDEX.md` | Reusable skill and capability catalogue | ACTIVE CAPABILITY INDEX | UPGRADE — CLOSED / READ-BACK VERIFIED (2026-11-26) |
 | `VISUAL_QUALITY_GATE.md` | Project/configuration file | REVIEW REQUIRED | KEEP / VERIFIED — ACTUAL SCREENSHOTS STILL REQUIRED |
 | `VOLTAGE_TRANSITION_MEMORY.md` | Firmware-owned rail/transition safety contract | PROTECTED FIRMWARE SAFETY CONTRACT | ACTIVE V7.2 POINTER AND RAPID-RISE STATUS RECONCILED (2026-11-29); NO SOURCE CHANGE |
@@ -431,6 +446,8 @@ A failed gate blocks dependent work. Retry only after classifying root cause (so
 | `lib/usage_statistics.dart` | Usage Statistics recorder, storage, analytics and chart presentation | APP SOURCE — WP7 STATIC AUDIT COMPLETED; schema/freshness/queue contracts protected | REVIEWED AT LIVE BLOB `3ec69d21305226bf06983b86dc4ef6b330dd4163` (3,684 lines) — schema v2/v1→v2 migration, 30-day retention, 1-Hz samples, session/timestamp semantics, HOT-only freshness, null gaps, decimation and 64+8+1 queue. No source change; runtime DB fixture and 1h/6h/24h profiles NOT RUN; no optimization claimed |
 | `pubspec.lock` | Flutter dependency manifest/lock | DEPENDENCY CONTRACT — REVIEW BEFORE CHANGE | KEEP / VERIFIED (2026-11-26) |
 | `pubspec.yaml` | Flutter dependency manifest/lock | DEPENDENCY CONTRACT — REVIEW BEFORE CHANGE | UPGRADE — CLOSED / READ-BACK VERIFIED (2026-11-26) |
+| `scripts/check_markdown_links.py` | Standard-library-only checker for tracked Markdown repository-local links and heading fragments | REPOSITORY HYGIENE / STATIC AUDIT | ADDED / VERIFIED CI #2 — 54 tracked Markdown files clean; blob `42c21ce5` |
+| `scripts/test_check_markdown_links.py` | Python unittest fixtures for Markdown link and heading-fragment behavior | TEST / REPOSITORY HYGIENE REGRESSION | ADDED / VERIFIED CI #2 — 19/19 PASS; blob `5c18f140` |
 | `test/app_bootstrap_test.dart` | Dart test | TEST / REGRESSION | UPGRADE / VERIFIED CI #142 — OFFICIAL GATE, STARTUP ORDER AND CLOUD-FAILURE BEHAVIOR |
 | `test/app_protocol_notify_contract_test.dart` | Dart test | TEST / REGRESSION | KEEP / VERIFIED — P1 / NOTIFICATION SOURCE CONTRACT |
 | `test/app_security_test.dart` | Dart test | TEST / REGRESSION | UPGRADE / CLOSED — TRUE/FALSE/NULL/EXCEPTION CHANNEL CONTRACT (#87) |
@@ -487,6 +504,17 @@ A failed gate blocks dependent work. Retry only after classifying root cause (so
 - **Next action:** continue the live `lib/main.dart` Dashboard content/ownership audit. WP0–WP10 remain IN_PROGRESS.
 
 ## Content review records
+
+### WP-REPO-1 — repository hygiene and Documentation Validation — 2026-11-29T12:31:48.079+07:00
+
+- .gitignore: added only .kotlin/ for local Kotlin Gradle project data; verified the pattern matches root and android/.kotlin/. Existing Gradle/build rules remain unchanged.
+- scripts/check_markdown_links.py: added a deterministic standard-library-only checker using Git's tracked-file inventory. It checks local inline/reference/image links, path and fragment targets, duplicate GitHub-style heading slugs, directory links and repository-root traversal; external URLs, mailto and code fences are excluded. One CI false positive on Flutter Text-[<'key'>]('value') notation was repaired with a narrow recognizer and regression.
+- scripts/test_check_markdown_links.py: 19 Python unit tests cover valid/missing targets, heading fragments, fenced and inline code, external/mailto links, reference/image links, duplicate slugs, percent-encoded paths, root-relative paths, traversal, directories, Setext headings, query strings and Flutter keyed-text notation.
+- .github/workflows/documentation-validation.yml: push-only main workflow with contents: read, SHA-pinned checkout, persist-credentials: false, bounded concurrency and timeout, Python unit tests and tracked-Markdown check. It uses no secrets, no write token scopes and no publishing/build steps. The operational 00_WORK_STATUS.md path is excluded as a trigger to prevent recursive status-commit CI; all tracked Markdown remains scanned whenever the workflow runs.
+- Initial Validation run #1 / 46228927649 failed at the scan after 18/18 tests passed; the immutable report was not edited. Repair commit 08adb285fdec12d8128cff909609acba9398c396 added the parser/test correction.
+- Exact-SHA final Validation run #2 / 46229235677 / job 141241094726, commit 08adb285fdec12d8128cff909609acba9398c396, terminal SUCCESS. Hosted log: 19/19 tests PASS; 54 tracked Markdown files checked; zero missing local targets or heading fragments. Runner token scope observed as contents: read.
+- Local: Python py_compile PASS; unit tests 19/19 PASS; YAML syntax and workflow-guard review PASS; git diff --check PASS. Local full-corpus link scan NOT RUN because the scratch workspace did not contain all repository Markdown; hosted CI provides this acceptance.
+- **Disposition:** all four WP-REPO-1 implementation paths are ADDED/UPGRADED and VERIFIED CI. No App, Firmware, BLE/P1, OTA, backend, signing or Release runtime change. No package built.
 
 ### WP0/WP6 — direct-main recovery and read-only Validation Only — 2026-11-27
 

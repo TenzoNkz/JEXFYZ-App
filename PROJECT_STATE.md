@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Current Project State
 
-Last reconciled: 2026-11-29T12:05:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29T12:31:48.079+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
 ## Current App source and validation
 
@@ -30,16 +30,20 @@ The complete `TenzoNkz/JEXFYZ-App` repository on `main` is the persistent shared
 ## Current repository task and three-chat routing
 
 - WP-REPO-0 Documentation Cleanup is COMPLETED.
-- WP-REPO-1 Repository Hygiene & Documentation CI is **READY_FOR_EXECUTION_COMMAND** in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). Diskusi resolved the prior tree-access blocker using the GitHub connector's generic read-only `fetch` GET at `https://api.github.com/repos/TenzoNkz/JEXFYZ-App/git/trees/main?recursive=1`. At review base `408d66ce19edafcfaacac456aafa511d7b17bdc6`, branch HEAD and tree SHA matched; the response contained 185 entries (139 blobs, 46 tree nodes) with `truncated=false`. A fresh owner command in the separate Code workspace is still required, and Code must re-fetch and verify the current HEAD/tree before implementation.
+- WP-REPO-1 Repository Hygiene & Documentation CI is **COMPLETED / VERIFIED CI** in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). Documentation Validation run #2 / 46229235677 / job 141241094726 passed on the exact repair SHA 08adb285fdec12d8128cff909609acba9398c396: 19/19 unit tests and 54 tracked Markdown files with zero broken local links or heading fragments. The initial parser false positive and in-scope repair are retained as evidence. No subsequent Code WP has been selected; next candidate is DRAFT — DISKUSI DECISION REQUIRED.
 - No `BUILD_APP_TASK` is ready. The owner sends only `@Thinking Eksekusi Build App!` when Diskusi has placed a distinct Build task in the active checkpoint as `READY_FOR_BUILD_COMMAND`.
 - Diskusi is the planning authority. Execution chats do not share transcripts and must use the live checkpoint; they must not ask the owner to repeat task details already recorded there.
 
-## WP-REPO-1 recursive-tree preflight resolution — 2026-11-29T12:05:00+07:00
+## Historical WP-REPO-1 recursive-tree preflight resolution — 2026-11-29T12:05:00+07:00
 
 The prior Code attempt stopped before implementation when its available tool path did not expose recursive-tree retrieval. Diskusi verified that a supported read-only route exists in the GitHub connector: generic `fetch` using GET `https://api.github.com/repos/TenzoNkz/JEXFYZ-App/git/trees/main?recursive=1`. At review base `408d66ce19edafcfaacac456aafa511d7b17bdc6`, the branch HEAD equalled the tree SHA; the response contained 185 entries (139 blobs and 46 tree nodes) and explicitly returned `truncated=false`. The tree showed `.gitignore` present and the three new WP files absent. This resolves the access blocker in Diskusi; it does not constitute implementation or validation evidence.
 
-The active checkpoint now restores WP-REPO-1 to `READY_FOR_EXECUTION_COMMAND`. The next Code session must independently fetch the current branch HEAD and recursive tree through the same connector operation, confirm matching SHAs and `truncated=false`, and stop if generic `fetch` is not exposed in that workspace. A fresh owner command is required.
+That Diskusi review restored WP-REPO-1 to `READY_FOR_EXECUTION_COMMAND` at the time. The subsequent owner command and Code execution have since completed WP-REPO-1; the current checkpoint records the next Code task as DRAFT — DISKUSI DECISION REQUIRED.
+
+## WP-REPO-1 repository hygiene — COMPLETED — 2026-11-29T12:31:48.079+07:00
+
+The four authorized paths are implemented directly on main: .gitignore, scripts/check_markdown_links.py, scripts/test_check_markdown_links.py and .github/workflows/documentation-validation.yml. The Kotlin Gradle .kotlin/ local-data directory is ignored without changing existing rules. Documentation Validation run #2 / 46229235677 / job 141241094726, exact repair SHA 08adb285fdec12d8128cff909609acba9398c396, terminal SUCCESS: 19/19 Python tests PASS; all 54 tracked Markdown files scanned with zero broken local paths or heading fragments. Run #1's false positive was repaired in-scope and retained in CHAT_TRANSFER.md. No App package was built and no Build App, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, Release, flashing or device operation occurred.
 
 ## Current disposition
 
-Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Repository cleanup WP-REPO-0 is complete. WP-REPO-1 is the single Code WP marked READY_FOR_EXECUTION_COMMAND after Diskusi verified recursive-tree access; no subsequent Code WP or Build App task is ready. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.
+Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. No subsequent Code WP has been selected; its next candidate remains DRAFT — DISKUSI DECISION REQUIRED. No BUILD_APP_TASK is ready. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.
