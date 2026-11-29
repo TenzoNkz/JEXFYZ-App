@@ -17,21 +17,15 @@ The owner uses one continuing project conversation with exactly two modes: `Disk
 3. [HANDOVER.md](HANDOVER.md) — the immediate next action.
 4. [MEMORY_INDEX.md](MEMORY_INDEX.md) — canonical document map and retention policy.
 5. [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) — complete tracked-file inventory and review register.
-6. [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) — the three dedicated workspace starter prompts.
+6. [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) — the single starter prompt for one continuing conversation.
 7. [SKILLS_INDEX.md](SKILLS_INDEX.md) — project skill catalogue and capability boundaries.
 8. [AGENTS.md](AGENTS.md) and [CHAT_RULES.md](CHAT_RULES.md) — compatibility entrypoints.
 
-## Shared project brain
+## Shared Brain
 
-The full repository on `main` is the one persistent project memory shared by Diskusi, Eksekusi Code and Eksekusi Build App. Chat transcripts do not synchronize. All three chats load the same core records—`00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded checkpoint in `CHAT_TRANSFER.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`—then read relevant subject references. Every durable decision, task, result and blocker must be saved in its canonical file and verified before handoff. See [MEMORY_INDEX.md](MEMORY_INDEX.md) for file ownership and retention rules.
+[Brain-Memory](BRAIN_MEMORY.md) is the global source for reusable engineering rules, shared bugs, tools/plugins, standards and cross-project findings. This repository remains authoritative for JE-specific App, Firmware, BLE/P1, OTA, product design and release evidence. Each durable cross-project finding is stored globally with a link to this local source of truth.
 
-## Fast chat-load path
-
-Follow the exact load and status lifecycle in [MASTER_PROMPT.md](MASTER_PROMPT.md). The active checkpoint is limited to the two markers in CHAT_TRANSFER.md; archived history is not routine chat context.
-
-## Operating modes
-
-The three dedicated workspaces are Diskusi, Eksekusi Code and Eksekusi Build App. Diskusi selects and records one bounded task in the active CHAT_TRANSFER.md checkpoint. The owner then sends only the matching short execution command; no task name or long prompt is repeated. Code consumes one task marked `READY_FOR_EXECUTION_COMMAND`; Build App consumes one separate task marked `READY_FOR_BUILD_COMMAND`. If no unique ready task exists, the execution chat stops and returns to Diskusi. Permissions remain defined by MASTER_PROMPT.md and the copy-ready starters in CHAT_TRANSFER_PROMPTS.md.
+Private chat transcripts are not synchronized. One continuing JE conversation uses exactly two modes: `Diskusi!` and `Eksekusi!`. Both modes reload the live Brain and JE repository; durable decisions and evidence are committed to the appropriate canonical owner file.
 
 ## Language policy
 

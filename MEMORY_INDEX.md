@@ -4,9 +4,14 @@ Last reconciled: 2026-11-29T07:14:18+07:00 (Asia/Jakarta).
 
 ## Shared project brain — owner decision — 2026-11-29
 
-**The full `TenzoNkz/JEXFYZ-App` repository on `main` is the one persistent shared project memory for Diskusi, Eksekusi Code and Eksekusi Build App.** The three chat transcripts/private contexts are separate; repository records are the common source of truth. Information not saved and verified in its canonical repository location is not yet shared or authoritative across chats.
+**TenzoNkz/Brain-Memory is the global shared brain; this repository is the canonical JE X FYZ project body.** The single continuing conversation uses `Diskusi!` and `Eksekusi!`. GitHub is durable memory, but global reusable standards and project-specific product truth have separate canonical owners.
 
-### Core files every workspace must load
+- Brain-Memory owns shared standards, bug/tool registries and reusable cross-project findings.
+- JE X FYZ owns JE App/Firmware implementation, BLE/P1, OTA, product requirements/design, tests, release evidence and device validation.
+- Every potentially shared bug/tool finding must be evaluated for LOGOS S10 applicability and written to Brain-Memory with source commit and evidence.
+- A Brain update does not automatically modify this repository; pin and verify each adopted Brain revision in BRAIN_MEMORY.md.
+
+### Core files to load for every mode
 
 1. `00_WORK_STATUS.md` — latest interaction, workspace, work item and external-operation status.
 2. `MASTER_PROMPT.md` — sole authorization, safety, memory and operating policy.
@@ -67,11 +72,12 @@ This section supersedes older operational wording about how the three workspaces
 
 | File | Role / authority | Class | Retention |
 |---|---|---|---|
+| BRAIN_MEMORY.md | Pinned global Brain revision, shared bug/tool registries, common engineering rules and cross-project adoption contract | Active integration pointer | KEEP; update pin only after a verified adoption commit |
 | 00_WORK_STATUS.md | Single root-level snapshot for every JE project interaction, with separate SESSION STATUS, WORK STATUS and EXTERNAL OPERATION STATUS, timestamps, last milestone and next action | Active operational marker | KEEP one concise snapshot; open IN_PROGRESS for every project-related owner message, refresh on real milestones/state transitions and close with observed result; event-driven, not a live heartbeat/history ledger |
 | README.md | Project entrypoint and navigation; links directly to the current work marker | Active index | KEEP; no duplicated build history |
 | MASTER_PROMPT.md | Single authority for commands, scope, Gemini, loading, memory cadence, evidence and protected contracts | Active operating policy | KEEP; maintain as the only full ruleset |
 | CHAT_RULES.md | Compatibility pointer to MASTER_PROMPT.md | Active pointer | KEEP while legacy links refer to it; do not duplicate rules |
-| CHAT_TRANSFER_PROMPTS.md | Exactly three copy-ready LOAD + CONTINUE prompts for the Diskusi, Eksekusi Code and Eksekusi Build App workspaces | Active templates | KEEP exactly three prompts; each belongs in its own owner-created ChatGPT conversation; MASTER_PROMPT remains the only rules authority |
+| CHAT_TRANSFER_PROMPTS.md | One copy-ready LOAD + CONTINUE prompt for a single continuing conversation with Diskusi! and Eksekusi! modes | Active template | KEEP one starter; MASTER_PROMPT and BRAIN_MEMORY remain the authority |
 | CHAT_TRANSFER.md | Rolling latest verified checkpoint for chat continuation | Active checkpoint | KEEP concise/current; not a transcript |
 | REPOSITORY_UPGRADE_PLAN.md | Complete tracked-file inventory and rolling one-file-at-a-time upgrade/disposition register | Active governance register | KEEP; every tracked blob must have one row; update only after live tree refresh; do not turn it into session status/build history |
 | MEMORY_INDEX.md | This authority map, file classification and retention policy | Active index | KEEP; update whenever Markdown structure changes |

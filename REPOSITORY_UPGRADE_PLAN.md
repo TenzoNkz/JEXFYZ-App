@@ -1045,3 +1045,10 @@ The Firmware-safety and hardware/power skills are retained as protected project 
 - `BRAIN_MEMORY.md` pins the global Brain revision and links shared bug, tool/plugin and standards registries.
 - `CHAT_TRANSFER_PROMPTS.md` now contains one starter for a single continuing project conversation with Diskusi!/Eksekusi! modes.
 - Global and local memory ownership remains distinct; see `MEMORY_INDEX.md` and `BRAIN_MEMORY.md`.
+
+
+## Shared Brain adoption
+
+- `BRAIN_MEMORY.md` pins the global Brain revision and links its shared bug/tool/standards records.
+- One continuing conversation uses Diskusi! and Eksekusi! modes. The single execution task slot lives in the active CHAT_TRANSFER checkpoint.
+- The local App/Firmware source, BLE/P1, OTA, product and release contracts remain JE-specific.
