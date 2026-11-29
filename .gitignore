@@ -30,3 +30,6 @@ android/key.properties
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Kotlin Gradle project data generated locally by the Kotlin Gradle plugin
+.kotlin/
