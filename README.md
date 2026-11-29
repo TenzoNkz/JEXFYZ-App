@@ -4,6 +4,27 @@ Flutter Android companion App and ESP32-C3 Firmware source for the JE X FYZ ther
 
 > **Current interaction:** [00_WORK_STATUS.md](00_WORK_STATUS.md). Current product and release truth: [PROJECT_STATE.md](PROJECT_STATE.md).
 
+## Quick mode commands
+
+Use these commands in the same continuing JE X FYZ conversation.
+
+| Command | Use |
+|---|---|
+| Discuss, research and maintain non-App/non-Firmware files | `Diskusi!` |
+| Execute one complete task already marked READY in the active checkpoint | `Eksekusi!` |
+
+Copy one command as a standalone message:
+
+~~~text
+Diskusi!
+~~~
+
+~~~text
+Eksekusi!
+~~~
+
+`Eksekusi!` does not authorize another task, a build/release, flashing or physical operation unless the live checkpoint and explicit safety authorization include it.
+
 ## Shared Brain
 
 This repository participates in the Tenzo Shared Brain. Read [BRAIN_MEMORY.md](BRAIN_MEMORY.md) for the pinned global revision, common bug/tool registries and adoption rules. The local repository remains authoritative for JE-specific App, Firmware, BLE/P1, OTA and product evidence.
