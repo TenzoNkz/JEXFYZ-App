@@ -380,6 +380,7 @@ A failed gate blocks dependent work. Retry only after classifying root cause (so
 | `DESIGN_NOTES.md` | Owner-approved screen-specific visual contracts | ACTIVE DESIGN SUBJECT REFERENCE | WP8 boundary recorded; no composition/renderer visual change claimed; VISUAL NOT VERIFIED |
 | `FIRMWARE_NOTES.md` | Firmware and hardware requirements reference | PROTECTED FIRMWARE CONTRACT | DISKUSI STATIC SAFETY/SECURITY AUDIT RECORDED (2026-11-29); NO EXECUTABLE FIRMWARE CHANGE |
 | `HANDOVER.md` | Immediate next-action handover | ACTIVE CURRENT HANDOVER | WP-REPO-1 COMPLETED — Diskusi to select the next bounded WP; no subsequent Code task is ready. |
+| `BRAIN_MEMORY.md` | Pinned pointer to global Tenzo Brain-Memory, shared standards, bug/tool registries and adoption rules | NEW / INTEGRATED |
 | `MASTER_PROMPT.md` | Operating governance | CANONICAL GOVERNANCE | UPGRADE / REVIEWED — FULL-CYCLE EKSEKUSI CODE POLICY |
 | `MEMORY_INDEX.md` | Documentation map and retention policy | CANONICAL GOVERNANCE | KEEP / VERIFIED — no Markdown paths added or reclassified by WP-REPO-1; current tracked-blob inventory is maintained in REPOSITORY_UPGRADE_PLAN.md. |
 | `OTA_PROTECTION.md` | Protected OTA contract and safety gates | PROTECTED OTA SECURITY CONTRACT | STATIC AUTHENTICITY / LOCAL AP RISKS RECORDED (2026-11-29); NO TRANSPORT OR SOURCE CHANGE |
@@ -1037,3 +1038,10 @@ The Firmware-safety and hardware/power skills are retained as protected project 
 - `lib/dashboard_home_tab.dart`, `lib/dashboard_control_tabs.dart` and `lib/dashboard_temperature_tab.dart` are Dart library parts of `main.dart`, extracting Home, Voltage/Control/Adaptive/LED and Temperature widget builders. They reuse enclosing Dashboard state and callbacks.
 - Static source review found no additional BLE/GATT client, P1 parser/session, MethodChannel, persistence adapter or independent command owner in these parts. Dashboard remains the sole BLE/GATT/P1/session and authoritative telemetry owner.
 - The extraction is included in Validation Only #187 and the 280/280 suite passed. This closes source/test compatibility for the split, not final redesign quality, visual acceptance or device behavior. Complete the full Dashboard owner/content audit and screen-specific design contract review before further decomposition.
+
+
+## Shared Brain adoption
+
+- `BRAIN_MEMORY.md` pins the global Brain revision and links shared bug, tool/plugin and standards registries.
+- `CHAT_TRANSFER_PROMPTS.md` now contains one starter for a single continuing project conversation with Diskusi!/Eksekusi! modes.
+- Global and local memory ownership remains distinct; see `MEMORY_INDEX.md` and `BRAIN_MEMORY.md`.

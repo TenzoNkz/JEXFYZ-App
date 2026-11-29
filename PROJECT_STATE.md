@@ -61,3 +61,13 @@ The four authorized paths are implemented directly on main: .gitignore, scripts/
 ## Current disposition
 
 Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. The owner has placed the entire JE Cooler project on HOLD until the physical hardware is in their possession and available for testing. No further Code WP is selected or authorized; no BUILD_APP_TASK is ready. Physical cooler BLE, telemetry, Firmware interaction, thermal/electrical behavior and whole-App/device acceptance remain unverified or deferred. Resume only after the owner confirms hardware availability and Diskusi defines the next safe test plan. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.
+
+
+## Global Shared Brain integration — 2026-11-30
+
+- Brain repository: `TenzoNkz/Brain-Memory`.
+- Pinned global revision: `a4a96884bec9964010686cbc16d87afaac218c7e` (see `BRAIN_MEMORY.md`).
+- Shared operating model: one conversation with `Diskusi!` and `Eksekusi!` only.
+- Shared global duties: record reusable bugs/findings, evaluate shared tools/plugins, and apply common anti-AI-slop, minimal-correct, evidence, checkpoint and review standards.
+- JE product source, Firmware, BLE/P1, OTA and release evidence remain locally authoritative.
+- Migration scope was documentation/governance only. No App/Firmware source or physical operation was changed.

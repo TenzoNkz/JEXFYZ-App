@@ -1495,3 +1495,12 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - The owner authorized one bounded exception to the JE Cooler hardware hold: Codex Agent Tooling & Anti-AI-Slop integration only.
 - WP-AGENT-1 was prepared as READY_FOR_EXECUTION_COMMAND. It covers pinned Ponytail, EGM and official Flutter/Dart Codex plugins; four project-owned Flutter design/emulator/native-E2E/golden QA skills; third-party attribution; and canonical documentation.
 - Hardware/product testing remains PAUSED — WAITING_FOR_HARDWARE. No App runtime, test source, dependency, Firmware/BIN, BLE/P1, OTA, Build App, signing, Release, Firebase production or device operation is included or authorized.
+
+
+## 2026-11-30 — Adopt Tenzo Shared Brain and two-mode governance
+
+- Added BRAIN_MEMORY.md pinned to Brain-Memory revision a4a96884bec9964010686cbc16d87afaac218c7e.
+- Replaced three permanent workspace starters with one single-chat Diskusi!/Eksekusi! starter.
+- Updated the Master Prompt, Agent entrypoint, Chat Rules, README and Memory Index to use the shared global/local memory model.
+- Preserved JE-specific App, Firmware, BLE/P1, OTA, product and release boundaries.
+- No App or Firmware source was changed; CI evidence is to be verified on the resulting commit.
