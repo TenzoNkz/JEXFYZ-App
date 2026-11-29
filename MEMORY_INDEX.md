@@ -2,7 +2,7 @@
 
 Last reconciled: 2026-11-30 (Asia/Jakarta).
 
-## Shared project brain — owner decision — 2026-11-29
+## Shared Brain integration — owner decision — 2026-11-30
 
 **TenzoNkz/Brain-Memory is the global shared brain; this repository is the canonical JE X FYZ project body.** The single continuing conversation uses `Diskusi!` and `Eksekusi!`. GitHub is durable memory, but global reusable standards and project-specific product truth have separate canonical owners.
 
@@ -65,7 +65,7 @@ This section supersedes the legacy three-workspace model. Historical reconciliat
 1. Owner's explicit requirements and decisions determine intent and authorization.
 2. Live main source, tests, configuration, workflow, Actions/jobs/logs and Release/tag/artifacts establish implementation and release facts.
 3. Canonical subject notes establish durable contracts and design intent, but current implementation must still be checked against source.
-4. `MASTER_PROMPT.md` defines the shared-memory and authorization rules. `00_WORK_STATUS.md` records every JE X FYZ interaction and external-operation state; it is event-driven, not a live heartbeat or lock.
+4. `BRAIN_MEMORY.md` pins the global reusable standards and shared bug/tool rules; `MASTER_PROMPT.md` defines JE-local permissions, safety and interaction lifecycle. `00_WORK_STATUS.md` records every JE interaction and external-operation state; it is event-driven, not a live heartbeat or lock.
 5. `CHAT_TRANSFER.md` is the shared active task/checkpoint; `PROJECT_STATE.md` is current product/release truth; `HANDOVER.md` is the immediate next action; `MEMORY_INDEX.md` maps all canonical memory and retention.
 6. Subject notes own detailed contracts. `CHANGELOG.md` and `APP_BUILD_REPORT.md` preserve dated decisions and Build/Validation evidence. `archive/*.md` is immutable forensic material and never current truth.
 
