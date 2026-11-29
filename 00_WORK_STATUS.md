@@ -1,4 +1,4 @@
-| Last updated | 2026-11-29T12:06:00+07:00 (Asia/Jakarta) |
+| Last updated | 2026-11-29T12:08:00+07:00 (Asia/Jakarta) |
 
 > Event-driven project marker. It is not a live heartbeat or a GitHub lock.
 
@@ -6,16 +6,15 @@
 
 | Field | Value |
 |---|---|
-| **STATUS** | **COMPLETED** |
-| SESSION STATUS | COMPLETED — Diskusi independently verified the live recursive Git tree and recorded the supported preflight route; WP-REPO-1 was restored to ready state. |
-| WORK STATUS | WAITING_OWNER — WP-REPO-1 Repository Hygiene & Documentation CI is the single Code task marked READY_FOR_EXECUTION_COMMAND. A fresh owner command in the separate Eksekusi Code workspace is required. No Build App task is ready. |
-| WORKSPACE | DISKUSI |
-| Mode | Read-only technical discussion, blocker analysis, repository/tool capability verification and documentation-only checkpoint/handover reconciliation. No implementation or release execution. |
-| Request | 2026-11-29 — Review the Eksekusi Code preflight blocker, provide a verified recursive-tree retrieval path, and re-confirm WP-REPO-1 readiness without executing it. |
-| Started / completed | 2026-11-29T12:04:00+07:00 / 2026-11-29T12:06:00+07:00 (Asia/Jakarta) |
-| Current phase | Blocker resolved; active checkpoint, project state, handover and close marker are committed and read back. The final recursive tree and main HEAD match. |
-| Last verified checkpoint | WP-REPO-1 restored to READY_FOR_EXECUTION_COMMAND in CHAT_TRANSFER.md with one unique active marker pair, exact GitHub connector GET route and a mandatory fresh Code preflight. The recursive tree at review base 408d66ce19edafcfaacac456aafa511d7b17bdc6 contained 185 entries (139 blobs, 46 tree nodes), truncated=false. .gitignore exists; the three new WP implementation files were absent. BUILD_APP_TASK remains NONE. |
-| Documentation commits | Checkpoint/readiness resolution: 71f84babf10da3372c7783b339894939221d292d. Handover: 03521188e60f22a652aeee1ec722c68fa23715ad. Project state: 2b09c904b848464d354263561a676b25aaf7e7e7. |
-| External operation | NONE — no Actions, Validation Only, Build App, Firmware/BIN, OTA, Firebase production, signing, flashing or device operation was triggered or resumed. |
-| Next action | Open the dedicated Eksekusi Code conversation and send only @Thinking Eksekusi Code!. Code must re-fetch the latest main HEAD and the recursive tree using GitHub connector fetch GET https://api.github.com/repos/TenzoNkz/JEXFYZ-App/git/trees/main?recursive=1; require matching SHAs and truncated=false. If that operation is unavailable in Code, stop before implementation and return the exact tool blocker to Diskusi. |
-| Scope boundary | Only canonical documentation/status files were updated. No executable source, tests, configuration, workflows, Actions, release records, Firmware/BIN, Firebase, OTA, signing, flashing or device action was modified or run. No build/test/formatter/analyzer was executed. |
+| **STATUS** | **IN_PROGRESS** |
+| SESSION STATUS | IN_PROGRESS — Processing the owner's fresh `@Thinking Eksekusi Code!` command in the dedicated CODE_FULL workspace. |
+| WORK STATUS | IN_PROGRESS — Revalidating the one WP-REPO-1 task newly restored to `READY_FOR_EXECUTION_COMMAND` by Diskusi. No implementation has started. |
+| WORKSPACE | CODE_FULL |
+| Mode | One explicitly ready Code WP per owner command. ChatGPT/Codex is the sole implementation author and reviewer; scoped direct-main commits only, after live preflight and exact-path review. |
+| Request | 2026-11-29T12:08:00+07:00 (Asia/Jakarta) — Exact owner command: `@Thinking Eksekusi Code!`. Execute only the unique ready Code WP in the active Diskusi checkpoint. |
+| Started / updated | 2026-11-29T12:08:00+07:00 / 2026-11-29T12:08:00+07:00 (Asia/Jakarta) |
+| Current phase | Startup / pre-flight. The latest Diskusi status marker reports WP-REPO-1 restored to `READY_FOR_EXECUTION_COMMAND`, with a verified recursive tree of 185 entries / 139 blobs / 46 tree nodes / `truncated=false` at review base `408d66ce19edafcfaacac456aafa511d7b17bdc6`. It prescribes a fresh GET to `https://api.github.com/repos/TenzoNkz/JEXFYZ-App/git/trees/main?recursive=1`; the current Code tool catalogue must be checked for that route before implementation. |
+| Last verified checkpoint | Latest Diskusi close marker says WP-REPO-1 is the single ready Code task and `BUILD_APP_TASK = NONE`. This is not yet revalidated against the current bounded checkpoint in this interaction. |
+| External operation | NONE — no implementation, Actions, Validation Only, Build App, Firmware/BIN, OTA, Firebase production, signing, flashing or device operation has been triggered. |
+| Next action | Re-fetch current main HEAD, active checkpoint and recursive Git tree using the exact connector GET route. Verify `truncated=false`, compare tree SHA/base to current HEAD, and confirm only one WP is ready before editing. |
+| Scope boundary | No implementation write until fresh main/tree/checkpoint/path verification succeeds. Only the four WP-REPO-1 paths are authorized: `.gitignore`, `scripts/check_markdown_links.py`, `scripts/test_check_markdown_links.py`, `.github/workflows/documentation-validation.yml`. Protected exclusions remain unchanged. |
