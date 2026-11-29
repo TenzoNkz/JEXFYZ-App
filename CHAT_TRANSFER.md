@@ -1,6 +1,6 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Active checkpoint — DISKUSI → CODE DISPATCH — WP-REPO-1 — BLOCKED — 2026-11-29
+## Active checkpoint — DISKUSI → CODE DISPATCH — WP-REPO-1 — READY_FOR_EXECUTION_COMMAND — 2026-11-29
 
 ### Three-workspace synchronization contract
 
@@ -29,7 +29,7 @@
 
 ### Code work package — WP-REPO-1 — Repository Hygiene & Documentation CI
 
-**Status: BLOCKED — NOT READY FOR EXECUTION.** The implementation scope below remains reserved, but no new Code command may proceed until Diskusi clears the mandatory repository-tree preflight blocker.
+**Status: READY_FOR_EXECUTION_COMMAND.** Diskusi has resolved the recursive-tree access blocker with a verified read-only GitHub connector path. A fresh owner command in the separate Eksekusi Code chat is still required; this Diskusi update does not authorize or execute implementation.
 
 **Objective:** establish a low-maintenance, deterministic repository hygiene gate for Markdown references and generated Kotlin/Gradle files, without changing App or Firmware runtime behavior.
 
@@ -53,7 +53,7 @@
 - Preserve APP_BUILD_REPORT.md, CHANGELOG.md, all archive snapshots and canonical safety/security contracts.
 
 
-### Latest execution attempt — 2026-11-29T07:41:04.856+07:00 — BLOCKED BEFORE IMPLEMENTATION
+### Previous execution attempt — 2026-11-29T07:41:04.856+07:00 — BLOCKED BEFORE IMPLEMENTATION (HISTORICAL)
 
 - **Owner command:** `@Thinking Eksekusi Code!` — exactly one ready Code WP was identified: WP-REPO-1.
 - **Outcome:** BLOCKED during mandatory startup/pre-flight. No WP implementation or acceptance test was started.
@@ -64,6 +64,15 @@
 - **External operations:** NONE. No Build App, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, flashing or device operation occurred.
 - **Resume condition:** Diskusi must provide a supported way to retrieve and verify the live recursive tree (including `truncated`) or explicitly revise the mandatory pre-flight procedure. Diskusi must then re-confirm the WP state before a fresh owner command.
 
+### Diskusi resolution — recursive-tree retrieval path verified — 2026-11-29T12:05:00+07:00
+
+- **Finding:** the previous Code-session blocker was a tool-routing/capability-discovery failure, not an unavailable GitHub tree endpoint. The Diskusi workspace successfully retrieved Git Data Trees through the connected GitHub connector's generic read-only fetch operation.
+- **Exact retrieval:** issue a GET to `https://api.github.com/repos/TenzoNkz/JEXFYZ-App/git/trees/main?recursive=1` using the GitHub connector's generic `fetch` operation. Do not use `fetch_file` as a substitute; it retrieves file contents, not the recursive tree. Do not rely on web search or historical inventory for this gate.
+- **Verified result at review base:** branch `main` HEAD and recursive tree SHA both equalled `408d66ce19edafcfaacac456aafa511d7b17bdc6`; 185 entries = 139 blobs + 46 tree nodes; `truncated=false`.
+- **Implementation-path presence check:** `.gitignore` exists at blob `d5c04d9c03a160f52b101d6c2aa27b7672e78532`; `scripts/check_markdown_links.py`, `scripts/test_check_markdown_links.py` and `.github/workflows/documentation-validation.yml` were absent from that verified tree. This is tree evidence only; no implementation was performed.
+- **Mandatory Code preflight:** re-fetch the live `main` branch, call the same GitHub connector `fetch` GET for the recursive tree, and proceed only when the tree SHA equals the freshly fetched branch HEAD and the response explicitly has `truncated === false`. Record the exact HEAD, tree SHA, entry/blob/tree counts and truncated value. If generic GitHub `fetch` is not exposed in the Code workspace, stop before implementation and report that specific tool-availability blocker to Diskusi. Do not substitute the historic 139-blob inventory or infer a false truncated value.
+- **Authorization boundary:** WP-REPO-1 is now marked ready for one fresh `@Thinking Eksekusi Code!` command in the separate Code conversation. This Diskusi review did not execute implementation, tests, workflows, builds or releases.
+
 ### Build App task queue
 
 - `BUILD_APP_TASK: NONE — NO BUILD REQUEST READY.`
@@ -71,6 +80,6 @@
 
 ### Stop condition
 
-WP-REPO-1 is blocked before implementation. No subsequent Code WP is selected or authorized. Execution must stop and return to Diskusi; only Diskusi may clear this blocker and later promote a Code WP to READY_FOR_EXECUTION_COMMAND.
+WP-REPO-1 is the single ready Code WP. A fresh owner command in the dedicated Eksekusi Code chat is required to dispatch exactly this WP. No subsequent Code WP is selected or authorized. Build App remains not ready.
 
 <!-- ACTIVE_CHECKPOINT_END -->
