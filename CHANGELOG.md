@@ -1468,3 +1468,9 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Updated widget and Firmware QC source-contract tests to inspect the extracted helper source. The production extraction changed presentation code location only; no P1 wire, Firmware, persistence, or BLE runtime behavior was changed.
 - Exact source: 727f30a0f0cb6bbb14921b4a9ded77b668cc0183. Validation Only #198 / run 45986589466 / job 140463697552: dependencies PASS; formatter 44 files / 0 changed; analyzer PASS (121 info-level diagnostics, zero warnings/errors); Flutter tests 281/281 PASS.
 - Visual screenshot/OEM/device acceptance remains NOT VERIFIED. No App build/release, Firmware/BIN, OTA, Firebase production or device operation was performed.
+
+## 2026-11-29 — Owner-authorized WP-AGENT-1 preparation
+
+- The owner authorized one bounded exception to the JE Cooler hardware hold: Codex Agent Tooling & Anti-AI-Slop integration only.
+- WP-AGENT-1 was prepared as READY_FOR_EXECUTION_COMMAND. It covers pinned Ponytail, EGM and official Flutter/Dart Codex plugins; four project-owned Flutter design/emulator/native-E2E/golden QA skills; third-party attribution; and canonical documentation.
+- Hardware/product testing remains PAUSED — WAITING_FOR_HARDWARE. No App runtime, test source, dependency, Firmware/BIN, BLE/P1, OTA, Build App, signing, Release, Firebase production or device operation is included or authorized.

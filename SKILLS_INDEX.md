@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Skills & Capability Index
 
-Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta). The operating authority remains [MASTER_PROMPT.md](MASTER_PROMPT.md). This file is a discovery map, not a permission grant or live inventory of connected accounts.
+Last reconciled: 2026-11-29 (Asia/Jakarta). The operating authority remains [MASTER_PROMPT.md](MASTER_PROMPT.md). This file is a discovery map, not a permission grant or live inventory of connected accounts.
 
 ## Skill locations and loading
 
@@ -27,6 +27,15 @@ Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta). The operating authori
 | Hardware power/thermal analysis | Power delivery, buck converters, Peltier, MOSFET PWM and thermal derating | `.agents/skills/hardware-power-thermal-analysis/SKILL.md` |
 | Technical research and second opinion | Official documentation, datasheets, standards and Gemini handoff | `.agents/skills/technical-research-and-second-opinion/SKILL.md` |
 | Documentation and memory governance | Markdown classification, source-of-truth, link and checkpoint/ledger hygiene | `.agents/skills/documentation-memory-governance/SKILL.md` |
+
+| Flutter design polish | Flutter-specific anti-AI-slop audit and targeted visual refinement | `.agents/skills/flutter-design-polish/SKILL.md` |
+| Android emulator QA | Real emulator inspection, accessibility-tree interaction, screenshot and log evidence | `.agents/skills/android-emulator-qa/SKILL.md` |
+| Patrol native E2E | Conditional Android-native permission, notification and lifecycle E2E testing | `.agents/skills/patrol-native-e2e/SKILL.md` |
+| Flutter golden QA | Deterministic widget-level visual regression and golden-baseline governance | `.agents/skills/flutter-golden-qa/SKILL.md` |
+
+## Codex plugin integrations
+
+Pinned Codex plugin sources and environment setup are defined in [CODEX_AGENT_TOOLING.md](CODEX_AGENT_TOOLING.md): Ponytail 5.3.3, Elephant-Goldfish Model 0.1.1, and the official Dart/Flutter plugin 1.0.8. These are environment-level plugins; they do not grant project permissions. Unslop is adapted into the Flutter-specific project skill rather than installed as a web-oriented skill. Patrol and Alchemist workflows are documented but their packages are not installed.
 
 ## Canonical product-design references
 

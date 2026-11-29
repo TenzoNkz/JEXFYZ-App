@@ -18,6 +18,7 @@ The canonical repository on `main` is the single durable project brain for Disku
 4. Read [MEMORY_INDEX.md](MEMORY_INDEX.md), [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md); use the index to load relevant subject references.
 5. Verify live `main` and its recursive tree.
 5. Load the smallest relevant project skill from SKILLS_INDEX.md and read its canonical `.agents/skills/<name>/SKILL.md`.
+6. For Codex plugin setup, Agent Skill maintenance or Flutter visual/emulator QA, also read [CODEX_AGENT_TOOLING.md](CODEX_AGENT_TOOLING.md). External plugins and skills never override MASTER_PROMPT.md, owner authorization or the JE Cooler design/safety contracts.
 
 ## Non-negotiable boundaries
 

@@ -2,6 +2,13 @@
 
 Last reconciled: 2026-11-29T12:37:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
+## Agent Tooling — owner-authorized scoped exception — 2026-11-29
+
+- **WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration:** READY_FOR_EXECUTION_COMMAND in the active checkpoint. Its scope is limited to Codex plugins, four project-owned Agent Skills, attribution and related documentation.
+- This is a one-WP exception to the hardware hold, not a project-wide resume. JE Cooler hardware/product testing remains PAUSED — WAITING_FOR_HARDWARE. BLE/P1, Firmware/BIN, OTA, Build App, signing, APK/Release, Firebase production and device operations remain unauthorized.
+- No agent tooling has yet been installed or implemented by this Diskusi decision. Current Codex plugin pins and setup/verification steps are recorded in CODEX_AGENT_TOOLING.md.
+- The four proposed skills are flutter-design-polish, android-emulator-qa, patrol-native-e2e and flutter-golden-qa. Patrol and Alchemist remain conditional workflows; no runtime dependency is planned in WP-AGENT-1.
+
 ## Current App source and validation
 
 - **Latest validated App/test SHA:** `c6206989cb0e30c94578c95b4d9c13bde5d36d71`. Validation Only #339 / run `46127470525` / job `140925152695`, terminal SUCCESS: locked dependencies PASS; formatter 63 files / 0 changed; analyzer 157 info / 0 warnings / 0 errors; Flutter 362/362 PASS.
@@ -42,7 +49,7 @@ That Diskusi review restored WP-REPO-1 to `READY_FOR_EXECUTION_COMMAND` at the t
 
 ## Owner decision — JE Cooler project paused pending hardware testing — 2026-11-29
 
-The owner has directed that all further JE Cooler work stop until the physical cooler hardware is in their possession and available for testing. Project disposition: **PAUSED — WAITING_FOR_HARDWARE**. This is a temporary project-wide hold, not cancellation of completed work. WP-REPO-1 Repository Hygiene & Documentation CI remains COMPLETED / VERIFIED CI; its 19/19 unit tests and 54-file hosted Markdown scan evidence remain valid. No new Code WP will be selected or dispatched, and no Build App task will be created during this hold. When the owner confirms hardware availability, resume in Diskusi to define the required hardware-aware test plan and evidence gates before authorizing any Code, Build, Firmware or physical/device operation.
+The owner has directed that hardware-dependent JE Cooler work stop until the physical cooler hardware is in their possession and available for testing. Hardware/product disposition remains **PAUSED — WAITING_FOR_HARDWARE**. WP-REPO-1 remains COMPLETED / VERIFIED CI with its 19/19 unit tests and 54-file hosted Markdown scan evidence. On 2026-11-29 the owner authorized one explicit exception, WP-AGENT-1, limited to Codex Agent Tooling & Engineering Skills. This does not resume hardware, BLE/P1, Firmware/BIN, OTA, Build App, signing, APK/Release, Firebase production or device operations. No further Code WP may be selected under this exception after WP-AGENT-1 completes, and no Build App task is ready. Once WP-AGENT-1 completes, return to the hardware hold. Physical testing resumes only after owner confirmation and a Diskusi-approved hardware test plan.
 
 ## WP-REPO-1 repository hygiene — COMPLETED — 2026-11-29T12:31:48.079+07:00
 

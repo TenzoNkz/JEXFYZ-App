@@ -40,7 +40,7 @@ This section supersedes older operational wording about how the three workspaces
 ## WP-REPO-0 documentation audit — 2026-11-29
 
 - Live `main` inventory: 185 recursive entries / 139 blobs / 46 tree nodes; `truncated=false`.
-- The repository contains 54 Markdown files: 12 canonical project skills, 12 synchronized mirrors, four immutable archive snapshots, one Firmware technical reference and the root-level project references/ledgers.
+- Historical audit baseline: 54 Markdown files with 12 canonical project skills and 12 synchronized mirrors. WP-AGENT-1 adds four canonical skills and four mirrors; the new live inventory and Documentation Validation scan must be re-verified by Code.
 - The 139-row file inventory remains path-complete. No Markdown file was moved, renamed or deleted; all existing path-based references remain stable.
 - Root entrypoints, state summaries and build procedure are consolidated around their canonical roles. Detailed Build chronology remains in APP_BUILD_REPORT.md; CHANGELOG.md remains append-only project history.
 - APP_BUILD_REPORT.md, CHANGELOG.md, archive/*.md, Firmware/BLE/P1/safety contracts and all OTA references remain retained. Archive and protected contract files were not edited.
@@ -88,7 +88,9 @@ This section supersedes older operational wording about how the three workspaces
 | archive/CHAT_TRANSFER_PRE_COMPACTION_2026-11-15.md | Verbatim snapshot of the 2026-11-15 rolling checkpoint before compaction | Immutable archive | KEEP IMMUTABLE; open only for historical forensic lookup, not routine chat loading |
 | AGENTS.md | Cross-agent entrypoint that points to the Master Prompt and skill index | Active agent entry | KEEP short; do not duplicate policy |
 | SKILLS_INDEX.md | Catalogue of portable project skills and capability boundaries | Active capability index | KEEP; update with skill additions/removals |
-| .agents/skills/*/SKILL.md | Canonical repository skills for OpenAI Codex-compatible discovery | Active skill library | KEEP one focused workflow per skill; load progressively |
+| CODEX_AGENT_TOOLING.md | Pinned Codex plugin sources, install/verification guide, project-specific tool constraints and deferred framework decisions | Active tooling reference | KEEP current; exact plugin commits must be verified before upgrade |
+| THIRD_PARTY_NOTICES.md | Third-party source, author, license and adaptation attribution for agent tooling | Active attribution record | KEEP current whenever external skills/plugins are added, removed or adapted |
+| .agents/skills/*/SKILL.md | Canonical repository skills for OpenAI Codex-compatible discovery (16 total after WP-AGENT-1) | Active skill library | KEEP one focused workflow per skill; load progressively |
 | .github/skills/*/SKILL.md | Byte-identical GitHub Copilot mirrors; the `code-review` skill is eligible for Copilot code review use | Active skill mirrors | KEEP synchronized with `.agents/skills`; verify exact content equality |
 
 ## Reconciliation — 2026-11-24
