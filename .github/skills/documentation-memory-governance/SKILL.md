@@ -18,6 +18,13 @@ Keep project memory concise, traceable and internally consistent without destroy
 - BUILD_NOTES.md is the current release procedure; APP_BUILD_REPORT.md is append-only build evidence.
 - CHANGELOG.md is dated history. archive/*.md is immutable forensic evidence.
 
+## Shared project memory
+- Treat the canonical repository on `main` as the single durable project brain for Diskusi, Eksekusi Code and Eksekusi Build App; chat transcripts are not shared.
+- At each workspace start, load `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded active `CHAT_TRANSFER.md` checkpoint, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md` before relying on prior context.
+- Save durable decisions, scopes, findings, validation/build evidence, failures, risks, blockers and next actions in the canonical file for their role. Re-read and verify the repository write before handoff.
+- Never treat private transcript or assistant model memory as project truth. Do not store raw transcript dumps, credentials, signing keys or unrelated sensitive data.
+- Serialize writes to shared `main`; re-fetch HEAD and target blob SHAs before every mutation.
+
 ## Procedure
 1. Load live tree and classify each Markdown file by role and authority.
 2. Find contradictory current-status claims, duplicated rules, stale release numbers and obsolete next actions.

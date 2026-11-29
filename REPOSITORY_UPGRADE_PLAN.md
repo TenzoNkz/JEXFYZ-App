@@ -1,3 +1,14 @@
+## Owner decision — one shared repository brain for all three workspaces — 2026-11-29
+
+- The owner requires all durable JE Cooler project memory to be saved in the complete canonical repository, not left only in one private chat transcript or assistant recollection.
+- Diskusi, Eksekusi Code and Eksekusi Build App remain distinct execution roles but use the same persistent repository memory on `main`. Chat transcripts are not shared; the active checkpoint and canonical subject/ledger files are the handoff.
+- The required common load is `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded active `CHAT_TRANSFER.md` checkpoint, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, then task-specific subject references and live evidence.
+- `MASTER_PROMPT.md`, `MEMORY_INDEX.md`, `CHAT_TRANSFER_PROMPTS.md`, `CHAT_TRANSFER.md`, `PROJECT_STATE.md`, `HANDOVER.md`, `README.md`, `AGENTS.md` and the documentation-governance skill/mirror were aligned to this model. Prompt 1's erroneous `WORKSPACE = CODE_FULL` status instruction was corrected to `DISKUSI`.
+- Durable project facts, decisions, constraints, work scopes, results, failures, risks, blockers, validation/build provenance and next actions must be stored in the canonical file for their role and re-read before another workspace consumes them. Raw transcript dumps and credentials/secrets are excluded.
+- This is a documentation/memory-governance change only. The Code WP-REPO-1 checkpoint remains ready and unchanged; no App/Firmware source, test, dependency, workflow runtime, Build, Release, OTA, Firebase, signing or device operation changed.
+
+---
+
 ## Workspace synchronization decision and next repository WP — 2026-11-29
 
 - **Owner-approved operating model:** Diskusi is the sole planning/decision authority. The three chats share GitHub memory/checkpoints, not transcripts. Diskusi records a complete bounded task in the active CHAT_TRANSFER.md checkpoint; the owner then sends only the corresponding short command. No WP identifier or extra task text is required in the execution command.

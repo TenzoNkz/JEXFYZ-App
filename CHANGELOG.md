@@ -1,3 +1,13 @@
+## 2026-11-29 — one shared repository brain for all three workspaces
+
+- Owner decision: the complete canonical repository on `main` is the single durable shared project memory for Diskusi, Eksekusi Code and Eksekusi Build App. Chat transcripts/private working contexts do not synchronize; the active checkpoint and canonical subject/ledger files are the handoff.
+- Updated MASTER_PROMPT.md with a repository-first memory contract, minimum shared-memory boot, canonical file ownership, workspace save responsibilities, serialized writes and a prohibition on relying on private transcript/model recollection as project truth.
+- Updated MEMORY_INDEX.md, CHAT_TRANSFER.md, CHAT_TRANSFER_PROMPTS.md, PROJECT_STATE.md, HANDOVER.md, README.md and AGENTS.md to enforce the same memory model. Corrected Prompt 1's status workspace from CODE_FULL to DISKUSI.
+- Updated the canonical documentation-memory-governance skill and its GitHub mirror byte-identically. Updated REPOSITORY_UPGRADE_PLAN.md with the durable owner decision.
+- No source, tests, dependencies, workflow runtime, App Build/Release, Firmware, BIN, BLE/P1 behavior, OTA, Firebase production, signing, flashing or device operation changed. No raw transcripts, credentials or secrets were added.
+
+---
+
 ## 2026-11-29 — WP-REPO-0 documentation cleanup
 
 - Consolidated repository entrypoints, current-state summaries, handover, skills index and App Build procedure around canonical document roles.
