@@ -21,7 +21,7 @@ Follow the exact load and status lifecycle in [MASTER_PROMPT.md](MASTER_PROMPT.m
 
 ## Operating modes
 
-The three dedicated workspaces are Diskusi, Eksekusi Code and Eksekusi Build App. Their permissions are defined only by MASTER_PROMPT.md and their copy-ready starters in CHAT_TRANSFER_PROMPTS.md.
+The three dedicated workspaces are Diskusi, Eksekusi Code and Eksekusi Build App. Diskusi selects and records one bounded task in the active CHAT_TRANSFER.md checkpoint. The owner then sends only the matching short execution command; no task name or long prompt is repeated. Code consumes one task marked `READY_FOR_EXECUTION_COMMAND`; Build App consumes one separate task marked `READY_FOR_BUILD_COMMAND`. If no unique ready task exists, the execution chat stops and returns to Diskusi. Permissions remain defined by MASTER_PROMPT.md and the copy-ready starters in CHAT_TRANSFER_PROMPTS.md.
 
 ## Language policy
 

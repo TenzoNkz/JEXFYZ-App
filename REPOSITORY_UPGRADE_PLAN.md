@@ -1,3 +1,13 @@
+## Workspace synchronization decision and next repository WP — 2026-11-29
+
+- **Owner-approved operating model:** Diskusi is the sole planning/decision authority. The three chats share GitHub memory/checkpoints, not transcripts. Diskusi records a complete bounded task in the active CHAT_TRANSFER.md checkpoint; the owner then sends only the corresponding short command. No WP identifier or extra task text is required in the execution command.
+- **Code dispatch:** exactly one WP marked `READY_FOR_EXECUTION_COMMAND` may be consumed by one `@Thinking Eksekusi Code!` command. If none or multiple are marked ready, stop and return to Diskusi. After completion, execution records the next candidate as `DRAFT — DISKUSI DECISION REQUIRED` and stops.
+- **Build dispatch:** exactly one `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND` may be consumed by one `@Thinking Eksekusi Build App!` command. No Build task is currently ready; Build App #174 remains the latest recorded release.
+- **WP-REPO-1 — Repository Hygiene & Documentation CI:** READY_FOR_EXECUTION_COMMAND. Its authoritative scope, allowed paths, acceptance criteria, invariants and stop conditions are in the active checkpoint in CHAT_TRANSFER.md. Do not start any later WP in the same command.
+- This synchronization is documentation-only. It does not change source, tests, dependencies, workflow runtime, App behavior, Firmware, BIN, BLE/P1, OTA, Firebase, signing, APK/Release, flashing or device state.
+
+---
+
 ## WP-REPO-0 — DOCUMENTATION CLEANUP — COMPLETED — 2026-11-29
 
 - **Scope:** owner-authorized repository documentation consolidation, link/reference verification, retention review and checkpoint. No other WP was started.

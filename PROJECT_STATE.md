@@ -23,6 +23,13 @@ The owner-authorized App rework sequence closed at WP10 on 2026-11-29. No next p
 
 The V7.2 review was static only. It identified unresolved OTA trust/authentication and anti-rollback questions, unverified device Secure Boot/eFuse state, missing authenticated BLE App identity, absent rapid Hotside-rise protection and physical fan feedback, and unverified sensor/power calibration. Existing source safeguards and evidence limits are detailed in [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md), [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md), [BLE_APP_AUTH.md](BLE_APP_AUTH.md), [OTA_PROTECTION.md](OTA_PROTECTION.md), [OTA_REGRESSION_MEMORY.md](OTA_REGRESSION_MEMORY.md) and [VOLTAGE_TRANSITION_MEMORY.md](VOLTAGE_TRANSITION_MEMORY.md). OTA remains protected/frozen; actual device provisioning and physical validation remain UNKNOWN / NOT TESTED.
 
+## Current repository task and three-chat routing
+
+- WP-REPO-0 Documentation Cleanup is COMPLETED.
+- WP-REPO-1 Repository Hygiene & Documentation CI is the single next Code WP and is marked `READY_FOR_EXECUTION_COMMAND` in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). The owner sends only `@Thinking Eksekusi Code!`; the checkpoint carries the full scope and acceptance criteria.
+- No `BUILD_APP_TASK` is ready. The owner sends only `@Thinking Eksekusi Build App!` when Diskusi has placed a distinct Build task in the active checkpoint as `READY_FOR_BUILD_COMMAND`.
+- Diskusi is the planning authority. Execution chats do not share transcripts and must use the live checkpoint; they must not ask the owner to repeat task details already recorded there.
+
 ## Current disposition
 
-Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Documentation maintenance WP-REPO-0 is tracked separately in the active CODE_FULL checkpoint. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.
+Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Repository cleanup WP-REPO-0 is complete; WP-REPO-1 is ready for the next short Code command. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.

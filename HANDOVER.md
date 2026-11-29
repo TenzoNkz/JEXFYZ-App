@@ -1,27 +1,25 @@
 # JE X FYZ / JE Cooler — Current Handover
 
-Last reconciled: 2026-11-29T03:10:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29T07:07:21+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
-## CODE_FULL / WP10 FINAL CLOSURE — COMPLETED — 2026-11-29
+## Current execution routing
 
-WP0–WP10 App rework is closed. The authoritative closure record and residual evidence limits are in [APP_PREBUILD_AUDIT.md](APP_PREBUILD_AUDIT.md) and [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md).
+Diskusi is the sole planning/decision authority. The complete active WP and its scope are stored in the bounded checkpoint in [CHAT_TRANSFER.md](CHAT_TRANSFER.md); execution chats do not share transcripts.
 
-## Post-WP10 Firmware safety/security audit — DISKUSI — 2026-11-29
+- **Code:** WP-REPO-1 — Repository Hygiene & Documentation CI — `READY_FOR_EXECUTION_COMMAND`. The owner sends only `@Thinking Eksekusi Code!`; no WP name or additional prompt is required.
+- **Build App:** no `BUILD_APP_TASK` is ready. Build App #174 remains the latest recorded successful release; do not run a new Build without a task marked `READY_FOR_BUILD_COMMAND` by Diskusi.
 
-The static V7.2 findings, limits and protected recommendations are retained in [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md), [OTA_PROTECTION.md](OTA_PROTECTION.md) and [BLE_APP_AUTH.md](BLE_APP_AUTH.md). No Firmware or OTA operation was performed.
+## Completed work
 
-## BUILD_APP — Build #174 COMPLETED SUCCESS — 2026-11-28
+- App rework WP0–WP10: COMPLETED. Validation Only #339 remains historical exact-SHA SUCCESS.
+- Build App #174: COMPLETED / SUCCESS. Full evidence remains in [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md).
+- Repository WP-REPO-0 Documentation Cleanup: COMPLETED; the work and retention evidence are in [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md).
+- Firmware V7.2 safety/security audit: static-only; details and protected recommendations remain in [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md), [OTA_PROTECTION.md](OTA_PROTECTION.md) and [BLE_APP_AUTH.md](BLE_APP_AUTH.md).
 
-Build #174's full immutable release evidence remains in [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md); the current procedure and package pointer remain in [BUILD_NOTES.md](BUILD_NOTES.md).
+## Protected boundaries
 
-## Historical WP9 disposition / WP10 readiness — superseded by WP10 completion
+OTA remains frozen/protected. No Firmware compile/BIN, BLE/P1 security/wire change, Firebase production, signing, APK/Release, flashing or physical-device operation is authorized by the current Code WP.
 
-See the retained WP9/WP10 evidence in APP_PREBUILD_AUDIT.md, APP_NOTES.md and DESIGN_NOTES.md. This handover does not duplicate historical implementation detail.
+## Next action
 
-## Historical Build App work item — COMPLETED SUCCESS
-
-All attempt-by-attempt records remain in APP_BUILD_REPORT.md. CHANGELOG.md remains the dated project decision and change chronology.
-
-## Next recommendation
-
-**WAITING_OWNER.** The completed WP-REPO-0 handover is in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). Define any next work as one bounded package in the dedicated Diskusi workspace, then issue a fresh explicit command naming exactly one WP in its authorized execution workspace. No subsequent WP is pre-authorized.
+Open the dedicated Eksekusi Code conversation and send only `@Thinking Eksekusi Code!`. It must load WP-REPO-1 from CHAT_TRANSFER.md and execute exactly that WP, then stop and checkpoint for Diskusi.
