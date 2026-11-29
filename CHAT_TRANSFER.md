@@ -1,6 +1,15 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Active checkpoint — CODE EXECUTION RESULT — WP-REPO-1 — COMPLETED — 2026-11-29
+## Active checkpoint — JE COOLER PROJECT PAUSED — WAITING FOR HARDWARE TESTING — 2026-11-29
+
+### Owner decision — pause JE Cooler until physical hardware is available — 2026-11-29
+
+- **Decision:** the owner has directed that all further JE Cooler project work be paused until the physical cooler hardware is in their possession and available for testing.
+- **Project disposition:** `PAUSED — WAITING_FOR_HARDWARE`. This is a project-wide hold, not a cancellation or rollback of completed work.
+- **Completed work remains valid:** WP-REPO-1 Repository Hygiene & Documentation CI is COMPLETED. Its implementation and exact-SHA Documentation Validation evidence remain in the record; no further Code WP is currently selected or authorized.
+- **No execution while paused:** do not create or promote a new Code WP, run Build App, modify Firmware/BIN, change BLE/P1 or OTA, trigger Firebase production, sign, release, flash or operate a device while this hold remains active. The Build App queue remains NONE.
+- **Resume condition:** the owner must confirm that the hardware is physically in hand and available for testing. Resume in Diskusi to define a hardware-aware test plan, risks, acceptance evidence and any required bounded software task. Each Code, Build App or physical/device operation still requires its own applicable explicit authorization.
+- **New-project separation:** unrelated new-project discussion may proceed without reopening JE Cooler or changing its paused status.
 
 ### Three-workspace synchronization contract
 
@@ -85,10 +94,11 @@
 - **Excluded behavior:** no App/Dart/Kotlin production code, BLE/P1, Firmware/BIN, Firebase production, OTA, signing, Build App/APK/Release, flashing or device behavior was changed or invoked. No App package was built.
 - **Disposition:** WP-REPO-1 COMPLETED. No subsequent Code WP was started.
 
-### Next Code WP — DRAFT — DISKUSI DECISION REQUIRED
+### Next Code WP — NONE — PROJECT HOLD
 
-- No subsequent Code WP has been defined or selected in this checkpoint. Diskusi must determine priority, objective, bounded paths, invariants and acceptance criteria, then publish exactly one WP as READY_FOR_EXECUTION_COMMAND.
-- This draft is not authorization. No next Code work may start until Diskusi selects it and the owner sends a fresh @Thinking Eksekusi Code! command.
+- No next Code WP is selected, drafted for dispatch or ready for execution during the hardware-testing hold.
+- Do not define, promote or dispatch another Code WP until the owner confirms that the physical cooler hardware is in hand and available for testing.
+- After that confirmation, Diskusi will reassess the project and decide whether hardware testing, source review or a new bounded Code WP is appropriate. Any later execution requires a fresh owner command.
 
 ### Build App task queue
 
@@ -97,6 +107,6 @@
 
 ### Stop condition
 
-WP-REPO-1 is COMPLETED. No subsequent Code WP has been selected or authorized; the next Code WP remains DRAFT — DISKUSI DECISION REQUIRED. Return to Diskusi and stop. Build App remains not ready.
+WP-REPO-1 is COMPLETED and retained as verified project work. The owner has paused all further JE Cooler work until the physical hardware is in their possession and available for testing. No next Code WP or Build App task is selected or authorized. Do not resume until the owner confirms hardware availability and Diskusi records the next decision.
 
 <!-- ACTIVE_CHECKPOINT_END -->
