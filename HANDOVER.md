@@ -1,17 +1,33 @@
 # JE X FYZ — Handover
 
+> **Current disposition:** PAUSED — WAITING_FOR_HARDWARE
+
 ## Current status
 
-JE X FYZ is integrated with Tenzo Brain-Memory at policy revision `a4a96884bec9964010686cbc16d87afaac218c7e`, referenced by [BRAIN_MEMORY.md](BRAIN_MEMORY.md). The current repository uses one continuing conversation with `Diskusi!` and `Eksekusi!`.
-
-Current main HEAD: `e01d938b00f3829b88092156a42395e7b64a4d58`.
-
-Documentation Validation: SUCCESS — [run 46310062246](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46310062246), job `141494201033`, exact current HEAD; 19/19 unit tests and 65 tracked Markdown links/fragments passed.
+| Topic | Current record |
+|---|---|
+| Global Brain | Integrated; adopted policy revision: a4a96884bec9964010686cbc16d87afaac218c7e ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
+| Conversation model | One continuing conversation with Diskusi! and Eksekusi! only |
+| Active checkpoint | WP-AGENT-1 is COMPLETED; no new App/Firmware task is READY |
+| Build / release | No Build App task is READY |
+| Product hold | Hardware-dependent work remains paused until the owner confirms that the physical cooler is available for testing |
+| Latest validated Brain-governance content | Commit 79afa0ee66863045c617781d8b5e784d04b67aad |
+| Documentation Validation | SUCCESS — [run 46310241970](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46310241970), job 141494757098; exact validated content commit above; 19/19 checker tests and 65 Markdown files passed |
+| Current main revision | Fetch live main at the start of the next interaction; do not use an old handover SHA as a write target |
 
 ## Immediate next action
 
-No new App/Firmware task is authorized by the Shared Brain migration. Reload the live Brain and JE repository before new work. Use Diskusi! to select one bounded task; use Eksekusi! only after the active checkpoint contains one complete `READY_FOR_EXECUTION` task.
+Wait for the owner to confirm that the physical JE Cooler hardware is in their possession and available for testing. After confirmation, use Diskusi! to define a bounded hardware test plan and its safety/measurement requirements. Do not resume implementation or physical testing before that review.
+
+**Copy-ready mode command for the next discussion:**
+
+~~~text
+Diskusi!
+~~~
 
 ## Protected boundaries
 
-Preserve JE Flutter/App, ESP32-C3 Firmware, BLE/P1, OTA, product design, security, release and physical-device contracts. Do not apply LOGOS hardware or electrical assumptions to JE.
+- Preserve JE Flutter/App, ESP32-C3 Firmware, BLE/P1, OTA, product design, security, release and physical-device contracts.
+- Do not apply LOGOS hardware, electrical or thermal assumptions to JE.
+- Firmware flashing, OTA, signing, release publication and device operation require their own explicit authorization and safety gates.
+- A documentation validation result is not App build, Firmware build or physical-device evidence.
