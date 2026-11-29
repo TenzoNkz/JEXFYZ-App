@@ -33,3 +33,6 @@ Thumbs.db
 
 # Kotlin Gradle project data generated locally by the Kotlin Gradle plugin
 .kotlin/
+
+# EGM drafts and local agent scratch files; approved specifications are promoted separately.
+.dev/

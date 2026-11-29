@@ -4,44 +4,41 @@ Last reconciled: 2026-11-29 (Asia/Jakarta). The operating authority remains [MAS
 
 ## Skill locations and loading
 
-- Canonical skill definitions: `.agents/skills/<skill-name>/SKILL.md`.
-- Synchronized GitHub Copilot compatibility mirrors: `.github/skills/<skill-name>/SKILL.md`.
-- Keep each canonical/mirror pair byte-identical; edit the canonical copy first and verify the mirror after any skill update.
-- Load only the one to three most relevant skills for a task. Complex cross-layer reviews may require more.
-- ChatGPT must fetch and read repository skills explicitly; do not assume private repository skill folders are automatically installed in the native ChatGPT skill registry.
+- Canonical skill definitions: .agents/skills/<skill-name>/SKILL.md.
+- Synchronized GitHub Copilot compatibility mirrors: .github/skills/<skill-name>/SKILL.md.
+- Every canonical/mirror pair must be byte-identical. Edit the canonical copy first and verify the mirror.
+- Load only the one to three most relevant skills for a task; complex cross-layer reviews may require more.
+- ChatGPT must fetch and read repository skills explicitly. Do not assume private repository skills are automatically installed in the native ChatGPT skill registry.
 - Skills provide workflow guidance only. They do not grant permissions, connect accounts, install SDKs, run CI or authorize protected operations.
 
-## Project skill catalogue
+## Project skill catalogue — 16 workflows
 
 | Skill | Primary use | Canonical path |
 |---|---|---|
-| Repository forensics | Live repository boot, commit/diff analysis, dependency and reference mapping | `.agents/skills/repository-forensics/SKILL.md` |
-| Code review | Correctness, regressions, safety, security and actionable patch review | `.agents/skills/code-review/SKILL.md` |
-| Flutter App engineering | Flutter/Dart architecture, UI, state, navigation, localization and animation | `.agents/skills/flutter-app-engineering/SKILL.md` |
-| Product design and visual quality | Product identity, design systems, accessibility and screenshot-based acceptance | `.agents/skills/product-design-and-visual-quality/SKILL.md` |
-| Flutter quality and regression | Test design, widget/source-contract review, formatter, analyzer and suite strategy | `.agents/skills/flutter-quality-and-regression/SKILL.md` |
-| BLE P1 protocol audit | GATT/session lifecycle, ACK versus telemetry, reconnect and race review | `.agents/skills/ble-p1-protocol-audit/SKILL.md` |
-| ESP32-C3 Firmware safety | Cooperative timing, NTC, thermal safeguards, PWM and rail transitions | `.agents/skills/esp32c3-firmware-safety/SKILL.md` |
-| OTA and release integrity | Protected OTA, guarded APK release, signing and artifact provenance | `.agents/skills/ota-and-release-integrity/SKILL.md` |
-| GitHub Actions triage | Runner/job/log triage, concurrency, permissions and workflow security | `.agents/skills/github-actions-triage/SKILL.md` |
-| Hardware power/thermal analysis | Power delivery, buck converters, Peltier, MOSFET PWM and thermal derating | `.agents/skills/hardware-power-thermal-analysis/SKILL.md` |
-| Technical research and second opinion | Official documentation, datasheets, standards and Gemini handoff | `.agents/skills/technical-research-and-second-opinion/SKILL.md` |
-| Documentation and memory governance | Markdown classification, source-of-truth, link and checkpoint/ledger hygiene | `.agents/skills/documentation-memory-governance/SKILL.md` |
+| Repository forensics | Live repository boot, commit/diff analysis, dependency and reference mapping | .agents/skills/repository-forensics/SKILL.md |
+| Code review | Correctness, regressions, safety, security and actionable patch review | .agents/skills/code-review/SKILL.md |
+| Flutter App engineering | Flutter/Dart architecture, UI, state, navigation, localization and animation | .agents/skills/flutter-app-engineering/SKILL.md |
+| Product design and visual quality | Product identity, design systems, accessibility and screenshot-based acceptance | .agents/skills/product-design-and-visual-quality/SKILL.md |
+| Flutter quality and regression | Test design, widget/source-contract review, formatter, analyzer and suite strategy | .agents/skills/flutter-quality-and-regression/SKILL.md |
+| BLE P1 protocol audit | GATT/session lifecycle, ACK versus telemetry, reconnect and race review | .agents/skills/ble-p1-protocol-audit/SKILL.md |
+| ESP32-C3 Firmware safety | Cooperative timing, NTC, thermal safeguards, PWM and rail transitions | .agents/skills/esp32c3-firmware-safety/SKILL.md |
+| OTA and release integrity | Protected OTA, guarded APK release, signing and artifact provenance | .agents/skills/ota-and-release-integrity/SKILL.md |
+| GitHub Actions triage | Runner/job/log triage, concurrency, permissions and workflow security | .agents/skills/github-actions-triage/SKILL.md |
+| Hardware power/thermal analysis | Power delivery, buck converters, Peltier, MOSFET PWM and thermal derating | .agents/skills/hardware-power-thermal-analysis/SKILL.md |
+| Technical research and second opinion | Official documentation, datasheets, standards and Gemini handoff | .agents/skills/technical-research-and-second-opinion/SKILL.md |
+| Documentation and memory governance | Markdown classification, source-of-truth, link and checkpoint/ledger hygiene | .agents/skills/documentation-memory-governance/SKILL.md |
+| Flutter design polish | Flutter anti-AI-slop audit and targeted JE Cooler visual refinement | .agents/skills/flutter-design-polish/SKILL.md |
+| Android emulator QA | Toolchain admission, emulator interaction, accessibility, screenshots and Logcat evidence | .agents/skills/android-emulator-qa/SKILL.md |
+| Patrol native E2E | Conditional Android permission, notification, intent and lifecycle E2E workflow | .agents/skills/patrol-native-e2e/SKILL.md |
+| Flutter golden QA | Deterministic widget golden strategy, baseline governance and image-diff review | .agents/skills/flutter-golden-qa/SKILL.md |
 
-## WP-AGENT-1 approved skill additions — pending Code
-
-These four skills are approved and fully specified in the active checkpoint, but their canonical files and Copilot mirrors are not yet present. Only Eksekusi Code may create them under WP-AGENT-1.
-
-| Skill | Primary use | Planned canonical path |
-|---|---|---|
-| Flutter design polish | Flutter-specific anti-AI-slop audit and targeted visual refinement | `.agents/skills/flutter-design-polish/SKILL.md` |
-| Android emulator QA | Real emulator inspection, accessibility-tree interaction, screenshot and log evidence | `.agents/skills/android-emulator-qa/SKILL.md` |
-| Patrol native E2E | Conditional Android-native permission, notification and lifecycle E2E testing | `.agents/skills/patrol-native-e2e/SKILL.md` |
-| Flutter golden QA | Deterministic widget-level visual regression and golden-baseline governance | `.agents/skills/flutter-golden-qa/SKILL.md` |
+The four WP-AGENT-1 additions each have a matching .github/skills/ mirror; current mirror equality is checked from Git blob identities during repository validation.
 
 ## Codex plugin integrations
 
-Pinned Codex plugin sources and environment setup are defined in [CODEX_AGENT_TOOLING.md](CODEX_AGENT_TOOLING.md): Ponytail 5.3.3, Elephant-Goldfish Model 0.1.1, and the official Dart/Flutter plugin 1.0.8. These are environment-level plugins; they do not grant project permissions. Unslop is adapted into the Flutter-specific project skill rather than installed as a web-oriented skill. Patrol and Alchemist workflows are documented but their packages are not installed.
+Pinned sources, exact CLI commands and limitations are in [CODEX_AGENT_TOOLING.md](CODEX_AGENT_TOOLING.md). The pins are Ponytail 5.3.3, Elephant-Goldfish Model 0.1.1 and the official Dart/Flutter plugin 1.0.8. **Installation is not verified:** the current execution runtime has no Codex CLI, Flutter, Dart or ADB. Do not infer that repository documentation installed plugins in a Codex environment.
+
+Unslop is adapted into the Flutter-specific project skill rather than installed as a web-oriented workflow. Patrol and Alchemist remain conditional and no package has been added.
 
 ## Canonical product-design references
 
@@ -73,11 +70,11 @@ Tool availability, account connections, repository permissions and installed bin
 
 ## High-rigor work pattern
 
-Use the risk-adaptive engineering and evidence loop in [MASTER_PROMPT.md](MASTER_PROMPT.md), Section 11. Do not fork it here.
+Use the risk-adaptive engineering and evidence loop in MASTER_PROMPT.md, Section 11. Do not fork it here.
 
 ## Skill maintenance policy
 
 - Add a skill only for a distinct, repeatable workflow; do not add generic persona prompts or duplicate the Master Prompt.
 - Keep descriptions concise and trigger-oriented. Store product invariants in their canonical subject notes.
-- Keep `.agents/skills/` and `.github/skills/` mirrors byte-identical and verify exact file content after updates.
+- Keep .agents/skills/ and .github/skills/ mirrors byte-identical and verify exact file content after updates.
 - Update MASTER_PROMPT.md, README.md and MEMORY_INDEX.md when the skill catalogue or loading conventions materially change.

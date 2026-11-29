@@ -17,7 +17,7 @@ The canonical repository on `main` is the single durable project brain for Disku
 3. Read only the bounded active checkpoint in [CHAT_TRANSFER.md](CHAT_TRANSFER.md).
 4. Read [MEMORY_INDEX.md](MEMORY_INDEX.md), [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md); use the index to load relevant subject references.
 5. Verify live `main` and its recursive tree.
-5. Load the smallest relevant project skill from SKILLS_INDEX.md and read its canonical `.agents/skills/<name>/SKILL.md`.
+6. Load the smallest relevant project skill from SKILLS_INDEX.md and read its canonical `.agents/skills/<name>/SKILL.md`.
 
 ## Non-negotiable boundaries
 

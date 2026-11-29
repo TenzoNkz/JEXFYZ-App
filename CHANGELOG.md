@@ -1,3 +1,13 @@
+## 2026-11-29 — WP-AGENT-1 Codex tooling and Flutter skill integration
+
+- Added four project-owned Codex-compatible Flutter skills with byte-identical GitHub Copilot mirrors: flutter-design-polish, android-emulator-qa, patrol-native-e2e and flutter-golden-qa. The catalogue now contains 16 canonical skills and 16 mirrors.
+- Updated CODEX_AGENT_TOOLING.md, THIRD_PARTY_NOTICES.md, SKILLS_INDEX.md, AGENTS.md, README.md, MEMORY_INDEX.md, PROJECT_STATE.md, HANDOVER.md, .gitignore and the active checkpoint/status for the integration. Added .dev/ to Git ignore for local EGM drafts.
+- Verified the three upstream Codex plugin manifest names, versions, licenses and pinned commits. Reviewed Ponytail's configured hook events and key entrypoints statically. Codex CLI, Flutter, Dart and ADB were absent; plugin installation, plugin-list verification and Dart MCP handshake remain BLOCKED / NOT RUN. No unpinned source was used.
+- Patrol and Alchemist remain conditional, with no dependency/lockfile/Gradle/Android/test-source changes. EGM fresh isolated review was unavailable and is not claimed. No UI visual acceptance is claimed because this WP changes instructions/documentation, not App rendering.
+- Exact Documentation Validation outcome and commit identity are retained in the active checkpoint after the live Actions result is observed. No App Build, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, APK/Release, flashing or physical-device operation occurred.
+
+---
+
 ## 2026-11-29 — one shared repository brain for all three workspaces
 
 - Owner decision: the complete canonical repository on `main` is the single durable shared project memory for Diskusi, Eksekusi Code and Eksekusi Build App. Chat transcripts/private working contexts do not synchronize; the active checkpoint and canonical subject/ledger files are the handoff.

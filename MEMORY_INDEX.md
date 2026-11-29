@@ -45,6 +45,15 @@ This section supersedes older operational wording about how the three workspaces
 - Root entrypoints, state summaries and build procedure are consolidated around their canonical roles. Detailed Build chronology remains in APP_BUILD_REPORT.md; CHANGELOG.md remains append-only project history.
 - APP_BUILD_REPORT.md, CHANGELOG.md, archive/*.md, Firmware/BLE/P1/safety contracts and all OTA references remain retained. Archive and protected contract files were not edited.
 
+## WP-AGENT-1 — Codex tooling and Flutter skills — 2026-11-29
+
+- Current pre-change baseline at 282106ce5a494c7ff6ac56f64160d90882590a60: 191 recursive entries / 144 blobs / 47 tree nodes; truncated=false. The tree contained 56 tracked Markdown files and 12 canonical skill / 12 mirror pairs; all 12 existing pairs had matching Git blob SHAs.
+- WP-AGENT-1 adds exactly four canonical skills and four GitHub Copilot mirrors. The resulting catalogue is 16 canonical definitions and 16 mirrors; the expected current tracked Markdown inventory is 64 files. Final tree and Documentation Validation evidence are recorded in the active checkpoint.
+- Added skills: flutter-design-polish, android-emulator-qa, patrol-native-e2e and flutter-golden-qa. Their content is governed by the existing Constitution, Visual Quality Gate and App contracts; no App runtime, tests, dependencies or Android configuration changed.
+- CODEX_AGENT_TOOLING.md contains the verified pinned Codex plugin commits and exact commands. Plugin installation/Dart MCP are BLOCKED / NOT RUN because Codex CLI, Flutter and Dart are absent in this execution runtime. No unpinned installation was substituted.
+- .dev/ is ignored for local EGM drafts. No draft or docs/designs/ proposal was committed; no fresh-context EGM review was claimed. Patrol and Alchemist remain conditional and uninstalled.
+- No archive or protected product/safety document was edited.
+
 ## Authority order
 
 1. Owner's explicit requirements and decisions determine intent and authorization.

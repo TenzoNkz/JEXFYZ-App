@@ -1,13 +1,15 @@
 # JE X FYZ / JE Cooler — Current Project State
 
-Last reconciled: 2026-11-29T12:37:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29 15:34 Asia/Jakarta. Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
-## Agent Tooling — owner-authorized scoped exception — 2026-11-29
+## Agent Tooling — WP-AGENT-1 — implementation complete; environment install blocked
 
-- **WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration:** READY_FOR_EXECUTION_COMMAND in the active checkpoint. Its scope is limited to Codex plugins, four project-owned Agent Skills, attribution and related documentation.
-- This is a one-WP exception to the hardware hold, not a project-wide resume. JE Cooler hardware/product testing remains PAUSED — WAITING_FOR_HARDWARE. BLE/P1, Firmware/BIN, OTA, Build App, signing, APK/Release, Firebase production and device operations remain unauthorized.
-- No agent tooling has yet been installed or implemented by this Diskusi decision. Current Codex plugin pins and setup/verification steps are recorded in CODEX_AGENT_TOOLING.md.
-- The four proposed skills are flutter-design-polish, android-emulator-qa, patrol-native-e2e and flutter-golden-qa. Patrol and Alchemist remain conditional workflows; no runtime dependency is planned in WP-AGENT-1.
+- **WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration:** repository integration is implemented on main. Four project-owned Flutter skills and four exact Copilot mirrors bring the catalogue to 16 skills.
+- Added flutter-design-polish, android-emulator-qa, patrol-native-e2e and flutter-golden-qa. The skills defer to the existing Constitution, Visual Quality Gate, screen-specific contracts and safety boundaries.
+- **Codex plugin installation: BLOCKED / NOT RUN.** The current execution runtime has no Codex CLI, Flutter, Dart or ADB. No plugin list or Dart MCP handshake is available; exact pinned commands and source commits are documented in CODEX_AGENT_TOOLING.md. No floating install was used.
+- Ponytail's pinned hook configuration and referenced entrypoints received a limited static review only. EGM's local executor/fresh isolated review was unavailable; no independent EGM review is claimed.
+- Patrol and Alchemist remain conditional and uninstalled. No pubspec, lockfile, Gradle, Android, test source, App runtime, workflow, Firmware/BIN, BLE/P1, OTA, Firebase production, signing, Release or device behavior changed.
+- The workspace-level validation gate is the read-only Documentation Validation workflow. Its exact-SHA run and final Markdown count are recorded in CHAT_TRANSFER.md. Local script execution is not claimed where the repository checkout/tooling was unavailable.
 
 ## Current App source and validation
 
