@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Documentation Map & Retention Policy
 
-Last reconciled: 2026-11-29T07:14:18+07:00 (Asia/Jakarta).
+Last reconciled: 2026-11-30 (Asia/Jakarta).
 
 ## Shared project brain — owner decision — 2026-11-29
 
@@ -13,13 +13,14 @@ Last reconciled: 2026-11-29T07:14:18+07:00 (Asia/Jakarta).
 
 ### Core files to load for every mode
 
-1. `00_WORK_STATUS.md` — latest interaction, workspace, work item and external-operation status.
-2. `MASTER_PROMPT.md` — sole authorization, safety, memory and operating policy.
-3. `CHAT_TRANSFER.md` — exactly one bounded active checkpoint and any ready task dispatch.
-4. `MEMORY_INDEX.md` — document authority, role and retention map.
-5. `PROJECT_STATE.md` — current product/source/release/validation truth.
-6. `HANDOVER.md` — immediate next action and blockers.
-7. Relevant canonical subject notes plus live source/tests/Actions/Release evidence where the task requires them.
+1. `00_WORK_STATUS.md` — latest interaction, mode, work item and external-operation status.
+2. `BRAIN_MEMORY.md` — pinned global Brain revision and links to reusable standards, shared bug/tool registries and adoption rules.
+3. `MASTER_PROMPT.md` — local authorization, safety, loading, memory and operating policy.
+4. `CHAT_TRANSFER.md` — one bounded active checkpoint and one unified execution task slot.
+5. `MEMORY_INDEX.md` — document authority, role and retention map.
+6. `PROJECT_STATE.md` — current product/source/release/validation truth.
+7. `HANDOVER.md` — immediate next action and blockers.
+8. Relevant canonical subject notes plus live source/tests/Actions/Release evidence when required.
 
 ### Durable memory ownership
 
@@ -40,9 +41,9 @@ Last reconciled: 2026-11-29T07:14:18+07:00 (Asia/Jakarta).
 - Serialize writes to shared `main`; the global work-status marker is a pointer, not a lock. Verify each commit/read-back before another workspace consumes it.
 - If a chat cannot access the repository, it must report the sync blocker and must not claim shared memory is current.
 
-This section supersedes older operational wording about how the three workspaces share context; historical reconciliation entries below remain unchanged as history.
+This section supersedes the legacy three-workspace model. Historical reconciliation entries below remain unchanged as dated history and do not control current operations.
 
-## WP-REPO-0 documentation audit — 2026-11-29
+## Historical repository audit — WP-REPO-0 — 2026-11-29
 
 - Live `main` inventory: 185 recursive entries / 139 blobs / 46 tree nodes; `truncated=false`.
 - Historical audit baseline: 54 Markdown files with 12 canonical project skills and 12 synchronized mirrors. WP-AGENT-1 adds four canonical skills and four mirrors; the new live inventory and Documentation Validation scan must be re-verified by Code.
@@ -75,10 +76,10 @@ This section supersedes older operational wording about how the three workspaces
 | BRAIN_MEMORY.md | Pinned global Brain revision, shared bug/tool registries, common engineering rules and cross-project adoption contract | Active integration pointer | KEEP; update pin only after a verified adoption commit |
 | 00_WORK_STATUS.md | Single root-level snapshot for every JE project interaction, with separate SESSION STATUS, WORK STATUS and EXTERNAL OPERATION STATUS, timestamps, last milestone and next action | Active operational marker | KEEP one concise snapshot; open IN_PROGRESS for every project-related owner message, refresh on real milestones/state transitions and close with observed result; event-driven, not a live heartbeat/history ledger |
 | README.md | Project entrypoint and navigation; links directly to the current work marker | Active index | KEEP; no duplicated build history |
-| MASTER_PROMPT.md | Single authority for commands, scope, Gemini, loading, memory cadence, evidence and protected contracts | Active operating policy | KEEP; maintain as the only full ruleset |
+| MASTER_PROMPT.md | Local authority for Diskusi!/Eksekusi!, scope, safety, loading, memory cadence, evidence and JE-specific protected contracts | Active operating policy | KEEP; global reusable rules are pinned through BRAIN_MEMORY.md |
 | CHAT_RULES.md | Compatibility pointer to MASTER_PROMPT.md | Active pointer | KEEP while legacy links refer to it; do not duplicate rules |
 | CHAT_TRANSFER_PROMPTS.md | One copy-ready LOAD + CONTINUE prompt for a single continuing conversation with Diskusi! and Eksekusi! modes | Active template | KEEP one starter; MASTER_PROMPT and BRAIN_MEMORY remain the authority |
-| CHAT_TRANSFER.md | Rolling latest verified checkpoint for chat continuation | Active checkpoint | KEEP concise/current; not a transcript |
+| CHAT_TRANSFER.md | One rolling active checkpoint with a single unified EXECUTION_TASK slot | Active checkpoint | KEEP concise/current; preserve superseded workspace records as history |
 | REPOSITORY_UPGRADE_PLAN.md | Complete tracked-file inventory and rolling one-file-at-a-time upgrade/disposition register | Active governance register | KEEP; every tracked blob must have one row; update only after live tree refresh; do not turn it into session status/build history |
 | MEMORY_INDEX.md | This authority map, file classification and retention policy | Active index | KEEP; update whenever Markdown structure changes |
 | PROJECT_STATE.md | Current-only product/source/release/validation truth | Active state | KEEP below 100 lines; move build chronology to APP_BUILD_REPORT / CHANGELOG |
@@ -110,8 +111,8 @@ This section supersedes older operational wording about how the three workspaces
 
 ## Reconciliation — 2026-11-24
 
-- **Three-workspace model:** MASTER_PROMPT.md now defines three dedicated ChatGPT workspaces: Diskusi!, Eksekusi Code! (legacy aliases: Eksekusi Code Full! and Eksekusi Full!), and Eksekusi Build App!. CHAT_TRANSFER_PROMPTS.md contains exactly three copy-ready starters. The owner creates the three ChatGPT conversations manually; repository files cannot create chats. The chats share GitHub memory but not transcripts. Owner decision (2026-11-27): direct-main-only; this CODE_FULL subchat is the only active execution writer; no branches or PRs.
-- **Status routing:** `00_WORK_STATUS.md` identifies the active `WORKSPACE` as `DISKUSI`, `CODE_FULL` or `BUILD_APP`. It remains one global event-driven marker, not a lock. All approved repository changes go directly to `main`; Build App remains separately authorized.
+- **Historical three-workspace model (superseded 2026-11-30):** the 2026-11-27 record documented separate Diskusi, Code and Build App conversations. It is retained as history only. Current operations use one continuing conversation with Diskusi! and Eksekusi! modes.
+- **Historical status routing:** the older `DISKUSI` / `CODE_FULL` / `BUILD_APP` workspace identifiers remain in dated records only. Current `WORKSPACE` is `DISKUSI` or `EKSEKUSI`; build/QC is task-scoped in the unified execution task.
 - **Comment policy:** comments should explain non-obvious intent, invariants, units, ownership, ordering, safety gates and side effects. Do not mechanically comment every syntax line; stale/wrong comments must be corrected and kept synchronized with source.
 - **Repository audit:** the live recursive tree has 140 entries, `truncated=false`, and 53 Markdown files (12 canonical skills, 12 Copilot mirrors, active root/subject docs, one Firmware technical reference and four immutable archives). All 12 canonical/mirror skill pairs were fetched and compared byte-for-byte; every pair matches. Active document relative links were checked; no actionable broken repository path was confirmed. Archive references remain immutable and may preserve their historical paths.
 - **Durable state:** Build #167 / run `44510421466` / job `135512909555` remains the latest published package; APP_NOTES.md, APP_PREBUILD_AUDIT.md, DESIGN_NOTES.md, PROJECT_STATE.md and HANDOVER.md describe Build #167 with actual visual acceptance still NOT VERIFIED.

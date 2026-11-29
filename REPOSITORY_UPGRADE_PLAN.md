@@ -1052,3 +1052,11 @@ The Firmware-safety and hardware/power skills are retained as protected project 
 - `BRAIN_MEMORY.md` pins the global Brain revision and links its shared bug/tool/standards records.
 - One continuing conversation uses Diskusi! and Eksekusi! modes. The single execution task slot lives in the active CHAT_TRANSFER checkpoint.
 - The local App/Firmware source, BLE/P1, OTA, product and release contracts remain JE-specific.
+
+
+## 2026-11-30 — Shared Brain operating-model reconciliation
+
+- Current operating model: one continuing conversation with Diskusi! and Eksekusi! modes; build/QC/release is a task phase, not a separate mode.
+- BRAIN_MEMORY.md pins global reusable standards, shared bug/tool registries and cross-project findings.
+- The current checkpoint uses one unified execution task slot. Legacy three-workspace descriptions above are dated history only.
+- Current global/local memory ownership is documented in MEMORY_INDEX.md and BRAIN_MEMORY.md.

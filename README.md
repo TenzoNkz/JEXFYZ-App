@@ -8,7 +8,7 @@ Flutter Android companion App and ESP32-C3 Firmware source for the JE X FYZ ther
 
 This repository participates in the Tenzo Shared Brain. Read [BRAIN_MEMORY.md](BRAIN_MEMORY.md) for the pinned global revision, common bug/tool registries and adoption rules. The local repository remains authoritative for JE-specific App, Firmware, BLE/P1, OTA and product evidence.
 
-The owner uses one continuing project conversation with exactly two modes: `Diskusi!` and `Eksekusi!`. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) for the single copy-ready starter.
+The owner uses one continuing project conversation with exactly two modes: `Diskusi!` and `Eksekusi!`. The one copy-ready starter is in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md).
 
 ## Start here
 
@@ -17,7 +17,7 @@ The owner uses one continuing project conversation with exactly two modes: `Disk
 3. [HANDOVER.md](HANDOVER.md) — the immediate next action.
 4. [MEMORY_INDEX.md](MEMORY_INDEX.md) — canonical document map and retention policy.
 5. [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) — complete tracked-file inventory and review register.
-6. [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) — the single starter prompt for one continuing conversation.
+6. [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) — one copy-ready starter for the single continuing conversation.
 7. [SKILLS_INDEX.md](SKILLS_INDEX.md) — project skill catalogue and capability boundaries.
 8. [AGENTS.md](AGENTS.md) and [CHAT_RULES.md](CHAT_RULES.md) — compatibility entrypoints.
 
