@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Current Project State
 
-Last reconciled: 2026-11-29T12:31:48.079+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29T12:37:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
 
 ## Current App source and validation
 
@@ -30,7 +30,7 @@ The complete `TenzoNkz/JEXFYZ-App` repository on `main` is the persistent shared
 ## Current repository task and three-chat routing
 
 - WP-REPO-0 Documentation Cleanup is COMPLETED.
-- WP-REPO-1 Repository Hygiene & Documentation CI is **COMPLETED / VERIFIED CI** in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). Documentation Validation run #2 / 46229235677 / job 141241094726 passed on the exact repair SHA 08adb285fdec12d8128cff909609acba9398c396: 19/19 unit tests and 54 tracked Markdown files with zero broken local links or heading fragments. The initial parser false positive and in-scope repair are retained as evidence. No subsequent Code WP has been selected; next candidate is DRAFT — DISKUSI DECISION REQUIRED.
+- WP-REPO-1 Repository Hygiene & Documentation CI is **COMPLETED / VERIFIED CI** in [CHAT_TRANSFER.md](CHAT_TRANSFER.md). Documentation Validation run #2 / 46229235677 / job 141241094726 passed on the exact repair SHA 08adb285fdec12d8128cff909609acba9398c396: 19/19 unit tests and 54 tracked Markdown files with zero broken local links or heading fragments. The initial parser false positive and in-scope repair are retained as evidence. No subsequent Code WP has been selected.
 - No `BUILD_APP_TASK` is ready. The owner sends only `@Thinking Eksekusi Build App!` when Diskusi has placed a distinct Build task in the active checkpoint as `READY_FOR_BUILD_COMMAND`.
 - Diskusi is the planning authority. Execution chats do not share transcripts and must use the live checkpoint; they must not ask the owner to repeat task details already recorded there.
 
@@ -38,7 +38,11 @@ The complete `TenzoNkz/JEXFYZ-App` repository on `main` is the persistent shared
 
 The prior Code attempt stopped before implementation when its available tool path did not expose recursive-tree retrieval. Diskusi verified that a supported read-only route exists in the GitHub connector: generic `fetch` using GET `https://api.github.com/repos/TenzoNkz/JEXFYZ-App/git/trees/main?recursive=1`. At review base `408d66ce19edafcfaacac456aafa511d7b17bdc6`, the branch HEAD equalled the tree SHA; the response contained 185 entries (139 blobs and 46 tree nodes) and explicitly returned `truncated=false`. The tree showed `.gitignore` present and the three new WP files absent. This resolves the access blocker in Diskusi; it does not constitute implementation or validation evidence.
 
-That Diskusi review restored WP-REPO-1 to `READY_FOR_EXECUTION_COMMAND` at the time. The subsequent owner command and Code execution have since completed WP-REPO-1; the current checkpoint records the next Code task as DRAFT — DISKUSI DECISION REQUIRED.
+That Diskusi review restored WP-REPO-1 to `READY_FOR_EXECUTION_COMMAND` at the time. The subsequent owner command and Code execution have since completed WP-REPO-1. This historical dispatch is closed; it must not be treated as current authorization.
+
+## Owner decision — JE Cooler project paused pending hardware testing — 2026-11-29
+
+The owner has directed that all further JE Cooler work stop until the physical cooler hardware is in their possession and available for testing. Project disposition: **PAUSED — WAITING_FOR_HARDWARE**. This is a temporary project-wide hold, not cancellation of completed work. WP-REPO-1 Repository Hygiene & Documentation CI remains COMPLETED / VERIFIED CI; its 19/19 unit tests and 54-file hosted Markdown scan evidence remain valid. No new Code WP will be selected or dispatched, and no Build App task will be created during this hold. When the owner confirms hardware availability, resume in Diskusi to define the required hardware-aware test plan and evidence gates before authorizing any Code, Build, Firmware or physical/device operation.
 
 ## WP-REPO-1 repository hygiene — COMPLETED — 2026-11-29T12:31:48.079+07:00
 
@@ -46,4 +50,4 @@ The four authorized paths are implemented directly on main: .gitignore, scripts/
 
 ## Current disposition
 
-Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. No subsequent Code WP has been selected; its next candidate remains DRAFT — DISKUSI DECISION REQUIRED. No BUILD_APP_TASK is ready. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.
+Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. The owner has placed the entire JE Cooler project on HOLD until the physical hardware is in their possession and available for testing. No further Code WP is selected or authorized; no BUILD_APP_TASK is ready. Physical cooler BLE, telemetry, Firmware interaction, thermal/electrical behavior and whole-App/device acceptance remain unverified or deferred. Resume only after the owner confirms hardware availability and Diskusi defines the next safe test plan. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.
