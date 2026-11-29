@@ -4,6 +4,12 @@ Flutter Android companion App and ESP32-C3 Firmware source for the JE X FYZ ther
 
 > **Current interaction:** [00_WORK_STATUS.md](00_WORK_STATUS.md). Current product and release truth: [PROJECT_STATE.md](PROJECT_STATE.md).
 
+## Shared Brain
+
+This repository participates in the Tenzo Shared Brain. Read [BRAIN_MEMORY.md](BRAIN_MEMORY.md) for the pinned global revision, common bug/tool registries and adoption rules. The local repository remains authoritative for JE-specific App, Firmware, BLE/P1, OTA and product evidence.
+
+The owner uses one continuing project conversation with exactly two modes: `Diskusi!` and `Eksekusi!`. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) for the single copy-ready starter.
+
 ## Start here
 
 1. [MASTER_PROMPT.md](MASTER_PROMPT.md) — the single operating, authorization and safety authority.

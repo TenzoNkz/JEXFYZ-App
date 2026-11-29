@@ -1,9 +1,9 @@
-# JE X FYZ / JE Cooler — Chat Rules Pointer
+# JE X FYZ Chat Rules
 
-This file is retained for compatibility with existing links.
+This is a compatibility pointer only. The canonical global and local authorities are:
+- Global reusable intelligence: [BRAIN_MEMORY.md](BRAIN_MEMORY.md) and the pinned [Tenzo Brain-Memory](https://github.com/TenzoNkz/Brain-Memory).
+- JE operating/permission authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+- Current task and authorization: the active bounded checkpoint in [CHAT_TRANSFER.md](CHAT_TRANSFER.md).
+- Canonical project memory map: [MEMORY_INDEX.md](MEMORY_INDEX.md).
 
-**The single authoritative ruleset is [MASTER_PROMPT.md](MASTER_PROMPT.md).** Do not maintain duplicate authorization, workspace, status, tool, evidence or safety rules here.
-
-## Three dedicated ChatGPT workspaces
-
-Use the three copy-ready starters in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). The owner creates/selects the separate Diskusi, Eksekusi Code and Eksekusi Build App conversations. Workspace permissions remain defined only by MASTER_PROMPT.md.
+One conversation uses exactly two commands: `Diskusi!` and `Eksekusi!`. Diskusi may directly change non-App/non-Firmware files. Eksekusi consumes exactly one bounded task marked READY_FOR_EXECUTION. Never treat this pointer or a starter prompt as authorization to widen scope.
