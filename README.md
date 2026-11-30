@@ -34,7 +34,7 @@ Each executor can consume only its matching READY task slot. Neither command aut
 
 This repository participates in the Tenzo Shared Brain. Read [BRAIN_MEMORY.md](BRAIN_MEMORY.md) for the pinned global revision, common bug/tool registries and adoption rules. The local repository remains authoritative for JE-specific App, Firmware, BLE/P1, OTA and product evidence.
 
-The three dedicated subchats each have a matching starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). Brain's two-mode Parent workflow does not apply to JE.
+The three dedicated subchats each have a matching starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). Brain's two-mode Parent workflow does not apply to JE. Each executor reads only its corresponding `CODE_EXECUTION_TASK` or `APP_EXECUTION_TASK`; both slots are currently NONE.
 
 ## Start here
 
