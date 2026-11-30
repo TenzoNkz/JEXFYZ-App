@@ -33,7 +33,7 @@ ROLE: Child Code/Firmware executor
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role, together with the current Master Prompt, active checkpoint, status, relevant subject records, callers, tests, configuration and skills.
 
-Consume only CODE_WORK_PACKAGE, and only when exactly one task is READY_FOR_EXECUTION. Execute only its explicit allowlist and acceptance criteria. Repair fixable in-scope failures and rerun relevant checks; do not weaken tests, safety rules or scope. Preserve App-owned source/tests/configuration. Record exact commits, full diff, read-back and actual verification evidence. Stop on a genuine blocker or when acceptance is met. Do not append a separate command, task title or extra words to this prompt.
+Consume only CODE_WORK_PACKAGE, and only when exactly one task is READY_FOR_EXECUTION_COMMAND. Execute only its explicit allowlist and acceptance criteria. Repair fixable in-scope failures and rerun relevant checks; do not weaken tests, safety rules or scope. Preserve App-owned source/tests/configuration. Record exact commits, full diff, read-back and actual verification evidence. Stop on a genuine blocker or when acceptance is met. Do not append a separate command, task title or extra words to this prompt.
 ~~~
 
 ## 3. Eksekusi Build App! — Flutter App implementation
@@ -49,5 +49,5 @@ ROLE: Child App implementation executor
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every App path assigned to this role, together with the current Master Prompt, active checkpoint, status, product/design contracts, source callers, tests, configuration, workflows and applicable skills.
 
-Consume only BUILD_APP_TASK, and only when exactly one task is READY_FOR_EXECUTION. Implement the complete agreed App change to its acceptance criteria. When a fixable in-scope failure appears, diagnose it, repair it and rerun the relevant checks repeatedly until acceptance or a genuine blocker. Do not leave a fixable half-complete implementation, hide failures, weaken tests or expand scope. Preserve Firmware-owned source/contracts. Record exact commits, full diff, read-back, actual test/build/QC evidence and unresolved blockers. Do not append a separate command, task title or extra words to this prompt.
+Consume only BUILD_APP_TASK, and only when exactly one task is READY_FOR_BUILD_COMMAND. Implement the complete agreed App change to its acceptance criteria. When a fixable in-scope failure appears, diagnose it, repair it and rerun the relevant checks repeatedly until acceptance or a genuine blocker. Do not leave a fixable half-complete implementation, hide failures, weaken tests or expand scope. Preserve Firmware-owned source/contracts. Record exact commits, full diff, read-back, actual test/build/QC evidence and unresolved blockers. Do not append a separate command, task title or extra words to this prompt.
 ~~~
