@@ -39,4 +39,4 @@ For every non-trivial UI/UX task, load `.agents/skills/product-design-and-visual
 ## Guardrails
 - No UI improvement may weaken Firmware safety or BLE gating.
 - Do not reintroduce retired pages/features without a new request.
-- Diskusi: read-only. Eksekusi Code! implements only the specifically authorized App source/tests/docs/config work package. Legacy Eksekusi Code Full! and Eksekusi Full! are aliases. App packaging requires separate Eksekusi Build App!.
+- Diskusi may maintain documentation and ordinary files but must not modify App or Firmware implementation source. Eksekusi Code Full! owns Firmware and explicitly assigned repository Code through CODE_WORK_PACKAGE; it does not own Flutter App source, App tests or Android App configuration. Eksekusi Build App! owns Flutter App source, App tests/assets, Android runner/configuration and expressly authorized build/QC through BUILD_APP_TASK. The slots are independent and neither authorizes the other. Signing, publication, device and physical operations retain separate gates.
