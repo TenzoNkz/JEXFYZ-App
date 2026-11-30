@@ -7,7 +7,7 @@
 | Topic | Current record |
 |---|---|
 | Global Brain | Integrated; adopted policy revision: a4a96884bec9964010686cbc16d87afaac218c7e ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
-| Conversation model | One continuing conversation with Diskusi! and Eksekusi! only |
+| Conversation model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
 | Active checkpoint | WP-AGENT-1 is COMPLETED; no new App/Firmware task is READY |
 | Build / release | No Build App task is READY |
 | Product hold | Hardware-dependent work remains paused until the owner confirms that the physical cooler is available for testing |
