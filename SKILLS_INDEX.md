@@ -78,3 +78,11 @@ Use the risk-adaptive engineering and evidence loop in MASTER_PROMPT.md, Section
 - Keep descriptions concise and trigger-oriented. Store product invariants in their canonical subject notes.
 - Keep .agents/skills/ and .github/skills/ mirrors byte-identical and verify exact file content after updates.
 - Update MASTER_PROMPT.md, README.md and MEMORY_INDEX.md when the skill catalogue or loading conventions materially change.
+
+## Parent Child-lane and Flutter framework adoption — 2026-11-30
+
+- Adopted Parent policy: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).
+- `Eksekusi Code Full!` owns ESP32-C3 Firmware and explicitly assigned repository Code/tooling through `CODE_WORK_PACKAGE`; `Eksekusi Build App!` owns Flutter App source/tests/assets/Android configuration/dependencies and authorized build/QC through `BUILD_APP_TASK`.
+- The three standalone starter first lines are exactly `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`; no `@Thinking` prefix. The legacy task names `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` are retired.
+- Flutter is the required default for Android/mobile companion Apps. JE already uses Flutter. Existing Flutter-specific skills remain JE-local and preserve BLE/P1, UI, localization, persisted-schema, OTA and release contracts; do not transfer them as product-specific instructions to another Child.
+- Parent updates do not install Codex plugins or any Flutter test/QA tool. Existing NOT INSTALLED / NOT RUN states remain in force.
