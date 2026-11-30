@@ -1504,3 +1504,12 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Updated the Master Prompt, Agent entrypoint, Chat Rules, README and Memory Index to use the shared global/local memory model.
 - Preserved JE-specific App, Firmware, BLE/P1, OTA, product and release boundaries.
 - No App or Firmware source was changed; CI evidence is to be verified on the resulting commit.
+
+
+## 2026-11-30 — Adopt Parent Brain and mandatory shared intelligence
+
+- Adopted Parent Brain policy revision `9ad898c8b55a6ddce7aa6353387e45dff694761a` in `BRAIN_MEMORY.md`.
+- Updated the Master Prompt to make Brain the parent authority for global policy and cross-repository coordination, with mandatory upward reporting and downward adoption of applicable shared intelligence.
+- Recognized one READY Brain parent checkpoint as the sole authorization for its exact enumerated multi-repository paths; local checkpoints remain authoritative for JE-only tasks and product facts.
+- Preserved JE App/Firmware, BLE/P1, OTA, release and physical-device authorities. No App/Firmware source, dependencies, workflows or physical operation were changed by this adoption.
+- Documentation Validation for the exact adoption commit is to be recorded by the parent closeout.
