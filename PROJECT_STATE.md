@@ -37,7 +37,7 @@ The V7.2 review was static only. It identified unresolved OTA trust/authenticati
 
 JE X FYZ participates in Tenzo Brain-Memory through [BRAIN_MEMORY.md](BRAIN_MEMORY.md). The global Brain owns reusable cross-project rules, shared bug/tool intelligence and common engineering standards. This repository remains authoritative for JE App/Firmware source, BLE/P1, OTA, product requirements, release evidence and physical validation.
 
-JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`. Each subchat has a separate starter in `CHAT_TRANSFER_PROMPTS.md` and may consume only its matching task lane. `CODE_EXECUTION_TASK` is for ESP32-C3 Firmware and repository-level Code work; `APP_EXECUTION_TASK` is for Flutter App source, App tests and explicitly authorized App build/QC. Parent Brain's one-chat/two-mode topology applies only to Brain-Memory. GitHub remains durable memory; private chat transcripts are not synchronized. Each subchat loads `00_WORK_STATUS.md`, `BRAIN_MEMORY.md`, `MASTER_PROMPT.md`, the active `CHAT_TRANSFER.md` section, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, then inspects task-relevant evidence.
+JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Each subchat has a separate prefix-free starter in `CHAT_TRANSFER_PROMPTS.md` and may consume only its matching task lane. `CODE_WORK_PACKAGE` is for ESP32-C3 Firmware and explicitly scoped repository Code; `BUILD_APP_TASK` is for the complete Flutter App, App-owned tests/configuration and explicitly authorized App build/QC. Parent Brain's one-chat/two-mode topology applies only to Brain-Memory. GitHub remains durable memory; private chat transcripts are not synchronized. Each subchat loads `00_WORK_STATUS.md`, `BRAIN_MEMORY.md`, `MASTER_PROMPT.md`, the active `CHAT_TRANSFER.md` section, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, then inspects task-relevant evidence.
 
 ## Current task routing
 
@@ -52,7 +52,7 @@ JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code!` and `Ek
 
 The completed WP-REPO-1 validation remains recorded in [CHAT_TRANSFER.md](CHAT_TRANSFER.md): run 46229235677, job 141241094726, exact repair SHA 08adb285fdec12d8128cff909609acba9398c396, 19/19 unit tests and 54 Markdown files passed. This is historical completion evidence, not current execution authorization.
 
-The active checkpoint contains independent `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` slots. Diskusi scopes work into the correct lane; `Eksekusi Code!` can consume only the Code slot and `Eksekusi App!` can consume only the App slot, each only when uniquely marked READY. Work crossing both lanes must use linked tasks with explicit dependencies.
+The active checkpoint contains independent `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` slots. Diskusi scopes work into the correct lane; `Eksekusi Code Full!` can consume only the Code slot and `Eksekusi Build App!` can consume only the App slot, each only when uniquely marked READY. Work crossing both lanes must use linked tasks with explicit dependencies.
 
 ## Historical WP-REPO-1 recursive-tree preflight resolution — 2026-11-29T12:05:00+07:00
 
@@ -79,7 +79,7 @@ Build App #174 is the latest recorded published package and WP0–WP10 App rewor
 |---|---|
 | Global Brain | [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory) |
 | Adopted policy pin | a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
-| Conversation model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
+| Conversation model | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Validated governance/content commit | 79afa0ee66863045c617781d8b5e784d04b67aad |
 | Documentation Validation | SUCCESS — run 46310241970, job 141494757098; 19/19 checker tests and 65 tracked Markdown files passed |
 | Source/physical scope | No App/Firmware source, build, release, flashing or physical operation was part of this migration |
