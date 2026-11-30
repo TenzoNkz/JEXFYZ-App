@@ -11,7 +11,7 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | CODE_EXECUTION_TASK | NONE — no Code task is READY |
 | APP_EXECUTION_TASK | NONE — no App task is READY |
 | Task | JE-DOC-GROOM-001 — project documentation tidy |
-| Brain policy pin | a4a96884bec9964010686cbc16d87afaac218c7e via BRAIN_MEMORY.md |
+| Brain policy pin | a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 via BRAIN_MEMORY.md |
 | Documentation content commit | d2f14dd573821d15a7e16066be133a301544167d |
 | Documentation Validation | SUCCESS — run 46312822004, job 141502871327, exact content commit above; Python 3.12.3; 19/19 checker tests; 65 tracked Markdown files, no broken local links or heading fragments |
 | Active execution task | NONE — no App/Firmware source task is READY |
