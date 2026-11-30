@@ -41,6 +41,12 @@ Both modes operate in this same conversation. Do not ask the owner to maintain s
 
 ### Shared Brain duty
 
+### Diskusi READY handoff
+
+When the owner's request clearly directs a change and the required decisions, scope and evidence are already available, Diskusi must prepare and save one complete work package marked READY in the active task authority. Do not stop at a proposal or ask the owner to repeat an already-decided objective. Keep a package DRAFT only for a genuinely missing material decision, authorization, dependency or evidence, and state that blocker precisely. For a cross-repository package, use the single parent READY checkpoint in Brain rather than creating duplicate child task slots.
+
+
+
 Read `BRAIN_MEMORY.md` at every project load and inspect live Brain main for newer relevant updates. Brain is the parent authority for global governance, common standards, shared bug/tool/skill intelligence and cross-repository coordination. JE must report reusable findings upward with exact source provenance and evidence; Brain decides global classification and assesses all child repositories. JE must evaluate and adopt applicable global findings downward, or record an evidence-backed NOT_APPLICABLE/UNVERIFIED disposition. A Brain parent checkpoint may authorize exact enumerated paths across multiple named children without requiring duplicate local READY tasks for those exact paths. JE-specific requirements, source behavior, BLE/P1, OTA, release contracts and physical evidence remain local authorities.
 
 ## 2A. Per-interaction status lifecycle
