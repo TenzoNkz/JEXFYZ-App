@@ -10,6 +10,7 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | Work status | COMPLETED — Child Code Full / Build App lanes and Flutter default adopted |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
+| Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
 | CODE_WORK_PACKAGE | NONE — no Code task is READY |
 | BUILD_APP_TASK | NONE — no App task is READY |
 | Task | JE-DOC-GROOM-001 — project documentation tidy |
@@ -35,3 +36,11 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 - Active task state: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. The product/hardware hold remains PAUSED — WAITING_FOR_HARDWARE.
 - Five Flutter/release canonical skills and all five .github compatibility mirrors have matching blob SHAs.
 - This adoption is documentation/skill governance only. Flutter formatter/analyzer/tests, App Build/Release, Firmware compile, BLE/P1, OTA, signing, flashing, device and physical validation were NOT RUN / NOT PERFORMED by this task.
+
+
+## Parent prompt-budget adoption — 2026-12-01
+
+- Adopted Parent Brain `DEC-BRAIN-012` policy commit: `506b79c6103b28f1f14631dcb5d94bce321fd02d` (see BRAIN_MEMORY.md).
+- Maximum: 10 separately submitted owner/user messages per individual conversation; each project's three subchats count independently.
+- Starter message begins at 1/10. Assistant markers are required on every reply; prompt 8 warns, prompt 9 prepares transfer and prompt 10 closes/hands off.
+- No live Child-chat counter is asserted here because counter state belongs to each actual conversation and must not be inferred from repository status.

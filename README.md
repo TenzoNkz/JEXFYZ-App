@@ -92,3 +92,8 @@ For the current run, inspect the exact commit and terminal job result rather tha
 ## Current status
 
 See [PROJECT_STATE.md](PROJECT_STATE.md) for current App, package, validation and device-evidence state. See [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) and [OTA_PROTECTION.md](OTA_PROTECTION.md) for Firmware and OTA safety context.
+
+
+## Conversation prompt budget
+
+Each of the three project subchats is limited operationally to 10 user messages. The first message pasting its starter is 1/10; assistant replies display the counter. At 8/10 the assistant warns, at 9/10 it prepares a Transfer Prompt, and at 10/10 it closes and hands off. The three lane counters are independent; see MASTER_PROMPT.md for the full protocol.

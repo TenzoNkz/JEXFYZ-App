@@ -1,16 +1,16 @@
 # Brain-Memory Integration — JE X FYZ
 
 - Parent Brain: [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory)
-- Adopted Parent policy commit: `ee115ead17d82d928a803ee32ff543fdce00ab13`
+- Adopted Parent policy commit: `506b79c6103b28f1f14631dcb5d94bce321fd02d`
 - Canonical branch: `main`
-- Parent authority: [MASTER_BRAIN.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/MASTER_BRAIN.md)
-- Parent operating model: [OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/OPERATING_MODEL.md)
-- Parent sync protocol: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/SYNC_PROTOCOL.md)
-- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/CORE/SHARED_ENGINEERING_STANDARDS.md)
-- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/BUGS/SHARED_BUG_REGISTER.md)
-- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/TOOLS/TOOL_PLUGIN_REGISTRY.md)
-- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/PROJECTS/ADOPTION_MATRIX.md)
-- Last reconciled: 2026-11-30 (Asia/Jakarta)
+- Parent authority: [MASTER_BRAIN.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/MASTER_BRAIN.md)
+- Parent operating model: [OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/OPERATING_MODEL.md)
+- Parent sync protocol: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/SYNC_PROTOCOL.md)
+- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/CORE/SHARED_ENGINEERING_STANDARDS.md)
+- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/BUGS/SHARED_BUG_REGISTER.md)
+- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/TOOLS/TOOL_PLUGIN_REGISTRY.md)
+- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/PROJECTS/ADOPTION_MATRIX.md)
+- Last reconciled: 2026-12-01 (Asia/Jakarta)
 
 ## Parent–Child authority and shared intelligence
 
@@ -36,7 +36,7 @@ Git repositories remain separate. A Brain commit does not automatically modify J
 
 ## Parent child-lane and Flutter default adoption — 2026-11-30
 
-- Adopted Parent policy: `ee115ead17d82d928a803ee32ff543fdce00ab13`.
+- Adopted Parent policy: `506b79c6103b28f1f14631dcb5d94bce321fd02d`.
 - JE uses three separate conversations with bare first-line starter tokens: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`.
 - `Eksekusi Code Full!` owns Firmware and explicitly scoped repository Code through `CODE_WORK_PACKAGE`; `Eksekusi Build App!` owns the complete Flutter App and authorized App build/QC through `BUILD_APP_TASK`. The slots are independent; `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` are retired.
 - Flutter is the default and required framework for Android/mobile companion Apps. JE already uses Flutter; its local BLE/P1, ESP32-C3, product, localization, OTA, release and safety requirements remain unchanged.

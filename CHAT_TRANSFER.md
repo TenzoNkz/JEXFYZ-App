@@ -73,3 +73,8 @@
 
 <!-- ACTIVE_CHECKPOINT_END -->
 
+
+
+## Conversation prompt-counter handoff rule — Parent policy 2026-12-01
+
+Each Child subchat (Diskusi!, Eksekusi Code Full!, Eksekusi Build App!) has its own 10-user-message counter. Count one per separately submitted owner message; assistant/tool messages are excluded. The starter-paste message is 1/10. Every assistant response must end with `PROMPT n/10 — STATUS`. Warn at 8, prepare a complete transfer at 9 and close/handoff at 10. Transfer records the source count and current task/evidence state; the new subchat starts at 1/10. If the count is not verifiable, mark UNVERIFIED; do not guess. This is a workflow guard, not a platform-enforced guarantee against lag or force-close.

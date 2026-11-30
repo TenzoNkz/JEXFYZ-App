@@ -338,3 +338,19 @@ Gemini and other AI review remain governed by Section 7: a second opinion can ch
 JE uses three separate conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each complete starter begins with its exact bare command token as the first non-empty line; no @Thinking prefix, duplicate command, title or appended text belongs in the starter. Eksekusi Code Full! consumes only CODE_WORK_PACKAGE and owns ESP32-C3 Firmware plus explicitly assigned repository Code/tooling. Eksekusi Build App! consumes only BUILD_APP_TASK and owns Flutter App source, App tests/assets, Android runner/configuration, dependencies and explicitly authorized App build/QC/artifacts. The slots are independent. CODE_EXECUTION_TASK and APP_EXECUTION_TASK are retired, not aliases.
 
 Flutter is the required default framework for Android/mobile companion Apps in registered Tenzo Child repositories. A non-Flutter framework requires explicit owner approval and a documented JE-local exception with product rationale and compatibility evidence. Flutter/Dart and package versions remain pinned and validated locally. This rule does not convert ESP32-C3 Firmware, embedded interfaces, non-mobile components or platform-native interop required by a Flutter App. JE's BLE/P1, localization, product design, persisted schema, OTA, Android version and release/security contracts remain authoritative and unchanged.
+
+
+## Conversation prompt budget — Parent decision adopted 2026-12-01
+
+This project follows Parent decision `DEC-BRAIN-012` from Brain-Memory policy commit `506b79c6103b28f1f14631dcb5d94bce321fd02d`. Every individual project conversation has a maximum operating budget of **10 owner/user messages**.
+
+- Count each separately submitted owner message once, even if it bundles multiple questions or actions. Assistant replies and tool operations do not count.
+- The counter belongs to this specific conversation. Diskusi!, Eksekusi Code Full! and Eksekusi Build App! each have independent counters. A Parent discussion about this project increments the Parent counter only.
+- The user message that pastes this conversation's complete starter is `1/10`.
+- Append `PROMPT n/10 — STATUS` at the end of every assistant response. Prompts 1–7 are NORMAL; 8 is WARNING; 9 is TRANSFER REQUIRED; 10 is LIMIT REACHED.
+- At 8/10 warn. At 9/10 prepare a complete ready-to-paste Transfer Prompt immediately, preserving task slot/state, exact repository pointers, finished work, blockers, evidence and next authorized action. At 10/10 close only the current bounded request, provide the final handoff and do not start another scope in this conversation.
+- A new conversation begins at 1/10. The transfer should record the source conversation's final count for traceability; never carry the old count into the new chat.
+- If the current count cannot be verified from the visible conversation or last marker, report UNVERIFIED rather than guessing.
+- This is a workflow limit intended to control context growth, not a platform-enforced quota or a guarantee against lag, stalls or force-close.
+
+This rule does not change the project's three-lane topology, task slots, source ownership or stricter product/safety requirements.

@@ -1,5 +1,9 @@
 # JE X FYZ — Three Single-Purpose Transfer Prompts
 
+## Conversation budget
+
+Each of the three starters opens a separate conversation. The message that pastes the selected complete starter is prompt 1/10. Count every later user message in that conversation and append `PROMPT n/10 — STATUS` to every assistant reply. At 8 warn, at 9 create the Transfer Prompt, and at 10 close and hand off without starting a new scope. The detailed rule is in MASTER_PROMPT.md under "Conversation prompt budget".
+
 These are the only three starters for the three distinct JE conversations. Their job is to load current files through REPOSITORY_LOAD_MANIFEST.md, not to duplicate project facts. Paste the matching block as described; never use one prompt to switch modes in another conversation.
 
 ## 1. Diskusi! — planning and ordinary-file maintenance
@@ -11,6 +15,7 @@ Diskusi!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child Diskusi subchat
 
 Load the live main HEAD and complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and follow the Diskusi scope recursively. Read the complete Master Prompt, current status, active checkpoint, memory index and all relevant canonical project files.
@@ -29,6 +34,7 @@ Eksekusi Code Full!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child Code/Firmware executor
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role, together with the current Master Prompt, active checkpoint, status, relevant subject records, callers, tests, configuration and skills.
@@ -45,6 +51,7 @@ Eksekusi Build App!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child App implementation executor
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every App path assigned to this role, together with the current Master Prompt, active checkpoint, status, product/design contracts, source callers, tests, configuration, workflows and applicable skills.
