@@ -11,8 +11,8 @@ Use each starter in `CHAT_TRANSFER_PROMPTS.md` to open its own independent JE X 
 | Command | Use |
 |---|---|
 | Discuss, research and maintain ordinary files and non-App/non-Firmware code | `Diskusi!` |
-| Execute one Firmware/repository-Code task from `CODE_EXECUTION_TASK` | `Eksekusi Code!` |
-| Execute one Flutter App task from `APP_EXECUTION_TASK` | `Eksekusi App!` |
+| Execute one Firmware/repository-Code task from `CODE_WORK_PACKAGE` | `Eksekusi Code Full!` |
+| Execute one Flutter App task from `BUILD_APP_TASK` | `Eksekusi Build App!` |
 
 Copy one command as a standalone message:
 
@@ -21,11 +21,11 @@ Diskusi!
 ~~~
 
 ~~~text
-Eksekusi Code!
+Eksekusi Code Full!
 ~~~
 
 ~~~text
-Eksekusi App!
+Eksekusi Build App!
 ~~~
 
 Diskusi may change ordinary files but not App/Firmware implementation source. Each executor can consume only its matching READY task slot. Eksekusi App repairs fixable in-scope failures iteratively until acceptance or a genuine blocker. Neither executor authorizes the other lane or any physical/release operation.
@@ -34,7 +34,7 @@ Diskusi may change ordinary files but not App/Firmware implementation source. Ea
 
 This repository participates in the Tenzo Shared Brain. Read [BRAIN_MEMORY.md](BRAIN_MEMORY.md) for the pinned global revision, common bug/tool registries and adoption rules. The local repository remains authoritative for JE-specific App, Firmware, BLE/P1, OTA and product evidence.
 
-The three dedicated subchats each have a matching starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). Brain's two-mode Parent workflow does not apply to JE. Each executor reads only its corresponding `CODE_EXECUTION_TASK` or `APP_EXECUTION_TASK`; both slots are currently NONE.
+The three dedicated subchats each have a matching starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). Brain's two-mode Parent workflow does not apply to JE. Each executor reads only its corresponding `CODE_WORK_PACKAGE` or `BUILD_APP_TASK`; both slots are currently NONE.
 
 ## Start here
 
