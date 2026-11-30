@@ -24,3 +24,14 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
 | Next action | Wait for owner confirmation that physical JE Cooler hardware is available; then use Diskusi! to prepare a bounded hardware test plan |
+
+## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
+
+- Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).
+- Final JE main HEAD: `6785887796a380db951ae698ee63850e02bb5248`; recursive tree 209 entries / 154 blobs, `truncated=false`.
+- Governance adoption diff: 25 existing allowlisted files only (15 governance/status/navigation files plus five canonical Flutter/release skills and five byte-identical mirrors); no App/Firmware implementation source, product tests, dependencies, assets, workflow definitions, build or release files changed.
+- Documentation Validation: SUCCESS — run `46469850544`, job `142028467162`, exact HEAD `6785887796a380db951ae698ee63850e02bb5248`; Python 3.12.3; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. All job steps succeeded.
+- Prefix-free starter verification: the three first non-empty starter lines are exactly `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`; no prefix is present in the starter payloads.
+- Active task state: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. The product/hardware hold remains PAUSED — WAITING_FOR_HARDWARE.
+- Five Flutter/release canonical skills and all five .github compatibility mirrors have matching blob SHAs.
+- This adoption is documentation/skill governance only. Flutter formatter/analyzer/tests, App Build/Release, Firmware compile, BLE/P1, OTA, signing, flashing, device and physical validation were NOT RUN / NOT PERFORMED by this task.
