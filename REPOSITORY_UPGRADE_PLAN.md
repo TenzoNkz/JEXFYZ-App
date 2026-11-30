@@ -1,3 +1,13 @@
+## Current Parent policy adoption — 2026-11-30
+
+- Adopted Brain-Memory Parent policy revision `ee115ead17d82d928a803ee32ff543fdce00ab13` for the current Child executor lanes and mobile-App framework.
+- The three separate Child starters are `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`; each starter's first non-empty line is exactly its bare command token. No `@Thinking` prefix or duplicate dispatch header is permitted.
+- `CODE_WORK_PACKAGE` is the sole Firmware/repository-Code lane for Eksekusi Code Full!. `BUILD_APP_TASK` is the sole Flutter App implementation/test/Android build-QC lane for Eksekusi Build App!. The old `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` identifiers are retired and must not be reintroduced as active aliases.
+- Flutter is the required default for Android/mobile companion Apps, with only explicit owner-approved, project-documented exceptions. JE already uses Flutter; all JE BLE/P1, localization, product, persisted-schema, OTA, release and physical-device contracts remain local.
+- Current task state remains `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. Hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE. This policy adoption does not create a new Code/App task.
+
+---
+
 ## Owner decision — one shared repository brain for all three workspaces — 2026-11-29
 
 - The owner requires all durable JE Cooler project memory to be saved in the complete canonical repository, not left only in one private chat transcript or assistant recollection.
