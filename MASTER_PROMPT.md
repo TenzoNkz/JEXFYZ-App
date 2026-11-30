@@ -28,29 +28,29 @@ JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER
 | Subchat | Exclusive implementation scope | Task authority |
 |---|---|---|
 | Diskusi! | Discussion, research, requirements and direct maintenance of ordinary repository files. It may change documentation, notes, memory, prompts, indexes, configuration, scripts, tooling, workflows, tests and non-App/non-Firmware code. It must not change App or Firmware implementation source. | Prepares and maintains the two independent task slots; does not consume either implementation slot. |
-| Eksekusi Code! | Repository Code, ESP32-C3 Firmware, Firmware implementation tests/contracts, scripts and engineering tooling explicitly routed to Code. | CODE_EXECUTION_TASK only. |
-| Eksekusi App! | Flutter App source, App tests, UI/assets/localization, Android/native App configuration and authorized App build/QC. | APP_EXECUTION_TASK only. |
+| Eksekusi Code Full! | Repository Code, ESP32-C3 Firmware, Firmware implementation tests/contracts, scripts and engineering tooling explicitly routed to Code. | CODE_WORK_PACKAGE only. |
+| Eksekusi Build App! | Flutter App source, App tests, UI/assets/localization, Android/native App configuration and authorized App build/QC. | BUILD_APP_TASK only. |
 
 ### Diskusi! — active file-maintenance and planning subchat
 
 - Diskusi may edit ordinary repository files directly. App and Firmware implementation source remain protected; direct edits to those sources belong to the matching executor.
 - It may inspect App/Firmware source to understand requirements and prepare a correct task, but inspection is not permission to modify those source files.
-- It prepares a complete Code or App task in the matching slot. Each slot may contain at most one READY_FOR_EXECUTION task. DRAFT is not authorization.
+- It prepares a complete Code or App task in the matching slot. CODE_WORK_PACKAGE may contain one READY_FOR_EXECUTION_COMMAND task; BUILD_APP_TASK may contain one READY_FOR_BUILD_COMMAND task. DRAFT is not authorization.
 - A task spanning Code and App must be split into linked packets with explicit dependencies, exact paths, invariants and acceptance evidence.
 - A READY Parent Brain package may authorize exact JE paths without a duplicate local slot for those exact paths. Parent authorization must enumerate the paths and operations; this does not change JE subchat topology or weaken JE product/safety requirements.
 
-### Eksekusi Code! — single-message Code/Firmware executor
+### Eksekusi Code Full! — single-message Code/Firmware executor
 
-- Send only the complete Eksekusi Code! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
-- Consume only the one CODE_EXECUTION_TASK marked READY_FOR_EXECUTION. Never infer work from the other slot or chat history.
+- Send only the complete Eksekusi Code Full! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
+- Consume only the one CODE_WORK_PACKAGE marked READY_FOR_EXECUTION_COMMAND. Never infer work from the other slot or chat history.
 - Own ESP32-C3 Firmware, Firmware-specific tests/contracts and explicitly scoped repository Code/tooling. Do not modify Flutter App source, App tests, assets, Android/native App configuration or App packaging.
 - Diagnose and repair failures that are inside the authorized scope; do not weaken tests, gates or safety requirements to force a pass.
 - Compilation or other verification runs only when explicitly included and available.
 
-### Eksekusi App! — single-message App implementation executor
+### Eksekusi Build App! — single-message App implementation executor
 
-- Send only the complete Eksekusi App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
-- Consume only the one APP_EXECUTION_TASK marked READY_FOR_EXECUTION. Never infer work from the Code slot or chat history.
+- Send only the complete Eksekusi Build App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
+- Consume only the one BUILD_APP_TASK marked READY_FOR_EXECUTION_COMMAND. Never infer work from the Code slot or chat history.
 - Own Flutter App source, UI, App tests, assets/localization, Android/native App configuration and expressly authorized App build/QC.
 - Implement the agreed App as a complete, maintainable product—not a partial scaffold presented as finished.
 - If implementation, tests, analysis or an authorized build fails midway, diagnose the root cause, make the minimal in-scope repair and rerun the relevant acceptance checks. Repeat this repair/verification loop until acceptance criteria pass or a genuine external/owner/safety/scope blocker is reached. Do not abandon a fixable failure, hide it, weaken tests, fabricate a pass or expand the allowlist.
@@ -58,7 +58,7 @@ JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER
 
 ### Shared lane and authorization rules
 
-- CODE_EXECUTION_TASK and APP_EXECUTION_TASK are independent. A READY task in one slot never authorizes the other.
+- CODE_WORK_PACKAGE and BUILD_APP_TASK are independent. A READY task in one slot never authorizes the other.
 - One selected executor consumes only its matching READY slot and leaves the other untouched.
 - Parent Eksekusi may carry an exact cross-repository package that includes JE paths, including App/Firmware source, only when those exact paths and operations are explicitly listed in the Parent READY checkpoint. The Child's local technical and safety policies remain binding.
 - No Child prompt or task slot authorizes flashing, serial/device access, BLE/device actuation, OTA execution, electrical loads, signing, production or publication unless separately and explicitly authorized with the required safety/release gates.
@@ -120,9 +120,9 @@ At the start of each dedicated JE project subchat or after interruption:
 
 - Before a write, fetch the current file content/blob SHA and confirm the live branch HEAD has not moved unexpectedly. For a multi-file task, write sequentially where file updates depend on new SHAs; do not perform conflicting writes to one path in parallel.
 - When constructing a commit tree to update an existing branch, always set `base_tree_sha` to the verified current full tree. Never omit the base tree unless intentionally replacing the entire repository tree under an explicit owner request. Before updating the branch ref, fetch the proposed recursive tree and compare it with the prior tree; confirm every removed/added path is explicitly intended. Abort the ref update if the tree is sparse, unexpectedly truncated or contains unapproved deletions.
-- Preserve `main` history. Never force-push or rewrite commits. For an approved `Eksekusi App!` source/test task, ChatGPT/Codex commits the narrowly scoped changes directly to `main`; no Copilot assignment, feature branch or PR. Re-fetch and reconcile the live `main` HEAD and every target blob SHA before each write; review the diff and verify the resulting commit/read-back.
+- Preserve `main` history. Never force-push or rewrite commits. For an approved `Eksekusi Build App!` source/test task, ChatGPT/Codex commits the narrowly scoped changes directly to `main`; no Copilot assignment, feature branch or PR. Re-fetch and reconcile the live `main` HEAD and every target blob SHA before each write; review the diff and verify the resulting commit/read-back.
 - After writes, fetch the resulting files, verify exact content and paths, fetch final main HEAD and recursive tree, and inspect the commit metadata. Report the exact commit only after this verification.
-- Scope edits narrowly. Diskusi may modify repository files outside App source and Firmware source, including documentation, memory, scripts, tooling, configuration and workflows, within owner scope. App source is protected for `Eksekusi App!`; Firmware source is protected for `Eksekusi Code!`. Do not weaken a test or workflow gate merely to make a failure disappear. Fix the underlying cause or report a justified blocker.
+- Scope edits narrowly. Diskusi may modify repository files outside App source and Firmware source, including documentation, memory, scripts, tooling, configuration and workflows, within owner scope. App source is protected for `Eksekusi Build App!`; Firmware source is protected for `Eksekusi Code Full!`. Do not weaken a test or workflow gate merely to make a failure disappear. Fix the underlying cause or report a justified blocker.
 - **Comment quality:** add or update comments where they explain intent, invariants, units, ordering, ownership, safety gates, non-obvious calculations, persistence or side effects. Put comments next to the logic they protect and keep them synchronized with the implementation. Do not mechanically annotate every obvious syntax line; redundant comments make code harder to maintain. A comment is explanation, not test or runtime evidence.
 - Before renaming, moving or deleting files, search repository-wide references in Markdown, source, tests and workflows; update references and verify the final tree. Keep meaningful forensic evidence.
 
@@ -269,7 +269,7 @@ Use the existing canonical files; do not create parallel status documents or dup
 
 - MASTER_PROMPT.md — single authoritative operating policy for modes, loading, Gemini, memory, evidence and safety.
 - CHAT_RULES.md — compatibility pointer to MASTER_PROMPT.md; do not maintain a second ruleset here.
-- CHAT_TRANSFER_PROMPTS.md — three separate copy-ready LOAD + CONTINUE prompts for three independent JE subchats: Diskusi!, Eksekusi Code! and Eksekusi App!.
+- CHAT_TRANSFER_PROMPTS.md — three separate copy-ready LOAD + CONTINUE prompts for three independent JE subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!.
 - 00_WORK_STATUS.md — top-level latest-session status marker (IN_PROGRESS / COMPLETED / BLOCKED / WAITING_OWNER / RECOVERY_REQUIRED); not a live heartbeat.
 - CHAT_TRANSFER.md — concise rolling checkpoint for the next chat. Routine load reads only the bounded text between `<!-- ACTIVE_CHECKPOINT_START -->` and `<!-- ACTIVE_CHECKPOINT_END -->`; never load history below/outside those markers by default. Pre-compaction history is preserved under `archive/`.
 - REPOSITORY_UPGRADE_PLAN.md — the single complete tracked-file inventory and file-by-file upgrade register; every current tracked blob has a disposition, review/verification state and work-package link. It is a quality register, not another session-status ledger.
@@ -328,7 +328,13 @@ Gemini and other AI review remain governed by Section 7: a second opinion can ch
 - Start with the restored checkpoint/evidence boundary in one or two sentences, then perform the requested work. No recap-only responses.
 - During execution, report meaningful milestones and blockers without claiming unverified success.
 - At completion, state what changed, commit/verification evidence, what was or was not tested, remaining risks and the precise next action.
-- **Mandatory next-direction footer for every substantive JE X FYZ / JE Cooler chat:** finish with an explicit `Arah berikutnya:` line that names the single most appropriate next mode/action and briefly explains why. Choose the matching next subchat: `Lanjut Diskusi!`, `Lanjut Eksekusi Code!` or `Lanjut Eksekusi App!`; recommend `Tanya Gemini!` when an independent second opinion materially helps; use a precise `Terhambat — ...` direction when progress depends on an unavailable tool, validation result, permission or device evidence. Do not give an ambiguous multi-option menu. State whether the suggested mode is merely the next recommendation or whether it has actually been authorized; a recommendation never grants permission to start that mode.
-- Recommend a new Eksekusi task phase for build/QC only when scoped source work is complete and required pre-build checks are clear; explicitly identify any remaining owner-side formatting/validation gate. If a test/analyzer failure requires a source fix, direct to the matching `Lanjut Eksekusi Code!` or `Lanjut Eksekusi App!` subchat. Firmware verification belongs to Code; App build/QC belongs to App. Each action must be explicitly listed in its matching task slot.
+- **Mandatory next-direction footer for every substantive JE X FYZ / JE Cooler chat:** finish with an explicit `Arah berikutnya:` line that names the single most appropriate next mode/action and briefly explains why. Choose the matching next subchat: `Lanjut Diskusi!`, `Lanjut Eksekusi Code Full!` or `Lanjut Eksekusi Build App!`; recommend `Tanya Gemini!` when an independent second opinion materially helps; use a precise `Terhambat — ...` direction when progress depends on an unavailable tool, validation result, permission or device evidence. Do not give an ambiguous multi-option menu. State whether the suggested mode is merely the next recommendation or whether it has actually been authorized; a recommendation never grants permission to start that mode.
+- Recommend a new Eksekusi task phase for build/QC only when scoped source work is complete and required pre-build checks are clear; explicitly identify any remaining owner-side formatting/validation gate. If a test/analyzer failure requires a source fix, direct to the matching `Lanjut Eksekusi Code Full!` or `Lanjut Eksekusi Build App!` subchat. Firmware verification belongs to Code; App build/QC belongs to App. Each action must be explicitly listed in its matching task slot.
 - Keep proposals distinct from owner-approved decisions. When user input is essential, ask only the single most important question.
 - Never imply background work, delayed delivery or tool access that is not available.
+
+## 12. Child executor and mobile-App framework standard — Parent decision adopted 2026-11-30
+
+JE uses three separate conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each complete starter begins with its exact bare command token as the first non-empty line; no @Thinking prefix, duplicate command, title or appended text belongs in the starter. Eksekusi Code Full! consumes only CODE_WORK_PACKAGE and owns ESP32-C3 Firmware plus explicitly assigned repository Code/tooling. Eksekusi Build App! consumes only BUILD_APP_TASK and owns Flutter App source, App tests/assets, Android runner/configuration, dependencies and explicitly authorized App build/QC/artifacts. The slots are independent. CODE_EXECUTION_TASK and APP_EXECUTION_TASK are retired, not aliases.
+
+Flutter is the required default framework for Android/mobile companion Apps in registered Tenzo Child repositories. A non-Flutter framework requires explicit owner approval and a documented JE-local exception with product rationale and compatibility evidence. Flutter/Dart and package versions remain pinned and validated locally. This rule does not convert ESP32-C3 Firmware, embedded interfaces, non-mobile components or platform-native interop required by a Flutter App. JE's BLE/P1, localization, product design, persisted schema, OTA, Android version and release/security contracts remain authoritative and unchanged.
