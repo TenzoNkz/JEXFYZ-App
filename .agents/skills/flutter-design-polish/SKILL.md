@@ -87,3 +87,7 @@ Return exactly one visual outcome: VISUAL PASS, VISUAL PASS WITH ACCEPTED LIMITS
 ## Stop conditions
 
 Seek Diskusi scope/authorization when a change touches BLE/P1 protocol/ownership, authoritative telemetry, Firmware safety, OTA, authentication, persisted schema/migration, app identity, native Floating Monitor geometry/lifecycle, dependencies or release/build behavior outside the active WP. Do not perform emulator/device actions merely because this skill describes them; the active command and checkpoint control permissions.
+
+## Execution ownership
+
+This skill defines review method, not authorization. Changes to Flutter App source, App tests, assets or Android App configuration are owned only by `Eksekusi Build App!` through `BUILD_APP_TASK`. Firmware and explicitly assigned repository Code remain owned by `Eksekusi Code Full!` through `CODE_WORK_PACKAGE`. Diskusi may review and plan but does not edit App/Firmware implementation source. Preserve all JE-specific visual, localization, telemetry, BLE/P1, lifecycle and safety contracts.
