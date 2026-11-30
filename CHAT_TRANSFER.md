@@ -2,9 +2,17 @@
 
 ## Workflow alignment addendum — 2026-11-30
 
-- Parent Brain policy pin adopted for this workflow: 66cf62baf7631a145cdad7d25ca9458f061e6678.
+## Parent workflow adoption — 2026-11-30
+
+- Adopted Parent policy revision: ee115ead17d82d928a803ee32ff543fdce00ab13.
+- Current Child starters are prefix-free and begin with exact command tokens: `Diskusi!`, `Eksekusi Code Full!`, `Eksekusi Build App!`.
+- Current task slots: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. No task is prepared or dispatched by this governance adoption.
+- Flutter is the Android/mobile companion-App default. JE's existing Flutter product, BLE/P1, firmware, localization, design, persisted-schema, OTA, security, release and hardware boundaries remain unchanged.
+- This adoption is documentation/tooling only; the hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE.
+
+- Parent Brain policy pin adopted for this workflow: ee115ead17d82d928a803ee32ff543fdce00ab13.
 - Child Diskusi may directly update ordinary repository files and non-App/non-Firmware code. App and Firmware implementation source remain protected from Diskusi.
-- Eksekusi Code and Eksekusi App remain separate subchats and consume only their respective task slots. The App executor must repair fixable in-scope failures iteratively until acceptance or a genuine blocker.
+- Eksekusi Code Full! and Eksekusi Build App! remain separate subchats. Code Full consumes only CODE_WORK_PACKAGE; Build App consumes only BUILD_APP_TASK and repairs fixable in-scope failures iteratively until acceptance or a genuine blocker.
 - The three transfer starters now point to REPOSITORY_LOAD_MANIFEST.md and recursively load role folders; source facts and hardware/product specifications remain in canonical subject files, not in the starters.
 - This governance addendum does not alter the existing task slots, project hold, or prior execution evidence.
 
@@ -57,8 +65,9 @@
 
 ### Queue and stop condition
 
-- CODE_EXECUTION_TASK: NONE — no Code package is READY. Firmware/repository-code work must be dispatched through the dedicated `Eksekusi Code!` subchat.
-- APP_EXECUTION_TASK: NONE — no App package is READY. Flutter App/build/QC work must be dispatched through the dedicated `Eksekusi App!` subchat.
+- CODE_WORK_PACKAGE: NONE — no Code/Firmware package is READY_FOR_EXECUTION_COMMAND. Firmware/repository-Code work is dispatched only through the `Eksekusi Code Full!` subchat.
+- BUILD_APP_TASK: NONE — no Flutter App package is READY_FOR_BUILD_COMMAND. App implementation/build/QC is dispatched only through the `Eksekusi Build App!` subchat.
+- The legacy CODE_EXECUTION_TASK and APP_EXECUTION_TASK names are retired, not active aliases.
 - A task spanning both lanes must be split into linked packages with explicit dependencies; neither subchat may consume the other slot.
 - Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE. Return to Diskusi; do not start another WP in this execution.
 
