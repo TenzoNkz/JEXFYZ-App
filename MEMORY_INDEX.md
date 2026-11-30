@@ -11,7 +11,7 @@ Last reconciled: 2026-11-30 (Asia/Jakarta).
 - Every potentially shared bug/tool finding must be evaluated for LOGOS S10 applicability and written to Brain-Memory with source commit and evidence.
 - A Brain update does not automatically modify this repository; pin and verify each adopted Brain revision in BRAIN_MEMORY.md.
 
-### Core files to load for every subchat
+### Core files to load for every subchat\n\n0. REPOSITORY_LOAD_MANIFEST.md — role-specific recursive folder scopes; read this first after confirming the live tree.
 
 1. `00_WORK_STATUS.md` — latest interaction, mode, work item and external-operation status.
 2. `BRAIN_MEMORY.md` — pinned global Brain revision and links to reusable standards, shared bug/tool registries and adoption rules.

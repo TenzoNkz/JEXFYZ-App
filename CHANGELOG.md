@@ -1523,3 +1523,12 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Updated the Master Prompt, Agent entry, Chat Rules, README, Memory Index, Project State, Handover and status marker.
 - Parent Brain's one-chat/two-mode workflow remains Parent-local and is not inherited by JE. JE's Flutter, ESP32-C3, BLE/P1, OTA, release and hardware boundaries remain unchanged.
 - This is documentation and workflow governance only; no App/Firmware source, tests, dependencies, build, release or physical-device operation was performed.
+
+
+## 2026-11-30 — Parent/Child workflow and recursive loading alignment
+
+- Adopted Parent Brain workflow revision 66cf62baf7631a145cdad7d25ca9458f061e6678.
+- Updated JE Master Prompt so Diskusi can edit ordinary repository files but not App/Firmware implementation source; Code and App remain separate executors with independent task slots.
+- App execution now requires iterative diagnosis, repair and verification for fixable in-scope failures until acceptance or a genuine blocker.
+- Added REPOSITORY_LOAD_MANIFEST.md and replaced verbose transfer starters with stable role-based loaders that recursively load current folder contents.
+- Existing JE task state, product requirements, release/hardware hold and App/Firmware source remain unchanged.

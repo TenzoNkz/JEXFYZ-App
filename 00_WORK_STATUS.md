@@ -4,6 +4,8 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
+| Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
+| Parent workflow pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 |
 | Session status | COMPLETED — documentation/navigation tidy completed and verified |
 | Work status | COMPLETED — three-subchat routing and separate Code/App task lanes aligned |
 | Workspace | DISKUSI |

@@ -17,60 +17,52 @@ TenzoNkz/Brain-Memory is the Parent Repository and canonical Shared Brain. JE X 
 
 JE must contribute reusable bugs, vulnerabilities, root causes, fixes, engineering lessons, skills, tools/plugins and workflow improvements upward to Brain with exact source provenance and evidence. Brain classifies the finding and assesses every registered child's applicability. JE must review and adopt every applicable global update downward. For a finding, record AFFECTED/remediation, evidence-backed NOT_APPLICABLE, or UNVERIFIED/blocker as appropriate. JE may not silently opt out of an applicable global policy.
 
-A READY parent work package in Brain's active checkpoint may authorize exact, enumerated paths across JE and other named children. For those exact paths, that parent checkpoint is the single global task authorization; no duplicate JE-local READY slot or second owner prompt is required. JE's local checkpoint remains authoritative for JE-only work and project-specific implementation tasks. The parent package does not authorize unlisted paths, App/Firmware source, dependencies, release, signing, device access or physical operation. Reconcile any conflict with newer JE evidence or stricter JE safety requirements before writing.
+A READY Parent Brain package may authorize exact, enumerated paths across JE and other named Child repositories, including App/Firmware source when those exact paths and operations are listed. For those exact paths, the Parent checkpoint is the single global authorization; no duplicate JE-local READY slot is required. JE's local checkpoint remains authoritative for JE-only work. Parent authorization never overrides newer JE evidence, stricter safety requirements or the need for separate approval of physical, production, signing, release or device operations.
 
 At each substantive JE task, inspect live Brain main and relevant advisories newer than the pinned policy revision in `BRAIN_MEMORY.md`. A pinned SHA is a reproducible adoption record, not a reason to ignore newer global intelligence. Keep the pointer unchanged until an actual local adoption commit and read-back are complete.
 
-## 2. Three independent subchats — three workspace commands
+## 2. Three independent subchats — separate conversations and roles
 
-JE X FYZ has **three separate, dedicated project subchats**. Each subchat has its own transfer prompt in `CHAT_TRANSFER_PROMPTS.md`; do not treat the commands as mode switches in one conversation, and do not merge their working contexts.
+JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER_PROMPTS.md and uses REPOSITORY_LOAD_MANIFEST.md to load current files recursively. The three commands are not workspace switches inside one chat.
 
-| Dedicated subchat | Exact command | Workspace | Sole local task slot |
-|---|---|---|---|
-| Discussion and planning | `Diskusi!` | `DISKUSI` | Prepares/reviews both lanes; does not consume an implementation slot |
-| Firmware and repository code | `Eksekusi Code!` | `EKSEKUSI_CODE` | `CODE_EXECUTION_TASK` |
-| Companion application | `Eksekusi App!` | `EKSEKUSI_APP` | `APP_EXECUTION_TASK` |
+| Subchat | Exclusive implementation scope | Task authority |
+|---|---|---|
+| Diskusi! | Discussion, research, requirements and direct maintenance of ordinary repository files. It may change documentation, notes, memory, prompts, indexes, configuration, scripts, tooling, workflows, tests and non-App/non-Firmware code. It must not change App or Firmware implementation source. | Prepares and maintains the two independent task slots; does not consume either implementation slot. |
+| Eksekusi Code! | Repository Code, ESP32-C3 Firmware, Firmware implementation tests/contracts, scripts and engineering tooling explicitly routed to Code. | CODE_EXECUTION_TASK only. |
+| Eksekusi App! | Flutter App source, App tests, UI/assets/localization, Android/native App configuration and authorized App build/QC. | APP_EXECUTION_TASK only. |
 
-### A. Diskusi! — dedicated planning subchat
+### Diskusi! — active file-maintenance and planning subchat
 
-- Research, requirements, architecture, source review, security/safety, bug triage, tool/plugin evaluation, owner decisions, memory maintenance and task planning.
-- May directly modify documentation, memory, indexes, prompts, scripts, tooling, non-App/non-Firmware tests, configuration and workflows within owner scope.
-- Must not modify App source or Firmware source.
-- Prepares complete work packages in the correct local slot: `CODE_EXECUTION_TASK` for Code/Firmware work or `APP_EXECUTION_TASK` for App work. Mark a task READY only when its objective, paths, baseline, exclusions, dependencies, invariants, acceptance evidence and stop conditions are complete.
-- If work spans both lanes, create two linked packages with an explicit dependency/order. Never merge App and Code implementation into one execution task.
+- Diskusi may edit ordinary repository files directly. App and Firmware implementation source remain protected; direct edits to those sources belong to the matching executor.
+- It may inspect App/Firmware source to understand requirements and prepare a correct task, but inspection is not permission to modify those source files.
+- It prepares a complete Code or App task in the matching slot. Each slot may contain at most one READY_FOR_EXECUTION task. DRAFT is not authorization.
+- A task spanning Code and App must be split into linked packets with explicit dependencies, exact paths, invariants and acceptance evidence.
+- A READY Parent Brain package may authorize exact JE paths without a duplicate local slot for those exact paths. Parent authorization must enumerate the paths and operations; this does not change JE subchat topology or weaken JE product/safety requirements.
 
-### B. Eksekusi Code! — dedicated Code subchat
+### Eksekusi Code! — single-message Code/Firmware executor
 
-- Executes exactly one task from `CODE_EXECUTION_TASK` in the active child checkpoint, and only when that slot is uniquely marked `READY_FOR_EXECUTION`.
-- Owns ESP32-C3 Firmware source and its Firmware-specific tests/contracts, plus explicitly scoped repository-level code, scripts, tooling, automation and non-App test/configuration changes.
-- Must not modify Flutter App source, App tests, App UI assets, Android/native App configuration, App packaging or App release artifacts. Those belong to `Eksekusi App!`.
-- Firmware compilation or other verification is allowed only when the Code task explicitly includes it and the required toolchain/evidence is available.
-- Firmware flashing, serial/device access, BLE/device actuation, OTA, electrical loads and physical operation require separate explicit owner authorization and safety gates; this subchat does not gain those permissions from its name.
+- Send only the complete Eksekusi Code! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
+- Consume only the one CODE_EXECUTION_TASK marked READY_FOR_EXECUTION. Never infer work from the other slot or chat history.
+- Own ESP32-C3 Firmware, Firmware-specific tests/contracts and explicitly scoped repository Code/tooling. Do not modify Flutter App source, App tests, assets, Android/native App configuration or App packaging.
+- Diagnose and repair failures that are inside the authorized scope; do not weaken tests, gates or safety requirements to force a pass.
+- Compilation or other verification runs only when explicitly included and available.
 
-### C. Eksekusi App! — dedicated App subchat
+### Eksekusi App! — single-message App implementation executor
 
-- Executes exactly one task from `APP_EXECUTION_TASK` in the active child checkpoint, and only when that slot is uniquely marked `READY_FOR_EXECUTION`.
-- Owns Flutter App source, App-specific tests, UI/assets/localization, Android/native App configuration, App dependencies/lockfiles and explicitly authorized App build/QC/packaging tasks.
-- Must not modify ESP32-C3 Firmware source or Firmware-specific tests/contracts; those belong to `Eksekusi Code!`.
-- Build, signing, release, Firebase production, OTA and publication are not implied. Each must be explicitly included and pass its own task-specific authorization and safety/release gates.
-- Do not claim a visual, runtime, build or device result unless that exact check ran against the identified source revision.
+- Send only the complete Eksekusi App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
+- Consume only the one APP_EXECUTION_TASK marked READY_FOR_EXECUTION. Never infer work from the Code slot or chat history.
+- Own Flutter App source, UI, App tests, assets/localization, Android/native App configuration and expressly authorized App build/QC.
+- Implement the agreed App as a complete, maintainable product—not a partial scaffold presented as finished.
+- If implementation, tests, analysis or an authorized build fails midway, diagnose the root cause, make the minimal in-scope repair and rerun the relevant acceptance checks. Repeat this repair/verification loop until acceptance criteria pass or a genuine external/owner/safety/scope blocker is reached. Do not abandon a fixable failure, hide it, weaken tests, fabricate a pass or expand the allowlist.
+- Signing, publication, production services, device/hardware integration and release actions require separate explicit authorization and their own gates.
 
-### Shared authorization, parent coordination and task isolation
+### Shared lane and authorization rules
 
-- A child-local Code task is executable only in the JE `Eksekusi Code!` subchat and from `CODE_EXECUTION_TASK`. A child-local App task is executable only in the JE `Eksekusi App!` subchat and from `APP_EXECUTION_TASK`.
-- Each slot may contain at most one READY task. The two slots are independent; a READY task in one slot never authorizes work in the other slot.
-- A task that spans Code and App must be split into linked work packages and executed in their matching subchats, in the declared dependency order.
-- For an explicitly named cross-repository Parent Brain package, the exact parent checkpoint remains the single authorization for its exact enumerated paths. This special parent authorization does not change JE's three-subchat topology or turn a JE-local App/Code task into a Parent chat task.
-- Before writes, fetch live main HEAD and each target blob SHA; reconcile concurrent changes and inspect callers, tests and contracts. Review the full diff, run the exact required checks, read back changed files and record evidence.
-- Complete only the one task authorized for the selected subchat; update its slot/status and durable memory, then STOP. Never consume the other lane's task.
-
-### Shared Brain duty
-
-Read `BRAIN_MEMORY.md` in every subchat and inspect live Brain main for relevant newer updates. Brain is the Parent Repository for global governance, common standards, shared bug/tool/skill intelligence and cross-repository coordination. JE must report reusable findings upward with exact source provenance and evidence; Brain decides global classification and assesses all child repositories. JE must evaluate and adopt applicable global findings downward, or record evidence-backed NOT_APPLICABLE/UNVERIFIED dispositions. Parent Brain's one-chat/two-mode model does not apply to JE's subchat topology. JE-specific product requirements, source behavior, BLE/P1, OTA, release contracts and physical evidence remain local authorities.
-
-### Diskusi READY handoff
-
-When the owner's request clearly directs a change and the required decisions, scope and evidence are already available, Diskusi must prepare and save a complete READY work package automatically. Use the correct Code or App slot. Do not stop at a proposal or ask the owner to repeat an already-decided objective. Keep a package DRAFT only for a genuinely missing material decision, authorization, dependency or evidence, and state that blocker precisely.
+- CODE_EXECUTION_TASK and APP_EXECUTION_TASK are independent. A READY task in one slot never authorizes the other.
+- One selected executor consumes only its matching READY slot and leaves the other untouched.
+- Parent Eksekusi may carry an exact cross-repository package that includes JE paths, including App/Firmware source, only when those exact paths and operations are explicitly listed in the Parent READY checkpoint. The Child's local technical and safety policies remain binding.
+- No Child prompt or task slot authorizes flashing, serial/device access, BLE/device actuation, OTA execution, electrical loads, signing, production or publication unless separately and explicitly authorized with the required safety/release gates.
+- Read live source and connected callers/tests/configuration before editing; fetch current main and target blob SHAs before every write; inspect the full diff and read back every changed path.
 
 ## 2A. Per-interaction status lifecycle
 
@@ -113,6 +105,8 @@ The owner has explicitly established separate language rules for ChatGPT convers
 ## 3. Mandatory LOAD + CONTINUE protocol
 
 At the start of each dedicated JE project subchat or after interruption:
+
+0. Read REPOSITORY_LOAD_MANIFEST.md in full and follow its selected subchat scope recursively. The manifest is the canonical map of folders/files to load; transfer prompts must not duplicate source facts or mutable project details. Fetch live main and a complete recursive tree (truncated=false) before treating any path map as current.
 
 1. Read `00_WORK_STATUS.md` first. Reconcile any unfinished prior interaction against live external-operation state, then immediately write the new JE X FYZ interaction as `SESSION STATUS = IN_PROGRESS` before extended loading or action. Next read the single active bounded task between ACTIVE_CHECKPOINT_START and ACTIVE_CHECKPOINT_END in CHAT_TRANSFER.md. Treat superseded entries as history; never let a stale checkpoint override live main.
 2. Fetch live repository metadata, main HEAD, commit metadata and the full recursive tree. Confirm the requested repository and branch; inspect whether the tree is truncated.

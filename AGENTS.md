@@ -1,21 +1,12 @@
 # JE X FYZ — Agent Entry
 
-Read [BRAIN_MEMORY.md](BRAIN_MEMORY.md) first. Tenzo Brain-Memory supplies the shared engineering baseline; this repository's MASTER_PROMPT.md and subject documents remain authoritative for JE product and safety details.
-
-## Mandatory startup
-1. Read 00_WORK_STATUS.md and the active CHAT_TRANSFER.md checkpoint.
-2. Read MASTER_PROMPT.md and BRAIN_MEMORY.md; inspect the pinned Brain and current Brain main revision.
-3. Read MEMORY_INDEX.md, PROJECT_STATE.md, HANDOVER.md and relevant subject references.
-4. Verify live main HEAD/tree and exact file SHAs before writing.
-5. Load only relevant skills from SKILLS_INDEX.md; also consult shared bug/tool registries when relevant.
+Read REPOSITORY_LOAD_MANIFEST.md first and follow its role-specific folder scopes recursively from live main. Then read BRAIN_MEMORY.md, MASTER_PROMPT.md, 00_WORK_STATUS.md, the active CHAT_TRANSFER.md checkpoint, MEMORY_INDEX.md, PROJECT_STATE.md, HANDOVER.md and SKILLS_INDEX.md.
 
 ## Three dedicated subchats
-- `Diskusi!` — its own planning/research subchat; may update documentation, memory, prompts, tooling and other non-App/non-Firmware paths, and prepares the two execution lanes.
-- `Eksekusi Code!` — its own Code/Firmware subchat; consumes only `CODE_EXECUTION_TASK` marked READY_FOR_EXECUTION. It must not edit App source or App tests.
-- `Eksekusi App!` — its own App subchat; consumes only `APP_EXECUTION_TASK` marked READY_FOR_EXECUTION. It must not edit Firmware source or Firmware tests.
-- These are three separate chats, not three commands inside one conversation. A task spanning both implementation lanes is split into linked, ordered packages.
-- Parent Brain's one-chat/two-mode topology applies only to Brain-Memory and is not inherited here.
-- No subchat authorizes physical device operation, flashing, OTA, production, signing or publication without explicit task-specific approval.
+- Diskusi! — research, requirements and direct maintenance of ordinary repository files and non-App/non-Firmware code. App and Firmware implementation source are protected.
+- Eksekusi Code! — consumes only CODE_EXECUTION_TASK; owns Firmware and repository Code.
+- Eksekusi App! — consumes only APP_EXECUTION_TASK; owns Flutter App implementation and performs iterative in-scope repair until acceptance or a genuine blocker.
+- The three roles are separate conversations, each with its own starter. Code/App starters are single-message prompts; do not append task titles or extra wording.
 
-## Shared Brain duties
-Evaluate shared bugs, tools/plugins and reusable process discoveries across LOGOS S10. Store durable findings in Brain-Memory and verify each affected body's adoption. Do not import LOGOS-specific hardware/safety or JE-specific BLE/OTA assumptions into the other body.
+## Shared Brain and local authority
+Read the live Parent Brain and relevant shared advisories. JE remains authoritative for its Flutter, ESP32-C3, BLE/P1, OTA, product, release and physical evidence. Parent-authorized cross-repository paths are limited to the exact READY checkpoint allowlist. No workspace may infer physical, release or device permissions.

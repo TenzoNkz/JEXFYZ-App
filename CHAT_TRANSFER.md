@@ -1,5 +1,14 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
+## Workflow alignment addendum — 2026-11-30
+
+- Parent Brain policy pin adopted for this workflow: 66cf62baf7631a145cdad7d25ca9458f061e6678.
+- Child Diskusi may directly update ordinary repository files and non-App/non-Firmware code. App and Firmware implementation source remain protected from Diskusi.
+- Eksekusi Code and Eksekusi App remain separate subchats and consume only their respective task slots. The App executor must repair fixable in-scope failures iteratively until acceptance or a genuine blocker.
+- The three transfer starters now point to REPOSITORY_LOAD_MANIFEST.md and recursively load role folders; source facts and hardware/product specifications remain in canonical subject files, not in the starters.
+- This governance addendum does not alter the existing task slots, project hold, or prior execution evidence.
+
+
 ## Active checkpoint — WP-AGENT-1 — COMPLETED — 2026-11-29
 
 ### Owner authorization and scope
