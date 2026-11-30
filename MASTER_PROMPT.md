@@ -21,33 +21,56 @@ A READY parent work package in Brain's active checkpoint may authorize exact, en
 
 At each substantive JE task, inspect live Brain main and relevant advisories newer than the pinned policy revision in `BRAIN_MEMORY.md`. A pinned SHA is a reproducible adoption record, not a reason to ignore newer global intelligence. Keep the pointer unchanged until an actual local adoption commit and read-back are complete.
 
-## 2. Two-mode command authority — one conversation
+## 2. Three independent subchats — three workspace commands
 
-JE X FYZ uses the same global Brain operating model as every registered Tenzo body. There is exactly one continuing JE project conversation with two user-facing modes:
+JE X FYZ has **three separate, dedicated project subchats**. Each subchat has its own transfer prompt in `CHAT_TRANSFER_PROMPTS.md`; do not treat the commands as mode switches in one conversation, and do not merge their working contexts.
 
-- `Diskusi!` — research, requirements, architecture, code/source review, risk analysis, owner decisions, memory maintenance and permitted repository changes outside App source and Firmware source. Diskusi may directly update documentation, memory, indexes, prompts, scripts, non-App/non-Firmware tests, tooling, configuration and workflows when within owner scope. It must not modify App source or Firmware source.
-- `Eksekusi!` — the only implementation mode. It may execute one complete, unambiguous task in the active checkpoint, including App/Firmware source, tests, configuration, tooling, builds and verification only when those exact paths and operations are authorized by that task.
+| Dedicated subchat | Exact command | Workspace | Sole local task slot |
+|---|---|---|---|
+| Discussion and planning | `Diskusi!` | `DISKUSI` | Prepares/reviews both lanes; does not consume an implementation slot |
+| Firmware and repository code | `Eksekusi Code!` | `EKSEKUSI_CODE` | `CODE_EXECUTION_TASK` |
+| Companion application | `Eksekusi App!` | `EKSEKUSI_APP` | `APP_EXECUTION_TASK` |
 
-Both modes operate in this same conversation. Do not ask the owner to maintain separate Diskusi, Code and build/QC/release task chats. Build, QC, packaging, release preparation and firmware compilation are task types within Eksekusi!, not separate modes. Physical device operation, flashing, production, signing, OTA, Firebase or release publication are not implied by the generic command and require task-specific authorization and safety gates.
+### A. Diskusi! — dedicated planning subchat
 
-### Eksekusi authorization gate
+- Research, requirements, architecture, source review, security/safety, bug triage, tool/plugin evaluation, owner decisions, memory maintenance and task planning.
+- May directly modify documentation, memory, indexes, prompts, scripts, tooling, non-App/non-Firmware tests, configuration and workflows within owner scope.
+- Must not modify App source or Firmware source.
+- Prepares complete work packages in the correct local slot: `CODE_EXECUTION_TASK` for Code/Firmware work or `APP_EXECUTION_TASK` for App work. Mark a task READY only when its objective, paths, baseline, exclusions, dependencies, invariants, acceptance evidence and stop conditions are complete.
+- If work spans both lanes, create two linked packages with an explicit dependency/order. Never merge App and Code implementation into one execution task.
 
-- For JE-local tasks, the active bounded section in local `CHAT_TRANSFER.md` is the single task authority and Eksekusi! consumes exactly one task marked `READY_FOR_EXECUTION`. For a cross-repository task that explicitly names JE and exact allowed paths in Brain's active READY parent checkpoint, that parent checkpoint is the sole authorization for those exact paths; no duplicate local READY slot is required.
-- The task must identify objective, target repository, base/source SHA rule, exact allowed paths, exclusions, owner decisions, dependencies, invariants, acceptance criteria, required evidence and stop conditions.
-- If there is no unique complete READY task, stop before implementation or side effects and return to Diskusi. Never invent, revive, merge or widen a task.
-- Before writes, fetch live main HEAD and each target blob SHA; reconcile concurrent changes and inspect callers, tests and contracts. Review the full diff, run available required checks, read back changed files and record exact evidence.
-- Complete only the authorized task, update the checkpoint and canonical memory, leave the next candidate as DRAFT, and STOP. A subsequent task needs a fresh owner Eksekusi! command after a new READY checkpoint.
-- Chat recovery occurs inside the current mode and may resume only an operation already authorized and verified as unfinished. It cannot create a new task or widen scope.
+### B. Eksekusi Code! — dedicated Code subchat
+
+- Executes exactly one task from `CODE_EXECUTION_TASK` in the active child checkpoint, and only when that slot is uniquely marked `READY_FOR_EXECUTION`.
+- Owns ESP32-C3 Firmware source and its Firmware-specific tests/contracts, plus explicitly scoped repository-level code, scripts, tooling, automation and non-App test/configuration changes.
+- Must not modify Flutter App source, App tests, App UI assets, Android/native App configuration, App packaging or App release artifacts. Those belong to `Eksekusi App!`.
+- Firmware compilation or other verification is allowed only when the Code task explicitly includes it and the required toolchain/evidence is available.
+- Firmware flashing, serial/device access, BLE/device actuation, OTA, electrical loads and physical operation require separate explicit owner authorization and safety gates; this subchat does not gain those permissions from its name.
+
+### C. Eksekusi App! — dedicated App subchat
+
+- Executes exactly one task from `APP_EXECUTION_TASK` in the active child checkpoint, and only when that slot is uniquely marked `READY_FOR_EXECUTION`.
+- Owns Flutter App source, App-specific tests, UI/assets/localization, Android/native App configuration, App dependencies/lockfiles and explicitly authorized App build/QC/packaging tasks.
+- Must not modify ESP32-C3 Firmware source or Firmware-specific tests/contracts; those belong to `Eksekusi Code!`.
+- Build, signing, release, Firebase production, OTA and publication are not implied. Each must be explicitly included and pass its own task-specific authorization and safety/release gates.
+- Do not claim a visual, runtime, build or device result unless that exact check ran against the identified source revision.
+
+### Shared authorization, parent coordination and task isolation
+
+- A child-local Code task is executable only in the JE `Eksekusi Code!` subchat and from `CODE_EXECUTION_TASK`. A child-local App task is executable only in the JE `Eksekusi App!` subchat and from `APP_EXECUTION_TASK`.
+- Each slot may contain at most one READY task. The two slots are independent; a READY task in one slot never authorizes work in the other slot.
+- A task that spans Code and App must be split into linked work packages and executed in their matching subchats, in the declared dependency order.
+- For an explicitly named cross-repository Parent Brain package, the exact parent checkpoint remains the single authorization for its exact enumerated paths. This special parent authorization does not change JE's three-subchat topology or turn a JE-local App/Code task into a Parent chat task.
+- Before writes, fetch live main HEAD and each target blob SHA; reconcile concurrent changes and inspect callers, tests and contracts. Review the full diff, run the exact required checks, read back changed files and record evidence.
+- Complete only the one task authorized for the selected subchat; update its slot/status and durable memory, then STOP. Never consume the other lane's task.
 
 ### Shared Brain duty
 
+Read `BRAIN_MEMORY.md` in every subchat and inspect live Brain main for relevant newer updates. Brain is the Parent Repository for global governance, common standards, shared bug/tool/skill intelligence and cross-repository coordination. JE must report reusable findings upward with exact source provenance and evidence; Brain decides global classification and assesses all child repositories. JE must evaluate and adopt applicable global findings downward, or record evidence-backed NOT_APPLICABLE/UNVERIFIED dispositions. Parent Brain's one-chat/two-mode model does not apply to JE's subchat topology. JE-specific product requirements, source behavior, BLE/P1, OTA, release contracts and physical evidence remain local authorities.
+
 ### Diskusi READY handoff
 
-When the owner's request clearly directs a change and the required decisions, scope and evidence are already available, Diskusi must prepare and save one complete work package marked READY in the active task authority. Do not stop at a proposal or ask the owner to repeat an already-decided objective. Keep a package DRAFT only for a genuinely missing material decision, authorization, dependency or evidence, and state that blocker precisely. For a cross-repository package, use the single parent READY checkpoint in Brain rather than creating duplicate child task slots.
-
-
-
-Read `BRAIN_MEMORY.md` at every project load and inspect live Brain main for newer relevant updates. Brain is the parent authority for global governance, common standards, shared bug/tool/skill intelligence and cross-repository coordination. JE must report reusable findings upward with exact source provenance and evidence; Brain decides global classification and assesses all child repositories. JE must evaluate and adopt applicable global findings downward, or record an evidence-backed NOT_APPLICABLE/UNVERIFIED disposition. A Brain parent checkpoint may authorize exact enumerated paths across multiple named children without requiring duplicate local READY tasks for those exact paths. JE-specific requirements, source behavior, BLE/P1, OTA, release contracts and physical evidence remain local authorities.
+When the owner's request clearly directs a change and the required decisions, scope and evidence are already available, Diskusi must prepare and save a complete READY work package automatically. Use the correct Code or App slot. Do not stop at a proposal or ask the owner to repeat an already-decided objective. Keep a package DRAFT only for a genuinely missing material decision, authorization, dependency or evidence, and state that blocker precisely.
 
 ## 2A. Per-interaction status lifecycle
 
