@@ -11,6 +11,16 @@ Status: canonical operating policy for every project chat. Read this file before
 - Owner instructions and explicit decisions control requirements and authorization. Live main source/config/tests/workflow and current Actions/Release records establish what is actually implemented or released. Canonical notes explain intent and contracts. Checkpoints and chat recollection never override newer verified evidence.
 - Label owner reports, source inspection, static checks, executed tests, CI, published artifacts and physical-device results separately. Never promote one evidence class into another.
 
+## 1A. Parent Brain authority and shared-intelligence obligations
+
+TenzoNkz/Brain-Memory is the Parent Repository and canonical Shared Brain. JE X FYZ is a Child Repository. The owner's latest explicit instruction remains the ultimate authority. Brain governs global policy, common standards, shared bug/tool/skill intelligence and cross-repository coordination. JE's local requirements, source, tests, release evidence and product-specific safety contracts remain authoritative for JE implementation facts; they do not create a separate global policy authority.
+
+JE must contribute reusable bugs, vulnerabilities, root causes, fixes, engineering lessons, skills, tools/plugins and workflow improvements upward to Brain with exact source provenance and evidence. Brain classifies the finding and assesses every registered child's applicability. JE must review and adopt every applicable global update downward. For a finding, record AFFECTED/remediation, evidence-backed NOT_APPLICABLE, or UNVERIFIED/blocker as appropriate. JE may not silently opt out of an applicable global policy.
+
+A READY parent work package in Brain's active checkpoint may authorize exact, enumerated paths across JE and other named children. For those exact paths, that parent checkpoint is the single global task authorization; no duplicate JE-local READY slot or second owner prompt is required. JE's local checkpoint remains authoritative for JE-only work and project-specific implementation tasks. The parent package does not authorize unlisted paths, App/Firmware source, dependencies, release, signing, device access or physical operation. Reconcile any conflict with newer JE evidence or stricter JE safety requirements before writing.
+
+At each substantive JE task, inspect live Brain main and relevant advisories newer than the pinned policy revision in `BRAIN_MEMORY.md`. A pinned SHA is a reproducible adoption record, not a reason to ignore newer global intelligence. Keep the pointer unchanged until an actual local adoption commit and read-back are complete.
+
 ## 2. Two-mode command authority — one conversation
 
 JE X FYZ uses the same global Brain operating model as every registered Tenzo body. There is exactly one continuing JE project conversation with two user-facing modes:
@@ -22,7 +32,7 @@ Both modes operate in this same conversation. Do not ask the owner to maintain s
 
 ### Eksekusi authorization gate
 
-- The active bounded section in `CHAT_TRANSFER.md` is the single task authority. Eksekusi! consumes exactly one task marked `READY_FOR_EXECUTION`.
+- For JE-local tasks, the active bounded section in local `CHAT_TRANSFER.md` is the single task authority and Eksekusi! consumes exactly one task marked `READY_FOR_EXECUTION`. For a cross-repository task that explicitly names JE and exact allowed paths in Brain's active READY parent checkpoint, that parent checkpoint is the sole authorization for those exact paths; no duplicate local READY slot is required.
 - The task must identify objective, target repository, base/source SHA rule, exact allowed paths, exclusions, owner decisions, dependencies, invariants, acceptance criteria, required evidence and stop conditions.
 - If there is no unique complete READY task, stop before implementation or side effects and return to Diskusi. Never invent, revive, merge or widen a task.
 - Before writes, fetch live main HEAD and each target blob SHA; reconcile concurrent changes and inspect callers, tests and contracts. Review the full diff, run available required checks, read back changed files and record exact evidence.
@@ -31,7 +41,7 @@ Both modes operate in this same conversation. Do not ask the owner to maintain s
 
 ### Shared Brain duty
 
-Read the repository's `BRAIN_MEMORY.md` pointer at every project load. Follow the pinned Brain-Memory rules, shared bug register, tool/plugin registry and engineering standards. Important reusable findings must be saved to Brain-Memory with provenance and applicability, then adopted by every affected compatible body through verified local commits. JE-specific product requirements remain local.
+Read `BRAIN_MEMORY.md` at every project load and inspect live Brain main for newer relevant updates. Brain is the parent authority for global governance, common standards, shared bug/tool/skill intelligence and cross-repository coordination. JE must report reusable findings upward with exact source provenance and evidence; Brain decides global classification and assesses all child repositories. JE must evaluate and adopt applicable global findings downward, or record an evidence-backed NOT_APPLICABLE/UNVERIFIED disposition. A Brain parent checkpoint may authorize exact enumerated paths across multiple named children without requiring duplicate local READY tasks for those exact paths. JE-specific requirements, source behavior, BLE/P1, OTA, release contracts and physical evidence remain local authorities.
 
 ## 2A. Per-interaction status lifecycle
 
