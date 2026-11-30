@@ -16,13 +16,13 @@ This is the canonical dynamic path map for loading current JE source and records
 - For repository-wide notes, workflow, tooling, inventory or documentation work, load the relevant root Markdown files, scripts/**, .github/workflows/** and the corresponding skills.
 - Diskusi may modify any in-scope ordinary repository file or non-App/non-Firmware code, but never App or Firmware implementation source.
 
-## Eksekusi Code! — Code/Firmware implementation
+## Eksekusi Code Full! — Code/Firmware implementation
 - Load firmware/** recursively, including source, headers, board/build contracts and Firmware-specific test/contracts.
 - Load scripts/**, relevant non-App test/** paths, repository tool/config files and any source callers or shared interfaces connected to the task.
 - Load only the Flutter/App interface files needed to preserve compatibility; App implementation source and App-specific tests/configuration remain outside this lane.
 - Load the applicable ESP32-C3 safety, BLE/P1, thermal, OTA and code-review skills from .agents/skills/**.
 
-## Eksekusi App! — Flutter App implementation
+## Eksekusi Build App! — Flutter App implementation
 - Load lib/**, assets/**, android/**, pubspec.yaml, pubspec.lock, analysis_options.yaml and all relevant App test/** paths recursively.
 - Load relevant design/product contracts, BLE/P1 and OTA references, App build/QC workflow files and the applicable Flutter engineering/design/QA skills.
 - Load Firmware interface/protocol documents and source only to verify an App-facing contract; Firmware implementation remains outside this lane.
