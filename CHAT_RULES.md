@@ -4,8 +4,8 @@ This file is a compatibility pointer. The canonical workflow, permissions and sa
 
 JE has three separate conversations:
 - Diskusi! may directly edit ordinary repository files and non-App/non-Firmware code, but not App or Firmware implementation source.
-- Eksekusi Code! consumes only CODE_EXECUTION_TASK.
-- Eksekusi App! consumes only APP_EXECUTION_TASK and repairs fixable in-scope failures iteratively until acceptance or a genuine blocker.
+- Eksekusi Code Full! consumes only CODE_WORK_PACKAGE.
+- Eksekusi Build App! consumes only BUILD_APP_TASK and repairs fixable in-scope failures iteratively until acceptance or a genuine blocker.
 
 Code and App each have a separate complete single-message starter in CHAT_TRANSFER_PROMPTS.md. Send the matching executor starter once, without a separate command, task title or appended words. Only the Diskusi starter accepts extra owner context.
 
