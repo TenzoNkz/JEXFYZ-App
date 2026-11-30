@@ -50,7 +50,7 @@ JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER
 ### Eksekusi Build App! — single-message App implementation executor
 
 - Send only the complete Eksekusi Build App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
-- Consume only the one BUILD_APP_TASK marked READY_FOR_EXECUTION_COMMAND. Never infer work from the Code slot or chat history.
+- Consume only the one BUILD_APP_TASK marked READY_FOR_BUILD_COMMAND. Never infer work from the Code slot or chat history.
 - Own Flutter App source, UI, App tests, assets/localization, Android/native App configuration and expressly authorized App build/QC.
 - Implement the agreed App as a complete, maintainable product—not a partial scaffold presented as finished.
 - If implementation, tests, analysis or an authorized build fails midway, diagnose the root cause, make the minimal in-scope repair and rerun the relevant acceptance checks. Repeat this repair/verification loop until acceptance criteria pass or a genuine external/owner/safety/scope blocker is reached. Do not abandon a fixable failure, hide it, weaken tests, fabricate a pass or expand the allowlist.
