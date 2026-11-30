@@ -1513,3 +1513,13 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Recognized one READY Brain parent checkpoint as the sole authorization for its exact enumerated multi-repository paths; local checkpoints remain authoritative for JE-only tasks and product facts.
 - Preserved JE App/Firmware, BLE/P1, OTA, release and physical-device authorities. No App/Firmware source, dependencies, workflows or physical operation were changed by this adoption.
 - Documentation Validation for the exact adoption commit is to be recorded by the parent closeout.
+
+
+## 2026-11-30 — Restore three independent JE subchats
+
+- Replaced the incorrect one-conversation/two-mode consolidation with three dedicated subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`.
+- Added three matching copy-ready starters to `CHAT_TRANSFER_PROMPTS.md`; each starter has its own workspace identity and execution boundary.
+- Separated local dispatch into `CODE_EXECUTION_TASK` (ESP32-C3 Firmware/repository Code) and `APP_EXECUTION_TASK` (Flutter App, App tests and explicitly authorized App build/QC). A task crossing both lanes must be split into linked packages.
+- Updated the Master Prompt, Agent entry, Chat Rules, README, Memory Index, Project State, Handover and status marker.
+- Parent Brain's one-chat/two-mode workflow remains Parent-local and is not inherited by JE. JE's Flutter, ESP32-C3, BLE/P1, OTA, release and hardware boundaries remain unchanged.
+- This is documentation and workflow governance only; no App/Firmware source, tests, dependencies, build, release or physical-device operation was performed.
