@@ -4,8 +4,8 @@ Read REPOSITORY_LOAD_MANIFEST.md first and follow its role-specific folder scope
 
 ## Three dedicated subchats
 - Diskusi! — research, requirements and direct maintenance of ordinary repository files and non-App/non-Firmware code. App and Firmware implementation source are protected.
-- Eksekusi Code! — consumes only CODE_EXECUTION_TASK; owns Firmware and repository Code.
-- Eksekusi App! — consumes only APP_EXECUTION_TASK; owns Flutter App implementation and performs iterative in-scope repair until acceptance or a genuine blocker.
+- Eksekusi Code Full! — consumes only CODE_WORK_PACKAGE; owns Firmware and repository Code.
+- Eksekusi Build App! — consumes only BUILD_APP_TASK; owns Flutter App implementation and performs iterative in-scope repair until acceptance or a genuine blocker.
 - The three roles are separate conversations, each with its own starter. Code/App starters are single-message prompts; do not append task titles or extra wording.
 
 ## Shared Brain and local authority
