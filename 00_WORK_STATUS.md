@@ -5,15 +5,15 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
-| Parent workflow pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 |
+| Parent workflow pin | ee115ead17d82d928a803ee32ff543fdce00ab13 |
 | Session status | COMPLETED — repository workflow and recursive transfer loading aligned; exact-SHA Documentation Validation passed |
-| Work status | COMPLETED — three-subchat routing and separate Code/App task lanes aligned |
+| Work status | COMPLETED — Child Code Full / Build App lanes and Flutter default adopted |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| CODE_EXECUTION_TASK | NONE — no Code task is READY |
-| APP_EXECUTION_TASK | NONE — no App task is READY |
+| CODE_WORK_PACKAGE | NONE — no Code task is READY |
+| BUILD_APP_TASK | NONE — no App task is READY |
 | Task | JE-DOC-GROOM-001 — project documentation tidy |
-| Brain policy pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 via BRAIN_MEMORY.md |
+| Brain policy pin | ee115ead17d82d928a803ee32ff543fdce00ab13 via BRAIN_MEMORY.md |
 | Governance / transfer commit | ed865380e78161feae328e86b2c5e88665c3118f |
 | Documentation content commit | d2f14dd573821d15a7e16066be133a301544167d |
 | Documentation Validation (workflow alignment) | SUCCESS — run 46430513079, job 141888712341; exact SHA ed865380e78161feae328e86b2c5e88665c3118f; Python 3.12.3; 19/19 tests; 66 tracked Markdown files; no broken links or fragments |
