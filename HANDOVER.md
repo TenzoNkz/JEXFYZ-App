@@ -6,7 +6,7 @@
 
 | Topic | Current record |
 |---|---|
-| Global Brain | Integrated; adopted policy revision: a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
+| Global Brain | Integrated; adopted policy revision: ee115ead17d82d928a803ee32ff543fdce00ab13 ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Active checkpoint | WP-AGENT-1 is COMPLETED; no new App/Firmware task is READY |
 | Build / release | No Build App task is READY |
