@@ -46,4 +46,4 @@ Use STATIC SOURCE CHECK, TESTED, VERIFIED CI, DEVICE VERIFIED, BLOCKED / NOT RUN
 - OTA lifecycle state and recovery (only within explicit authorization).
 
 ## Guardrails
-No test execution or source edit in Diskusi. Eksekusi Code! authorizes only the exact requested/approved source and test work; legacy Eksekusi Code Full! and Eksekusi Full! remain aliases. App Build/release still requires separate Eksekusi Build App! authorization.
+No App/Firmware source edit or test execution in Diskusi. Eksekusi Code Full! authorizes only exact Firmware/repository-Code work in CODE_WORK_PACKAGE. Eksekusi Build App! authorizes only exact Flutter App source/tests/configuration and build/QC listed in BUILD_APP_TASK; it must repair fixable in-scope failures iteratively until acceptance or a genuine blocker. Release/signing/publishing still requires explicit scope and separate gates.
