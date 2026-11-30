@@ -9,11 +9,13 @@ Read [BRAIN_MEMORY.md](BRAIN_MEMORY.md) first. Tenzo Brain-Memory supplies the s
 4. Verify live main HEAD/tree and exact file SHAs before writing.
 5. Load only relevant skills from SKILLS_INDEX.md; also consult shared bug/tool registries when relevant.
 
-## Two modes — one conversation
-- Diskusi!: research, decisions, memory and direct edits outside App source and Firmware source.
-- Eksekusi!: exactly one task already marked READY_FOR_EXECUTION in CHAT_TRANSFER.md. May implement only its exact allowed paths and operations.
-- No separate permanent Code or Build App chat exists. Build/release is a task type within Eksekusi, not another mode.
-- No mode authorizes physical device operation, flashing, OTA, production, signing or publication without explicit task-specific approval.
+## Three dedicated subchats
+- `Diskusi!` — its own planning/research subchat; may update documentation, memory, prompts, tooling and other non-App/non-Firmware paths, and prepares the two execution lanes.
+- `Eksekusi Code!` — its own Code/Firmware subchat; consumes only `CODE_EXECUTION_TASK` marked READY_FOR_EXECUTION. It must not edit App source or App tests.
+- `Eksekusi App!` — its own App subchat; consumes only `APP_EXECUTION_TASK` marked READY_FOR_EXECUTION. It must not edit Firmware source or Firmware tests.
+- These are three separate chats, not three commands inside one conversation. A task spanning both implementation lanes is split into linked, ordered packages.
+- Parent Brain's one-chat/two-mode topology applies only to Brain-Memory and is not inherited here.
+- No subchat authorizes physical device operation, flashing, OTA, production, signing or publication without explicit task-specific approval.
 
 ## Shared Brain duties
 Evaluate shared bugs, tools/plugins and reusable process discoveries across LOGOS S10. Store durable findings in Brain-Memory and verify each affected body's adoption. Do not import LOGOS-specific hardware/safety or JE-specific BLE/OTA assumptions into the other body.
