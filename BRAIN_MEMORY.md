@@ -1,15 +1,15 @@
 # Brain-Memory Integration — JE X FYZ
 
 - Parent Brain: [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory)
-- Adopted Parent policy commit: `9ad898c8b55a6ddce7aa6353387e45dff694761a`
+- Adopted Parent policy commit: `a4c17ab523cb3b15b7bc85a6d0c4612a1e795479`
 - Canonical branch: `main`
-- Parent authority: [MASTER_BRAIN.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/MASTER_BRAIN.md)
-- Parent operating model: [OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/OPERATING_MODEL.md)
-- Parent sync protocol: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/SYNC_PROTOCOL.md)
-- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/CORE/SHARED_ENGINEERING_STANDARDS.md)
-- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/BUGS/SHARED_BUG_REGISTER.md)
-- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/TOOLS/TOOL_PLUGIN_REGISTRY.md)
-- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/PROJECTS/ADOPTION_MATRIX.md)
+- Parent authority: [MASTER_BRAIN.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/MASTER_BRAIN.md)
+- Parent operating model: [OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/OPERATING_MODEL.md)
+- Parent sync protocol: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/SYNC_PROTOCOL.md)
+- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/CORE/SHARED_ENGINEERING_STANDARDS.md)
+- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/BUGS/SHARED_BUG_REGISTER.md)
+- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/TOOLS/TOOL_PLUGIN_REGISTRY.md)
+- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/PROJECTS/ADOPTION_MATRIX.md)
 - Last reconciled: 2026-11-30 (Asia/Jakarta)
 
 ## Parent–Child authority and shared intelligence
