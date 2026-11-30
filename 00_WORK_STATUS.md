@@ -5,8 +5,11 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Session status | COMPLETED — documentation/navigation tidy completed and verified |
-| Work status | COMPLETED — active README, handover and project-state records aligned to the one-conversation model |
+| Work status | COMPLETED — three-subchat routing and separate Code/App task lanes aligned |
 | Workspace | DISKUSI |
+| Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
+| CODE_EXECUTION_TASK | NONE — no Code task is READY |
+| APP_EXECUTION_TASK | NONE — no App task is READY |
 | Task | JE-DOC-GROOM-001 — project documentation tidy |
 | Brain policy pin | a4a96884bec9964010686cbc16d87afaac218c7e via BRAIN_MEMORY.md |
 | Documentation content commit | d2f14dd573821d15a7e16066be133a301544167d |
