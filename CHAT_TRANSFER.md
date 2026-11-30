@@ -40,9 +40,9 @@
 
 ### Queue and stop condition
 
-- CODE_WP: WP-AGENT-1 — COMPLETED.
-- NEXT CODE WP: NONE — no package is READY_FOR_EXECUTION_COMMAND. A future package requires Diskusi to define and publish a new unique bounded WP, followed by a fresh explicit owner command.
-- BUILD_APP_TASK: NONE.
+- CODE_EXECUTION_TASK: NONE — no Code package is READY. Firmware/repository-code work must be dispatched through the dedicated `Eksekusi Code!` subchat.
+- APP_EXECUTION_TASK: NONE — no App package is READY. Flutter App/build/QC work must be dispatched through the dedicated `Eksekusi App!` subchat.
+- A task spanning both lanes must be split into linked packages with explicit dependencies; neither subchat may consume the other slot.
 - Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE. Return to Diskusi; do not start another WP in this execution.
 
 <!-- ACTIVE_CHECKPOINT_END -->
