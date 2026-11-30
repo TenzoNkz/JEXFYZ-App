@@ -1,23 +1,35 @@
 # Brain-Memory Integration — JE X FYZ
 
-- Global Brain: [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory)
-- Pinned Brain commit: `a4a96884bec9964010686cbc16d87afaac218c7e`
-- Branch: `main`
-- Project profile: [PROJECTS/JE_X_FYZ.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4a96884bec9964010686cbc16d87afaac218c7e/PROJECTS/JE_X_FYZ.md)
-- Global operating authority: [MASTER_BRAIN.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4a96884bec9964010686cbc16d87afaac218c7e/MASTER_BRAIN.md)
-- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4a96884bec9964010686cbc16d87afaac218c7e/CORE/SHARED_ENGINEERING_STANDARDS.md)
-- Bug intelligence: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4a96884bec9964010686cbc16d87afaac218c7e/BUGS/SHARED_BUG_REGISTER.md)
-- Tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4a96884bec9964010686cbc16d87afaac218c7e/TOOLS/TOOL_PLUGIN_REGISTRY.md)
-- Sync rules: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/a4a96884bec9964010686cbc16d87afaac218c7e/SYNC_PROTOCOL.md)
+- Parent Brain: [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory)
+- Adopted Parent policy commit: `9ad898c8b55a6ddce7aa6353387e45dff694761a`
+- Canonical branch: `main`
+- Parent authority: [MASTER_BRAIN.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/MASTER_BRAIN.md)
+- Parent operating model: [OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/OPERATING_MODEL.md)
+- Parent sync protocol: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/SYNC_PROTOCOL.md)
+- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/CORE/SHARED_ENGINEERING_STANDARDS.md)
+- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/BUGS/SHARED_BUG_REGISTER.md)
+- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/TOOLS/TOOL_PLUGIN_REGISTRY.md)
+- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/9ad898c8b55a6ddce7aa6353387e45dff694761a/PROJECTS/ADOPTION_MATRIX.md)
+- Last reconciled: 2026-11-30 (Asia/Jakarta)
 
-## Local authority
+## Parent–Child authority and shared intelligence
 
-This repository remains authoritative for JE X FYZ product behavior, App/Firmware source, BLE/P1, OTA, product identity, tests, build/release evidence and physical-device verification. The Brain provides reusable process and cross-project intelligence only.
+TenzoNkz/Brain-Memory is the Parent Repository and canonical Shared Brain. JE X FYZ is a Child Repository. Brain owns global governance, reusable engineering knowledge, common standards, shared bug/tool/skill intelligence, cross-repository applicability decisions and coordinated work-package orchestration. The owner's latest explicit instruction remains the ultimate authority.
 
-## Adoption rules
+JE remains the canonical authority for its product-local truth: Flutter App, ESP32-C3 Firmware, BLE/P1, OTA, product requirements, source behavior, tests, build/release evidence and physical-device verification. The Parent Brain governs global reusable policy and shared intelligence; it does not replace JE source evidence or product-specific safety contracts.
 
-- User-facing modes: `Diskusi!` and `Eksekusi!` in one conversation.
-- Diskusi can update files outside App source and Firmware source. App/Firmware source implementation is Eksekusi-only and must pass the active one-task READY gate.
-- Every shared bug/tool finding must be checked against LOGOS S10 applicability. Do not copy project-specific code, protocol, UI, electrical assumptions or release behavior.
-- On each task, inspect the live Brain main HEAD. If it has advanced beyond the pinned revision, review the new changes and update this pointer only as part of a verified adoption commit.
-- Last reconciled: 2026-11-30 (Asia/Jakarta).
+## Mandatory upward learning
+
+JE must report potentially reusable findings to Brain with provenance and evidence, including bugs, vulnerabilities, root causes, fixes, quality improvements, skills, tools/plugins and workflow/process lessons. Record the local source path, exact commit, component/version, reproduction or validation evidence, severity/confidence and known limitations. Brain is the canonical owner of global classification and cross-child applicability.
+
+## Mandatory downward adoption
+
+At each substantive task, inspect live Brain `main` and review relevant updates newer than this pinned policy. Evaluate every applicable Brain policy, shared bug, tool/plugin, skill and engineering-standard update. Adopt compatible global requirements through verified local commits. If JE is affected, remediate and validate; if not affected, record a technical evidence-backed `NOT_APPLICABLE`; if evidence is missing, report `UNVERIFIED` and the blocker. JE may not silently opt out of an applicable global policy.
+
+## Parent-led cross-repository execution
+
+A single READY work package in Brain's active `CHAT_TRANSFER.md` may authorize exact enumerated documentation/tooling paths in JE and other named children. For those exact paths, the parent checkpoint is the single global task authorization; do not require a duplicate local READY slot or second owner prompt. JE's local checkpoint remains authoritative for JE-only work and its product facts. Parent scope never authorizes unlisted paths, App/Firmware source, dependencies, release, device or physical operations. Stop and reconcile any conflict with newer JE evidence, local safety or an existing local task.
+
+## Synchronization and evidence boundary
+
+Git repositories remain separate. A Brain commit does not automatically modify JE. The pin above identifies the global policy revision actually adopted; later metadata-only Brain commits do not change that policy. Every adoption must be committed, fetched again and read-back verified. Never claim synchronization, tests, CI, runtime, build or physical validation without exact evidence.
