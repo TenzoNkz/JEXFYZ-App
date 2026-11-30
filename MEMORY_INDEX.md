@@ -11,7 +11,7 @@ Last reconciled: 2026-11-30 (Asia/Jakarta).
 - Every potentially shared bug/tool finding must be evaluated for LOGOS S10 applicability and written to Brain-Memory with source commit and evidence.
 - A Brain update does not automatically modify this repository; pin and verify each adopted Brain revision in BRAIN_MEMORY.md.
 
-### Core files to load for every mode
+### Core files to load for every subchat
 
 1. `00_WORK_STATUS.md` — latest interaction, mode, work item and external-operation status.
 2. `BRAIN_MEMORY.md` — pinned global Brain revision and links to reusable standards, shared bug/tool registries and adoption rules.
@@ -76,7 +76,7 @@ This section supersedes the legacy one-chat/two-mode consolidation. Historical r
 | BRAIN_MEMORY.md | Pinned global Brain revision, shared bug/tool registries, common engineering rules and cross-project adoption contract | Active integration pointer | KEEP; update pin only after a verified adoption commit |
 | 00_WORK_STATUS.md | Single root-level snapshot for every JE project interaction, with separate SESSION STATUS, WORK STATUS and EXTERNAL OPERATION STATUS, timestamps, last milestone and next action | Active operational marker | KEEP one concise snapshot; open IN_PROGRESS for every project-related owner message, refresh on real milestones/state transitions and close with observed result; event-driven, not a live heartbeat/history ledger |
 | README.md | Project entrypoint and navigation; links directly to the current work marker | Active index | KEEP; no duplicated build history |
-| MASTER_PROMPT.md | Local authority for Diskusi!/Eksekusi!, scope, safety, loading, memory cadence, evidence and JE-specific protected contracts | Active operating policy | KEEP; global reusable rules are pinned through BRAIN_MEMORY.md |
+| MASTER_PROMPT.md | Local authority for Diskusi!, Eksekusi Code! and Eksekusi App! subchats, scope, safety, loading, memory cadence, evidence and JE-specific protected contracts | Active operating policy | KEEP; global reusable rules are pinned through BRAIN_MEMORY.md |
 | CHAT_RULES.md | Compatibility pointer to MASTER_PROMPT.md | Active pointer | KEEP while legacy links refer to it; do not duplicate rules |
 | CHAT_TRANSFER_PROMPTS.md | Three copy-ready LOAD + CONTINUE prompts for the separate Diskusi!, Eksekusi Code! and Eksekusi App! subchats | Active template set | KEEP three role-specific starters; MASTER_PROMPT and BRAIN_MEMORY remain the authority |
 | CHAT_TRANSFER.md | One shared local checkpoint with independent CODE_EXECUTION_TASK and APP_EXECUTION_TASK dispatch slots for the matching subchats | Active checkpoint | KEEP concise/current; at most one READY task per lane; linked tasks when work crosses both lanes |
