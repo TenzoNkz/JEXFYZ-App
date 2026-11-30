@@ -1,3 +1,13 @@
+## 2026-11-30 — Parent Child-lane and Flutter framework adoption
+
+- Adopted Parent Brain policy `ee115ead17d82d928a803ee32ff543fdce00ab13`: JE now uses separate Diskusi!, Eksekusi Code Full! and Eksekusi Build App! conversations with prefix-free exact command starters.
+- Replaced active Code/App task lanes with `CODE_WORK_PACKAGE` and `BUILD_APP_TASK`. Both remain `NONE`; the hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE. Legacy `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` are retired. Earlier owner-command records are preserved verbatim as historical evidence.
+- Updated the Master Prompt, three starter/navigation files, active checkpoint/status, Brain pointer, handover, project state, skills index, repository upgrade register and five canonical Flutter/release skills with their five byte-identical Copilot mirrors. App/Firmware source, product tests, dependencies, assets, workflow definitions and release/physical operations were not changed.
+- The Flutter App owner lane is `BUILD_APP_TASK`; JE's existing Flutter, BLE/P1, ESP32-C3, localization, persistence, OTA, security, product and release contracts remain local and unchanged. No new plugin/tool was installed.
+- Documentation Validation on implementation content SHA `28d41e59508e0c4ce8ef88734f1ac9fc0973ef26` passed: run `46469639660`, job `142027706314`; Python 3.12.3; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. This was documentation-only evidence, not App build or Firmware validation.
+
+---
+
 ## 2026-11-29 — WP-AGENT-1 completed — exact-SHA Documentation Validation passed
 
 - WP-AGENT-1 was implemented directly on main at `f3ef00dc142ee4026b39cf9addec20e532ad9c44`. The diff changed exactly 20 authorized files and added four canonical Flutter skills plus four byte-identical GitHub Copilot mirrors.
