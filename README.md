@@ -4,14 +4,15 @@ Flutter Android companion App and ESP32-C3 Firmware source for the JE X FYZ ther
 
 > **Current interaction:** [00_WORK_STATUS.md](00_WORK_STATUS.md). Current product and release truth: [PROJECT_STATE.md](PROJECT_STATE.md).
 
-## Quick mode commands
+## Three dedicated project subchats
 
-Use these commands in the same continuing JE X FYZ conversation.
+Use each starter in `CHAT_TRANSFER_PROMPTS.md` to open its own independent JE X FYZ subchat. Do not switch between these workspaces inside one conversation.
 
 | Command | Use |
 |---|---|
 | Discuss, research and maintain non-App/non-Firmware files | `Diskusi!` |
-| Execute one complete task already marked READY in the active checkpoint | `Eksekusi!` |
+| Execute one Firmware/repository-Code task from `CODE_EXECUTION_TASK` | `Eksekusi Code!` |
+| Execute one Flutter App task from `APP_EXECUTION_TASK` | `Eksekusi App!` |
 
 Copy one command as a standalone message:
 
@@ -20,16 +21,20 @@ Diskusi!
 ~~~
 
 ~~~text
-Eksekusi!
+Eksekusi Code!
 ~~~
 
-`Eksekusi!` does not authorize another task, a build/release, flashing or physical operation unless the live checkpoint and explicit safety authorization include it.
+~~~text
+Eksekusi App!
+~~~
+
+Each executor can consume only its matching READY task slot. Neither command authorizes the other lane, a release, flashing or physical operation without explicit task-specific authorization.
 
 ## Shared Brain
 
 This repository participates in the Tenzo Shared Brain. Read [BRAIN_MEMORY.md](BRAIN_MEMORY.md) for the pinned global revision, common bug/tool registries and adoption rules. The local repository remains authoritative for JE-specific App, Firmware, BLE/P1, OTA and product evidence.
 
-The owner uses one continuing project conversation with exactly two modes: `Diskusi!` and `Eksekusi!`. The one copy-ready starter is in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md).
+The three dedicated subchats each have a matching starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). Brain's two-mode Parent workflow does not apply to JE.
 
 ## Start here
 
@@ -38,7 +43,7 @@ The owner uses one continuing project conversation with exactly two modes: `Disk
 3. [HANDOVER.md](HANDOVER.md) — the immediate next action.
 4. [MEMORY_INDEX.md](MEMORY_INDEX.md) — canonical document map and retention policy.
 5. [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) — complete tracked-file inventory and review register.
-6. [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) — one copy-ready starter for the single continuing conversation.
+6. [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) — three separate copy-ready starters for Diskusi, Code and App.
 7. [SKILLS_INDEX.md](SKILLS_INDEX.md) — project skill catalogue and capability boundaries.
 8. [AGENTS.md](AGENTS.md) and [CHAT_RULES.md](CHAT_RULES.md) — compatibility entrypoints.
 
@@ -46,7 +51,7 @@ The owner uses one continuing project conversation with exactly two modes: `Disk
 
 [Brain-Memory](BRAIN_MEMORY.md) is the global source for reusable engineering rules, shared bugs, tools/plugins, standards and cross-project findings. This repository remains authoritative for JE-specific App, Firmware, BLE/P1, OTA, product design and release evidence. Each durable cross-project finding is stored globally with a link to this local source of truth.
 
-Private chat transcripts are not synchronized. One continuing JE conversation uses exactly two modes: `Diskusi!` and `Eksekusi!`. Both modes reload the live Brain and JE repository; durable decisions and evidence are committed to the appropriate canonical owner file.
+Private chat transcripts are not synchronized. Each JE subchat reloads the live Brain and JE repository, then uses its own matching task slot where applicable. Durable decisions and evidence are committed to the appropriate canonical owner file.
 
 ## Language policy
 
