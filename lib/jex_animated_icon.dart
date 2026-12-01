@@ -349,6 +349,75 @@ double jexVoltageEnergyLevel(String voltage) {
   };
 }
 
+/// Builds one of the moving outline segments from a cached closed-path metric.
+/// A seam-crossing segment has two contours that meet at the bolt's closed-path join.
+Path? jexVoltageEdgePulsePath({
+  required PathMetric metric,
+  required double progress,
+  required double strength,
+  required int pulseIndex,
+}) {
+  final length = metric.length;
+  if (!length.isFinite ||
+      length <= 0 ||
+      !progress.isFinite ||
+      pulseIndex < 0 ||
+      pulseIndex > 1) {
+    return null;
+  }
+
+  final safeStrength = strength.isFinite
+      ? strength.clamp(0.0, 1.0).toDouble()
+      : 0.0;
+  if (safeStrength <= .005) return null;
+
+  final phase = progress.clamp(0.0, 1.0).toDouble();
+  final head = (phase * length + pulseIndex * length * .5) % length;
+  final tail = head - length * (.12 + .025 * safeStrength);
+  final segment = Path();
+
+  if (tail < 0) {
+    final wrapStart = length + tail;
+    segment.addPath(metric.extractPath(wrapStart, length), Offset.zero);
+    if (head > 0) {
+      segment.addPath(metric.extractPath(0, head), Offset.zero);
+    }
+  } else if (head > tail) {
+    segment.addPath(metric.extractPath(tail, head), Offset.zero);
+  }
+
+  return segment;
+}
+
+Path _jexVoltageBoltPath(double size) => Path()
+  ..moveTo(size * .57, size * .07)
+  ..lineTo(size * .27, size * .52)
+  ..lineTo(size * .475, size * .52)
+  ..lineTo(size * .405, size * .925)
+  ..lineTo(size * .755, size * .37)
+  ..lineTo(size * .545, size * .37)
+  ..close();
+
+class _JexVoltageBoltGeometry {
+  const _JexVoltageBoltGeometry._(this.size, this.path, this.metric);
+
+  final double size;
+  final Path path;
+  final PathMetric? metric;
+
+  factory _JexVoltageBoltGeometry.forSize(double size) {
+    final path = _jexVoltageBoltPath(size);
+    final metrics = path.computeMetrics().iterator;
+    final metric = metrics.moveNext() ? metrics.current : null;
+    final usableMetric = metric != null &&
+            metric.length.isFinite &&
+            metric.length > 0
+        ? metric
+        : null;
+    return _JexVoltageBoltGeometry._(size, path, usableMetric);
+  }
+}
+
 class JexAnimatedIcon extends StatefulWidget {
   final JexAnimatedIconKind kind;
   final Color color;
@@ -450,8 +519,20 @@ class _JexAnimatedIconState extends State<JexAnimatedIcon>
   bool _mediaQueryDisableAnimations = false;
   bool _systemReduceMotion = false;
   bool _hasMotionPreference = false;
+  _JexVoltageBoltGeometry? _voltageBoltGeometry;
 
   bool get _reduceMotion => _mediaQueryDisableAnimations || _systemReduceMotion;
+
+  void _refreshVoltageBoltGeometry() {
+    if (widget.kind != JexAnimatedIconKind.voltage ||
+        !widget.size.isFinite ||
+        widget.size <= 0) {
+      _voltageBoltGeometry = null;
+      return;
+    }
+    if (_voltageBoltGeometry?.size == widget.size) return;
+    _voltageBoltGeometry = _JexVoltageBoltGeometry.forSize(widget.size);
+  }
 
   double _currentSpeedLevel() => jexSmoothFanSpeedLevel(
     from: _speedFromLevel,
@@ -839,6 +920,7 @@ class _JexAnimatedIconState extends State<JexAnimatedIcon>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _refreshVoltageBoltGeometry();
     _systemReduceMotion = WidgetsBinding
         .instance
         .platformDispatcher
@@ -892,6 +974,9 @@ class _JexAnimatedIconState extends State<JexAnimatedIcon>
   @override
   void didUpdateWidget(covariant JexAnimatedIcon oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.kind != oldWidget.kind || widget.size != oldWidget.size) {
+      _refreshVoltageBoltGeometry();
+    }
     if (!widget.connected) {
       _stopAnimationsForDisconnect();
       return;
@@ -1084,6 +1169,7 @@ class _JexAnimatedIconState extends State<JexAnimatedIcon>
               valueKnown: widget.valueKnown,
               fanCoasting: _fanCoasting,
               lightTheme: widget.lightTheme,
+              voltageBoltGeometry: _voltageBoltGeometry,
               lightSurfaceColor: widget.lightSurfaceColor,
               lightOutlineColor: widget.lightOutlineColor,
             ),
@@ -1107,6 +1193,7 @@ class _JexIconPainter extends CustomPainter {
   final double warningStrength;
   final bool valueKnown;
   final bool fanCoasting;
+  final _JexVoltageBoltGeometry? voltageBoltGeometry;
   final bool lightTheme;
   final Color lightSurfaceColor;
   final Color lightOutlineColor;
@@ -1124,6 +1211,7 @@ class _JexIconPainter extends CustomPainter {
     required this.warningStrength,
     required this.valueKnown,
     required this.fanCoasting,
+    this.voltageBoltGeometry,
     required this.lightTheme,
     required this.lightSurfaceColor,
     required this.lightOutlineColor,
@@ -1165,37 +1253,27 @@ class _JexIconPainter extends CustomPainter {
     canvas.drawPath(path, paint);
   }
 
-  /// Draws an outline-following electric pulse around the closed bolt silhouette.
-  /// Both pulses travel only on the outer contour; the lightning centre stays static.
+  /// Draws two staggered electric pulses using the State-cached contour metric.
+  /// The bolt face/core remain static; only short pulse paths are rebuilt per frame.
   void _drawVoltageEdgePulse(
     Canvas canvas,
-    Path outline,
+    PathMetric? metric,
     double s,
     double progress,
     Color edgeColor,
     double intensity,
   ) {
     final strength = intensity.clamp(0.0, 1.0).toDouble();
-    if (strength <= .005) return;
-    final metrics = outline.computeMetrics().toList();
-    if (metrics.isEmpty || metrics.first.length <= 0) return;
+    if (strength <= .005 || metric == null) return;
 
-    final metric = metrics.first;
-    final length = metric.length;
-    final segmentLength = length * (.12 + .025 * strength);
     for (var i = 0; i < 2; i++) {
-      final head = (progress * length + i * length * .5) % length;
-      final tail = head - segmentLength;
-      final segment = Path();
-      if (tail < 0) {
-        segment.addPath(metric.extractPath(length + tail, length), Offset.zero);
-        if (head > 0) {
-          segment.addPath(metric.extractPath(0, head), Offset.zero);
-        }
-      } else if (head > tail) {
-        segment.addPath(metric.extractPath(tail, head), Offset.zero);
-      }
-      if (segment.computeMetrics().isEmpty) continue;
+      final segment = jexVoltageEdgePulsePath(
+        metric: metric,
+        progress: progress,
+        strength: strength,
+        pulseIndex: i,
+      );
+      if (segment == null) continue;
 
       final pulseStrength = i == 0 ? 1.0 : .58;
       final alpha = pulseStrength * (.55 + .45 * strength);
@@ -1236,15 +1314,6 @@ class _JexIconPainter extends CustomPainter {
     ..cubicTo(s * .515, s * .91, s * .485, s * .91, s * .455, s * .90)
     ..cubicTo(s * .385, s * .875, s * .33, s * .785, s * .375, s * .705)
     ..cubicTo(s * .393, s * .67, s * .425, s * .645, s * .425, s * .605)
-    ..close();
-
-  Path _bolt(double s) => Path()
-    ..moveTo(s * .57, s * .07)
-    ..lineTo(s * .27, s * .52)
-    ..lineTo(s * .475, s * .52)
-    ..lineTo(s * .405, s * .925)
-    ..lineTo(s * .755, s * .37)
-    ..lineTo(s * .545, s * .37)
     ..close();
 
   // Every vertex is inset within the bolt; the drawing code also clips the core
@@ -1978,7 +2047,7 @@ class _JexIconPainter extends CustomPainter {
         break;
 
       case JexAnimatedIconKind.voltage:
-        final bolt = _bolt(s);
+        final bolt = voltageBoltGeometry?.path ?? Path();
         canvas.drawPath(
           bolt.shift(Offset(s * .020, s * .018)),
           _fill(
@@ -2012,7 +2081,14 @@ class _JexIconPainter extends CustomPainter {
         canvas.restore();
         if (active) {
           _drawGlow(canvas, bolt, mainColor, s * .10, s * .035, .18);
-          _drawVoltageEdgePulse(canvas, bolt, s, p, mainColor, safeLevel);
+          _drawVoltageEdgePulse(
+            canvas,
+            voltageBoltGeometry?.metric,
+            s,
+            p,
+            mainColor,
+            safeLevel,
+          );
         }
         break;
 
@@ -2412,6 +2488,7 @@ class _JexIconPainter extends CustomPainter {
       oldDelegate.warningStrength != warningStrength ||
       oldDelegate.valueKnown != valueKnown ||
       oldDelegate.fanCoasting != fanCoasting ||
+      oldDelegate.voltageBoltGeometry != voltageBoltGeometry ||
       oldDelegate.frostIntensityOverride != frostIntensityOverride ||
       oldDelegate.frostParticleCountOverride != frostParticleCountOverride ||
       oldDelegate.lightTheme != lightTheme ||
