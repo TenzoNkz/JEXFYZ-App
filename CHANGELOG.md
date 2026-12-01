@@ -1,3 +1,11 @@
+## 2026-12-02 — Prepare Home Voltage status-icon motion correction
+
+- Owner requested restoration of the missing Home Voltage status-icon animation and a review of all Home status-icon motion. Static source inspection traced the regression to the Home Voltage caller disabling `continuousLoop`, which resets the phase consumed by the existing closed-contour lightning pulses.
+- Diskusi recorded the narrow correction in `DESIGN_NOTES.md` and prepared `HOME-STATUS-ANIMATION-001` as `READY_FOR_EXECUTION_COMMAND` in `CHAT_TRANSFER.md`. The implementation allowlist is `lib/dashboard_home_tab.dart` plus `test/widget_test.dart` only.
+- The approved treatment reuses the existing two staggered Voltage edge pulses only while connected with a known reading and respects reduced-motion/disconnect gates. Battery/Hotside remain non-looping; Adaptive, Peltier, Fan and Fan Speed motion contracts remain unchanged.
+- No App/Firmware source or App-owned test was edited in Diskusi. No dependency, build, release, signing, BLE command, hardware or physical operation occurred. `BUILD_APP_TASK` remains NONE until successful Code Full closeout.
+
+---
 ## 2026-12-01 — Adopted 10-prompt conversation lifecycle
 
 - Adopted Parent Brain decision DEC-BRAIN-012 at `506b79c6103b28f1f14631dcb5d94bce321fd02d` across project policy, chat rules and all three complete single-message starters.
