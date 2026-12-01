@@ -7,14 +7,14 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
 | Parent workflow pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c — live Brain main reviewed through f39693f18ca4453d2b72dab0a35755ceedbab986; no newer policy or shared-registry changes |
 | Parent Brain live main reviewed | f39693f18ca4453d2b72dab0a35755ceedbab986; recursive tree 38 entries, truncated=false; 15 commits after adopted pin, with no changes to shared policy or registries |
-| Session status | COMPLETED — Home Voltage motion regression diagnosed; design, skill ownership alignment and bounded Code Full handoff verified |
-| Work status | COMPLETED — read-only App audit and documentation/handoff complete; no App/Firmware source or App-owned test edits |
+| Session status | IN_PROGRESS — expand Home status-icon motion/performance audit and reconcile Code Full-only execution scope |
+| Work status | IN_PROGRESS — read-only App/source/test/performance audit; no App/Firmware source or App-owned test edits |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
 | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001; exact allowlist in CHAT_TRANSFER.md |
 | BUILD_APP_TASK | NONE — no App task is READY |
-| Task | HOME-STATUS-ANIMATION-001 — prepared and READY for Eksekusi Code Full! |
+| Task | HOME-STATUS-ANIMATION-001 — re-audit whether additional evidence-backed animation/lifecycle optimizations belong in the same Code Full package |
 | Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
@@ -32,7 +32,7 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | App/Firmware source | NOT CHANGED |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Next action | Send the complete Eksekusi Code Full! starter exactly once in its dedicated conversation; re-fetch live main and consume only HOME-STATUS-ANIMATION-001. Build App waits for successful Code Full closeout. |
+| Next action | Finish source/performance and Parent Brain advisory review; then update the single CODE_WORK_PACKAGE if additional safe App implementation scope is warranted. Build App remains deferred by owner. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
