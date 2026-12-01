@@ -7,23 +7,24 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
 | Parent workflow pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c — live Brain main reviewed through f39693f18ca4453d2b72dab0a35755ceedbab986; no newer policy or shared-registry changes |
 | Parent Brain live main reviewed | f39693f18ca4453d2b72dab0a35755ceedbab986; recursive tree 38 entries, truncated=false; 15 commits after adopted pin, with no changes to shared policy or registries |
-| Session status | IN_PROGRESS — expand Home status-icon motion/performance audit and reconcile Code Full-only execution scope |
-| Work status | IN_PROGRESS — read-only App/source/test/performance audit; no App/Firmware source or App-owned test edits |
+| Session status | COMPLETED — expanded Home Voltage motion and geometry-cache audit; three-path Code Full package, Build App deferral and exact-SHA docs CI verified |
+| Work status | COMPLETED — source/performance audit and Code Full handoff finalized; no App/Firmware source or App-owned test edits in Diskusi |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
 | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001; exact three-path allowlist in CHAT_TRANSFER.md |
 | BUILD_APP_TASK | NONE — owner defers Build App to a later separate request; no APK/build/QC now or automatically after Code Full closeout |
-| Task | HOME-STATUS-ANIMATION-001 — expanded to restore Voltage pulse, cache bolt Path/PathMetric, and add phase/boundary/lifecycle regressions for Code Full only |
+| Task | HOME-STATUS-ANIMATION-001 — READY for Code Full: restore Voltage pulse, cache bolt Path/PathMetric, add phase/boundary/cache/lifecycle regressions; Build App deferred |
 | Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Home animation design commit | f631e0dde386a61259af0861d2b7328263437df2 — Voltage pulse restoration + geometry cache design |
-| HOME-STATUS-ANIMATION-001 expanded checkpoint | 7555e6ca0dac40527cb062a3b55d1ff3fe7e2b33 — three-path Code Full package, Build App owner deferral and profile-first exclusion |
+| HOME-STATUS-ANIMATION-001 expanded checkpoint | 7555e6ca0dac40527cb062a3b55d1ff3fe7e2b33 — three-path Code Full package; checkpoint blob `d9fe5e0263b04946bddc8ac53a157e9092979a42` |
 | Task navigation/memory commits | CHANGELOG 7ea1a5452dc108a45eceb9c7f2023a824a72ba8d; HANDOVER 835d096f3271016a09d1be22e99b54290e840db8; PROJECT_STATE bc1a1cbba0c2ba9123863fa894b3573278d55b36 |
 | Documentation Validation (Parent pointer/path adoption) | SUCCESS — run 46578179563, job 142405821239; exact SHA c139c51b609466a9cc2cff4cb1da8162c623094d; 19/19 checker tests; 66 tracked Markdown files; no broken links or heading fragments |
 | Documentation Validation (checkpoint/handover reconciliation) | SUCCESS — run 46757330272, job 143036383099; exact SHA 8091ed46af4e3156bcd949db5d660271d60fc839; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments |
 | Documentation Validation (Home animation design/skill/handoff) | SUCCESS — run 46760109957, job 143046174304; exact content SHA c3fe0153f54620a1ed12b17e976a12afa7b356ca; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. Documentation only; not App validation. |
+| Documentation Validation (expanded Home animation package) | SUCCESS — run 46761398021, job 143050681386; exact content SHA `bc1a1cbba0c2ba9123863fa894b3573278d55b36`; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. Documentation only; not Flutter validation or App build. |
 | Earlier documentation content validation | SUCCESS — run 46312822004, job 141502871327; exact commit d2f14dd573821d15a7e16066be133a301544167d; 19/19 tests; 65 tracked Markdown files |
 | Skill ownership alignment | Four Flutter canonical skill files and four `.github/skills/` mirrors are byte-identical and aligned to Master Prompt / DEC-BRAIN-014 |
 | Latest read-only source baseline | `main` `7197b711a02386a21c435a4a57e02626ed0b33a0`; tree 209 entries, `truncated=false`; Dashboard source/test blobs unchanged at `21ec14b257b7c1e12fc41e7001458ccf90bea79b` / `78c182fd238923d92d308e8d0e22f66084a0f489` |
@@ -33,7 +34,7 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Latest source review baseline | HEAD `3f7748642bb8b060baa61c60ce9fc5d0f22350fd`; `dashboard_home_tab.dart` `21ec14b257b7c1e12fc41e7001458ccf90bea79b`; `jex_animated_icon.dart` `8f8a397e51909d63aa7fef5483e815f6075f4330`; `widget_test.dart` `78c182fd238923d92d308e8d0e22f66084a0f489`; Code Full must re-fetch live HEAD/blobs before writing |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Next action | Verify exact-SHA Documentation Validation for the expanded checkpoint, then send the complete Eksekusi Code Full! starter. Build App remains deferred by the owner's explicit instruction. |
+| Next action | Send the complete Eksekusi Code Full! starter exactly once in its dedicated conversation; re-fetch live `main` and the three target blobs, then consume only HOME-STATUS-ANIMATION-001. Build App remains deferred until a later explicit owner request. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
