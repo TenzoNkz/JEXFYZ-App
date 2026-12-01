@@ -15,6 +15,7 @@
 | Current App task | HOME-STATUS-ANIMATION-001 — Home Voltage edge-pulse restoration; implementation has not started; exact allowlist in CHAT_TRANSFER.md |
 | Task design record | DESIGN_NOTES.md updated at `06789b1320e1730e09fe1c67770650a615b0ed86`; active checkpoint/baseline reconciliation at `bb9963ee9e183acdc42abac3fa25b7eb0b9c27bd`; latest handoff/changelog closeout at `a37bad61778b5a5a16239a21ba668b83dc51a940` |
 | Documentation Validation | SUCCESS — [run 46578179563](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46578179563), job 142405821239; exact commit above; 19/19 checker tests and 66 tracked Markdown files passed |
+| Latest documentation/skill validation | SUCCESS — [run 46759832792](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46759832792), job 143045186904; exact content SHA 803a76a4154db7c6ec7bccabef9f261dd21d6c3f; 19/19 checker tests, 66 tracked Markdown files, no broken local links/fragments |
 | Current main revision | Fetch live main at the start of the next interaction; do not use an old handover SHA as a write target |
 
 ## Immediate next action
