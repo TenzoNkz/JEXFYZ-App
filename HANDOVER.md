@@ -13,7 +13,7 @@
 | Product hold | Hardware-dependent work remains paused until the owner confirms that the physical cooler is available for testing |
 | Latest validated Parent-pointer adoption | Commit c139c51b609466a9cc2cff4cb1da8162c623094d; Parent pin 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c |
 | Current App task | HOME-STATUS-ANIMATION-001 — Home Voltage edge-pulse restoration; implementation has not started; exact allowlist in CHAT_TRANSFER.md |
-| Task design record | DESIGN_NOTES.md updated at `06789b1320e1730e09fe1c67770650a615b0ed86`; task package checkpoint at `75eec9f09a74954166346bda713f07bc0de9544e` |
+| Task design record | DESIGN_NOTES.md updated at `06789b1320e1730e09fe1c67770650a615b0ed86`; active checkpoint/baseline reconciliation at `bb9963ee9e183acdc42abac3fa25b7eb0b9c27bd`; latest handoff/changelog closeout at `a37bad61778b5a5a16239a21ba668b83dc51a940` |
 | Documentation Validation | SUCCESS — [run 46578179563](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46578179563), job 142405821239; exact commit above; 19/19 checker tests and 66 tracked Markdown files passed |
 | Current main revision | Fetch live main at the start of the next interaction; do not use an old handover SHA as a write target |
 
