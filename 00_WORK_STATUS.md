@@ -7,14 +7,14 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
 | Parent workflow pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c — live Brain main reviewed through f39693f18ca4453d2b72dab0a35755ceedbab986; no newer policy or shared-registry changes |
 | Parent Brain live main reviewed | f39693f18ca4453d2b72dab0a35755ceedbab986; recursive tree 38 entries, truncated=false; 15 commits after adopted pin, with no changes to shared policy or registries |
-| Session status | COMPLETED — expanded Home Voltage motion and geometry-cache audit; three-path Code Full package, Build App deferral and exact-SHA docs CI verified |
-| Work status | COMPLETED — source/performance audit and Code Full handoff finalized; no App/Firmware source or App-owned test edits in Diskusi |
-| Workspace | DISKUSI |
+| Session status | IN_PROGRESS — HOME-STATUS-ANIMATION-001 Code Full execution; scoped source/test inspection and implementation pending |
+| Work status | IN_PROGRESS — owner-approved Flutter Home Voltage animation restoration and PathMetric cache task |
+| Workspace | EKSEKUSI_CODE |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001; exact three-path allowlist in CHAT_TRANSFER.md |
+| CODE_WORK_PACKAGE | IN_PROGRESS — HOME-STATUS-ANIMATION-001; exact three-path allowlist in CHAT_TRANSFER.md |
 | BUILD_APP_TASK | NONE — owner defers Build App to a later separate request; no APK/build/QC now or automatically after Code Full closeout |
-| Task | HOME-STATUS-ANIMATION-001 — READY for Code Full: restore Voltage pulse, cache bolt Path/PathMetric, add phase/boundary/cache/lifecycle regressions; Build App deferred |
+| Task | HOME-STATUS-ANIMATION-001 — Code Full in progress: restore Home Voltage pulse, cache bolt Path/PathMetric, add phase/boundary/cache/lifecycle regressions; Build App deferred |
 | Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
@@ -28,13 +28,13 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Earlier documentation content validation | SUCCESS — run 46312822004, job 141502871327; exact commit d2f14dd573821d15a7e16066be133a301544167d; 19/19 tests; 65 tracked Markdown files |
 | Skill ownership alignment | Four Flutter canonical skill files and four `.github/skills/` mirrors are byte-identical and aligned to Master Prompt / DEC-BRAIN-014 |
 | Latest read-only source baseline | `main` `7197b711a02386a21c435a4a57e02626ed0b33a0`; tree 209 entries, `truncated=false`; Dashboard source/test blobs unchanged at `21ec14b257b7c1e12fc41e7001458ccf90bea79b` / `78c182fd238923d92d308e8d0e22f66084a0f489` |
-| Active execution task | HOME-STATUS-ANIMATION-001 — READY_FOR_EXECUTION_COMMAND; implementation not started |
+| Active execution task | HOME-STATUS-ANIMATION-001 — IN_PROGRESS; source inspection underway; implementation not yet started |
 | Product / hardware state | PAUSED — WAITING_FOR_HARDWARE; no change to the owner hold |
 | App/Firmware source | NOT CHANGED |
 | Latest source review baseline | HEAD `3f7748642bb8b060baa61c60ce9fc5d0f22350fd`; `dashboard_home_tab.dart` `21ec14b257b7c1e12fc41e7001458ccf90bea79b`; `jex_animated_icon.dart` `8f8a397e51909d63aa7fef5483e815f6075f4330`; `widget_test.dart` `78c182fd238923d92d308e8d0e22f66084a0f489`; Code Full must re-fetch live HEAD/blobs before writing |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Next action | Send the complete Eksekusi Code Full! starter exactly once in its dedicated conversation; re-fetch live `main` and the three target blobs, then consume only HOME-STATUS-ANIMATION-001. Build App remains deferred until a later explicit owner request. |
+| Next action | Complete role-based source/skill/workflow loading, re-fetch target blobs before edits, implement only the three approved paths, then run required source-level checks and exact-SHA Validation Only. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
