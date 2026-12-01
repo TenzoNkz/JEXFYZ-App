@@ -16,17 +16,19 @@ This is the canonical dynamic path map for loading current JE source and records
 - For repository-wide notes, workflow, tooling, inventory or documentation work, load the relevant root Markdown files, scripts/**, .github/workflows/** and the corresponding skills.
 - Diskusi may modify any in-scope ordinary repository file or non-App/non-Firmware code, but never App or Firmware implementation source.
 
-## Eksekusi Code Full! — Code/Firmware implementation
-- Load firmware/** recursively, including source, headers, board/build contracts and Firmware-specific test/contracts.
-- Load scripts/**, relevant non-App test/** paths, repository tool/config files and any source callers or shared interfaces connected to the task.
-- Load only the Flutter/App interface files needed to preserve compatibility; App implementation source and App-specific tests/configuration remain outside this lane.
-- Load the applicable ESP32-C3 safety, BLE/P1, thermal, OTA and code-review skills from .agents/skills/**.
+## Eksekusi Code Full! — App/Firmware implementation
+- Load lib/**, relevant App-owned test/** paths, assets/** and App-facing configuration connected to CODE_WORK_PACKAGE.
+- Load firmware/** recursively, including the single .ino sketch, board/build contract and Firmware-specific test/contracts. The primary sketch and file basename must match.
+- Load scripts/**, repository tool/config files, callers, shared interfaces and all product/safety contracts connected to the package.
+- Load applicable Flutter engineering, ESP32-C3, BLE/P1, thermal, OTA and code-review skills from .agents/skills/**.
+- Implement only the exact CODE_WORK_PACKAGE allowlist. Firmware output remains one .ino file for owner-manual ArduinoDroid compilation.
 
-## Eksekusi Build App! — Flutter App implementation
-- Load lib/**, assets/**, android/**, pubspec.yaml, pubspec.lock, analysis_options.yaml and all relevant App test/** paths recursively.
-- Load relevant design/product contracts, BLE/P1 and OTA references, App build/QC workflow files and the applicable Flutter engineering/design/QA skills.
-- Load Firmware interface/protocol documents and source only to verify an App-facing contract; Firmware implementation remains outside this lane.
-- Load complete callers, tests, fixtures and configuration for every changed App behavior.
+## Eksekusi Build App! — Flutter App build and bounded repair
+- Load the complete Flutter project from lib/**, assets/**, android/**, pubspec.yaml, pubspec.lock, analysis_options.yaml and all relevant App test/** paths recursively.
+- Load the active BUILD_APP_TASK, its exact source SHA, permitted App repair paths, artifact acceptance, App build/QC workflow files and relevant design/product/BLE/P1/OTA contracts.
+- Load formatter/analyzer/test/build tools and Flutter engineering/design/QA skills needed for the requested checks.
+- Load Firmware interface/protocol records read-only only when necessary for an App-facing contract. Firmware source and Firmware implementation remain outside this lane.
+- Build App may edit only the App paths explicitly listed as repair-allowed in BUILD_APP_TASK; it does not implement new features or change Firmware.
 
 ## Shared rules
 - The path patterns above are recursive folder scopes, not frozen file lists. New or changed source files under a mapped folder are included automatically.
