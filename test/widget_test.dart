@@ -1726,7 +1726,7 @@ void main() {
     expect(edgeStart, isNonNegative);
     expect(edgeEnd, greaterThan(edgeStart));
     final edgePulse = painter.substring(edgeStart, edgeEnd);
-    expect(edgePulse, contains('PathMetric? metric,'));
+    expect(edgePulse, contains('dynamic metric,'));
     expect(edgePulse, contains('jexVoltageEdgePulsePath('));
     expect(edgePulse, contains('for (var i = 0; i < 2; i++)'));
     expect(edgePulse, isNot(contains('.computeMetrics(')));
