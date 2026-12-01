@@ -82,6 +82,65 @@
 - `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`; `WP-AGENT-1 = COMPLETED`; product/hardware remains `PAUSED — WAITING_FOR_HARDWARE`.
 - No App/Firmware implementation, App-owned tests, dependencies, assets, workflows, builds, releases, signing, flashing, device access or physical operation was changed or performed during this load.
 
+
+## HOME-STATUS-ANIMATION-001 — READY_FOR_EXECUTION_COMMAND — 2026-12-02
+
+| Field | Value |
+|---|---|
+| Status | READY_FOR_EXECUTION_COMMAND — owner-requested Home status-icon animation correction |
+| Workspace | EKSEKUSI_CODE — separate Eksekusi Code Full! conversation |
+| Owner request | OWNER-REQUESTED — 2026-12-02: restore the missing Home Voltage status-icon animation and improve/preserve the existing status-icon motion as a coherent set. |
+| Verified base | `06789b1320e1730e09fe1c67770650a615b0ed86` — live `main`, 209 recursive entries, `truncated=false` |
+| Design record | `DESIGN_NOTES.md` — `HOME-STATUS-ANIMATION-001` owner-requested diagnosis/treatment recorded in the current base |
+| Problem | Home sends `continuousLoop: false` to Voltage; `_syncAnimation()` stops/resets the shared phase controller, while the existing Voltage edge pulses are drawn from that phase. The closed-bolt pulse therefore stays static. |
+| Root cause evidence | `lib/dashboard_home_tab.dart` Voltage `_homeMetric` call; `lib/jex_animated_icon.dart` `jexIconAnimationPermitted()` / `_syncAnimation()` and Voltage painter `_drawVoltageEdgePulse()`; App source is inspected read-only in Diskusi. |
+
+### Objective and approved treatment
+
+- Re-enable the existing Voltage animation on Home only while Bluetooth is connected and the Voltage reading is known (`active` already follows `connected && value != '--'`). The Home Voltage call must explicitly permit its existing 1000 ms phase loop.
+- Reuse the existing two phase-offset pulses travelling along the closed outer lightning-bolt contour. Keep the bolt face and inner core static; preserve the 5V red / 9V green / 12V blue color map and real Voltage level. Do not restore the retired central-spine strike or stacked ripple.
+- Keep Battery and Hotside autonomous loops disabled. Preserve their real telemetry-level transition and threshold-driven warning transition; no decorative idle thermal loops.
+- Preserve the existing state-driven motion for Adaptive and Peltier, phase-continuous Fan rotation/coast tied to Voltage/PWM, and Fan Speed's event-driven PWM retarget. Bluetooth and generic navigation/action glyphs remain static.
+- Respect both `MediaQuery.disableAnimations` and platform `reduceMotion`; disconnect/unknown Voltage stops and resets the Voltage ticker. Preserve controller disposal and the existing animation engine; no new dependency.
+
+### Exact path allowlist
+
+| Operation | Path | Purpose |
+|---|---|---|
+| MODIFY | `lib/dashboard_home_tab.dart` | Change only the Home Voltage status-icon loop permission; preserve Battery/Hotside `continuousLoop: false`, existing values, active/known-state gates and other Home callers. |
+| MODIFY | `test/widget_test.dart` | Update the Home caller contract and add behavioral regression coverage for Voltage phase motion, disconnect/reduced-motion stopping, and unchanged Battery/Hotside no-idle-loop behavior. |
+
+Do not modify any other path. In particular, `lib/jex_animated_icon.dart` is read-only for this package unless a concrete defect beyond the approved caller correction is demonstrated; stop and return to Diskusi before expanding the allowlist. The design note is already updated in the base commit and does not need a second copy.
+
+### Exclusions and protected invariants
+
+- No Firmware `.ino`, Firmware tests, BLE/GATT/P1 protocol, scan/session ownership, command/ACK/telemetry authority, physical state, persisted schema, OTA, authentication or thermal/electrical safety logic.
+- No changes to Voltage command values, voltage semantics, telemetry parsing, color mapping, Home seven-row/45 dp geometry, icon artwork or other page/layout contracts.
+- No new package, animation framework, generic glyph animation, unrelated painter rewrite, broad redesign or static/loop motion added to Battery/Hotside.
+- No Build App run, APK, signing, publication, release, production service, physical hardware, BLE command, serial/device access or flashing.
+
+### Acceptance matrix
+
+| Requirement | Required evidence |
+|---|---|
+| Voltage pulse restored | Widget test shows the connected/known Voltage indicator schedules phase frames and its painter advances; Home source contract explicitly enables the Voltage loop. |
+| Unknown/disconnected safety | Disconnected or `--` Voltage does not run a loop; ticker stops/resets after disconnect. No value is fabricated. |
+| Reduced motion | Both MediaQuery animation-disable and platform `reduceMotion` stop continuous Voltage motion; motion resumes only when the preference is cleared and connection/value remain valid. |
+| Thermal indicators | Battery/Hotside remain non-looping; value transition and 280 ms warning transition/threshold contracts remain intact. |
+| Other status motion | Adaptive/Peltier confirmed-state gates, Fan voltage/PWM phase/coast and Fan Speed PWM retarget remain unchanged; generic/Bluetooth glyphs remain static. |
+| Code quality | Format changed Dart; locked Pub resolution; analyzer; full Flutter test suite; read-only Validation Only workflow on the exact implementation SHA. Record exact run/job and outcomes. |
+| Visual motion | Inspect an actual rendered connected Home capture/recording for 5V/9V/12V plus disconnected and reduced-motion states where available. A still screenshot alone cannot prove motion; otherwise record `VISUAL NOT VERIFIED`. |
+
+### Execution sequence and closeout
+
+1. Re-fetch live `main`, confirm exact base/target blob SHAs and this sole READY Code slot; stop if `main` changed and reconcile before writing.
+2. Implement only the two allowlisted paths. Keep the patch minimal; do not weaken tests or the reduced-motion/connection gates.
+3. Run focused regressions, formatter, analyzer and full Flutter tests; inspect the complete diff and search changed caller/test contracts.
+4. Commit directly to `main`; fetch exact changed blobs, commit diff, final HEAD and complete recursive tree (`truncated=false`). Obtain exact-SHA Validation Only CI evidence. Do not claim visual/device verification without actual capture.
+5. Close this CODE_WORK_PACKAGE only after source/tests/CI evidence and read-back meet acceptance. Then Code Full issues the linked dependent `BUILD_APP_TASK` for Build App QC; keep it `NONE` until Code Full closeout. Build App performs formatter/analyzer/tests/Android build/QC and any explicitly allowlisted App-only repairs.
+
+Stop if a protected BLE/P1 or safety owner must change, if an additional path/dependency is required, or if the tests expose a defect outside the allowlist. No scope expansion by inference.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
