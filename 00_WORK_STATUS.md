@@ -7,14 +7,14 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
 | Parent workflow pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c — live Brain main reviewed through f39693f18ca4453d2b72dab0a35755ceedbab986; no newer policy or shared-registry changes |
 | Parent Brain live main reviewed | f39693f18ca4453d2b72dab0a35755ceedbab986; recursive tree 38 entries, truncated=false; 15 commits after adopted pin, with no changes to shared policy or registries |
-| Session status | COMPLETED — Diskusi LOAD + CONTINUE boot and Parent policy/checkpoint/handover reconciliation verified |
-| Work status | COMPLETED — current authority, task slots and hardware hold reconciled; no implementation task dispatched |
+| Session status | IN_PROGRESS — investigate reported Home status-icon animation regression and prepare bounded implementation package |
+| Work status | IN_PROGRESS — read-only App animation audit; no App/Firmware source or App-owned test edits |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
 | CODE_WORK_PACKAGE | NONE — no Code task is READY |
 | BUILD_APP_TASK | NONE — no App task is READY |
-| Task | LOAD + CONTINUE boot review — current task slots remain NONE |
+| Task | HOME-STATUS-ANIMATION-001 — restore voltage status icon motion and audit/improve existing Home status icon animations |
 | Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
@@ -26,7 +26,7 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | App/Firmware source | NOT CHANGED |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Next action | Wait for owner confirmation that physical JE Cooler hardware is available; then use Diskusi! to prepare a bounded hardware test plan |
+| Next action | Trace current Home status-icon animation implementations, state triggers, lifecycle and tests; then publish CODE_WORK_PACKAGE for Code Full |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
