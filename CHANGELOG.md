@@ -1549,3 +1549,12 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - App execution now requires iterative diagnosis, repair and verification for fixable in-scope failures until acceptance or a genuine blocker.
 - Added REPOSITORY_LOAD_MANIFEST.md and replaced verbose transfer starters with stable role-based loaders that recursively load current folder contents.
 - Existing JE task state, product requirements, release/hardware hold and App/Firmware source remain unchanged.
+
+
+## 2026-12-01 — Parent architecture and Child execution transfer adopted
+
+- Adopted Parent architecture/transfer revision `ecc80aa5c8d7c18644fb61c485de17e180ba7b86`, including DEC-BRAIN-013 and DEC-BRAIN-014.
+- Updated the Child role contract: Diskusi maintains eligible non-App/non-Firmware implementation files; Code Full owns approved Flutter App and ESP32-C3 Firmware .ino implementation; Build App performs formatter/analyzer/test/build/QC and minimum App-only repair explicitly allowed by BUILD_APP_TASK after Code Full closeout.
+- Updated the master policy, Chat Rules, all three starters, checkpoint, load manifest, agent entry, README and Parent Brain pin.
+- CODE_WORK_PACKAGE and BUILD_APP_TASK remain NONE. The hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE.
+- Firmware remains one .ino deliverable for owner-manual ArduinoDroid compilation. No App/Firmware source, dependencies, tests, workflow, build, release, device or physical operation changed/performed.
