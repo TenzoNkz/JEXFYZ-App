@@ -7,26 +7,29 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
 | Parent workflow pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c — live Brain main reviewed through f39693f18ca4453d2b72dab0a35755ceedbab986; no newer policy or shared-registry changes |
 | Parent Brain live main reviewed | f39693f18ca4453d2b72dab0a35755ceedbab986; recursive tree 38 entries, truncated=false; 15 commits after adopted pin, with no changes to shared policy or registries |
-| Session status | IN_PROGRESS — investigate reported Home status-icon animation regression and prepare bounded implementation package |
-| Work status | IN_PROGRESS — read-only App animation audit; no App/Firmware source or App-owned test edits |
+| Session status | COMPLETED — Home Voltage animation regression diagnosed; documentation/design saved; CODE_WORK_PACKAGE prepared and verified |
+| Work status | COMPLETED — read-only App audit and bounded Code Full handoff complete; no App/Firmware source or App-owned test edits |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
-| CODE_WORK_PACKAGE | NONE — no Code task is READY |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001; exact allowlist in CHAT_TRANSFER.md |
 | BUILD_APP_TASK | NONE — no App task is READY |
-| Task | HOME-STATUS-ANIMATION-001 — restore voltage status icon motion and audit/improve existing Home status icon animations |
+| Task | HOME-STATUS-ANIMATION-001 — prepared and READY for Eksekusi Code Full! |
 | Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
+| Home animation design commit | 06789b1320e1730e09fe1c67770650a615b0ed86 — DESIGN_NOTES diagnosis/treatment |
+| HOME-STATUS-ANIMATION-001 checkpoint commit | 75eec9f09a74954166346bda713f07bc0de9544e — CODE_WORK_PACKAGE READY |
+| Task navigation/memory commits | PROJECT_STATE 25cbb1d55915f568d5c9e60929441d42dc8c7afc; CHANGELOG 7833b765d5b79099084a80bb1e428d0fe5f17c7a; HANDOVER 17393c4177337be64aeeb7072c994ecd0ae46409 |
 | Documentation Validation (Parent pointer/path adoption) | SUCCESS — run 46578179563, job 142405821239; exact SHA c139c51b609466a9cc2cff4cb1da8162c623094d; 19/19 checker tests; 66 tracked Markdown files; no broken links or heading fragments |
 | Documentation Validation (checkpoint/handover reconciliation) | SUCCESS — run 46757330272, job 143036383099; exact SHA 8091ed46af4e3156bcd949db5d660271d60fc839; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments |
 | Earlier documentation content validation | SUCCESS — run 46312822004, job 141502871327; exact commit d2f14dd573821d15a7e16066be133a301544167d; 19/19 tests; 65 tracked Markdown files |
-| Active execution task | NONE — no App/Firmware source task is READY |
+| Active execution task | HOME-STATUS-ANIMATION-001 — READY_FOR_EXECUTION_COMMAND; implementation not started |
 | Product / hardware state | PAUSED — WAITING_FOR_HARDWARE; no change to the owner hold |
 | App/Firmware source | NOT CHANGED |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Next action | Trace current Home status-icon animation implementations, state triggers, lifecycle and tests; then publish CODE_WORK_PACKAGE for Code Full |
+| Next action | Send the complete Eksekusi Code Full! starter exactly once in its dedicated conversation; re-fetch live main and consume only HOME-STATUS-ANIMATION-001. Build App waits for successful Code Full closeout. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
