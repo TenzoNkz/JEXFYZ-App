@@ -12,15 +12,15 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001; exact allowlist in CHAT_TRANSFER.md |
-| BUILD_APP_TASK | NONE — no App task is READY |
-| Task | HOME-STATUS-ANIMATION-001 — re-audit whether additional evidence-backed animation/lifecycle optimizations belong in the same Code Full package |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001; exact three-path allowlist in CHAT_TRANSFER.md |
+| BUILD_APP_TASK | NONE — owner defers Build App to a later separate request; no APK/build/QC now or automatically after Code Full closeout |
+| Task | HOME-STATUS-ANIMATION-001 — expanded to restore Voltage pulse, cache bolt Path/PathMetric, and add phase/boundary/lifecycle regressions for Code Full only |
 | Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
-| Home animation design commit | 06789b1320e1730e09fe1c67770650a615b0ed86 — DESIGN_NOTES diagnosis/treatment |
-| HOME-STATUS-ANIMATION-001 checkpoint/baseline/validation reconciliation | 12731dde539fde65f67f8edc9253a3fda58330c8 — Code Full base, skill parity and docs validation evidence |
-| Task navigation/memory commits | PROJECT_STATE 25cbb1d55915f568d5c9e60929441d42dc8c7afc; CHANGELOG a37bad61778b5a5a16239a21ba668b83dc51a940; HANDOVER c3fe0153f54620a1ed12b17e976a12afa7b356ca |
+| Home animation design commit | f631e0dde386a61259af0861d2b7328263437df2 — Voltage pulse restoration + geometry cache design |
+| HOME-STATUS-ANIMATION-001 expanded checkpoint | 7555e6ca0dac40527cb062a3b55d1ff3fe7e2b33 — three-path Code Full package, Build App owner deferral and profile-first exclusion |
+| Task navigation/memory commits | CHANGELOG 7ea1a5452dc108a45eceb9c7f2023a824a72ba8d; HANDOVER 835d096f3271016a09d1be22e99b54290e840db8; PROJECT_STATE bc1a1cbba0c2ba9123863fa894b3573278d55b36 |
 | Documentation Validation (Parent pointer/path adoption) | SUCCESS — run 46578179563, job 142405821239; exact SHA c139c51b609466a9cc2cff4cb1da8162c623094d; 19/19 checker tests; 66 tracked Markdown files; no broken links or heading fragments |
 | Documentation Validation (checkpoint/handover reconciliation) | SUCCESS — run 46757330272, job 143036383099; exact SHA 8091ed46af4e3156bcd949db5d660271d60fc839; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments |
 | Documentation Validation (Home animation design/skill/handoff) | SUCCESS — run 46760109957, job 143046174304; exact content SHA c3fe0153f54620a1ed12b17e976a12afa7b356ca; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. Documentation only; not App validation. |
@@ -30,9 +30,10 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Active execution task | HOME-STATUS-ANIMATION-001 — READY_FOR_EXECUTION_COMMAND; implementation not started |
 | Product / hardware state | PAUSED — WAITING_FOR_HARDWARE; no change to the owner hold |
 | App/Firmware source | NOT CHANGED |
+| Latest source review baseline | HEAD `3f7748642bb8b060baa61c60ce9fc5d0f22350fd`; `dashboard_home_tab.dart` `21ec14b257b7c1e12fc41e7001458ccf90bea79b`; `jex_animated_icon.dart` `8f8a397e51909d63aa7fef5483e815f6075f4330`; `widget_test.dart` `78c182fd238923d92d308e8d0e22f66084a0f489`; Code Full must re-fetch live HEAD/blobs before writing |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Next action | Finish source/performance and Parent Brain advisory review; then update the single CODE_WORK_PACKAGE if additional safe App implementation scope is warranted. Build App remains deferred by owner. |
+| Next action | Verify exact-SHA Documentation Validation for the expanded checkpoint, then send the complete Eksekusi Code Full! starter. Build App remains deferred by the owner's explicit instruction. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
