@@ -681,6 +681,13 @@ void main() {
                         connected: true,
                       ),
                       const JexAnimatedIcon(
+                        kind: JexAnimatedIconKind.voltage,
+                        color: Colors.white,
+                        connected: true,
+                        active: true,
+                        continuousLoop: true,
+                      ),
+                      const JexAnimatedIcon(
                         kind: JexAnimatedIconKind.fan,
                         color: Colors.white,
                         connected: true,
@@ -727,6 +734,60 @@ void main() {
 
       await tester.pumpWidget(surface(disableAnimations: true));
       expect(tester.binding.transientCallbackCount, 0);
+    },
+  );
+
+  testWidgets(
+    'Home Voltage loop is gated by connection, known value and reduced motion',
+    (tester) async {
+      Widget surface({
+        required bool connected,
+        required bool known,
+        bool disableAnimations = false,
+      }) {
+        return Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQueryData(
+              size: const Size(100, 100),
+              disableAnimations: disableAnimations,
+            ),
+            child: JexAnimatedIcon(
+              kind: JexAnimatedIconKind.voltage,
+              color: const Color(0xFF4D8CFF),
+              size: 40,
+              connected: connected,
+              active: known,
+              continuousLoop: true,
+            ),
+          ),
+        );
+      }
+
+      await tester.pumpWidget(surface(connected: true, known: true));
+      expect(tester.binding.transientCallbackCount, greaterThan(0));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(tester.binding.transientCallbackCount, greaterThan(0));
+
+      await tester.pumpWidget(surface(connected: false, known: false));
+      expect(tester.binding.transientCallbackCount, 0);
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.binding.transientCallbackCount, 0);
+
+      await tester.pumpWidget(surface(connected: true, known: false));
+      expect(tester.binding.transientCallbackCount, 0);
+
+      await tester.pumpWidget(
+        surface(
+          connected: true,
+          known: true,
+          disableAnimations: true,
+        ),
+      );
+      expect(tester.binding.transientCallbackCount, 0);
+
+      await tester.pumpWidget(surface(connected: true, known: true));
+      expect(tester.binding.transientCallbackCount, greaterThan(0));
     },
   );
 
@@ -813,7 +874,7 @@ void main() {
       );
 
       const icon = JexAnimatedIcon(
-        kind: JexAnimatedIconKind.battery,
+        kind: JexAnimatedIconKind.voltage,
         color: Colors.white,
         connected: true,
         active: true,
@@ -1522,7 +1583,7 @@ void main() {
       '_drawAdaptiveFlow(canvas, s, active ? angle : 0.0, mainColor, strength)',
       'final branchPulse',
       'void _drawVoltageEdgePulse(',
-      'metric.extractPath(tail, head)',
+      'jexVoltageEdgePulsePath(',
       'Path _flameTonguePath(',
       'void _drawSnowflake(',
       'jexParticleBoundaryFade(',
@@ -1665,10 +1726,26 @@ void main() {
     expect(edgeStart, isNonNegative);
     expect(edgeEnd, greaterThan(edgeStart));
     final edgePulse = painter.substring(edgeStart, edgeEnd);
-    expect(edgePulse, contains('outline.computeMetrics().toList()'));
+    expect(edgePulse, contains('PathMetric? metric,'));
+    expect(edgePulse, contains('jexVoltageEdgePulsePath('));
     expect(edgePulse, contains('for (var i = 0; i < 2; i++)'));
-    expect(edgePulse, contains('metric.extractPath(tail, head)'));
-    expect(edgePulse, contains('progress * length + i * length * .5'));
+    expect(edgePulse, isNot(contains('.computeMetrics(')));
+    final pulseHelperStart = animationSource.indexOf(
+      'Path? jexVoltageEdgePulsePath({',
+    );
+    final pulseHelperEnd = animationSource.indexOf(
+      'Path _jexVoltageBoltPath(double size)',
+      pulseHelperStart,
+    );
+    expect(pulseHelperStart, isNonNegative);
+    expect(pulseHelperEnd, greaterThan(pulseHelperStart));
+    final pulseHelper = animationSource.substring(
+      pulseHelperStart,
+      pulseHelperEnd,
+    );
+    expect(pulseHelper, contains('metric.extractPath(wrapStart, length)'));
+    expect(pulseHelper, contains('metric.extractPath(0, head)'));
+    expect(pulseHelper, contains('pulseIndex * length * .5'));
     expect(edgePulse, isNot(contains('electricalSpine')));
 
     final snowStart = painter.indexOf('void _drawSnowflake');
@@ -1723,7 +1800,7 @@ void main() {
     expect(
       voltage,
       contains(
-        '_drawVoltageEdgePulse(canvas, bolt, s, p, mainColor, safeLevel)',
+        'voltageBoltGeometry?.metric',
       ),
     );
     expect(voltage, isNot(contains('electricalSpine')));
@@ -1787,7 +1864,7 @@ void main() {
       'Widget _buildHomeArea(double height)',
     );
     final home = homeSource.substring(homeStart);
-    for (final kind in ['battery', 'hotside', 'voltage']) {
+    for (final kind in ['battery', 'hotside']) {
       expect(
         home,
         contains(
@@ -1796,6 +1873,19 @@ void main() {
         ),
       );
     }
+    expect(
+      home,
+      contains(
+        'animatedKind: JexAnimatedIconKind.voltage,\n'
+        '                                continuousLoop: true,',
+      ),
+    );
+    expect(
+      home,
+      contains(
+        "final voltageValue = connected && voltage != '--' ? voltage : '--';",
+      ),
+    );
     expect(
       controlSource,
       contains('active: connected && runtimeOutputsKnown && fanOn'),
@@ -3251,7 +3341,7 @@ void main() {
         jexIconAnimationPermitted(
           connected: true,
           kind: kind,
-          stateActive: false,
+          stateActive: true,
           reduceMotion: true,
         ),
         isFalse,
@@ -3632,6 +3722,141 @@ void main() {
       );
     },
   );
+
+  test('Voltage edge pulse extraction stays continuous across phase boundaries', () {
+    final outline = Path()
+      ..moveTo(1, 0)
+      ..lineTo(1, 1)
+      ..lineTo(0, 1)
+      ..lineTo(0, 0)
+      ..close();
+    final metric = outline.computeMetrics().single;
+    const strength = .8;
+    final expectedLength = metric.length * (.12 + .025 * strength);
+
+    for (final phase in [0.0, .000001, .5, .999999, 1.0]) {
+      for (var pulseIndex = 0; pulseIndex < 2; pulseIndex++) {
+        final pulse = jexVoltageEdgePulsePath(
+          metric: metric,
+          progress: phase,
+          strength: strength,
+          pulseIndex: pulseIndex,
+        );
+        expect(pulse, isNotNull, reason: 'phase=$phase pulse=$pulseIndex');
+        final contours = pulse!.computeMetrics().toList();
+        expect(contours, isNotEmpty);
+        expect(contours.length, lessThanOrEqualTo(2));
+        final totalLength = contours.fold<double>(
+          0.0,
+          (sum, contour) => sum + contour.length,
+        );
+        expect(
+          totalLength,
+          closeTo(expectedLength, 1e-6),
+          reason: 'phase=$phase pulse=$pulseIndex must retain its full arc length',
+        );
+      }
+    }
+
+    final wrappedPulse = jexVoltageEdgePulsePath(
+      metric: metric,
+      progress: .000001,
+      strength: strength,
+      pulseIndex: 0,
+    )!;
+    final wrappedContours = wrappedPulse.computeMetrics().toList();
+    expect(wrappedContours, hasLength(2));
+    final firstEnd = wrappedContours.first
+        .getTangentForOffset(wrappedContours.first.length - .000001)!
+        .position;
+    final secondStart = wrappedContours.last
+        .getTangentForOffset(0)!
+        .position;
+    expect((firstEnd - secondStart).distance, lessThan(1e-4));
+
+    expect(
+      jexVoltageEdgePulsePath(
+        metric: metric,
+        progress: 0,
+        strength: 0,
+        pulseIndex: 0,
+      ),
+      isNull,
+    );
+    expect(
+      jexVoltageEdgePulsePath(
+        metric: metric,
+        progress: double.nan,
+        strength: strength,
+        pulseIndex: 0,
+      ),
+      isNull,
+    );
+    expect(
+      jexVoltageEdgePulsePath(
+        metric: metric,
+        progress: .5,
+        strength: strength,
+        pulseIndex: 2,
+      ),
+      isNull,
+    );
+  });
+
+  test('Voltage bolt geometry is cached per kind and size before lifecycle exits', () {
+    final animationSource = File('lib/jex_animated_icon.dart')
+        .readAsStringSync();
+    final stateStart = animationSource.indexOf('class _JexAnimatedIconState');
+    final painterStart = animationSource.indexOf(
+      'class _JexIconPainter extends CustomPainter {',
+    );
+    final geometryStart = animationSource.indexOf(
+      'class _JexVoltageBoltGeometry {',
+    );
+    final geometryEnd = animationSource.indexOf(
+      'class JexAnimatedIcon extends StatefulWidget {',
+      geometryStart,
+    );
+    expect(stateStart, isNonNegative);
+    expect(painterStart, greaterThan(stateStart));
+    expect(geometryStart, isNonNegative);
+    expect(geometryEnd, greaterThan(geometryStart));
+
+    final geometry = animationSource.substring(geometryStart, geometryEnd);
+    expect(geometry, contains('path.computeMetrics().iterator'));
+    expect('computeMetrics()'.allMatches(geometry), hasLength(1));
+
+    final state = animationSource.substring(stateStart, painterStart);
+    expect(state, contains('_refreshVoltageBoltGeometry();'));
+    expect(
+      state,
+      contains('widget.kind != oldWidget.kind || widget.size != oldWidget.size'),
+    );
+    final updateStart = state.indexOf('void didUpdateWidget(');
+    final refreshAt = state.indexOf(
+      '_refreshVoltageBoltGeometry();',
+      updateStart,
+    );
+    final disconnectAt = state.indexOf('if (!widget.connected)', updateStart);
+    expect(updateStart, isNonNegative);
+    expect(refreshAt, greaterThan(updateStart));
+    expect(disconnectAt, greaterThan(refreshAt));
+    final buildStart = state.indexOf('Widget build(BuildContext context)');
+    expect(buildStart, isNonNegative);
+    expect(
+      state.substring(buildStart),
+      isNot(contains('_refreshVoltageBoltGeometry();')),
+    );
+
+    final painter = animationSource.substring(painterStart);
+    expect(painter, contains('voltageBoltGeometry?.path'));
+    expect(painter, contains('voltageBoltGeometry?.metric'));
+    expect(
+      painter,
+      contains('oldDelegate.voltageBoltGeometry != voltageBoltGeometry'),
+    );
+    expect(painter, isNot(contains('.computeMetrics(')));
+  });
 
   test('Dashboard animation cadences are tuned for legible fluid motion', () {
     expect(
