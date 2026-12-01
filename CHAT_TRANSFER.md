@@ -4,15 +4,15 @@
 
 ## Parent workflow adoption — 2026-11-30
 
-- Adopted Parent policy revision: ee115ead17d82d928a803ee32ff543fdce00ab13.
+- Adopted Parent policy revision: ecc80aa5c8d7c18644fb61c485de17e180ba7b86 (includes DEC-BRAIN-013/014).
 - Current Child starters are prefix-free and begin with exact command tokens: `Diskusi!`, `Eksekusi Code Full!`, `Eksekusi Build App!`.
 - Current task slots: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. No task is prepared or dispatched by this governance adoption.
 - Flutter is the Android/mobile companion-App default. JE's existing Flutter product, BLE/P1, firmware, localization, design, persisted-schema, OTA, security, release and hardware boundaries remain unchanged.
 - This adoption is documentation/tooling only; the hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE.
 
-- Parent Brain policy pin adopted for this workflow: ee115ead17d82d928a803ee32ff543fdce00ab13.
+- Parent Brain architecture/transfer revision adopted: ecc80aa5c8d7c18644fb61c485de17e180ba7b86.
 - Child Diskusi may directly update ordinary repository files and non-App/non-Firmware code. App and Firmware implementation source remain protected from Diskusi.
-- Eksekusi Code Full! and Eksekusi Build App! remain separate subchats. Code Full consumes only CODE_WORK_PACKAGE; Build App consumes only BUILD_APP_TASK and repairs fixable in-scope failures iteratively until acceptance or a genuine blocker.
+- For new implementation work, Eksekusi Code Full! consumes CODE_WORK_PACKAGE and owns approved Flutter App implementation plus ESP32-C3 Firmware .ino source. After successful exact-SHA closeout, Code Full creates the linked BUILD_APP_TASK. Eksekusi Build App! consumes only BUILD_APP_TASK for formatter/analyzer/tests/Android build/QC/artifact and minimum App-only repairs listed in its repair allowlist.
 - The three transfer starters now point to REPOSITORY_LOAD_MANIFEST.md and recursively load role folders; source facts and hardware/product specifications remain in canonical subject files, not in the starters.
 - This governance addendum does not alter the existing task slots, project hold, or prior execution evidence.
 
@@ -65,8 +65,9 @@
 
 ### Queue and stop condition
 
-- CODE_WORK_PACKAGE: NONE — no Code/Firmware package is READY_FOR_EXECUTION_COMMAND. Firmware/repository-Code work is dispatched only through the `Eksekusi Code Full!` subchat.
-- BUILD_APP_TASK: NONE — no Flutter App package is READY_FOR_BUILD_COMMAND. App implementation/build/QC is dispatched only through the `Eksekusi Build App!` subchat.
+- CODE_WORK_PACKAGE: NONE — no App/Firmware implementation package is READY_FOR_EXECUTION_COMMAND. New Flutter App and Firmware .ino source implementation is dispatched only through Eksekusi Code Full!.
+- BUILD_APP_TASK: NONE — no App build/QC/repair package is READY_FOR_BUILD_COMMAND. For new implementation, Code Full issues this slot only after successful exact-SHA closeout; Build App owns the build and bounded App-only repair loop.
+- Firmware output is a single .ino sketch for owner-manual ArduinoDroid compilation. No compilation/flash result may be claimed without owner-provided evidence.
 - The legacy CODE_EXECUTION_TASK and APP_EXECUTION_TASK names are retired, not active aliases.
 - A task spanning both lanes must be split into linked packages with explicit dependencies; neither subchat may consume the other slot.
 - Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE. Return to Diskusi; do not start another WP in this execution.
