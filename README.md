@@ -11,8 +11,8 @@ Use each starter in `CHAT_TRANSFER_PROMPTS.md` to open its own independent JE X 
 | Command | Use |
 |---|---|
 | Discuss, research and maintain ordinary files and non-App/non-Firmware code | `Diskusi!` |
-| Execute one Firmware/repository-Code task from `CODE_WORK_PACKAGE` | `Eksekusi Code Full!` |
-| Execute one Flutter App task from `BUILD_APP_TASK` | `Eksekusi Build App!` |
+| Implement approved Flutter App and/or Firmware `.ino` source from `CODE_WORK_PACKAGE` | `Eksekusi Code Full!` |
+| Build/QC the App and perform explicitly allowlisted App-only repairs from `BUILD_APP_TASK` | `Eksekusi Build App!` |
 
 Copy one command as a standalone message:
 
@@ -28,7 +28,7 @@ Eksekusi Code Full!
 Eksekusi Build App!
 ~~~
 
-Diskusi may change ordinary files but not App/Firmware implementation source. Each executor can consume only its matching READY task slot. Eksekusi App repairs fixable in-scope failures iteratively until acceptance or a genuine blocker. Neither executor authorizes the other lane or any physical/release operation.
+Diskusi may change in-scope ordinary files but not App/Firmware implementation source or App-owned implementation/verification code. Code Full implements approved App and Firmware `.ino` source from CODE_WORK_PACKAGE. Only after successful exact-SHA Code Full closeout is BUILD_APP_TASK issued for App build/QC. Build App repairs only fixable App build/verification failures within its explicit repair allowlist. Firmware is manually compiled by the owner with ArduinoDroid; ChatGPT does not claim that operation.
 
 ## Shared Brain
 
