@@ -4,6 +4,8 @@
 - Diskusi recorded the narrow correction in `DESIGN_NOTES.md` and prepared `HOME-STATUS-ANIMATION-001` as `READY_FOR_EXECUTION_COMMAND` in `CHAT_TRANSFER.md`. The implementation allowlist is `lib/dashboard_home_tab.dart` plus `test/widget_test.dart` only.
 - The approved treatment reuses the existing two staggered Voltage edge pulses only while connected with a known reading and respects reduced-motion/disconnect gates. Battery/Hotside remain non-looping; Adaptive, Peltier, Fan and Fan Speed motion contracts remain unchanged.
 - No App/Firmware source or App-owned test was edited in Diskusi. No dependency, build, release, signing, BLE command, hardware or physical operation occurred. `BUILD_APP_TASK` remains NONE until successful Code Full closeout.
+- Reconciled four Flutter engineering/design/quality skill role statements with the current Master Prompt and DEC-BRAIN-014; all four `.agents/skills/` canonical files and corresponding `.github/skills/` mirrors were re-read and confirmed byte-identical. Code Full owns new App implementation/tests; Build App owns subsequent build/QC and explicitly bounded repairs.
+- Reconciled the implementation base after 13 documentation-only commits. Latest pre-handoff `main` is `7197b711a02386a21c435a4a57e02626ed0b33a0` (209 entries, `truncated=false`); Dashboard source/test blobs remain unchanged at `21ec14b257b7c1e12fc41e7001458ccf90bea79b` and `78c182fd238923d92d308e8d0e22f66084a0f489`. Code Full must re-fetch live HEAD/target blobs before implementation.
 
 ---
 ## 2026-12-01 — Adopted 10-prompt conversation lifecycle
