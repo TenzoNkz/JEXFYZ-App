@@ -150,6 +150,7 @@ Stop if a protected BLE/P1 or safety owner must change, if an additional path/de
 - Four Flutter skill role statements were reconciled with the current Master Prompt / DEC-BRAIN-014. Canonical `.agents/skills/` definitions and `.github/skills/` mirrors are byte-identical for `flutter-app-engineering`, `flutter-quality-and-regression`, `flutter-design-polish` and `product-design-and-visual-quality`. Code Full owns new Flutter App implementation/App-owned tests; Build App owns the subsequent build/QC and only explicitly allowlisted minimum build-failure repairs.
 - Before implementation, Code Full must fetch live `main` and both target blobs again. Treat the latest live `main` as the implementation base only after confirming the two target blobs above are unchanged; do not assume the original package documentation baseline is still branch HEAD. Reconcile any new code/test change before writing.
 - The eight skill-file updates are supporting governance alignment only. They do not expand `HOME-STATUS-ANIMATION-001`'s two-path App source/test allowlist.
+- Documentation Validation: SUCCESS — run `46759832792`, job `143045186904`, exact content SHA `803a76a4154db7c6ec7bccabef9f261dd21d6c3f`; 19/19 Markdown checker tests and 66 tracked Markdown files, no broken local links or heading fragments. This is documentation/skill/checkpoint evidence only, not Flutter validation or App build. The later status-only update is outside the workflow path filter.
 
 <!-- ACTIVE_CHECKPOINT_END -->
 
