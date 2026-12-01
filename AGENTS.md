@@ -4,8 +4,9 @@ Read REPOSITORY_LOAD_MANIFEST.md first and follow its role-specific folder scope
 
 ## Three dedicated subchats
 - Diskusi! — research, requirements and direct maintenance of ordinary repository files and non-App/non-Firmware code. App and Firmware implementation source are protected.
-- Eksekusi Code Full! — consumes only CODE_WORK_PACKAGE; owns Firmware and repository Code.
-- Eksekusi Build App! — consumes only BUILD_APP_TASK; owns Flutter App implementation and performs iterative in-scope repair until acceptance or a genuine blocker.
+- Eksekusi Code Full! — consumes only CODE_WORK_PACKAGE; owns approved Flutter App implementation and Firmware .ino source.
+- Eksekusi Build App! — consumes only BUILD_APP_TASK after successful Code Full closeout; owns App build/QC and explicitly allowlisted App-only repairs until acceptance or a genuine blocker.
+- Firmware output is one .ino sketch compiled manually by the owner in ArduinoDroid; never claim manual compilation or flashing without owner evidence.
 - The three roles are separate conversations, each with its own starter. Code/App starters are single-message prompts; do not append task titles or extra wording.
 
 ## Shared Brain and local authority
