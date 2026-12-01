@@ -19,10 +19,11 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Home animation design commit | 06789b1320e1730e09fe1c67770650a615b0ed86 — DESIGN_NOTES diagnosis/treatment |
-| HOME-STATUS-ANIMATION-001 checkpoint/baseline reconciliation | bb9963ee9e183acdc42abac3fa25b7eb0b9c27bd — Code Full base reconciliation and skill ownership note |
-| Task navigation/memory commits | PROJECT_STATE 25cbb1d55915f568d5c9e60929441d42dc8c7afc; CHANGELOG a37bad61778b5a5a16239a21ba668b83dc51a940; HANDOVER 803a76a4154db7c6ec7bccabef9f261dd21d6c3f |
+| HOME-STATUS-ANIMATION-001 checkpoint/baseline/validation reconciliation | 12731dde539fde65f67f8edc9253a3fda58330c8 — Code Full base, skill parity and docs validation evidence |
+| Task navigation/memory commits | PROJECT_STATE 25cbb1d55915f568d5c9e60929441d42dc8c7afc; CHANGELOG a37bad61778b5a5a16239a21ba668b83dc51a940; HANDOVER c3fe0153f54620a1ed12b17e976a12afa7b356ca |
 | Documentation Validation (Parent pointer/path adoption) | SUCCESS — run 46578179563, job 142405821239; exact SHA c139c51b609466a9cc2cff4cb1da8162c623094d; 19/19 checker tests; 66 tracked Markdown files; no broken links or heading fragments |
 | Documentation Validation (checkpoint/handover reconciliation) | SUCCESS — run 46757330272, job 143036383099; exact SHA 8091ed46af4e3156bcd949db5d660271d60fc839; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments |
+| Documentation Validation (Home animation design/skill/handoff) | SUCCESS — run 46760109957, job 143046174304; exact content SHA c3fe0153f54620a1ed12b17e976a12afa7b356ca; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. Documentation only; not App validation. |
 | Earlier documentation content validation | SUCCESS — run 46312822004, job 141502871327; exact commit d2f14dd573821d15a7e16066be133a301544167d; 19/19 tests; 65 tracked Markdown files |
 | Skill ownership alignment | Four Flutter canonical skill files and four `.github/skills/` mirrors are byte-identical and aligned to Master Prompt / DEC-BRAIN-014 |
 | Latest read-only source baseline | `main` `7197b711a02386a21c435a4a57e02626ed0b33a0`; tree 209 entries, `truncated=false`; Dashboard source/test blobs unchanged at `21ec14b257b7c1e12fc41e7001458ccf90bea79b` / `78c182fd238923d92d308e8d0e22f66084a0f489` |
