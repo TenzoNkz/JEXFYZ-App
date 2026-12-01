@@ -141,6 +141,16 @@ Do not modify any other path. In particular, `lib/jex_animated_icon.dart` is rea
 
 Stop if a protected BLE/P1 or safety owner must change, if an additional path/dependency is required, or if the tests expose a defect outside the allowlist. No scope expansion by inference.
 
+
+### Baseline reconciliation and skill ownership parity — 2026-12-02
+
+- The original package documentation/source-review baseline was `06789b1320e1730e09fe1c67770650a615b0ed86`. The live `main` now advances to `7197b711a02386a21c435a4a57e02626ed0b33a0`; compare reports 13 commits ahead and exactly 13 changed paths, all Markdown documentation/status/skill files (no `lib/**` or `test/**` source/test path changed).
+- Current complete tree: 209 entries / 154 blobs / 55 tree nodes; `truncated=false`.
+- Latest target blobs re-fetched at `7197b711a02386a21c435a4a57e02626ed0b33a0`: `lib/dashboard_home_tab.dart` = `21ec14b257b7c1e12fc41e7001458ccf90bea79b`; `test/widget_test.dart` = `78c182fd238923d92d308e8d0e22f66084a0f489`; read-only animation engine `lib/jex_animated_icon.dart` = `8f8a397e51909d63aa7fef5483e815f6075f4330`.
+- Four Flutter skill role statements were reconciled with the current Master Prompt / DEC-BRAIN-014. Canonical `.agents/skills/` definitions and `.github/skills/` mirrors are byte-identical for `flutter-app-engineering`, `flutter-quality-and-regression`, `flutter-design-polish` and `product-design-and-visual-quality`. Code Full owns new Flutter App implementation/App-owned tests; Build App owns the subsequent build/QC and only explicitly allowlisted minimum build-failure repairs.
+- Before implementation, Code Full must fetch live `main` and both target blobs again. Treat the latest live `main` as the implementation base only after confirming the two target blobs above are unchanged; do not assume the original package documentation baseline is still branch HEAD. Reconcile any new code/test change before writing.
+- The eight skill-file updates are supporting governance alignment only. They do not expand `HOME-STATUS-ANIMATION-001`'s two-path App source/test allowlist.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
