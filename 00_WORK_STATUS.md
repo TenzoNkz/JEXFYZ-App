@@ -19,6 +19,7 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation Validation (Parent pointer/path adoption) | SUCCESS — run 46578179563, job 142405821239; exact SHA c139c51b609466a9cc2cff4cb1da8162c623094d; 19/19 checker tests; 66 tracked Markdown files; no broken links or heading fragments |
+| Documentation Validation (checkpoint/handover reconciliation) | SUCCESS — run 46757330272, job 143036383099; exact SHA 8091ed46af4e3156bcd949db5d660271d60fc839; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments |
 | Earlier documentation content validation | SUCCESS — run 46312822004, job 141502871327; exact commit d2f14dd573821d15a7e16066be133a301544167d; 19/19 tests; 65 tracked Markdown files |
 | Active execution task | NONE — no App/Firmware source task is READY |
 | Product / hardware state | PAUSED — WAITING_FOR_HARDWARE; no change to the owner hold |
