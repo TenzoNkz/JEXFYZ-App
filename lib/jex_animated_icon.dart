@@ -403,15 +403,14 @@ class _JexVoltageBoltGeometry {
 
   final double size;
   final Path path;
-  final dynamic metric;
+  final dynamic? metric;
 
   factory _JexVoltageBoltGeometry.forSize(double size) {
     final path = _jexVoltageBoltPath(size);
     final metrics = path.computeMetrics().iterator;
     final metric = metrics.moveNext() ? metrics.current : null;
-    final usableMetric = metric != null &&
-            metric.length.isFinite &&
-            metric.length > 0
+    final usableMetric =
+        metric != null && metric.length.isFinite && metric.length > 0
         ? metric
         : null;
     return _JexVoltageBoltGeometry._(size, path, usableMetric);
@@ -1257,7 +1256,7 @@ class _JexIconPainter extends CustomPainter {
   /// The bolt face/core remain static; only short pulse paths are rebuilt per frame.
   void _drawVoltageEdgePulse(
     Canvas canvas,
-    dynamic metric,
+    dynamic? metric,
     double s,
     double progress,
     Color edgeColor,
