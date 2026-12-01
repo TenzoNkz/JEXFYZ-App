@@ -5,7 +5,7 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
-| Parent workflow pin | 506b79c6103b28f1f14631dcb5d94bce321fd02d |
+| Parent workflow pin | ecc80aa5c8d7c18644fb61c485de17e180ba7b86 |
 | Session status | COMPLETED — repository workflow and recursive transfer loading aligned; exact-SHA Documentation Validation passed |
 | Work status | COMPLETED — Child Code Full / Build App lanes and Flutter default adopted |
 | Workspace | DISKUSI |
@@ -14,7 +14,7 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 | CODE_WORK_PACKAGE | NONE — no Code task is READY |
 | BUILD_APP_TASK | NONE — no App task is READY |
 | Task | JE-DOC-GROOM-001 — project documentation tidy |
-| Brain policy pin | 506b79c6103b28f1f14631dcb5d94bce321fd02d via BRAIN_MEMORY.md |
+| Brain policy pin | ecc80aa5c8d7c18644fb61c485de17e180ba7b86 via BRAIN_MEMORY.md |
 | Governance / transfer commit | ed865380e78161feae328e86b2c5e88665c3118f |
 | Documentation content commit | d2f14dd573821d15a7e16066be133a301544167d |
 | Documentation Validation (workflow alignment) | SUCCESS — run 46430513079, job 141888712341; exact SHA ed865380e78161feae328e86b2c5e88665c3118f; Python 3.12.3; 19/19 tests; 66 tracked Markdown files; no broken links or fragments |
@@ -40,7 +40,16 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 
 ## Parent prompt-budget adoption — 2026-12-01
 
-- Adopted Parent Brain `DEC-BRAIN-012` policy commit: `506b79c6103b28f1f14631dcb5d94bce321fd02d` (see BRAIN_MEMORY.md).
+- Adopted Parent Brain `DEC-BRAIN-012` policy commit: `ecc80aa5c8d7c18644fb61c485de17e180ba7b86` (see BRAIN_MEMORY.md).
 - Maximum: 10 separately submitted owner/user messages per individual conversation; each project's three subchats count independently.
 - Starter message begins at 1/10. Assistant markers are required on every reply; prompt 8 warns, prompt 9 prepares transfer and prompt 10 closes/hands off.
 - No live Child-chat counter is asserted here because counter state belongs to each actual conversation and must not be inferred from repository status.
+
+
+## Parent architecture and Child transfer policy adoption — 2026-12-01
+
+- Adopted Parent architecture/transfer revision: `ecc80aa5c8d7c18644fb61c485de17e180ba7b86` (DEC-BRAIN-013/014).
+- Child role contract updated: Diskusi maintains non-App/non-Firmware implementation files; Code Full implements approved App and Firmware .ino source through CODE_WORK_PACKAGE; Build App performs the subsequent App build/QC and explicitly allowlisted App-only repair loop through BUILD_APP_TASK.
+- Current task slots remain CODE_WORK_PACKAGE = NONE and BUILD_APP_TASK = NONE.
+- Product/hardware state remains PAUSED — WAITING_FOR_HARDWARE. No new implementation task is authorized.
+- Governance-only adoption; no App/Firmware source, product tests, dependencies, assets, workflow definitions, build, release or physical operations changed/performed.
