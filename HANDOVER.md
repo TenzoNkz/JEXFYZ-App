@@ -1,6 +1,6 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** PAUSED — WAITING_FOR_HARDWARE
+> **Current disposition:** HOME-STATUS-ANIMATION-001 READY for Code Full; physical hardware work remains PAUSED — WAITING_FOR_HARDWARE
 
 ## Current status
 
@@ -8,22 +8,21 @@
 |---|---|
 | Global Brain | Integrated; adopted Parent policy/path revision: 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
-| Active checkpoint | WP-AGENT-1 is COMPLETED; no new App/Firmware task is READY |
-| Build / release | No Build App task is READY |
+| Active checkpoint | HOME-STATUS-ANIMATION-001 — READY_FOR_EXECUTION_COMMAND; WP-AGENT-1 remains COMPLETED |
+| Build / release | BUILD_APP_TASK = NONE — Code Full issues the dependent task only after successful exact-SHA closeout |
 | Product hold | Hardware-dependent work remains paused until the owner confirms that the physical cooler is available for testing |
 | Latest validated Parent-pointer adoption | Commit c139c51b609466a9cc2cff4cb1da8162c623094d; Parent pin 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c |
+| Current App task | HOME-STATUS-ANIMATION-001 — Home Voltage edge-pulse restoration; implementation has not started; exact allowlist in CHAT_TRANSFER.md |
+| Task design record | DESIGN_NOTES.md updated at `06789b1320e1730e09fe1c67770650a615b0ed86`; task package checkpoint at `75eec9f09a74954166346bda713f07bc0de9544e` |
 | Documentation Validation | SUCCESS — [run 46578179563](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46578179563), job 142405821239; exact commit above; 19/19 checker tests and 66 tracked Markdown files passed |
 | Current main revision | Fetch live main at the start of the next interaction; do not use an old handover SHA as a write target |
 
 ## Immediate next action
 
-Wait for the owner to confirm that the physical JE Cooler hardware is in their possession and available for testing. After confirmation, use Diskusi! to define a bounded hardware test plan and its safety/measurement requirements. Do not resume implementation or physical testing before that review.
+Send the complete Eksekusi Code Full! starter from `CHAT_TRANSFER_PROMPTS.md` exactly once in its dedicated conversation. It consumes only the READY `HOME-STATUS-ANIMATION-001` package and must re-fetch `main` and the two allowlisted target blob SHAs before writing. Do not dispatch Build App until Code Full closes successfully and issues the dependent `BUILD_APP_TASK`.
 
-**Copy-ready mode command for the next discussion:**
+The physical JE Cooler hold remains `PAUSED — WAITING_FOR_HARDWARE`. This App-only motion task does not authorize physical connection, BLE commands, Firmware, flashing, OTA, release or other device operations.
 
-~~~text
-Diskusi!
-~~~
 
 ## Protected boundaries
 
