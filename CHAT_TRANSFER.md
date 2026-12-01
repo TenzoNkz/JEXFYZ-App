@@ -69,7 +69,7 @@
 - BUILD_APP_TASK: NONE — no App build/QC/repair package is READY_FOR_BUILD_COMMAND. For new implementation, Code Full issues this slot only after successful exact-SHA closeout; Build App owns the build and bounded App-only repair loop.
 - Firmware output is a single .ino sketch for owner-manual ArduinoDroid compilation. No compilation/flash result may be claimed without owner-provided evidence.
 - The legacy CODE_EXECUTION_TASK and APP_EXECUTION_TASK names are retired, not active aliases.
-- A task spanning both lanes must be split into linked packages with explicit dependencies; neither subchat may consume the other slot.
+- App/Firmware implementation is completed by Code Full within CODE_WORK_PACKAGE. The subsequent App build/QC work is a dependent BUILD_APP_TASK issued only after Code Full closes successfully. Neither subchat may consume the other slot.
 - Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE. Return to Diskusi; do not start another WP in this execution.
 
 <!-- ACTIVE_CHECKPOINT_END -->
