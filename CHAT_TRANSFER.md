@@ -83,16 +83,23 @@
 - No App/Firmware implementation, App-owned tests, dependencies, assets, workflows, builds, releases, signing, flashing, device access or physical operation was changed or performed during this load.
 
 
-## HOME-STATUS-ANIMATION-001 — READY_FOR_EXECUTION_COMMAND — 2026-12-02
+## HOME-STATUS-ANIMATION-001 — BLOCKED_PENDING_EXACT_SHA_CI — 2026-12-02
 
 | Field | Value |
 |---|---|
-| Status | READY_FOR_EXECUTION_COMMAND — restore Home Voltage pulse and optimize its stable hot-path geometry |
+| Status | BLOCKED_PENDING_EXACT_SHA_CI — three approved source/test paths are committed and read back; final Validation Only run is pending without a runner job. Do not reconsume this task until exact-SHA validation resumes and passes. |
 | Workspace | EKSEKUSI_CODE — separate Eksekusi Code Full! conversation only |
 | Owner request | OWNER-REQUESTED — restore the missing Voltage status-icon animation, improve the Home status-icon motion where safe, and run only Code Full now. Build App is deferred to a later owner request. |
 | Current documentation base | `f631e0dde386a61259af0861d2b7328263437df2`; this is a documentation commit, not the implementation base. Re-fetch live `main` before writing. |
-| Last re-read implementation blobs | `lib/dashboard_home_tab.dart` `21ec14b257b7c1e12fc41e7001458ccf90bea79b`; `lib/jex_animated_icon.dart` `8f8a397e51909d63aa7fef5483e815f6075f4330`; `test/widget_test.dart` `78c182fd238923d92d308e8d0e22f66084a0f489`. Confirm all three again at the live pre-write HEAD. |
+| Last read-back implementation blobs | `lib/dashboard_home_tab.dart` `9e7af0bebd00e99d94850e3ef6deed244316ebff`; `lib/jex_animated_icon.dart` `c5b37d33b8a5ee5dd3d930c850af4f254b0b3baf`; `test/widget_test.dart` `550570131bec854fde62d4b0ada311a3fbfe410a`. All three match their final `main` recursive-tree blobs. |
 | Design record | `DESIGN_NOTES.md` — Home status-icon motion and hot-path optimization, owner-requested 2026-12-02 |
+| Final Code Full source SHA | `2c5024aae425c1bbee4445feaf0338e456fd01fd`; recursive tree 209 entries, `truncated=false`. |
+| Code Full commits | `cf8d2c241ed149e6888722d374c8494b2c0aecff` (Home Voltage loop); `d77a1cd39ddb53cfbab7550538338cb234b79143` (cached bolt geometry/metric); `3ecaead36b0284f12910d105672218d3975c96f3` (phase/cache/lifecycle regressions); `de237867f6da96ef2e018cafb8429e5c807c5a9b` (replace unavailable part-scope type annotation); `5d1d79a94833d1954debd4b7f5672e3dbbf2d3f2` (align test source contract); `fb08983d62256a80c717a554fbd277c07b28c374` and `2c5024aae425c1bbee4445feaf0338e456fd01fd` (apply canonical Dart formatter output). |
+| Full diff from execution base | `35d7d24e4014daf3281513ce1ad75b4c75affc47` → `2c5024aae425c1bbee4445feaf0338e456fd01fd`: exactly 3 allowlisted files; Home +1/-1, animated icon +108/-32, widget tests +233/-13. No other App/Firmware path or dependency changed. |
+| Validation Only — first attempt | Run `46763384088`, SHA `3ecaead36b0284f12910d105672218d3975c96f3`, FAILURE: formatter showed the two Dart files required canonical formatting; analyzer/test compilation found `PathMetric` unavailable through the `main.dart` part import; 206 tests passed, 5 test files failed to load. The type reference and formatter output were corrected inside the allowlist. |
+| Validation Only — current exact SHA | Run `46764106561`, SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd`, status PENDING with no job assigned. Superseded run `46763844778` at SHA `de237867f6da96ef2e018cafb8429e5c807c5a9b` remains IN_PROGRESS with no steps/logs. Exact-SHA acceptance is NOT YET VERIFIED; do not mark this task accepted. |
+| Local validation | Flutter/Dart binaries are unavailable in the execution container. Local formatter/analyzer/tests were NOT RUN; remote Validation Only remains the required gate. |
+| Visual / build / firmware evidence | VISUAL NOT VERIFIED. Build App/APK not started by owner override; no APK claim. Firmware was not in the allowlist and was not changed, compiled or flashed. No device or hardware operation performed. |
 | Primary regression | Home sends `continuousLoop: false` to Voltage, so `_syncAnimation()` resets the phase consumed by the existing two closed-contour lightning pulses. |
 | Secondary optimization | `_drawVoltageEdgePulse()` rebuilds the bolt `PathMetric` list each paint and recomputes each extracted segment's metrics. The bolt geometry is immutable for a given kind/size and should be cached in the widget State. |
 
