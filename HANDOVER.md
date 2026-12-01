@@ -6,13 +6,13 @@
 
 | Topic | Current record |
 |---|---|
-| Global Brain | Integrated; adopted policy revision: ee115ead17d82d928a803ee32ff543fdce00ab13 ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
+| Global Brain | Integrated; adopted Parent policy/path revision: 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Active checkpoint | WP-AGENT-1 is COMPLETED; no new App/Firmware task is READY |
 | Build / release | No Build App task is READY |
 | Product hold | Hardware-dependent work remains paused until the owner confirms that the physical cooler is available for testing |
-| Latest validated Brain-governance content | Commit 79afa0ee66863045c617781d8b5e784d04b67aad |
-| Documentation Validation | SUCCESS — [run 46310241970](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46310241970), job 141494757098; exact validated content commit above; 19/19 checker tests and 65 Markdown files passed |
+| Latest validated Parent-pointer adoption | Commit c139c51b609466a9cc2cff4cb1da8162c623094d; Parent pin 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c |
+| Documentation Validation | SUCCESS — [run 46578179563](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46578179563), job 142405821239; exact commit above; 19/19 checker tests and 66 tracked Markdown files passed |
 | Current main revision | Fetch live main at the start of the next interaction; do not use an old handover SHA as a write target |
 
 ## Immediate next action
