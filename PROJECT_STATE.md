@@ -41,8 +41,8 @@ JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` an
 
 ## Current task routing
 
-- Current App implementation package: `HOME-STATUS-ANIMATION-001` is READY for the separate Eksekusi Code Full! conversation; this is an App presentation/motion correction only. The active allowlist and all acceptance evidence are in `CHAT_TRANSFER.md`.
-- `BUILD_APP_TASK` remains NONE until successful Code Full implementation closeout. The physical hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE and is not changed by this App-only task.
+- Current App implementation package: `HOME-STATUS-ANIMATION-001` is READY for the separate Eksekusi Code Full! conversation. Its exact three-path allowlist covers Home Voltage loop restoration, cached bolt Path/PathMetric geometry and regressions in `CHAT_TRANSFER.md`.
+- The owner explicitly defers Build App to a later separate request. `BUILD_APP_TASK` remains NONE even after Code Full closeout until that request; no APK/build/QC is authorized now. The physical hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE.
 
 
 | Work item | Current state |
@@ -50,8 +50,8 @@ JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` an
 | WP-REPO-0 — Documentation Cleanup | COMPLETED |
 | WP-REPO-1 — Repository Hygiene & Documentation CI | COMPLETED / VERIFIED CI |
 | WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration | COMPLETED / VERIFIED CI |
-| Next App/Firmware execution task | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001 (Home Voltage status-icon motion correction; App-only; exact allowlist in CHAT_TRANSFER.md) |
-| Build / release task | NONE — dependent BUILD_APP_TASK is issued only by Code Full after successful exact-SHA closeout |
+| Next App/Firmware execution task | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001 (restore Voltage edge pulses, cache stable bolt Path/PathMetric, add phase/lifecycle/cache tests; three paths in CHAT_TRANSFER.md) |
+| Build / release task | NONE — owner explicitly defers Build App until a later separate request; no App build/QC now or automatically after Code Full closeout |
 | Hardware-dependent JE Cooler work | PAUSED — WAITING_FOR_HARDWARE |
 
 The completed WP-REPO-1 validation remains recorded in [CHAT_TRANSFER.md](CHAT_TRANSFER.md): run 46229235677, job 141241094726, exact repair SHA 08adb285fdec12d8128cff909609acba9398c396, 19/19 unit tests and 54 Markdown files passed. This is historical completion evidence, not current execution authorization.
