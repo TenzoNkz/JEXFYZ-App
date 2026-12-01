@@ -778,11 +778,7 @@ void main() {
       expect(tester.binding.transientCallbackCount, 0);
 
       await tester.pumpWidget(
-        surface(
-          connected: true,
-          known: true,
-          disableAnimations: true,
-        ),
+        surface(connected: true, known: true, disableAnimations: true),
       );
       expect(tester.binding.transientCallbackCount, 0);
 
@@ -1797,12 +1793,7 @@ void main() {
       voltageStart,
     );
     final voltage = painter.substring(voltageStart, voltageEnd);
-    expect(
-      voltage,
-      contains(
-        'voltageBoltGeometry?.metric',
-      ),
-    );
+    expect(voltage, contains('voltageBoltGeometry?.metric'));
     expect(voltage, isNot(contains('electricalSpine')));
     expect(voltage, contains('final innerCore = _boltInnerCore(s)'));
     expect(voltage, contains('canvas.clipPath(bolt)'));
@@ -3753,7 +3744,8 @@ void main() {
         expect(
           totalLength,
           closeTo(expectedLength, 1e-6),
-          reason: 'phase=$phase pulse=$pulseIndex must retain its full arc length',
+          reason:
+              'phase=$phase pulse=$pulseIndex must retain its full arc length',
         );
       }
     }
@@ -3769,9 +3761,7 @@ void main() {
     final firstEnd = wrappedContours.first
         .getTangentForOffset(wrappedContours.first.length - .000001)!
         .position;
-    final secondStart = wrappedContours.last
-        .getTangentForOffset(0)!
-        .position;
+    final secondStart = wrappedContours.last.getTangentForOffset(0)!.position;
     expect((firstEnd - secondStart).distance, lessThan(1e-4));
 
     expect(
@@ -3803,60 +3793,65 @@ void main() {
     );
   });
 
-  test('Voltage bolt geometry is cached per kind and size before lifecycle exits', () {
-    final animationSource = File('lib/jex_animated_icon.dart')
-        .readAsStringSync();
-    final stateStart = animationSource.indexOf('class _JexAnimatedIconState');
-    final painterStart = animationSource.indexOf(
-      'class _JexIconPainter extends CustomPainter {',
-    );
-    final geometryStart = animationSource.indexOf(
-      'class _JexVoltageBoltGeometry {',
-    );
-    final geometryEnd = animationSource.indexOf(
-      'class JexAnimatedIcon extends StatefulWidget {',
-      geometryStart,
-    );
-    expect(stateStart, isNonNegative);
-    expect(painterStart, greaterThan(stateStart));
-    expect(geometryStart, isNonNegative);
-    expect(geometryEnd, greaterThan(geometryStart));
+  test(
+    'Voltage bolt geometry is cached per kind and size before lifecycle exits',
+    () {
+      final animationSource = File('lib/jex_animated_icon.dart')
+          .readAsStringSync();
+      final stateStart = animationSource.indexOf('class _JexAnimatedIconState');
+      final painterStart = animationSource.indexOf(
+        'class _JexIconPainter extends CustomPainter {',
+      );
+      final geometryStart = animationSource.indexOf(
+        'class _JexVoltageBoltGeometry {',
+      );
+      final geometryEnd = animationSource.indexOf(
+        'class JexAnimatedIcon extends StatefulWidget {',
+        geometryStart,
+      );
+      expect(stateStart, isNonNegative);
+      expect(painterStart, greaterThan(stateStart));
+      expect(geometryStart, isNonNegative);
+      expect(geometryEnd, greaterThan(geometryStart));
 
-    final geometry = animationSource.substring(geometryStart, geometryEnd);
-    expect(geometry, contains('path.computeMetrics().iterator'));
-    expect('computeMetrics()'.allMatches(geometry), hasLength(1));
+      final geometry = animationSource.substring(geometryStart, geometryEnd);
+      expect(geometry, contains('path.computeMetrics().iterator'));
+      expect('computeMetrics()'.allMatches(geometry), hasLength(1));
 
-    final state = animationSource.substring(stateStart, painterStart);
-    expect(state, contains('_refreshVoltageBoltGeometry();'));
-    expect(
-      state,
-      contains('widget.kind != oldWidget.kind || widget.size != oldWidget.size'),
-    );
-    final updateStart = state.indexOf('void didUpdateWidget(');
-    final refreshAt = state.indexOf(
-      '_refreshVoltageBoltGeometry();',
-      updateStart,
-    );
-    final disconnectAt = state.indexOf('if (!widget.connected)', updateStart);
-    expect(updateStart, isNonNegative);
-    expect(refreshAt, greaterThan(updateStart));
-    expect(disconnectAt, greaterThan(refreshAt));
-    final buildStart = state.indexOf('Widget build(BuildContext context)');
-    expect(buildStart, isNonNegative);
-    expect(
-      state.substring(buildStart),
-      isNot(contains('_refreshVoltageBoltGeometry();')),
-    );
+      final state = animationSource.substring(stateStart, painterStart);
+      expect(state, contains('_refreshVoltageBoltGeometry();'));
+      expect(
+        state,
+        contains(
+          'widget.kind != oldWidget.kind || widget.size != oldWidget.size',
+        ),
+      );
+      final updateStart = state.indexOf('void didUpdateWidget(');
+      final refreshAt = state.indexOf(
+        '_refreshVoltageBoltGeometry();',
+        updateStart,
+      );
+      final disconnectAt = state.indexOf('if (!widget.connected)', updateStart);
+      expect(updateStart, isNonNegative);
+      expect(refreshAt, greaterThan(updateStart));
+      expect(disconnectAt, greaterThan(refreshAt));
+      final buildStart = state.indexOf('Widget build(BuildContext context)');
+      expect(buildStart, isNonNegative);
+      expect(
+        state.substring(buildStart),
+        isNot(contains('_refreshVoltageBoltGeometry();')),
+      );
 
-    final painter = animationSource.substring(painterStart);
-    expect(painter, contains('voltageBoltGeometry?.path'));
-    expect(painter, contains('voltageBoltGeometry?.metric'));
-    expect(
-      painter,
-      contains('oldDelegate.voltageBoltGeometry != voltageBoltGeometry'),
-    );
-    expect(painter, isNot(contains('.computeMetrics(')));
-  });
+      final painter = animationSource.substring(painterStart);
+      expect(painter, contains('voltageBoltGeometry?.path'));
+      expect(painter, contains('voltageBoltGeometry?.metric'));
+      expect(
+        painter,
+        contains('oldDelegate.voltageBoltGeometry != voltageBoltGeometry'),
+      );
+      expect(painter, isNot(contains('.computeMetrics(')));
+    },
+  );
 
   test('Dashboard animation cadences are tuned for legible fluid motion', () {
     expect(
