@@ -7,14 +7,14 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
 | Parent workflow pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c — live Brain main reviewed through f39693f18ca4453d2b72dab0a35755ceedbab986; no newer policy or shared-registry changes |
 | Parent Brain live main reviewed | f39693f18ca4453d2b72dab0a35755ceedbab986; recursive tree 38 entries, truncated=false; 15 commits after adopted pin, with no changes to shared policy or registries |
-| Session status | IN_PROGRESS — HOME-STATUS-ANIMATION-001 Code Full execution; scoped source/test inspection and implementation pending |
-| Work status | IN_PROGRESS — owner-approved Flutter Home Voltage animation restoration and PathMetric cache task |
+| Session status | BLOCKED — HOME-STATUS-ANIMATION-001 source/test implementation is committed and read back; exact-SHA Validation Only is pending with no runner job. Do not mark accepted until that run passes. |
+| Work status | BLOCKED_PENDING_EXACT_SHA_CI — implementation complete within allowlist; one earlier validation failed on an unavailable part-scope type and formatting, corrected in later commits; final exact-SHA run has not started. |
 | Workspace | EKSEKUSI_CODE |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
-| CODE_WORK_PACKAGE | IN_PROGRESS — HOME-STATUS-ANIMATION-001; exact three-path allowlist in CHAT_TRANSFER.md |
+| CODE_WORK_PACKAGE | BLOCKED_PENDING_EXACT_SHA_CI — HOME-STATUS-ANIMATION-001 is no longer READY; implementation committed; resume/accept only after final exact-SHA Validation Only succeeds. See CHAT_TRANSFER.md. |
 | BUILD_APP_TASK | NONE — owner defers Build App to a later separate request; no APK/build/QC now or automatically after Code Full closeout |
-| Task | HOME-STATUS-ANIMATION-001 — Code Full in progress: restore Home Voltage pulse, cache bolt Path/PathMetric, add phase/boundary/cache/lifecycle regressions; Build App deferred |
+| Task | HOME-STATUS-ANIMATION-001 — three-path Code Full implementation committed; final CI gate pending; owner explicitly defers Build App. |
 | Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
@@ -27,14 +27,14 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Documentation Validation (expanded Home animation package) | SUCCESS — run 46761398021, job 143050681386; exact content SHA `bc1a1cbba0c2ba9123863fa894b3573278d55b36`; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. Documentation only; not Flutter validation or App build. |
 | Earlier documentation content validation | SUCCESS — run 46312822004, job 141502871327; exact commit d2f14dd573821d15a7e16066be133a301544167d; 19/19 tests; 65 tracked Markdown files |
 | Skill ownership alignment | Four Flutter canonical skill files and four `.github/skills/` mirrors are byte-identical and aligned to Master Prompt / DEC-BRAIN-014 |
-| Latest read-only source baseline | `main` `7197b711a02386a21c435a4a57e02626ed0b33a0`; tree 209 entries, `truncated=false`; Dashboard source/test blobs unchanged at `21ec14b257b7c1e12fc41e7001458ccf90bea79b` / `78c182fd238923d92d308e8d0e22f66084a0f489` |
-| Active execution task | HOME-STATUS-ANIMATION-001 — IN_PROGRESS; source inspection underway; implementation not yet started |
+| Latest source baseline | Code SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd`; final main now includes only subsequent status/checkpoint documentation. Recursive tree 209 entries, `truncated=false`; target blobs: Home `9e7af0bebd00e99d94850e3ef6deed244316ebff`, icon `c5b37d33b8a5ee5dd3d930c850af4f254b0b3baf`, tests `550570131bec854fde62d4b0ada311a3fbfe410a`. |
+| Active execution task | HOME-STATUS-ANIMATION-001 — BLOCKED_PENDING_EXACT_SHA_CI; three approved paths implemented, reviewed and read back; final Validation Only pending. |
 | Product / hardware state | PAUSED — WAITING_FOR_HARDWARE; no change to the owner hold |
-| App/Firmware source | NOT CHANGED |
-| Latest source review baseline | HEAD `3f7748642bb8b060baa61c60ce9fc5d0f22350fd`; `dashboard_home_tab.dart` `21ec14b257b7c1e12fc41e7001458ccf90bea79b`; `jex_animated_icon.dart` `8f8a397e51909d63aa7fef5483e815f6075f4330`; `widget_test.dart` `78c182fd238923d92d308e8d0e22f66084a0f489`; Code Full must re-fetch live HEAD/blobs before writing |
+| App/Firmware source | APP SOURCE CHANGED only in the three approved paths; FIRMWARE NOT CHANGED. |
+| Latest source review baseline | Code SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd`; Home `9e7af0bebd00e99d94850e3ef6deed244316ebff`, animated icon `c5b37d33b8a5ee5dd3d930c850af4f254b0b3baf`, widget tests `550570131bec854fde62d4b0ada311a3fbfe410a`; exact final source blobs verified at recursive tree. |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Next action | Complete role-based source/skill/workflow loading, re-fetch target blobs before edits, implement only the three approved paths, then run required source-level checks and exact-SHA Validation Only. |
+| Next action | Resume/verify Validation Only run `46764106561` for exact code SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd` when GitHub runner queue is available; do not reconsume the task until it passes. `BUILD_APP_TASK = NONE`; await later explicit owner request for Build App. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
@@ -63,3 +63,15 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 - Current task slots remain CODE_WORK_PACKAGE = NONE and BUILD_APP_TASK = NONE.
 - Product/hardware state remains PAUSED — WAITING_FOR_HARDWARE. No new implementation task is authorized.
 - Governance-only adoption; no App/Firmware source, product tests, dependencies, assets, workflow definitions, build, release or physical operations changed/performed.
+
+
+## HOME-STATUS-ANIMATION-001 — Code Full execution audit — 2026-12-02
+
+- Initial status/admin commit: `35d7d24e4014daf3281513ce1ad75b4c75affc47`.
+- Source/test commits: `cf8d2c241ed149e6888722d374c8494b2c0aecff`, `d77a1cd39ddb53cfbab7550538338cb234b79143`, `3ecaead36b0284f12910d105672218d3975c96f3`, `de237867f6da96ef2e018cafb8429e5c807c5a9b`, `5d1d79a94833d1954debd4b7f5672e3dbbf2d3f2`, `fb08983d62256a80c717a554fbd277c07b28c374`, and final code SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd`.
+- Full diff from base `35d7d24e4014daf3281513ce1ad75b4c75affc47` to code SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd`: exactly 3 allowlisted paths (Home +1/-1; animated icon +108/-32; widget tests +233/-13). All full per-commit diffs reviewed. Final blob read-back matched recursive-tree SHA for each target path.
+- Read-back: `dashboard_home_tab.dart` `9e7af0bebd00e99d94850e3ef6deed244316ebff`; `jex_animated_icon.dart` `c5b37d33b8a5ee5dd3d930c850af4f254b0b3baf`; `widget_test.dart` `550570131bec854fde62d4b0ada311a3fbfe410a`.
+- Validation Only run `46763384088` on `3ecaead36b0284f12910d105672218d3975c96f3` failed: canonical formatter identified two unformatted files; Flutter analyzer and test compilation reported `PathMetric` unavailable in the `main.dart` part scope; 206 tests passed and 5 test files failed to load. Corrected the type boundary and applied canonical formatter output in allowlisted files only.
+- Latest exact-code-SHA Validation Only run `46764106561` for `2c5024aae425c1bbee4445feaf0338e456fd01fd` remains PENDING with no runner job. Superseded run `46763844778` for `de237867f6da96ef2e018cafb8429e5c807c5a9b` remains IN_PROGRESS but exposes no steps or logs. Final formatter/analyzer/full-test acceptance is therefore NOT VERIFIED; do not close task as accepted.
+- Local Flutter/Dart were unavailable. No local formatter, analyzer or test execution is claimed. Visual state is NOT VERIFIED. No Build App, APK build, firmware change/compile/flash, device, BLE or hardware operation was performed.
+- Owner override preserved: `BUILD_APP_TASK = NONE`; no Build App dispatch or APK build.
