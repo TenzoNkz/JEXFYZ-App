@@ -352,7 +352,7 @@ double jexVoltageEnergyLevel(String voltage) {
 /// Builds one of the moving outline segments from a cached closed-path metric.
 /// A seam-crossing segment has two contours that meet at the bolt's closed-path join.
 Path? jexVoltageEdgePulsePath({
-  required PathMetric metric,
+  required dynamic metric,
   required double progress,
   required double strength,
   required int pulseIndex,
@@ -403,7 +403,7 @@ class _JexVoltageBoltGeometry {
 
   final double size;
   final Path path;
-  final PathMetric? metric;
+  final dynamic metric;
 
   factory _JexVoltageBoltGeometry.forSize(double size) {
     final path = _jexVoltageBoltPath(size);
@@ -1257,7 +1257,7 @@ class _JexIconPainter extends CustomPainter {
   /// The bolt face/core remain static; only short pulse paths are rebuilt per frame.
   void _drawVoltageEdgePulse(
     Canvas canvas,
-    PathMetric? metric,
+    dynamic metric,
     double s,
     double progress,
     Color edgeColor,
