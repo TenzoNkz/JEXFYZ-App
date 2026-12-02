@@ -15,6 +15,9 @@ import 'package:jexfyz_cooler/floating_monitor.dart';
 import 'package:jexfyz_cooler/main.dart';
 import 'package:jexfyz_cooler/led_controls.dart' show normalizeLedColor;
 
+const _firmwareSourcePath =
+    '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
+
 void main() {
   test('Peltier re-arm target is hotLimit minus one degree', () {
     expect(peltierRearmTarget(45), 44);

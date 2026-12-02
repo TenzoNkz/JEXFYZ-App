@@ -6,6 +6,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+const _firmwareSourcePath =
+    '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
+
   const _firmwareSourcePath =
       '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
 
