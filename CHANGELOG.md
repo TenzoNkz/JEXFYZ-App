@@ -1,3 +1,13 @@
+## 2026-12-02 — Restore Home Voltage pulse and cache bolt geometry (Code Full)
+
+- Restored the Home Voltage icon's existing two staggered closed-contour pulses using its 1000 ms phase loop. The loop remains gated by BLE connection and known displayed Voltage; 5V/9V/12V colors, static bolt face/core, Battery/Hotside non-loop policy and other status-icon contracts remain unchanged.
+- Cached the immutable bolt Path and a typed wrapper around its single PathMetric/extraction operation per Voltage icon State/size. Refresh occurs on kind/size changes before the disconnected early return. Removed repeated per-frame metrics enumeration and the redundant extracted-segment metric check.
+- Added regression coverage for phase/wrap boundaries, extracted path length/continuity, geometry cache lifecycle, unknown/disconnected gating, MediaQuery/platform reduced motion and unchanged Home/other icon contracts.
+- Exact source SHA: `671360fc17e195c895353a8b9520afa2f0bc43f3`. Exact Validation Only run `46815164664` / job `143234890107`: SUCCESS; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63/63 files unchanged; analyzer PASS (158 informational issues, no warnings/errors); Flutter tests 365/365 PASS.
+- Scope: exactly `lib/dashboard_home_tab.dart`, `lib/jex_animated_icon.dart` and `test/widget_test.dart`. No Firmware, dependencies, BLE/P1, OTA, build/release or device paths changed. Build App was explicitly deferred; no APK was built. Visual motion remains NOT VERIFIED pending an actual connected Home capture/recording. No quantitative performance gain is claimed without profiling.
+
+---
+
 ## 2026-12-02 — Expand Home Voltage motion and geometry-cache Code Full package
 
 - A second source audit confirmed a safe Voltage hot-path optimization: the closed bolt path and its one `PathMetric` are stable for a given icon kind/size, but the painter currently rebuilds the bolt metrics list and recalculates extracted segment metrics on each phase-driven paint. The Code Full package now allows caching the immutable path/metric in the widget State, refreshing it on kind/size changes (including disconnected updates), and removing the redundant per-frame segment-metric guard after boundary tests.
