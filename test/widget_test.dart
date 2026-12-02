@@ -1743,7 +1743,7 @@ void main() {
       pulseHelperEnd,
     );
     expect(pulseHelper, contains('metric.extractPath(wrapStart, length)'));
-    expect(pulseHelper, contains('metric.extractPath(0, head)'));
+    expect(pulseHelper, contains('metric.extractPath(0.0, head)'));
     expect(pulseHelper, contains('pulseIndex * length * .5'));
     expect(edgePulse, isNot(contains('electricalSpine')));
 
@@ -4117,7 +4117,10 @@ void main() {
       expect(bluetoothEnd, greaterThan(bluetoothStart));
       final voltage = painter.substring(voltageStart, voltageEnd);
       final bluetooth = painter.substring(bluetoothStart, bluetoothEnd);
-      expect(voltage, contains('final bolt = voltageBoltGeometry?.path ?? Path();'));
+      expect(
+        voltage,
+        contains('final bolt = voltageBoltGeometry?.path ?? Path();'),
+      );
       expect(voltage, isNot(contains('sheen')));
       expect(voltage, isNot(contains('spark')));
       expect(bluetooth, contains('final glyph = Path()'));
