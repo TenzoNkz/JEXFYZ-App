@@ -35,6 +35,9 @@ jobs:
       queue: max
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
     # Only Release asset/tag operations need repository write access.
     permissions:
       contents: write
