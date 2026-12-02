@@ -356,3 +356,14 @@ This project follows Parent decision `DEC-BRAIN-012` from Brain-Memory policy co
 - This is a workflow limit intended to control context growth, not a platform-enforced quota or a guarantee against lag, stalls or force-close.
 
 This rule does not change the project's three-lane topology, task slots, source ownership or stricter product/safety requirements.
+
+
+## Owner-mandated role and hygiene override — 2026-12-02
+
+This current owner-approved rule supersedes any conflicting earlier wording.
+
+- Diskusi may edit all repository paths except `app/**` and `firmware/**`.
+- Code Full has full repository read/write for the approved task; task objective, product requirements, safety boundaries and evidence gates remain binding.
+- Build App is strictly repository read-only. It executes commands/build/QC only and MUST NOT create, edit, delete, move, format-in-place or commit any file. Every file defect returns to Code Full. No repair exception or allowlist.
+- The common Parent/JE/LOGOS root skeleton and equivalent relative paths are defined by `docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md`.
+- New/modified text uses UTF-8 without BOM, LF, one final newline, consistent Markdown indentation/headings/tables and no trailing whitespace.

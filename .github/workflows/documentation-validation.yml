@@ -12,7 +12,9 @@ on:
       - "*.markdown"
       - "**/*.markdown"
       - "scripts/check_markdown_links.py"
-      - "scripts/test_check_markdown_links.py"
+      - "tests/repository/test_check_markdown_links.py"
+      - "scripts/check_repository_layout.py"
+      - "tests/repository/**"
       - ".github/workflows/documentation-validation.yml"
       # The per-interaction status marker must not start a recursive CI loop.
       - "!00_WORK_STATUS.md"
@@ -46,7 +48,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest discover -s scripts -p 'test_*.py' -v
+          PYTHONPATH=scripts python3 -m unittest discover -s tests/repository -p 'test_*.py' -v
 
       - name: Check tracked Markdown links and heading fragments
         shell: bash

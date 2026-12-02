@@ -58,3 +58,8 @@ Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md
 
 Consume only BUILD_APP_TASK, and only when exactly one task is READY_FOR_BUILD_COMMAND. This task is issued after successful exact-SHA Code Full closeout (except a separately authorized build rerun against an already verified source SHA). Run the actual formatter/analyzer/tests and Android build/artifact commands. Repair fixable App source or build/configuration errors only within the task's explicit App repair allowlist, then repeat checks/build until acceptance or a genuine blocker. Do not add features, change requirements, alter Firmware, hide failures, weaken tests or expand scope. Record exact commits, full diff, read-back, actual test/build/QC evidence and unresolved blockers. Do not append a separate command, task title or extra words to this prompt.
 ~~~
+
+
+## Owner-approved role override — 2026-12-02
+
+This current contract supersedes conflicting older starter wording: Diskusi may edit every repository path except `app/**` and `firmware/**`; Code Full has full task-scoped repository read/write; Build App is strictly read-only for commands/build/QC and never modifies/commits files. Every file defect returns to Code Full. No Build App repair exception exists.

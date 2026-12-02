@@ -7,12 +7,12 @@ on:
       - main
     paths:
       - ".github/workflows/jexfyz-app-validation.yml"
-      - "analysis_options.yaml"
-      - "pubspec.yaml"
-      - "pubspec.lock"
-      - "lib/**"
-      - "test/**"
-      - "assets/**"
+      - "app/analysis_options.yaml"
+      - "app/pubspec.yaml"
+      - "app/pubspec.lock"
+      - "app/lib/**"
+      - "app/test/**"
+      - "app/assets/**"
 
 permissions:
   contents: read

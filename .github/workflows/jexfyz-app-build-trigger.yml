@@ -110,7 +110,7 @@ jobs:
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/signing/jexfyz-release.p12" >> "$GITHUB_ENV"
 
       - name: Restore Gradle wrapper if missing
-        working-directory: android
+        working-directory: app/android
         shell: bash
         run: |
           set -euo pipefail
@@ -245,7 +245,7 @@ jobs:
 
           # Firmware .ino source is intentionally stored in this App repository.
           # It must not be referenced as a Flutter source/build dependency.
-          firmware_dir = Path("firmware")
+          firmware_dir = Path("../firmware")
           if firmware_dir.exists():
               for ino in firmware_dir.glob("*.ino"):
                   rel = ino.as_posix()
@@ -288,7 +288,7 @@ jobs:
 
       # Keep the Android unit-test/compile gate for native source changes.
       - name: Run Android unit-test gate
-        working-directory: android
+        working-directory: app/android
         run: ./gradlew --no-daemon :app:testDebugUnitTest
 
       # Obfuscated production APK plus symbols.
@@ -416,18 +416,18 @@ jobs:
 
           SOURCE_PARENT="$RUNNER_TEMP/jexfyz-source"
           SOURCE_ROOT="$SOURCE_PARENT/JEXFYZ-corresponding-source"
-          SOURCE_ARCHIVE="$GITHUB_WORKSPACE/build/app/outputs/flutter-apk/JEXFYZ-corresponding-source.zip"
+          SOURCE_ARCHIVE="$GITHUB_WORKSPACE/app/build/app/outputs/flutter-apk/JEXFYZ-corresponding-source.zip"
           mkdir -p "$SOURCE_ROOT" "$(dirname "$SOURCE_ARCHIVE")"
 
           # App source, build configuration, assets, locks and tests from exact checked-out commit.
           git archive --format=tar "$GITHUB_SHA" \
-            lib assets android test pubspec.yaml pubspec.lock README.md \
+            app/lib app/assets app/android app/test app/pubspec.yaml app/pubspec.lock app/analysis_options.yaml app/README.md \
             | tar -xf - -C "$SOURCE_ROOT"
           # The release workflow generates this launcher because wrapper binaries are intentionally not tracked.
-          cp -a android/gradlew "$SOURCE_ROOT/android/gradlew"
+          cp -a android/gradlew "$SOURCE_ROOT/app/android/gradlew"
           if [ -f android/gradle/wrapper/gradle-wrapper.jar ]; then
-            mkdir -p "$SOURCE_ROOT/android/gradle/wrapper"
-            cp -a android/gradle/wrapper/gradle-wrapper.jar "$SOURCE_ROOT/android/gradle/wrapper/gradle-wrapper.jar"
+            mkdir -p "$SOURCE_ROOT/app/android/gradle/wrapper"
+            cp -a android/gradle/wrapper/gradle-wrapper.jar "$SOURCE_ROOT/app/android/gradle/wrapper/gradle-wrapper.jar"
           fi
 
           cat > "$SOURCE_ROOT/SOURCE_BUNDLE_README.md" <<EOF2
@@ -443,8 +443,8 @@ jobs:
           (cd "$SOURCE_PARENT" && zip -qr "$SOURCE_ARCHIVE" JEXFYZ-corresponding-source)
           test -s "$SOURCE_ARCHIVE"
           unzip -t "$SOURCE_ARCHIVE"
-          unzip -l "$SOURCE_ARCHIVE" | grep -F 'JEXFYZ-corresponding-source/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt'
-          unzip -l "$SOURCE_ARCHIVE" | grep -F 'JEXFYZ-corresponding-source/lib/floating_monitor.dart'
+          unzip -l "$SOURCE_ARCHIVE" | grep -F 'JEXFYZ-corresponding-source/app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt'
+          unzip -l "$SOURCE_ARCHIVE" | grep -F 'JEXFYZ-corresponding-source/app/lib/floating_monitor.dart'
           unzip -p "$SOURCE_ARCHIVE" JEXFYZ-corresponding-source/SOURCE_BUNDLE_README.md | grep -F "$GITHUB_SHA"
           echo "Corresponding source archive prepared for $GITHUB_SHA"
 
