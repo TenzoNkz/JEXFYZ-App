@@ -7,14 +7,14 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
 | Parent workflow pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c — live Brain main reviewed through f39693f18ca4453d2b72dab0a35755ceedbab986; no newer policy or shared-registry changes |
 | Parent Brain live main reviewed | f39693f18ca4453d2b72dab0a35755ceedbab986; recursive tree 38 entries, truncated=false; 15 commits after adopted pin, with no changes to shared policy or registries |
-| Session status | BLOCKED — HOME-STATUS-ANIMATION-001 source/test implementation is committed and read back; exact-SHA Validation Only is pending with no runner job. Do not mark accepted until that run passes. |
-| Work status | BLOCKED_PENDING_EXACT_SHA_CI — implementation complete within allowlist; one earlier validation failed on an unavailable part-scope type and formatting, corrected in later commits; final exact-SHA run has not started. |
+| Session status | BLOCKED — HOME-STATUS-ANIMATION-001 source/test implementation is committed and read back; latest exact-SHA Validation Only run `46814771102` is in progress but has not advanced beyond Flutter setup. Do not mark accepted until the run passes. |
+| Work status | BLOCKED_VALIDATION_RUNNER — the prior exact-SHA run `46764106561` exposed and recorded four test failures plus two analyzer warnings; the fixes are committed in `31da08cb8ef413c68acd969b7e041409b297ae3d`. Latest exact-SHA run `46814771102` is still in `Set up Flutter`; no final formatter/analyzer/test result exists yet. |
 | Workspace | EKSEKUSI_CODE |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
-| CODE_WORK_PACKAGE | BLOCKED_PENDING_EXACT_SHA_CI — HOME-STATUS-ANIMATION-001 is no longer READY; implementation committed; resume/accept only after final exact-SHA Validation Only succeeds. See CHAT_TRANSFER.md. |
+| CODE_WORK_PACKAGE | BLOCKED_VALIDATION_RUNNER — HOME-STATUS-ANIMATION-001 implementation is committed and re-read; continue from exact SHA `31da08cb8ef413c68acd969b7e041409b297ae3d` and run `46814771102`; no reimplementation is needed unless CI reveals a new source defect. See CHAT_TRANSFER.md. |
 | BUILD_APP_TASK | NONE — owner defers Build App to a later separate request; no APK/build/QC now or automatically after Code Full closeout |
-| Task | HOME-STATUS-ANIMATION-001 — three-path Code Full implementation committed; final CI gate pending; owner explicitly defers Build App. |
+| Task | HOME-STATUS-ANIMATION-001 — three-path Code Full implementation committed; runner setup is delaying final exact-SHA validation; owner explicitly defers Build App. |
 | Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
@@ -27,14 +27,14 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Documentation Validation (expanded Home animation package) | SUCCESS — run 46761398021, job 143050681386; exact content SHA `bc1a1cbba0c2ba9123863fa894b3573278d55b36`; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. Documentation only; not Flutter validation or App build. |
 | Earlier documentation content validation | SUCCESS — run 46312822004, job 141502871327; exact commit d2f14dd573821d15a7e16066be133a301544167d; 19/19 tests; 65 tracked Markdown files |
 | Skill ownership alignment | Four Flutter canonical skill files and four `.github/skills/` mirrors are byte-identical and aligned to Master Prompt / DEC-BRAIN-014 |
-| Latest source baseline | Code SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd`; final main now includes only subsequent status/checkpoint documentation. Recursive tree 209 entries, `truncated=false`; target blobs: Home `9e7af0bebd00e99d94850e3ef6deed244316ebff`, icon `c5b37d33b8a5ee5dd3d930c850af4f254b0b3baf`, tests `550570131bec854fde62d4b0ada311a3fbfe410a`. |
-| Active execution task | HOME-STATUS-ANIMATION-001 — BLOCKED_PENDING_EXACT_SHA_CI; three approved paths implemented, reviewed and read back; final Validation Only pending. |
+| Latest source baseline | Code SHA `31da08cb8ef413c68acd969b7e041409b297ae3d`; recursive tree 209 entries, `truncated=false`; target blobs: Home `9e7af0bebd00e99d94850e3ef6deed244316ebff`, icon `be1740f1baee7601d04fabb35fb5996af9889a25`, tests `6e97421e4f29b774bd66dca51ca48516ec92619d`. |
+| Active execution task | HOME-STATUS-ANIMATION-001 — BLOCKED_VALIDATION_RUNNER; three approved paths implemented, diff-reviewed and read back; latest exact-SHA run `46814771102` remains at Flutter setup. |
 | Product / hardware state | PAUSED — WAITING_FOR_HARDWARE; no change to the owner hold |
 | App/Firmware source | APP SOURCE CHANGED only in the three approved paths; FIRMWARE NOT CHANGED. |
-| Latest source review baseline | Code SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd`; Home `9e7af0bebd00e99d94850e3ef6deed244316ebff`, animated icon `c5b37d33b8a5ee5dd3d930c850af4f254b0b3baf`, widget tests `550570131bec854fde62d4b0ada311a3fbfe410a`; exact final source blobs verified at recursive tree. |
+| Latest source review baseline | Code SHA `31da08cb8ef413c68acd969b7e041409b297ae3d`; Home `9e7af0bebd00e99d94850e3ef6deed244316ebff`, animated icon `be1740f1baee7601d04fabb35fb5996af9889a25`, widget tests `6e97421e4f29b774bd66dca51ca48516ec92619d`; exact final source blobs verified at recursive tree. |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Next action | Resume/verify Validation Only run `46764106561` for exact code SHA `2c5024aae425c1bbee4445feaf0338e456fd01fd` when GitHub runner queue is available; do not reconsume the task until it passes. `BUILD_APP_TASK = NONE`; await later explicit owner request for Build App. |
+| Next action | Resume/inspect exact-SHA Validation Only run `46814771102` for SHA `31da08cb8ef413c68acd969b7e041409b297ae3d`; runner is currently stalled at `Set up Flutter`. If it completes, act only on its formatter/analyzer/full-test evidence. `BUILD_APP_TASK = NONE`; await later explicit owner request for Build App. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
