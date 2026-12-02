@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Current App Build Procedure
 
-Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](../../brain/policy/MASTER_POLICY.md).
 
 ## Current package baseline — Build #174 RELEASED / VERIFIED — 2026-11-28
 
@@ -9,7 +9,7 @@ Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta). Authority: [MASTER_PR
 - Validation Only #339 is the latest recorded App source/test validation: run `46127470525` / job `140925152695`, exact SHA `c6206989cb0e30c94578c95b4d9c13bde5d36d71`, 362/362 Flutter tests, analyzer 157 info / zero warnings/errors.
 - Flutter 3.47.2 / Dart 3.13.2, Java 17 and Gradle 9.3.1 were used. Android Gradle passed. Native `:app:testDebugUnitTest` was NO-SOURCE.
 - Android `versionName` remains exactly `Telegram @horizontalzzz`; Flutter package version is `1.0.0+3`.
-- Exact asset checksums, signing identity, complete gate evidence, warnings and every historical attempt are preserved in [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md).
+- Exact asset checksums, signing identity, complete gate evidence, warnings and every historical attempt are preserved in [APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md).
 
 ## Authorization and trigger
 
@@ -39,4 +39,4 @@ Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta). Authority: [MASTER_PR
 
 ## History ownership
 
-[APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) is the append-only source of truth for attempt-by-attempt Build and Validation evidence. [CHANGELOG.md](CHANGELOG.md) records dated project decisions and changes. This file intentionally contains only the current package pointer and guarded procedure; do not copy historical attempt narratives back here.
+[APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md) is the append-only source of truth for attempt-by-attempt Build and Validation evidence. [CHANGELOG.md](../../brain/memory/CHANGELOG.md) records dated project decisions and changes. This file intentionally contains only the current package pointer and guarded procedure; do not copy historical attempt narratives back here.

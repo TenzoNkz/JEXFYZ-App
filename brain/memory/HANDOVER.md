@@ -6,7 +6,7 @@
 
 | Topic | Current record |
 |---|---|
-| Global Brain | Integrated; adopted Parent policy/path revision: 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
+| Global Brain | Integrated; adopted Parent policy/path revision: 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c ([BRAIN_MEMORY.md](../integration/PARENT_BRAIN.md)) |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Active checkpoint | HOME-STATUS-ANIMATION-001 — READY_FOR_EXECUTION_COMMAND; three-path animation/geometry-cache scope |
 | Build / release | BUILD_APP_TASK = NONE — owner deferred Build App until a later separate request; no App build/QC now |

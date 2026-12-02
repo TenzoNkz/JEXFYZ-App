@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Current Project State
 
-Last reconciled: 2026-11-29 15:46 Asia/Jakarta. Authority: [MASTER_PROMPT.md](MASTER_PROMPT.md).
+Last reconciled: 2026-11-29 15:46 Asia/Jakarta. Authority: [MASTER_PROMPT.md](../policy/MASTER_POLICY.md).
 
 ## Agent Tooling — WP-AGENT-1 — COMPLETED / VERIFIED CI
 
@@ -15,7 +15,7 @@ Last reconciled: 2026-11-29 15:46 Asia/Jakarta. Authority: [MASTER_PROMPT.md](MA
 ## Current App source and validation
 
 - **Latest validated App/test SHA:** `c6206989cb0e30c94578c95b4d9c13bde5d36d71`. Validation Only #339 / run `46127470525` / job `140925152695`, terminal SUCCESS: locked dependencies PASS; formatter 63 files / 0 changed; analyzer 157 info / 0 warnings / 0 errors; Flutter 362/362 PASS.
-- **Current published package:** Build App #174 / run `46128979174` / job `140929762652`, terminal SUCCESS on immutable source `c1408fff0fae10bf6b98237c4485c2c5fb77c368`; Release #403010611 and tag `jexfyz-latest` target that SHA. Full gate, signing, asset and checksum evidence is in [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md); the current procedure is in [BUILD_NOTES.md](BUILD_NOTES.md).
+- **Current published package:** Build App #174 / run `46128979174` / job `140929762652`, terminal SUCCESS on immutable source `c1408fff0fae10bf6b98237c4485c2c5fb77c368`; Release #403010611 and tag `jexfyz-latest` target that SHA. Full gate, signing, asset and checksum evidence is in [APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md); the current procedure is in [BUILD_NOTES.md](../../docs/validation/APP_BUILD_NOTES.md).
 
 ## Build App #174 — COMPLETED / SUCCESS
 
@@ -23,7 +23,7 @@ Build #174 passed the guarded Flutter, Android Gradle, signing, Release and fres
 
 ## Remaining visual/device acceptance — NOT INCLUDED IN HOSTED BUILD
 
-The owner-provided Home locked-card screenshot is reviewed for that state only. Whole-App visual acceptance remains **VISUAL NOT VERIFIED**. Remaining screens, native Floating Monitor rendering, SQLite v1→v2 runtime migration, Usage Statistics 1h/6h/24h profiles, Android/OEM behavior and local toolchain checks remain NOT RUN or BLOCKED as documented in [DESIGN_NOTES.md](DESIGN_NOTES.md), [APP_PREBUILD_AUDIT.md](APP_PREBUILD_AUDIT.md) and [APP_NOTES.md](APP_NOTES.md). Physical cooler BLE, commands, telemetry, Firmware interaction, thermal/electrical behavior and OTA remain **DEFERRED / NOT TESTED**.
+The owner-provided Home locked-card screenshot is reviewed for that state only. Whole-App visual acceptance remains **VISUAL NOT VERIFIED**. Remaining screens, native Floating Monitor rendering, SQLite v1→v2 runtime migration, Usage Statistics 1h/6h/24h profiles, Android/OEM behavior and local toolchain checks remain NOT RUN or BLOCKED as documented in [DESIGN_NOTES.md](../../docs/design/DESIGN_NOTES.md), [APP_PREBUILD_AUDIT.md](../../evidence/app/audits/APP_PREBUILD_AUDIT.md) and [APP_NOTES.md](../../docs/product/APP_NOTES.md). Physical cooler BLE, commands, telemetry, Firmware interaction, thermal/electrical behavior and OTA remain **DEFERRED / NOT TESTED**.
 
 ## WP0–WP10 App rework status — COMPLETED
 
@@ -31,11 +31,11 @@ The owner-authorized App rework sequence closed at WP10 on 2026-11-29. No next p
 
 ## Post-WP10 Firmware safety/security audit — 2026-11-29
 
-The V7.2 review was static only. It identified unresolved OTA trust/authentication and anti-rollback questions, unverified device Secure Boot/eFuse state, missing authenticated BLE App identity, absent rapid Hotside-rise protection and physical fan feedback, and unverified sensor/power calibration. Existing source safeguards and evidence limits are detailed in [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md), [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md), [BLE_APP_AUTH.md](BLE_APP_AUTH.md), [OTA_PROTECTION.md](OTA_PROTECTION.md), [OTA_REGRESSION_MEMORY.md](OTA_REGRESSION_MEMORY.md) and [VOLTAGE_TRANSITION_MEMORY.md](VOLTAGE_TRANSITION_MEMORY.md). OTA remains protected/frozen; actual device provisioning and physical validation remain UNKNOWN / NOT TESTED.
+The V7.2 review was static only. It identified unresolved OTA trust/authentication and anti-rollback questions, unverified device Secure Boot/eFuse state, missing authenticated BLE App identity, absent rapid Hotside-rise protection and physical fan feedback, and unverified sensor/power calibration. Existing source safeguards and evidence limits are detailed in [FIRMWARE_NOTES.md](../../docs/architecture/FIRMWARE_NOTES.md), [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](../../docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md), [BLE_APP_AUTH.md](../../docs/interfaces/BLE_APP_AUTH.md), [OTA_PROTECTION.md](../../docs/safety/OTA_PROTECTION.md), [OTA_REGRESSION_MEMORY.md](../../evidence/firmware/regressions/OTA_REGRESSION_MEMORY.md) and [VOLTAGE_TRANSITION_MEMORY.md](../../evidence/firmware/regressions/VOLTAGE_TRANSITION_MEMORY.md). OTA remains protected/frozen; actual device provisioning and physical validation remain UNKNOWN / NOT TESTED.
 
 ## Shared project memory and three-subchat workspace
 
-JE X FYZ participates in Tenzo Brain-Memory through [BRAIN_MEMORY.md](BRAIN_MEMORY.md). The global Brain owns reusable cross-project rules, shared bug/tool intelligence and common engineering standards. This repository remains authoritative for JE App/Firmware source, BLE/P1, OTA, product requirements, release evidence and physical validation.
+JE X FYZ participates in Tenzo Brain-Memory through [BRAIN_MEMORY.md](../integration/PARENT_BRAIN.md). The global Brain owns reusable cross-project rules, shared bug/tool intelligence and common engineering standards. This repository remains authoritative for JE App/Firmware source, BLE/P1, OTA, product requirements, release evidence and physical validation.
 
 JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Each subchat has a separate prefix-free starter in `CHAT_TRANSFER_PROMPTS.md` and may consume only its matching task lane. `CODE_WORK_PACKAGE` is for ESP32-C3 Firmware and explicitly scoped repository Code; `BUILD_APP_TASK` is for the complete Flutter App, App-owned tests/configuration and explicitly authorized App build/QC. Parent Brain's one-chat/two-mode topology applies only to Brain-Memory. GitHub remains durable memory; private chat transcripts are not synchronized. Each subchat loads `00_WORK_STATUS.md`, `BRAIN_MEMORY.md`, `MASTER_PROMPT.md`, the active `CHAT_TRANSFER.md` section, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, then inspects task-relevant evidence.
 
@@ -54,7 +54,7 @@ JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` an
 | Build / release task | NONE — owner explicitly defers Build App until a later separate request; no App build/QC now or automatically after Code Full closeout |
 | Hardware-dependent JE Cooler work | PAUSED — WAITING_FOR_HARDWARE |
 
-The completed WP-REPO-1 validation remains recorded in [CHAT_TRANSFER.md](CHAT_TRANSFER.md): run 46229235677, job 141241094726, exact repair SHA 08adb285fdec12d8128cff909609acba9398c396, 19/19 unit tests and 54 Markdown files passed. This is historical completion evidence, not current execution authorization.
+The completed WP-REPO-1 validation remains recorded in [CHAT_TRANSFER.md](../operations/CHAT_TRANSFER.md): run 46229235677, job 141241094726, exact repair SHA 08adb285fdec12d8128cff909609acba9398c396, 19/19 unit tests and 54 Markdown files passed. This is historical completion evidence, not current execution authorization.
 
 The active checkpoint contains independent `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` slots. Diskusi scopes work into the correct lane; `Eksekusi Code Full!` can consume only the Code slot and `Eksekusi Build App!` can consume only the App slot, each only when uniquely marked READY. Work crossing both lanes must use linked tasks with explicit dependencies.
 
@@ -82,7 +82,7 @@ Build App #174 is the latest recorded published package and WP0–WP10 App rewor
 | Field | Current record |
 |---|---|
 | Global Brain | [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory) |
-| Adopted policy pin | a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
+| Adopted policy pin | a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 ([BRAIN_MEMORY.md](../integration/PARENT_BRAIN.md)) |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Validated governance/content commit | 79afa0ee66863045c617781d8b5e784d04b67aad |
 | Documentation Validation | SUCCESS — run 46310241970, job 141494757098; 19/19 checker tests and 65 tracked Markdown files passed |

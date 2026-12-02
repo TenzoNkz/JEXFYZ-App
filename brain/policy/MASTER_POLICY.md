@@ -162,7 +162,7 @@ Use explicit gates: G0 session/workspace, live `main` HEAD and current Actions s
 
 ## 6. Project skills and capability routing
 
-Reusable project skills extend the Master Prompt with task-specific procedures. Read [SKILLS_INDEX.md](SKILLS_INDEX.md) to select the smallest relevant set; do not load every skill for every task.
+Reusable project skills extend the Master Prompt with task-specific procedures. Read [SKILLS_INDEX.md](../maps/SKILLS_INDEX.md) to select the smallest relevant set; do not load every skill for every task.
 
 ### Skill discovery and platform compatibility
 

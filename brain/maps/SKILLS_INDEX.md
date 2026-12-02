@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Skills & Capability Index
 
-Last reconciled: 2026-11-29 (Asia/Jakarta). The operating authority remains [MASTER_PROMPT.md](MASTER_PROMPT.md). This file is a discovery map, not a permission grant or live inventory of connected accounts.
+Last reconciled: 2026-11-29 (Asia/Jakarta). The operating authority remains [MASTER_PROMPT.md](../policy/MASTER_POLICY.md). This file is a discovery map, not a permission grant or live inventory of connected accounts.
 
 ## Skill locations and loading
 
@@ -36,7 +36,7 @@ The four WP-AGENT-1 additions each have a matching .github/skills/ mirror; curre
 
 ## Codex plugin integrations
 
-Pinned sources, exact CLI commands and limitations are in [CODEX_AGENT_TOOLING.md](CODEX_AGENT_TOOLING.md). The pins are Ponytail 5.3.3, Elephant-Goldfish Model 0.1.1 and the official Dart/Flutter plugin 1.0.8. **Installation is not verified:** the current execution runtime has no Codex CLI, Flutter, Dart or ADB. Do not infer that repository documentation installed plugins in a Codex environment.
+Pinned sources, exact CLI commands and limitations are in [CODEX_AGENT_TOOLING.md](../../docs/engineering/CODEX_AGENT_TOOLING.md). The pins are Ponytail 5.3.3, Elephant-Goldfish Model 0.1.1 and the official Dart/Flutter plugin 1.0.8. **Installation is not verified:** the current execution runtime has no Codex CLI, Flutter, Dart or ADB. Do not infer that repository documentation installed plugins in a Codex environment.
 
 Unslop is adapted into the Flutter-specific project skill rather than installed as a web-oriented workflow. Patrol and Alchemist remain conditional and no package has been added.
 
@@ -44,9 +44,9 @@ Unslop is adapted into the Flutter-specific project skill rather than installed 
 
 | Reference | Authority / purpose |
 |---|---|
-| [PRODUCT_DESIGN_CONSTITUTION.md](PRODUCT_DESIGN_CONSTITUTION.md) | Cross-screen intent, JE Cooler identity, anti-AI-slop principles and design-system governance |
-| [VISUAL_QUALITY_GATE.md](VISUAL_QUALITY_GATE.md) | Review sequence, viewport/state matrix, screenshot evidence and acceptance outcomes |
-| [DESIGN_NOTES.md](DESIGN_NOTES.md) | Owner-approved screen-specific visual contracts |
+| [PRODUCT_DESIGN_CONSTITUTION.md](../../docs/design/PRODUCT_DESIGN_CONSTITUTION.md) | Cross-screen intent, JE Cooler identity, anti-AI-slop principles and design-system governance |
+| [VISUAL_QUALITY_GATE.md](../../docs/validation/VISUAL_QUALITY_GATE.md) | Review sequence, viewport/state matrix, screenshot evidence and acceptance outcomes |
+| [DESIGN_NOTES.md](../../docs/design/DESIGN_NOTES.md) | Owner-approved screen-specific visual contracts |
 
 For non-trivial UI changes, combine the product-design skill with Flutter engineering and the relevant test skill. Do not duplicate the full design rules in individual skills.
 
