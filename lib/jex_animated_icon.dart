@@ -349,10 +349,25 @@ double jexVoltageEnergyLevel(String voltage) {
   };
 }
 
+/// Holds the stable length and extraction operation of a closed-path metric.
+/// Capturing the extractor keeps the PathMetric object without widening this module's
+/// Dart UI import surface or rebuilding metrics during each paint.
+class JexVoltagePathMetric {
+  const JexVoltagePathMetric({
+    required this.length,
+    required Path Function(double start, double end) extractPath,
+  }) : _extractPath = extractPath;
+
+  final double length;
+  final Path Function(double start, double end) _extractPath;
+
+  Path extractPath(double start, double end) => _extractPath(start, end);
+}
+
 /// Builds one of the moving outline segments from a cached closed-path metric.
 /// A seam-crossing segment has two contours that meet at the bolt's closed-path join.
 Path? jexVoltageEdgePulsePath({
-  required dynamic metric,
+  required JexVoltagePathMetric metric,
   required double progress,
   required double strength,
   required int pulseIndex,
@@ -380,7 +395,7 @@ Path? jexVoltageEdgePulsePath({
     final wrapStart = length + tail;
     segment.addPath(metric.extractPath(wrapStart, length), Offset.zero);
     if (head > 0) {
-      segment.addPath(metric.extractPath(0, head), Offset.zero);
+      segment.addPath(metric.extractPath(0.0, head), Offset.zero);
     }
   } else if (head > tail) {
     segment.addPath(metric.extractPath(tail, head), Offset.zero);
@@ -403,15 +418,19 @@ class _JexVoltageBoltGeometry {
 
   final double size;
   final Path path;
-  final dynamic? metric;
+  final JexVoltagePathMetric? metric;
 
   factory _JexVoltageBoltGeometry.forSize(double size) {
     final path = _jexVoltageBoltPath(size);
     final metrics = path.computeMetrics().iterator;
-    final metric = metrics.moveNext() ? metrics.current : null;
-    final usableMetric =
-        metric != null && metric.length.isFinite && metric.length > 0
-        ? metric
+    final sourceMetric = metrics.moveNext() ? metrics.current : null;
+    final usableMetric = sourceMetric != null &&
+            sourceMetric.length.isFinite &&
+            sourceMetric.length > 0
+        ? JexVoltagePathMetric(
+            length: sourceMetric.length,
+            extractPath: sourceMetric.extractPath,
+          )
         : null;
     return _JexVoltageBoltGeometry._(size, path, usableMetric);
   }
@@ -1256,7 +1275,7 @@ class _JexIconPainter extends CustomPainter {
   /// The bolt face/core remain static; only short pulse paths are rebuilt per frame.
   void _drawVoltageEdgePulse(
     Canvas canvas,
-    dynamic? metric,
+    JexVoltagePathMetric? metric,
     double s,
     double progress,
     Color edgeColor,
