@@ -775,6 +775,9 @@ void main() {
       expect(tester.binding.transientCallbackCount, 0);
 
       await tester.pumpWidget(surface(connected: true, known: false));
+      // Reconnecting with unknown Voltage may finish its one-shot warning-state
+      // settle animation; the phase ticker must remain stopped afterwards.
+      await tester.pump(const Duration(milliseconds: 300));
       expect(tester.binding.transientCallbackCount, 0);
 
       await tester.pumpWidget(
@@ -1722,7 +1725,7 @@ void main() {
     expect(edgeStart, isNonNegative);
     expect(edgeEnd, greaterThan(edgeStart));
     final edgePulse = painter.substring(edgeStart, edgeEnd);
-    expect(edgePulse, contains('dynamic metric,'));
+    expect(edgePulse, contains('JexVoltagePathMetric? metric,'));
     expect(edgePulse, contains('jexVoltageEdgePulsePath('));
     expect(edgePulse, contains('for (var i = 0; i < 2; i++)'));
     expect(edgePulse, isNot(contains('.computeMetrics(')));
@@ -3721,7 +3724,11 @@ void main() {
       ..lineTo(0, 1)
       ..lineTo(0, 0)
       ..close();
-    final metric = outline.computeMetrics().single;
+    final sourceMetric = outline.computeMetrics().single;
+    final metric = JexVoltagePathMetric(
+      length: sourceMetric.length,
+      extractPath: sourceMetric.extractPath,
+    );
     const strength = .8;
     final expectedLength = metric.length * (.12 + .025 * strength);
 
@@ -4110,7 +4117,7 @@ void main() {
       expect(bluetoothEnd, greaterThan(bluetoothStart));
       final voltage = painter.substring(voltageStart, voltageEnd);
       final bluetooth = painter.substring(bluetoothStart, bluetoothEnd);
-      expect(voltage, contains('final bolt = _bolt(s);'));
+      expect(voltage, contains('final bolt = voltageBoltGeometry?.path ?? Path();'));
       expect(voltage, isNot(contains('sheen')));
       expect(voltage, isNot(contains('spark')));
       expect(bluetooth, contains('final glyph = Path()'));
