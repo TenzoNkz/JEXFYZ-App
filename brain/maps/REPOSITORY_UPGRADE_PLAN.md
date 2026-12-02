@@ -1293,6 +1293,7 @@ The Firmware-safety and hardware/power skills are retained as protected project 
 | [hardware/thermal/README.md](../../hardware/thermal/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [scripts/README.md](../../scripts/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [scripts/check_markdown_links.py](../../scripts/check_markdown_links.py) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
+| [scripts/check_repository_inventory.py](../../scripts/check_repository_inventory.py) | Tracked repository file; authoritative content remains at this canonical path. | TRACKED |
 | [scripts/check_repository_layout.py](../../scripts/check_repository_layout.py) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [tests/README.md](../../tests/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [tests/app/README.md](../../tests/app/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
@@ -1300,4 +1301,6 @@ The Firmware-safety and hardware/power skills are retained as protected project 
 | [tests/integration/README.md](../../tests/integration/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [tests/repository/README.md](../../tests/repository/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [tests/repository/test_check_markdown_links.py](../../tests/repository/test_check_markdown_links.py) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
+| [tests/repository/test_check_repository_inventory.py](../../tests/repository/test_check_repository_inventory.py) | Tracked repository file; authoritative content remains at this canonical path. | TRACKED |
 | [tests/repository/test_check_repository_layout.py](../../tests/repository/test_check_repository_layout.py) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
+| [tests/repository/test_je_app_workflow_contract.py](../../tests/repository/test_je_app_workflow_contract.py) | Tracked repository file; authoritative content remains at this canonical path. | TRACKED |
