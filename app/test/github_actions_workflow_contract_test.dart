@@ -24,8 +24,9 @@ void main() {
   setUpAll(() {
     workflow = File('../.github/workflows/jexfyz-app-build-trigger.yml')
         .readAsStringSync();
-    validationOnlyWorkflow = File('../.github/workflows/jexfyz-app-validation.yml')
-        .readAsStringSync();
+    validationOnlyWorkflow = File(
+      '../.github/workflows/jexfyz-app-validation.yml',
+    ).readAsStringSync();
   });
 
   test('only the manually guarded issue event can enter the release workflow', () {
@@ -353,3 +354,4 @@ void main() {
     expect(androidBuild, contains('versionName "Telegram @horizontalzzz"'));
   });
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
