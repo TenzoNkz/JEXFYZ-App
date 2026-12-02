@@ -7,6 +7,9 @@ import 'dart:io';
 import 'support/source_contract_helpers.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+
+  const _firmwareSourcePath =
+      '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
 import 'package:jexfyz_cooler/app_settings.dart';
 import 'package:jexfyz_cooler/floating_monitor.dart';
 import 'package:jexfyz_cooler/main.dart';
@@ -28,7 +31,7 @@ void main() {
   test(
     'Active firmware keeps one calibrated NTC read and cooperative timing',
     () {
-      final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+      final source = File(_firmwareSourcePath).readAsStringSync();
       expect(source, contains('FW_VERSION[] = "V7.2"'));
       expect(
         RegExp(r'analogReadMilliVolts\(PIN_NTC\)').allMatches(source).length,
@@ -49,7 +52,7 @@ void main() {
     expect(isDifferentFirmwareVersion('V7.2', 'V7.1'), isTrue);
     expect(isDifferentFirmwareVersion('V7.2', 'V7.2'), isFalse);
 
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     expect(source, contains('FW_VERSION[] = "V7.2"'));
     final versionCheck = source.indexOf(
       'if (cloudVersion.equalsIgnoreCase(FW_VERSION))',
@@ -65,7 +68,7 @@ void main() {
   test(
     'Adaptive protection has 30-second stages and 60-second voltage recovery',
     () {
-      final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+      final source = File(_firmwareSourcePath).readAsStringSync();
       expect(source, contains('HOT_PELTIER_OFF_MS          = 30000'));
       expect(source, contains('HOTSIDE_REARM_STABLE_MS = 5000UL'));
       expect(source, contains('ADAPTIVE_VOLTAGE_RECOVERY_STABLE_MS = 60000UL'));
@@ -78,7 +81,7 @@ void main() {
   );
 
   test('V7.2 Adaptive Fan PWM uses 2°C target bands and timed 10-point ramp steps', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     expect(source, contains('FW_VERSION[] = "V7.2"'));
 
     final helperStart = source.indexOf(
@@ -218,7 +221,7 @@ void main() {
     expect(expectedTarget(42.99, limit: 45), 90);
     expect(expectedTarget(40.0, limit: 45), 80);
 
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final helperStart = source.indexOf(
       'static uint8_t adaptiveFanTargetPwm(float temperatureC) {',
     );
@@ -242,7 +245,7 @@ void main() {
   });
 
   test('Online OTA preserves the legacy connection path and GitHub URL restrictions', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
 
     expect(source, isNot(contains('GITHUB_ROOT_CA')));
     expect(source, isNot(contains('-----BEGIN CERTIFICATE-----')));
@@ -278,7 +281,7 @@ void main() {
   });
 
   test('Manual and Adaptive transitions pause only an active soft-start and preserve full PWM', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
 
     expect(source, contains('VOLTAGE_DEADTIME_MS           = 200'));
     expect(source, contains('VOLTAGE_GUARD_MS             = 1000'));
@@ -406,7 +409,7 @@ void main() {
   test(
     'Adaptive activation observes the new voltage-settle timestamp first',
     () {
-      final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+      final source = File(_firmwareSourcePath).readAsStringSync();
       final start = source.indexOf('static void completeVoltageTransition() {');
       final end = source.indexOf('static float ntcTemperatureFromOhms', start);
 
@@ -437,7 +440,7 @@ void main() {
   );
 
   test('Adaptive ON/OFF handoffs do not force a redundant Peltier OFF cycle', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final start = source.indexOf(
       'static void setAdaptiveState(bool desired, String& reason) {',
     );
@@ -487,7 +490,7 @@ void main() {
   });
 
   test('Explicit Peltier OFF cancels deferred Adaptive-stop restoration', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final start = source.indexOf(
       'static bool setPeltierState(bool desired, String& reason) {',
     );
@@ -522,7 +525,7 @@ void main() {
   });
 
   test('Firmware retires Mirror Pulse without renumbering other LED IDs', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     expect(source, contains('STATIC = 1'));
     expect(source, contains('BREATH = 2'));
     expect(source, contains('COMET = 4'));
@@ -538,7 +541,7 @@ void main() {
   });
 
   test('Firmware emits atomic LED_SYNC snapshot at BLE notify time', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final serviceStart = source.indexOf('static void serviceBleTx() {');
     final serviceEnd = source.indexOf('static void sendDelta(', serviceStart);
     expect(serviceStart, greaterThanOrEqualTo(0));
@@ -564,7 +567,7 @@ void main() {
   });
 
   test('Full BLE sync sends atomic LED snapshot rather than two stale phase deltas', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final start = source.indexOf('static void sendFullSync() {');
     final end = source.indexOf('static void sendHotsideTelemetry()', start);
     expect(start, greaterThanOrEqualTo(0));
@@ -576,7 +579,7 @@ void main() {
   });
 
   test('BLE command writes require encryption and bonding', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     expect(source, contains('#include <BLESecurity.h>'));
     expect(
       source,
@@ -643,7 +646,7 @@ void main() {
     },
   );
   test('manual Peltier lock cannot be bypassed by one threshold sample', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final start = source.indexOf(
       'static bool manualPeltierSafetyLatchBlocksPeltier() {',
     );
@@ -720,7 +723,7 @@ void main() {
   test(
     'System LED indicators ignore RGB effect toggle but obey master brightness',
     () {
-      final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+      final source = File(_firmwareSourcePath).readAsStringSync();
       final voltageStart = source.indexOf(
         'static void startVoltageIndicator() {',
       );
@@ -763,7 +766,7 @@ void main() {
   test(
     'V7.2 persistent Lock Voltage is a central fail-closed 5V interlock',
     () {
-      final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+      final source = File(_firmwareSourcePath).readAsStringSync();
       expect(source, contains('FW_VERSION[] = "V7.2"'));
       expect(source, contains('prefs.getBool("vLock5V", false)'));
       expect(source, contains('prefs.putBool("vLock5V", desired)'));
@@ -858,7 +861,7 @@ void main() {
   test(
     'V7.2 red rejection flash outranks Adaptive indicator but yields to safety',
     () {
-      final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+      final source = File(_firmwareSourcePath).readAsStringSync();
       final start = source.indexOf('static void processLeds() {');
       final end = source.indexOf('static bool voltageGuardAllows', start);
       final led = source.substring(start, end);
@@ -881,7 +884,7 @@ void main() {
   );
 
   test('V7.2 Lock changes runtime before ON persistence and unlocks only after OFF persistence', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final start = source.indexOf(
       'static bool setVoltageLock(bool desired, String& reason) {',
     );

@@ -6,9 +6,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+  const _firmwareSourcePath =
+      '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
+
 void main() {
   test('Touch Adaptive-OFF publishes authoritative state before its ACK', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final start = source.indexOf('static void executeTouchLong() {');
     final end = source.indexOf('static void processTouchInput()', start);
 
@@ -53,7 +56,7 @@ void main() {
     expect(source, contains('adaptiveOn: connected && adaptiveOn,'));
   });
   test('V7.2 Touch single tap follows actual rail in a one-way cycle', () {
-    final source = File('firmware/JEXFYZ-V7.2.ino').readAsStringSync();
+    final source = File(_firmwareSourcePath).readAsStringSync();
     final start = source.indexOf('static void executeTouchSingle() {');
     final end = source.indexOf('static void executeTouchDouble()', start);
     expect(start, isNonNegative);

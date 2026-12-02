@@ -22,9 +22,9 @@ void main() {
   late String validationOnlyWorkflow;
 
   setUpAll(() {
-    workflow = File('.github/workflows/jexfyz-app-build-trigger.yml')
+    workflow = File('../.github/workflows/jexfyz-app-build-trigger.yml')
         .readAsStringSync();
-    validationOnlyWorkflow = File('.github/workflows/jexfyz-app-validation.yml')
+    validationOnlyWorkflow = File('../.github/workflows/jexfyz-app-validation.yml')
         .readAsStringSync();
   });
 
@@ -133,7 +133,7 @@ void main() {
     expect(validationOnlyWorkflow, isNot(contains('git push')));
     expect(validationOnlyWorkflow, isNot(contains('dart format lib test')));
     expect(
-      File('.github/workflows/jexfyz-app-pr-validation.yml').existsSync(),
+      File('../.github/workflows/jexfyz-app-pr-validation.yml').existsSync(),
       isFalse,
     );
   });
