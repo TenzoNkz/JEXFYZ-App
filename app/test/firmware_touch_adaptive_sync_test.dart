@@ -9,9 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 const _firmwareSourcePath =
     '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
 
-  const _firmwareSourcePath =
-      '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
-
 void main() {
   test('Touch Adaptive-OFF publishes authoritative state before its ACK', () {
     final source = File(_firmwareSourcePath).readAsStringSync();

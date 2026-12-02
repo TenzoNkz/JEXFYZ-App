@@ -8,8 +8,6 @@ import 'support/source_contract_helpers.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
-  const _firmwareSourcePath =
-      '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
 import 'package:jexfyz_cooler/app_settings.dart';
 import 'package:jexfyz_cooler/floating_monitor.dart';
 import 'package:jexfyz_cooler/main.dart';
