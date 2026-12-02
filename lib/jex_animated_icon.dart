@@ -424,7 +424,8 @@ class _JexVoltageBoltGeometry {
     final path = _jexVoltageBoltPath(size);
     final metrics = path.computeMetrics().iterator;
     final sourceMetric = metrics.moveNext() ? metrics.current : null;
-    final usableMetric = sourceMetric != null &&
+    final usableMetric =
+        sourceMetric != null &&
             sourceMetric.length.isFinite &&
             sourceMetric.length > 0
         ? JexVoltagePathMetric(
