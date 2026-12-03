@@ -124,7 +124,7 @@ class TaskSlotContractTests(unittest.TestCase):
     def test_dependency_and_lockfile_repairs_are_rejected(self):
         packet = build_packet(write_scope="MODIFY app/pubspec.lock")
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
-        self.assertTrue(any("prohibited repair path" in error for error in errors))
+        self.assertTrue(any("prohibited high-impact or dependency path" in error for error in errors))
 
     def test_run_only_task_requires_no_write_objective_scope_or_retries(self):
         packet = build_packet(

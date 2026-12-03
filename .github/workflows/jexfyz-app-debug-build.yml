@@ -74,7 +74,8 @@ jobs:
           git cat-file -e "$expected^{commit}"
           git merge-base --is-ancestor "$expected" origin/main
           git show "origin/main:brain/operations/00_WORK_STATUS.md" > /tmp/current-status.md
-          grep -Eq "^\\| BUILD_APP_TASK \\| (READY_FOR_BUILD_COMMAND|IN_PROGRESS) — $task_id \\|" /tmp/current-status.md
+          grep -Fq "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — $task_id |" /tmp/current-status.md || \
+            grep -Fq "| BUILD_APP_TASK | IN_PROGRESS — $task_id |" /tmp/current-status.md
           git show "origin/main:brain/operations/CHAT_TRANSFER.md" > /tmp/current-checkpoint.md
           packet="$(awk -v heading="### BUILD_APP_TASK — $task_id" '
             $0 == heading { found=1 }
