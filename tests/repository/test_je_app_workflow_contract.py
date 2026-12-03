@@ -35,8 +35,17 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         self.assertIn("EXPECTED_SOURCE_SHA=", content)
         self.assertIn("git merge-base --is-ancestor", content)
         self.assertIn("READY_FOR_BUILD_COMMAND", content)
-        self.assertIn("REPAIR_ALLOWLIST:", content)
-        self.assertIn("MAX_REPAIR_CYCLES:", content)
+        for field in (
+            "WRITE_OBJECTIVE:",
+            "WRITE_SCOPE:",
+            "REPAIR_BASE_SHA:",
+            "MAX_REPAIR_CYCLES:",
+            "REPAIR_RETRY_ENABLED:",
+            "REPAIR_COMMIT_MARKER:",
+            "git diff --name-status",
+        ):
+            self.assertIn(field, content)
+        self.assertNotIn("REPAIR_ALLOWLIST:", content)
 
     def test_debug_workflow_is_non_publishing_and_read_only_token(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")

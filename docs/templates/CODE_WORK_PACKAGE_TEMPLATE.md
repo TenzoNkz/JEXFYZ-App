@@ -15,3 +15,5 @@
 - Cross-repository findings: <finding IDs or NOT APPLICABLE>.
 
 A Parent global work order is sufficient authorization for its exact enumerated paths; do not require a duplicate Child-local READY slot. Preserve completed task records and exact failure/success evidence.
+
+Parent Eksekusi is the global Code Full executor for exact Parent work-order paths and source-level checks. It does not run Flutter/Gradle/Android App builds or generate/verify App artifacts; those remain in the Child-local BUILD_APP_TASK lane.

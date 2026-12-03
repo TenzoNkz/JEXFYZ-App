@@ -11,6 +11,7 @@ STATUS = ROOT / "brain" / "operations" / "00_WORK_STATUS.md"
 CHECKPOINT = ROOT / "brain" / "operations" / "CHAT_TRANSFER.md"
 STARTERS = ROOT / "brain" / "operations" / "CHAT_TRANSFER_PROMPTS.md"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+STATUS_VALUES = {"DRAFT", "BLOCKED", "READY_FOR_BUILD_COMMAND", "IN_PROGRESS", "COMPLETED", "SUPERSEDED"}
 
 
 def _slot(status: str, name: str) -> str:
@@ -25,10 +26,72 @@ def _field(packet: str, label: str) -> str:
     return match.group(1).strip() if match else ""
 
 
+def _none_placeholder(active: str, name: str) -> list[str]:
+    errors: list[str] = []
+    headings = re.findall(rf"^###\s*{re.escape(name)}\s*[—-]\s*NONE\s*$", active, re.M)
+    if len(headings) != 1:
+        errors.append(f"{name}: NONE requires exactly one matching '### {name} — NONE' placeholder; found {len(headings)}.")
+        return errors
+    start = active.find(headings[0])
+    packet = active[start:]
+    next_heading = re.search(r"^###\s+", packet[len(headings[0]):], re.M)
+    if next_heading:
+        packet = packet[: len(headings[0]) + next_heading.start()]
+    states = re.findall(r"^-\s*Status:\s*(.*?)\s*$", packet, re.M)
+    if states != ["`NONE`"]:
+        errors.append(f"{name}: NONE placeholder must contain exactly one '- Status: `NONE`' line.")
+    return errors
+
+
+def _starter_errors(starters: str) -> list[str]:
+    errors: list[str] = []
+    required = (
+        (1, "Diskusi!", "Diskusi!"),
+        (2, "Eksekusi Code Full!", "Eksekusi Code Full!"),
+        (3, "Eksekusi Build App!", "Eksekusi Build App!"),
+    )
+    for number, heading, command in required:
+        match = re.search(
+            rf"^##\s*{number}\.\s*{re.escape(heading)}[^\n]*\n\s*~~~text\n([^\n]+)",
+            starters,
+            re.M,
+        )
+        if not match or match.group(1).strip() != command:
+            errors.append(f"{heading} starter must begin with the exact bare command {command}.")
+    return errors
+
+
+def _scope_errors(scope: str) -> list[str]:
+    errors: list[str] = []
+    entries = [part.strip() for part in scope.split(";") if part.strip()]
+    if not entries:
+        return ["BUILD_APP_TASK: WRITE_SCOPE must contain exact path/operation entries or NONE."]
+    if len(entries) != len(set(entries)):
+        errors.append("BUILD_APP_TASK: WRITE_SCOPE contains duplicate entries.")
+    for entry in entries:
+        match = re.fullmatch(r"(MODIFY|ADD|DELETE)\s+([A-Za-z0-9_./-]+)", entry)
+        if not match:
+            errors.append(f"BUILD_APP_TASK: invalid WRITE_SCOPE entry: {entry}")
+            continue
+        path = match.group(2)
+        if path.startswith("/") or ".." in path.split("/") or "*" in path:
+            errors.append(f"BUILD_APP_TASK: WRITE_SCOPE must use a safe exact relative path: {entry}")
+            continue
+        app_path = path.startswith(("app/lib/", "app/test/", "app/android/"))
+        workflow_path = path == ".github/workflows/jexfyz-app-debug-build.yml"
+        if not (app_path or workflow_path):
+            errors.append(f"BUILD_APP_TASK: path is outside the App/build repair scope: {path}")
+        if any(token in path for token in ("pubspec.yaml", "pubspec.lock", "gradle-wrapper", "firmware/")):
+            errors.append(f"BUILD_APP_TASK: prohibited repair path: {path}")
+        if path == ".github/workflows/jexfyz-app-build-trigger.yml":
+            errors.append("BUILD_APP_TASK: production release workflow is never a Debug repair target.")
+    return errors
+
+
 def validate(status: str, checkpoint: str, starters: str) -> list[str]:
     errors: list[str] = []
     try:
-        _slot(status, "CODE_WORK_PACKAGE")
+        code_slot = _slot(status, "CODE_WORK_PACKAGE")
         build_slot = _slot(status, "BUILD_APP_TASK")
     except ValueError as exc:
         return [str(exc)]
@@ -36,17 +99,14 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
     active = checkpoint.split("<!-- ACTIVE_CHECKPOINT_START -->", 1)[-1].split(
         "<!-- ACTIVE_CHECKPOINT_END -->", 1
     )[0]
-    build_starter = re.search(
-        r"##\s*3\.\s*Eksekusi Build App![^\n]*\n\s*~~~text\n([^\n]+)",
-        starters,
-    )
-    if not build_starter or build_starter.group(1).strip() != "Eksekusi Build App!":
-        errors.append("Build App starter must begin with exact bare command Eksekusi Build App!.")
-
+    errors.extend(_starter_errors(starters))
     if re.search(r"^\|\s*(?:APP_EXECUTION_TASK|CODE_EXECUTION_TASK)\s*\|", status, re.M):
         errors.append("Retired task alias must not appear in current status slots.")
 
+    if code_slot.upper().startswith("NONE"):
+        errors.extend(_none_placeholder(active, "CODE_WORK_PACKAGE"))
     if build_slot.upper().startswith("NONE"):
+        errors.extend(_none_placeholder(active, "BUILD_APP_TASK"))
         return errors
 
     task_match = re.search(r"([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)", build_slot)
@@ -55,62 +115,96 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         return errors
     task_id = task_match.group(1)
     headings = re.findall(
-        rf"^###\s*BUILD_APP_TASK\s*[—-]\s*{re.escape(task_id)}\b.*$",
+        rf"^###\s*BUILD_APP_TASK\s*[—-]\s*{re.escape(task_id)}\b[^\n]*$",
         active,
         re.M,
     )
     if len(headings) != 1:
         errors.append(f"BUILD_APP_TASK: expected one active packet heading for {task_id}.")
+        return errors
 
-    packet_start = active.find(headings[0]) if headings else -1
-    packet = active[packet_start:] if packet_start >= 0 else ""
-    next_heading = re.search(r"^###\s+(?!BUILD_APP_TASK)", packet, re.M)
+    start = active.find(headings[0])
+    packet = active[start:]
+    next_heading = re.search(r"^###\s+", packet[len(headings[0]):], re.M)
     if next_heading:
-        packet = packet[: next_heading.start()]
+        packet = packet[: len(headings[0]) + next_heading.start()]
 
     required = (
+        "Status:",
         "Exact source SHA:",
         "Exact recursive source tree SHA:",
         "Source Validation run/job/result:",
-        "REPAIR_ALLOWLIST:",
+        "Source Validation exact SHA:",
+        "REPAIR_BASE_SHA:",
+        "WRITE_OBJECTIVE:",
+        "WRITE_SCOPE:",
         "MAX_REPAIR_CYCLES:",
+        "REPAIR_RETRY_ENABLED:",
+        "REPAIR_COMMIT_MARKER:",
+        "Failing step record:",
     )
     for label in required:
         if not _field(packet, label):
             errors.append(f"BUILD_APP_TASK: missing {label}")
 
+    state = _field(packet, "Status:").split()[0].strip("`")
+    if state not in STATUS_VALUES:
+        errors.append(f"BUILD_APP_TASK: unsupported task state {state!r}.")
     source_sha = _field(packet, "Exact source SHA:")
     tree_sha = _field(packet, "Exact recursive source tree SHA:")
+    repair_base = _field(packet, "REPAIR_BASE_SHA:")
     if not SHA_RE.fullmatch(source_sha):
         errors.append("BUILD_APP_TASK: Exact source SHA must be 40 lowercase hexadecimal characters.")
     if not SHA_RE.fullmatch(tree_sha):
         errors.append("BUILD_APP_TASK: Exact recursive source tree SHA must be 40 lowercase hexadecimal characters.")
+    if not SHA_RE.fullmatch(repair_base):
+        errors.append("BUILD_APP_TASK: REPAIR_BASE_SHA must be a 40-character commit SHA.")
 
     validation = _field(packet, "Source Validation run/job/result:")
+    validation_sha = _field(packet, "Source Validation exact SHA:")
     if len(re.findall(r"\b\d{8,}\b", validation)) < 2 or "SUCCESS" not in validation:
         errors.append("BUILD_APP_TASK: Source Validation must record run, job and SUCCESS.")
+    if source_sha and validation_sha != source_sha:
+        errors.append("BUILD_APP_TASK: Source Validation exact SHA must equal Exact source SHA.")
 
-    repair_allowlist = _field(packet, "REPAIR_ALLOWLIST:")
-    if repair_allowlist:
-        entries = [part.strip() for part in repair_allowlist.split(";") if part.strip()]
-        if not entries:
-            errors.append("BUILD_APP_TASK: REPAIR_ALLOWLIST must contain explicit path operations.")
-        for entry in entries:
-            if not re.match(r"^(?:MODIFY|ADD)\s+app/(?:lib|test|android)/", entry):
-                errors.append(f"BUILD_APP_TASK: repair path is outside the App/build repair boundary: {entry}")
-            if any(token in entry for token in ("pubspec.yaml", "pubspec.lock", "gradle-wrapper", "firmware/")):
-                errors.append(f"BUILD_APP_TASK: forbidden repair path: {entry}")
-
+    objective = _field(packet, "WRITE_OBJECTIVE:")
+    scope = _field(packet, "WRITE_SCOPE:")
+    retry = _field(packet, "REPAIR_RETRY_ENABLED:").upper()
+    marker = _field(packet, "REPAIR_COMMIT_MARKER:")
+    failure = _field(packet, "Failing step record:")
     try:
         cycles = int(_field(packet, "MAX_REPAIR_CYCLES:"))
-        if cycles < 1 or cycles > 3:
-            errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be between 1 and 3.")
     except ValueError:
+        cycles = -1
         errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be an integer.")
 
-    status_value = build_slot.split("—", 1)[0].strip().upper()
-    if status_value not in {"DRAFT", "BLOCKED", "READY_FOR_BUILD_COMMAND", "IN_PROGRESS", "COMPLETED", "SUPERSEDED"}:
-        errors.append("BUILD_APP_TASK: unsupported active status.")
+    if scope.upper() == "NONE":
+        if objective.upper() != "NONE":
+            errors.append("BUILD_APP_TASK: WRITE_SCOPE=NONE requires WRITE_OBJECTIVE=NONE.")
+        if cycles != 0:
+            errors.append("BUILD_APP_TASK: WRITE_SCOPE=NONE requires MAX_REPAIR_CYCLES=0.")
+        if retry != "NO" or marker.upper() != "NONE":
+            errors.append("BUILD_APP_TASK: run-only task requires REPAIR_RETRY_ENABLED=NO and REPAIR_COMMIT_MARKER=NONE.")
+        if repair_base and source_sha and repair_base != source_sha:
+            errors.append("BUILD_APP_TASK: run-only task requires REPAIR_BASE_SHA equal to Exact source SHA.")
+    else:
+        if objective.upper() == "NONE":
+            errors.append("BUILD_APP_TASK: non-empty WRITE_SCOPE requires a specific WRITE_OBJECTIVE.")
+        errors.extend(_scope_errors(scope))
+        if cycles < 1 or cycles > 3:
+            errors.append("BUILD_APP_TASK: scoped repairs require MAX_REPAIR_CYCLES between 1 and 3.")
+        if not marker or marker.upper() == "NONE":
+            errors.append("BUILD_APP_TASK: scoped repairs require a task-specific REPAIR_COMMIT_MARKER.")
+        elif not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{7,63}", marker):
+            errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must be a unique uppercase task marker.")
+    if retry not in {"YES", "NO"}:
+        errors.append("BUILD_APP_TASK: REPAIR_RETRY_ENABLED must be YES or NO.")
+    if retry == "YES" and (state != "IN_PROGRESS" or not failure or failure.upper() == "NONE"):
+        errors.append("BUILD_APP_TASK: retries require IN_PROGRESS and an actual failing-step record.")
+    if retry == "NO" and failure.upper() != "NONE":
+        errors.append("BUILD_APP_TASK: failing-step evidence must be NONE while retry is disabled.")
+    if "REPAIR_ALLOWLIST:" in packet:
+        errors.append("BUILD_APP_TASK: legacy REPAIR_ALLOWLIST is retired; use exact WRITE_SCOPE.")
     return errors
 
 
@@ -133,7 +227,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("JE task-slot validation passed: unique slots, bare starter and bounded Build App repair contract.")
+    print("JE task-slot validation passed: unique slots, explicit NONE packets, pointer-only starters and task-scoped Build App writes.")
     return 0
 
 

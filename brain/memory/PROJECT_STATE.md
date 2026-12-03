@@ -1,6 +1,13 @@
-## Shared execution-lane status — 2026-12-03
+## Current Parent-led reset — DEC-BRAIN-019 — 2026-12-04
 
-Parent BRAIN-GLOBAL-EXECUTION-LANES-001 is applying DEC-BRAIN-017 across Parent, JE and LOGOS under one global authorization. JE Source Validation recovery remains COMPLETED (run 47096590590 / job 144219080147; 365/365 on exact source SHA 100fef0960061d4e312e4684b9c81aa41866b29a). Current JE task slots remain CODE_WORK_PACKAGE = COMPLETED and BUILD_APP_TASK = NONE. A dedicated non-publishing Debug APK workflow and bounded task contract are being added; no task is dispatched and no APK/build/release is claimed. Historical issue triggers remain under audit; no issue trigger or Action was created.
+- Active work order: `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001`, owned by Parent Eksekusi. JE governance/reset adoption is in progress; exact live JE HEAD before this implementation phase was `e25ef170015df2d9e6986fa21df2d9ffcec2537c`.
+- Parent authority: commit `7309b4c4a071536558423e9fb97ff4e51064395c` contains DEC-BRAIN-019. Parent Eksekusi is global Code Full and never runs App builds; Parent Diskusi is global Child-Diskusi equivalent. Child Build App remains Child-local with exact `WRITE_OBJECTIVE`/`WRITE_SCOPE`.
+- JE final required task slots are `CODE_WORK_PACKAGE = NONE` and `BUILD_APP_TASK = NONE`. Completed Code Full recovery evidence remains historical. No Android build, APK, release, signing or device operation is part of this reset.
+- Hardware/product remains `PAUSED — WAITING_FOR_HARDWARE`; whole-App visual acceptance and hardware/physical acceptance remain unverified.
+
+## Historical shared execution-lane status — superseded 2026-12-04
+
+The previous Parent BRAIN-GLOBAL-EXECUTION-LANES-001 / DEC-BRAIN-017 migration is preserved as history. Its JE Source Validation recovery remains COMPLETED (run 47096590590 / job 144219080147; 365/365 on exact source SHA 100fef0960061d4e312e4684b9c81aa41866b29a). Its current task mirror is no longer dispatchable; the active global work order is owned by Parent Eksekusi.
 
 # JE X FYZ / JE Cooler — Current Project State
 
@@ -45,7 +52,7 @@ The V7.2 review was static only. It identified unresolved OTA trust/authenticati
 
 JE X FYZ participates in Tenzo Brain-Memory through [BRAIN_MEMORY.md](../integration/PARENT_BRAIN.md). The global Brain owns reusable cross-project rules, shared bug/tool intelligence and common engineering standards. This repository remains authoritative for JE App/Firmware source, BLE/P1, OTA, product requirements, release evidence and physical validation.
 
-JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Diskusi may write repository files except `app/**` and `firmware/**`; Code Full owns all approved task-scoped repository implementation, including Flutter App/App-owned tests and Firmware `.ino`; Build App is strictly repository read-only and runs only its approved build/QC task. A file defect returns to Code Full. Each subchat has a separate prefix-free starter and task slot. Parent Brain's two-chat topology applies only to Brain-Memory. GitHub is durable memory; private chat transcripts are not synchronized. Current canonical role/load files live under `brain/`.
+JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Parent Diskusi is the global Child-Diskusi equivalent; Parent Eksekusi is the global Child Code Full executor for exact Parent package paths and never runs App builds. Child Build App remains Child-local, owns its own App build/QC/artifact work and may repair only through exact task `WRITE_OBJECTIVE`/`WRITE_SCOPE`. `WRITE_SCOPE=NONE` is run-only; non-empty scopes require a bounded task retry cap. Each Child subchat retains its own starter and task lane. Parent Brain's two-chat topology remains local to Brain-Memory.
 
 ## Current task routing
 
@@ -98,3 +105,7 @@ Build App #174 remains the latest recorded published package and WP0–WP10 App 
 | Source/physical scope | No App/Firmware source, build, release, flashing or physical operation was part of this migration |
 
 Shared duties include reusable bug applicability, tool/plugin evaluation and common anti-AI-slop, minimal-correct, evidence, checkpoint and review standards. JE product, Firmware, BLE/P1, OTA and release evidence remain locally authoritative.
+
+## Current reset outcome
+
+The completed JE source-validation recovery remains immutable historical evidence. The current active task slots are reset to NONE/NONE by the Parent-owned global package; exact current checkpoint and status rows are authoritative. The old Child mirror of BRAIN-GLOBAL-EXECUTION-LANES-001 is SUPERSEDED and must not be dispatched.

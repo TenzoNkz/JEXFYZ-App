@@ -365,8 +365,14 @@ void main() {
     );
     expect(debugWorkflow, contains('READY_FOR_BUILD_COMMAND'));
     expect(debugWorkflow, contains('Exact source SHA:'));
-    expect(debugWorkflow, contains('REPAIR_ALLOWLIST:'));
+    expect(debugWorkflow, contains('WRITE_OBJECTIVE:'));
+    expect(debugWorkflow, contains('WRITE_SCOPE:'));
+    expect(debugWorkflow, contains('REPAIR_BASE_SHA:'));
     expect(debugWorkflow, contains('MAX_REPAIR_CYCLES:'));
+    expect(debugWorkflow, contains('REPAIR_RETRY_ENABLED:'));
+    expect(debugWorkflow, contains('REPAIR_COMMIT_MARKER:'));
+    expect(debugWorkflow, contains('git diff --name-status'));
+    expect(debugWorkflow, isNot(contains('REPAIR_ALLOWLIST:')));
     expect(debugWorkflow, contains('permissions:\n  contents: read'));
     expect(debugWorkflow, isNot(contains('contents: write')));
     expect(debugWorkflow, isNot(contains('secrets.')));
