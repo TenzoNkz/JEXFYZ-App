@@ -1,13 +1,15 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 — Parent-owned global task reset — 2026-12-04
+## BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 — Parent-owned global task reset — COMPLETED — 2026-12-04
 
-- Status: IN_PROGRESS — current global work order is owned and executed by Parent Eksekusi. This checkpoint is a Child state record, not a second authorization.
-- Parent authority: DEC-BRAIN-019, adopted in Brain-Memory policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`; Parent governance closeout HEAD `d290e458c7526182e921689a1e755aed467c7a35`.
-- JE Parent package commits so far: `8643578471c9ad30f4b5a81ba76ed9a378522f61`, `715d0f6fc08a747ab1951717c266415d9113ef60`, `c74f406b672d7bb6075fdd371ab973ff67447073`, `741565e631c51dfbaffb0fc8b6ef7bcc82520e1c`, and `83af84a0b4eb84b18de4e9805c3e0b4c461fbe59`; exact-SHA validation pending after this slot/status commit.
-- Final required Child task slots: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = NONE. Completed Code Full recovery evidence remains immutable history; no task is dispatched from this Child checkpoint.
-- The Child mirror of BRAIN-GLOBAL-EXECUTION-LANES-001 is SUPERSEDED. Parent Eksekusi owns the global work order. JE hardware/product remains PAUSED — WAITING_FOR_HARDWARE.
-- No Android Debug APK/Build App, production release, signing, Firmware compile/flash, BLE/P1, OTA, device, serial/GPIO or physical action is part of this reset.
+- Status: COMPLETED — Parent Brain's live status and active checkpoint confirm that the single global reset package is closed. This Child checkpoint records the verified JE outcome; it is not a second authorization.
+- Parent authority: DEC-BRAIN-019, adopted in Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Latest reviewed Parent `main`: `4822958f4b987556d7c22c8207533cffc405372e`, tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, `truncated=false`. JE's adopted policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; the live review pointer does not silently change that pin.
+- JE final `main`: `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; recursive tree `b015fc0881ad315b98ed5b2526a9c5fea017e053`, 342 entries, `truncated=false`. Parent closeout verifies exactly 27 allowlisted paths (25 ordinary modifications plus the two JE persistence paths), all read back against the final tree.
+- Source Validation: SUCCESS — run [`47210696537`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47210696537), job `144626984790`, exact source SHA `dbc3f47762baf72683b5e5e152921004d8bcb54c`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS; Flutter tests 366/366 PASS.
+- Documentation Validation: SUCCESS — run [`47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact final JE HEAD `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49/49 repository tests passed and 137 Markdown files were scanned with no broken local links or heading fragments.
+- Active Child task slots: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. Completed task evidence remains historical; no new Child-local implementation or build task is dispatched.
+- The former Child mirror of `BRAIN-GLOBAL-EXECUTION-LANES-001` is SUPERSEDED. The 17 legacy JE Build App trigger issues (#33, #35–#44, #46–#51) were re-fetched by Parent and were already `closed / not_planned`; no issue mutation was needed.
+- No Android/Gradle App build, APK/AAB, Build App workflow, signing, release publication, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation was performed. Product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
 
 ### CODE_WORK_PACKAGE — NONE
 - Status: `NONE`
@@ -15,11 +17,8 @@
 ### BUILD_APP_TASK — NONE
 - Status: `NONE`
 
-### Reset evidence
-- The pointer-only JE starters retain numbered headings 1–3 and begin with their exact bare command tokens.
-- The task-slot checker requires one explicit NONE placeholder per empty slot, checks all three starters, and validates task-scoped Build App WRITE_OBJECTIVE/WRITE_SCOPE for future packets.
-
 ## Historical Parent global execution-lanes adoption — BRAIN-GLOBAL-EXECUTION-LANES-001 — SUPERSEDED 2026-12-04
+
 
 - Status: SUPERSEDED — Parent-owned BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 replaces this mirrored Child task. Do not dispatch or resume the old Parent package from this checkpoint.
 - Historical role snapshot: DEC-BRAIN-017 was the prior adoption baseline. Current operative authority is Parent DEC-BRAIN-019: Parent Eksekusi is global Code Full and never App-builds; Child Build App remains local and task-scoped through WRITE_OBJECTIVE/WRITE_SCOPE.
