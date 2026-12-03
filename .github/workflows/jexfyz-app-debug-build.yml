@@ -134,12 +134,7 @@ jobs:
               [[ "$path" != /* ]]
               [[ "$path" != *..* ]]
               case "$path" in
-                app/lib/*|app/test/*|app/android/*) ;;
-                .github/workflows/jexfyz-app-debug-build.yml) ;;
-                *) echo "WRITE_SCOPE path is outside the App repair scope: $path"; exit 1 ;;
-              esac
-              case "$path" in
-                app/pubspec.yaml|app/pubspec.lock|*gradle-wrapper*|firmware/*|.github/workflows/jexfyz-app-build-trigger.yml)
+                firmware/*|hardware/*|secrets/*|credentials/*|keys/*|*pubspec.yaml|*pubspec.lock|*gradle-wrapper*|*key.properties|*.jks|*.keystore|*.p12|*.pem|*.lock|.github/workflows/jexfyz-app-build-trigger.yml)
                   echo "WRITE_SCOPE path is explicitly prohibited: $path"; exit 1 ;;
               esac
             done

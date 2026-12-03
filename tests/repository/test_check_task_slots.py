@@ -111,10 +111,15 @@ class TaskSlotContractTests(unittest.TestCase):
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
         self.assertTrue(any("legacy REPAIR_ALLOWLIST is retired" in error for error in errors))
 
-    def test_repair_path_outside_app_boundary_is_rejected(self):
+    def test_firmware_repair_path_is_rejected(self):
         packet = build_packet(write_scope="MODIFY firmware/sketches/main.ino")
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
-        self.assertTrue(any("outside the App/build repair scope" in error for error in errors))
+        self.assertTrue(any("prohibited high-impact or dependency path" in error for error in errors))
+
+    def test_exact_task_scope_is_not_restricted_to_fixed_folders(self):
+        packet = build_packet(write_scope="MODIFY docs/validation/APP_BUILD_NOTES.md")
+        errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
+        self.assertEqual(errors, [])
 
     def test_dependency_and_lockfile_repairs_are_rejected(self):
         packet = build_packet(write_scope="MODIFY app/pubspec.lock")

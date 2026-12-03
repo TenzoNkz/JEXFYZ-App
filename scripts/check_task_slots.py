@@ -77,14 +77,17 @@ def _scope_errors(scope: str) -> list[str]:
         if path.startswith("/") or ".." in path.split("/") or "*" in path:
             errors.append(f"BUILD_APP_TASK: WRITE_SCOPE must use a safe exact relative path: {entry}")
             continue
-        app_path = path.startswith(("app/lib/", "app/test/", "app/android/"))
-        workflow_path = path == ".github/workflows/jexfyz-app-debug-build.yml"
-        if not (app_path or workflow_path):
-            errors.append(f"BUILD_APP_TASK: path is outside the App/build repair scope: {path}")
-        if any(token in path for token in ("pubspec.yaml", "pubspec.lock", "gradle-wrapper", "firmware/")):
-            errors.append(f"BUILD_APP_TASK: prohibited repair path: {path}")
-        if path == ".github/workflows/jexfyz-app-build-trigger.yml":
-            errors.append("BUILD_APP_TASK: production release workflow is never a Debug repair target.")
+        lowered = path.lower()
+        prohibited = (
+            path.startswith(("firmware/", "hardware/", "secrets/", "credentials/", "keys/"))
+            or any(token in lowered for token in (
+                "pubspec.yaml", "pubspec.lock", "gradle-wrapper", "key.properties",
+                ".jks", ".keystore", ".p12", ".pem", ".lock",
+            ))
+            or path == ".github/workflows/jexfyz-app-build-trigger.yml"
+        )
+        if prohibited:
+            errors.append(f"BUILD_APP_TASK: prohibited high-impact or dependency path: {path}")
     return errors
 
 
