@@ -196,3 +196,6 @@ This section supersedes the legacy one-chat/two-mode consolidation. Historical r
 - Do not delete evidence only because it is old or large. Do not edit archive/*.md.
 - Avoid embedding volatile source/blob fingerprints in general notes. Store artifact checksums and exact SHAs only where they provide release, test or forensic identity.
 - On future changes, update this index in the same documentation task and verify all new paths.
+
+## DEC-BRAIN-019 — Parent-led reset and task-scoped Child Build App
+Parent Diskusi is global Child-Diskusi equivalent with role-relevant cross-repository READ/WRITE; Parent Eksekusi is global Child Code Full for exact Parent package paths and never runs App builds. JE retains three local conversations. Child Build App is Child-local and may repair only minimum evidence-led blockers through exact BUILD_APP_TASK WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only.

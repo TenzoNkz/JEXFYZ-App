@@ -18,7 +18,7 @@ JE X FYZ is the Flutter companion application and ESP32-C3 firmware repository.
 - All three Child conversations have full-repository read access.
 - **Diskusi!** owns decisions, discussion, approved task packets and durable memory/checkpoint/status writes. It does not implement or run builds.
 - **Eksekusi Code Full!** implements its exact task-scoped repository work package.
-- **Eksekusi Build App!** runs Flutter/Android QC and may repair build-blocking App/build files only within the active task's exact `REPAIR_ALLOWLIST`, with `MAX_REPAIR_CYCLES` defaulting to 3.
+- **Eksekusi Build App!** remains Child-local and runs its own Flutter/Android QC and artifact task. It may make minimum evidence-led repairs only within exact task `WRITE_OBJECTIVE`/`WRITE_SCOPE`; `WRITE_SCOPE=NONE` is run-only and a non-empty scope has a task-declared retry cap (default 3).
 
 The Parent Brain package is the single authorization for its enumerated multi-repository paths; do not request duplicate local approval. Task-scoped writes, product invariants and separate high-impact gates remain mandatory.
 

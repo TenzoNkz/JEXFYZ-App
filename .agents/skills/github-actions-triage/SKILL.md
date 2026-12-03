@@ -26,6 +26,6 @@ Provide a timeline with run/job/step IDs, source SHA, timestamps, exact log evid
 A retry is justified only by a concrete repair or evidence-backed transient infrastructure cause. Never weaken guards, use push/PR bypasses, expose secrets or report success from an ambiguous API state.
 
 
-## DEC-BRAIN-017 — task-scoped Build App repair
+## DEC-BRAIN-019 — task-scoped Build App write scope
 
-When a valid BUILD_APP_TASK authorizes a bounded repair loop, Build App is not globally read-only. Read the complete repository and the exact task packet before acting. Change only the packet's REPAIR_ALLOWLIST, record each repair commit and validation, and stop when MAX_REPAIR_CYCLES is reached (default 3). Base every repair on actual failed-step logs; do not weaken checks, alter requirements, add features or touch Firmware. Reject dependency/lockfile, signing/secret, permission, release or physical changes unless separately authorized. Verify the complete diff since the task source base is wholly within the allowed paths before any guarded retry.
+Build App is Child-local, not universally read-only. Read the complete repository and the exact BUILD_APP_TASK before acting. Repair only the declared WRITE_OBJECTIVE and exact WRITE_SCOPE paths/operations; WRITE_SCOPE=NONE means no file writes and MAX_REPAIR_CYCLES=0. For a non-empty scope, use the declared 1–3 cycle cap, task-specific marker, IN_PROGRESS/retry-enabled state and actual failed-step logs. Do not weaken checks, change requirements, add features, touch Firmware or modify unlisted paths. Verify the complete diff since the task source base against WRITE_SCOPE before any guarded retry. Dependency/lockfile, signing/secret, permission, release and physical operations remain separately gated.

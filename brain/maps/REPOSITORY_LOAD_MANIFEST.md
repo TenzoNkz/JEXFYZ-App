@@ -12,7 +12,7 @@ Read all repository areas. Consume only one active CODE_WORK_PACKAGE. Write only
 
 ## Eksekusi Build App!
 
-Read all repository areas plus App source, Pub/Android configuration, validation/build workflows, task packet and relevant callers/tests. Consume only one active BUILD_APP_TASK. Run locked dependency resolution, formatter check, analyzer, tests, Android Debug APK build, QC and artifact/checksum verification. Repair a build-blocking App/build defect only within the task's exact REPAIR_ALLOWLIST; enforce MAX_REPAIR_CYCLES (default 3) and reject any out-of-scope diff.
+Read all repository areas plus App source, Pub/Android configuration, validation/build workflows, task packet and relevant callers/tests. Consume only one Child-local BUILD_APP_TASK. Run locked dependency resolution, formatter check, analyzer, tests, Android Debug APK build, QC and artifact/checksum verification. A task may authorize minimum evidence-led repairs only through exact WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Enforce the declared MAX_REPAIR_CYCLES (0 for NONE, otherwise 1–3) and reject any out-of-scope diff. Parent Eksekusi never runs App builds.
 
 ## Canonical structure
 

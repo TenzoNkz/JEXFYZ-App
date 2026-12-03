@@ -1607,3 +1607,9 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Added a separate non-publishing Debug APK workflow with contents:read, owner/task/source-SHA guards, locked dependencies, formatter/analyzer/tests, Debug APK and artifact checksum/round-trip checks. The existing production signed-release workflow remains unchanged.
 - Added a task-slot checker, contract tests and reusable Code/Build task templates. JE BUILD_APP_TASK remains NONE; this migration does not create or dispatch a JE build.
 - Preserved completed tasks, past Build run success/failure results and the 17 legacy open issue triggers for audited disposition. No issue, APK, release, signing, Firmware, device or physical operation was started.
+
+## 2026-12-04 — Parent-led task-slot reset adopted in JE
+
+- Adopted Parent DEC-BRAIN-019 under `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001`: Parent Diskusi is global Child-Diskusi, Parent Eksekusi is global Code Full and does not run App builds, Child Build App remains Child-local with exact WRITE_OBJECTIVE/WRITE_SCOPE.
+- JE Code Full recovery remains COMPLETED; both current JE slots are set to NONE by this reset. Completed source-validation evidence is retained; Build App remains undispatched.
+- JE hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE. No App build, APK, release, Firmware, BLE/P1, OTA, device or physical operation was performed.

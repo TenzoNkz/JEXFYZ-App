@@ -6,13 +6,13 @@ All three Child conversations have full-repository read access. Role boundaries 
 |---|---|---|
 | Diskusi! | Discussion, requirements, research, decisions and coordination | Canonical discussion checkpoint, status, handover, memory, approved decision records and task packets only; no implementation or external build effects |
 | Eksekusi Code Full! | App/Firmware and repository implementation | Full-repository read; writes only paths and operations in the active CODE_WORK_PACKAGE or Parent global work order |
-| Eksekusi Build App! | Flutter/Android validation, Debug APK, QC, artifact verification and bounded build repairs | Full-repository read; writes only exact App/build paths and operations in the active BUILD_APP_TASK REPAIR_ALLOWLIST, up to MAX_REPAIR_CYCLES |
+| Eksekusi Build App! | Flutter/Android validation, Debug APK, QC, artifact verification and task-scoped build repairs | Full-repository read; writes only exact paths/operations in the active BUILD_APP_TASK WRITE_SCOPE for its WRITE_OBJECTIVE; NONE is run-only |
 
 ## Build App repair contract
 
-- Every BUILD_APP_TASK identifies exact source SHA/tree, build mode, workflow, trigger, expected artifact, QC gates, exclusions, explicit REPAIR_ALLOWLIST, MAX_REPAIR_CYCLES and stop conditions.
-- Default maximum is 3 repair cycles. A higher cap requires explicit task-specific authorization.
-- The task allowlist names exact paths and permitted operations. The workflow must reject any repair commit whose complete diff since the task source base is outside that allowlist.
+- Every BUILD_APP_TASK identifies exact source SHA/tree, build mode, workflow, trigger, expected artifact, QC gates, exclusions, WRITE_OBJECTIVE, exact WRITE_SCOPE, MAX_REPAIR_CYCLES, REPAIR_RETRY_ENABLED, REPAIR_COMMIT_MARKER and stop conditions.
+- WRITE_SCOPE=NONE is run-only and requires MAX_REPAIR_CYCLES=0. A non-empty scope lists exact path/operation entries (no wildcards) and requires a declared 1–3 cycle cap (default 3).
+- A repair retry requires IN_PROGRESS, REPAIR_RETRY_ENABLED=YES, a real failing-step record and the task-specific marker. The workflow rejects any complete diff since the task source base outside WRITE_SCOPE.
 - Repairs are minimal and based on observed job logs. Do not add features, change product requirements, weaken tests, hide failures or modify Firmware.
 - Dependency/lockfile changes, new packages, signing/secrets, permission escalation, production release/publication, device/serial/GPIO, flashing and physical actions remain separately gated and excluded by default.
 
@@ -21,3 +21,6 @@ All three Child conversations have full-repository read access. Role boundaries 
 A READY Parent Brain package may authorize exact JE paths across repositories without a duplicate JE-local task slot. Local task slots remain authoritative for JE-only work. Every commit and CI run must identify the exact source SHA; preserve completed history and failure evidence. The production signed-release workflow remains separate and must not be repurposed for Debug APK work.
 
 JE product, BLE/P1, OTA, Firmware, security, localization, persisted-data, release and physical-safety contracts remain binding.
+
+## DEC-BRAIN-019 current role clarification
+Parent Eksekusi is global Child Code Full equivalent and never runs App builds. JE Build App remains Child-local and task-scoped through WRITE_OBJECTIVE/WRITE_SCOPE. Parent Diskusi is global Child-Diskusi equivalent, with role-relevant cross-repository read/write.

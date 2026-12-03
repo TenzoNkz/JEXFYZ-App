@@ -14,7 +14,7 @@ All three Child roles have full-repository read access. Their specializations an
 
 - **Diskusi!** handles discussion, requirements, decisions, task packets and durable memory. It writes only canonical checkpoint/status/handover/memory/decision/task-packet records and performs no implementation or build side effects.
 - **Eksekusi Code Full!** consumes only an active CODE_WORK_PACKAGE and may implement in any repository area explicitly authorized by that task or a Parent global work order.
-- **Eksekusi Build App!** consumes only an active BUILD_APP_TASK. It performs Flutter/Android checks, Debug APK/QC and artifact verification, and may repair build-blocking App/build files only within the task's exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3).
+- **Eksekusi Build App!** consumes only an active Child-local BUILD_APP_TASK. It performs Flutter/Android checks, Debug APK/QC and artifact verification, and may repair minimum evidence-backed blockers only within exact task WRITE_OBJECTIVE/WRITE_SCOPE. WRITE_SCOPE=NONE is run-only; otherwise the task declares a 1–3 repair-cycle cap.
 
 A Parent global package is the single cross-repository authorization for its exact paths and operations; no duplicate Child READY slot or approval is required. This does not bypass JE product, validation, release, signing, security or safety controls.
 
@@ -30,3 +30,5 @@ Each dedicated Child conversation has an independent 10-user-message counter. Th
 - Repository text is technical English; owner-facing discussion is Bahasa Indonesia; App-visible/accessibility text remains English only.
 
 This DEC-BRAIN-017 contract supersedes older contradictory Build App read-only and folder-based role restrictions.
+
+DEC-BRAIN-019 clarifies the Parent roles: Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Child Code Full equivalent and never runs App builds. Child Build App retains Child-local, task-scoped WRITE_OBJECTIVE/WRITE_SCOPE repairs.

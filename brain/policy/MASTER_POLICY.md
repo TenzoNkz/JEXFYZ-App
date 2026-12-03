@@ -29,7 +29,7 @@ JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER
 |---|---|---|
 | Diskusi! | Discussion, research, requirements and direct maintenance of ordinary repository files. It may change documentation, notes, memory, prompts, indexes, configuration, scripts, tooling, workflows, repository tests and non-App/non-Firmware code. It must not change App or Firmware implementation source or App-owned implementation/verification code. | Prepares CODE_WORK_PACKAGE for approved App/Firmware implementation; issues BUILD_APP_TASK only after successful Code Full closeout. |
 | Eksekusi Code Full! | Approved Flutter App implementation source, App-owned implementation tests, ESP32-C3 Firmware .ino source, Firmware tests/contracts, and explicitly assigned repository Code/tooling. | CODE_WORK_PACKAGE only. |
-| Eksekusi Build App! | Flutter/Android validation, Debug APK/QC/artifact verification and bounded build-blocking App/build repairs. It is not the primary feature-implementation lane. | BUILD_APP_TASK with explicit REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES. |
+| Eksekusi Build App! | Flutter/Android validation, Debug APK/QC/artifact verification and task-scoped build-blocking repairs. It is not the primary feature-implementation lane. | BUILD_APP_TASK with WRITE_OBJECTIVE, exact WRITE_SCOPE and MAX_REPAIR_CYCLES. |
 
 ### Diskusi! — active file-maintenance and planning subchat
 
@@ -53,9 +53,9 @@ JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER
 - Send only the complete Eksekusi Build App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
 - Consume only the one BUILD_APP_TASK marked READY_FOR_BUILD_COMMAND. Never infer work from the Code slot or chat history.
 - Own execution of the exact App build/QC task: run the required formatter, analyzer, App tests and Android build/artifact commands, then verify the requested output.
-- This lane may repair App source or build/configuration files only when the BUILD_APP_TASK explicitly lists those paths as repair-allowed and the change is the minimum needed to fix a build/verification failure. It must not add missing features, change product requirements or modify Firmware source.
+- This lane may repair App source or build/configuration files only when the BUILD_APP_TASK defines a non-empty exact WRITE_SCOPE and matching WRITE_OBJECTIVE. The change must be the minimum needed to fix a build/verification failure. It must not add features, change product requirements or modify Firmware source. WRITE_SCOPE=NONE grants no file-write authority.
 - If implementation/build, tests or analysis fails, diagnose the root cause, repair every fixable in-scope App failure and repeat the relevant checks/build until acceptance passes or a genuine external/owner/safety/scope blocker remains. Do not abandon a fixable failure, hide it, weaken tests, fabricate a pass or expand the allowlist.
-- Build App is not the primary feature-implementation lane. Its source edit authority is limited to the minimum App-only fixes explicitly listed in BUILD_APP_TASK as repair-allowed; it must rerun affected checks and the requested build until acceptance or a genuine blocker.
+- Build App is not the primary feature-implementation lane. It may commit minimum App/build repairs only within the exact task WRITE_SCOPE. The task declares MAX_REPAIR_CYCLES=0 when WRITE_SCOPE=NONE, otherwise 1–3 cycles (default 3), with IN_PROGRESS state, a real failing-step record, task-specific marker and complete diff validation required for retries.
 - Signing, publication, production services, device/hardware integration and release actions require separate explicit authorization and their own gates.
 
 ### Shared lane and authorization rules
@@ -364,7 +364,7 @@ This current owner-approved rule supersedes any conflicting earlier wording.
 
 - Diskusi may edit all repository paths except `app/**` and `firmware/**`.
 - Code Full has full repository read/write for the approved task; task objective, product requirements, safety boundaries and evidence gates remain binding.
-- Build App is strictly repository read-only. It executes commands/build/QC only and MUST NOT create, edit, delete, move, format-in-place or commit any file. Every file defect returns to Code Full. No repair exception or allowlist.
+- This 2026-12-02 read-only restriction is superseded by DEC-BRAIN-017 and DEC-BRAIN-019 below. Child Build App is task-scoped, not universally read-only; WRITE_SCOPE=NONE remains run-only.
 - The common Parent/JE/LOGOS root skeleton and equivalent relative paths are defined by `docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md`.
 - New/modified text uses UTF-8 without BOM, LF, one final newline, consistent Markdown indentation/headings/tables and no trailing whitespace.
 
@@ -376,8 +376,15 @@ This section is the current operative Child role policy and supersedes any confl
 - All Child roles have full-repository read access. Folder loading is not a permission boundary.
 - Diskusi! is the decision, discussion, task-packet and durable-memory lane. It may write only canonical checkpoint/status/handover/memory/decision/task-packet records and performs no implementation or external build effect.
 - Eksekusi Code Full! implements the exact task-scoped repository objective. It may write any repository area explicitly named by the active CODE_WORK_PACKAGE or Parent global work order.
-- Eksekusi Build App! consumes an active BUILD_APP_TASK and performs Flutter/Android checks, non-publishing Debug APK build/QC, artifact verification and bounded build-blocking App/build repairs. It may write only the exact paths and operations in that task's REPAIR_ALLOWLIST. Every task sets MAX_REPAIR_CYCLES; default 3.
+- Eksekusi Build App! consumes BUILD_APP_TASK and performs Flutter/Android checks, non-publishing Debug APK build/QC and artifact verification. It may write only the exact task-declared WRITE_SCOPE paths/operations for the evidence-backed WRITE_OBJECTIVE. WRITE_SCOPE=NONE is run-only with MAX_REPAIR_CYCLES=0; non-empty scope requires an explicit 1–3 cap, default 3.
 - A valid Parent global package is the single authorization for its exact enumerated cross-repository paths and operations. Do not demand duplicate Child-local approval or READY slots for those paths.
 - Every repair is evidence-led, minimal and validated on the new exact commit. Reject out-of-scope diffs, cycle-cap overflow, tests weakened to pass, feature changes, dependency/lockfile mutations, new packages, Firmware, signing/secrets, permission escalation, releases, device/serial/GPIO, flashing or physical work unless separately authorized.
 - The production signed-release workflow remains separate and must never be used for routine Debug APK build/QC.
 
+## DEC-BRAIN-019 — Parent global roles and Child task-scoped Build App write scope
+
+- Parent Diskusi is global Child-Diskusi equivalent across all named repositories, with role-relevant full READ/WRITE for discussion-owned requirements, research, specifications, decisions, governance, documentation, task packets, scripts/tooling and memory; no folder deny-list.
+- Parent Eksekusi is global Child Code Full equivalent for exact Parent READY paths and source-level checks/tests. It MUST NOT run or trigger Child Build App workflows, Flutter/Gradle/Android App builds, or APK/AAB artifact operations. App build/QC/artifacts remain in the matching Child Build App lane.
+- Child Build App is not universally read-only and remains Child-local. Each BUILD_APP_TASK must state WRITE_OBJECTIVE and WRITE_SCOPE. WRITE_SCOPE is NONE or exact semicolon-separated path/operation entries with no wildcards. NONE requires MAX_REPAIR_CYCLES=0; a non-empty scope requires a 1–3 cap (default 3), a task-specific repair marker, IN_PROGRESS/retry-enabled state and exact failing-step evidence before retry. The workflow validates the complete diff against WRITE_SCOPE.
+- Preserve JE BLE/P1, ESP32-C3, OTA, Firmware, localization, persisted data, security, release/signing and physical-safety constraints. No new dependency/lockfile, signing/secrets, permission escalation, release/publication, device/serial/GPIO, flashing or physical operation is implied.
+- This owner decision supersedes older active Parent/Child clauses and starter wording that make Parent Diskusi save-state-only or Child Build App universally repository-read-only. Historical records remain historical.

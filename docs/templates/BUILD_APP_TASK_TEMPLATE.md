@@ -10,11 +10,14 @@
 - Task objective: <locked dependencies, formatter/analyzer/tests, non-publishing Debug APK, QC and artifact verification>.
 - Workflow and trigger: <exact non-publishing workflow, title/token or guarded workflow_dispatch>.
 - Expected artifact: <one non-empty artifact, path, retention and checksum/round-trip acceptance>.
-- REPAIR_ALLOWLIST: MODIFY app/lib/<exact-file>; MODIFY app/test/<exact-file>; MODIFY app/android/<exact-build-file>; MODIFY .github/workflows/<exact-debug-workflow>.
-- MAX_REPAIR_CYCLES: 3.
-- Repair protocol: inspect exact failed-step logs; apply minimum justified fix; verify complete diff from task source base contains only the REPAIR_ALLOWLIST; rerun all required checks/build; increment repair count; stop at the configured cap.
+- WRITE_OBJECTIVE: <NONE for a run-only build, or exact evidence-backed minimum build-blocking repair outcome>.
+- WRITE_SCOPE: NONE; or semicolon-separated exact path/operation entries, with no wildcards.
+- MAX_REPAIR_CYCLES: 0 when WRITE_SCOPE=NONE; otherwise 1–3 (default 3).
+- REPAIR_RETRY_ENABLED: NO while READY; YES only when IN_PROGRESS after an actual failing-step record.
+- REPAIR_COMMIT_MARKER: <unique task-specific marker required in every repair commit>.
+- Repair protocol: inspect exact failed-step logs; apply the minimum justified WRITE_SCOPE fix; verify the complete source-base-to-head diff contains only WRITE_SCOPE; rerun all required checks/build; increment repair count; stop at the configured cap.
 - Exclusions: dependencies/lockfiles, new packages, Firmware, signing/secrets, permission escalation, production release/publication, device/serial/GPIO, flashing and physical action.
-- Stop conditions: source ancestry/SHA mismatch, unallowlisted diff, failed gate not safely repairable, cycle cap reached, artifact mismatch or any high-impact operation.
+- Stop conditions: source ancestry/SHA mismatch, unscoped diff, missing task marker, invalid retry state, failed gate not safely repairable, cycle cap reached, artifact mismatch or any high-impact operation.
 - Required evidence: exact commits/blobs/tree, workflow run/job/step results, toolchain, test counts, artifact name/size/SHA-256 and byte-for-byte verification.
 
-A task is not dispatchable until its exact source and successful Source Validation evidence are read back and the task-slot checker accepts the complete packet.
+A task is not dispatchable until exact source and successful Source Validation evidence are read back and the task-slot checker accepts the complete packet.
