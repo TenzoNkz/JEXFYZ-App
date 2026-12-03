@@ -11,10 +11,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 from Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Adopted JE policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest reviewed Parent `main` is `4822958f4b987556d7c22c8207533cffc405372e` (tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, untruncated). |
-| Current JE main | `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; tree `b015fc0881ad315b98ed5b2526a9c5fea017e053`; 342 entries; `truncated=false`. |
+| Latest documentation content commit | `42d808453902094f413162f2095f55af3f5a656c`; tree `2015f03234438b2f8d91103480f880b8625f86e8`; 342 entries; `truncated=false`. A following status-only commit is excluded from the Documentation Validation path filter. |
 | Parent reset | COMPLETED — exactly 27 JE allowlisted paths read back against the final tree; both Child task slots are NONE/NONE. |
 | Source Validation | SUCCESS — [run `47210696537`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47210696537), job `144626984790`, exact source SHA `dbc3f47762baf72683b5e5e152921004d8bcb54c`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS; Flutter tests 366/366 PASS. |
-| Documentation Validation | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact final main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
+| Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
+| Documentation Validation — Diskusi reconciliation | SUCCESS — [run `47214561360`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47214561360), job `144640514595`, exact content SHA `42d808453902094f413162f2095f55af3f5a656c`; 49/49 tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | CODE_WORK_PACKAGE | NONE — no active Child-local implementation task. |
 | BUILD_APP_TASK | NONE — no active Child-local App build/QC task; Parent Eksekusi does not run or trigger App builds. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
@@ -22,7 +23,8 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | External operation | NONE — no App build, APK, release, signing, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation. The 17 legacy trigger issues were already closed as `not_planned`; no issue was changed. |
 | Current request | Load and continue the JE Diskusi role under the live repository policy; reconcile the Child reset summary with the Parent's verified closeout. |
 | Interaction phase | DISKUSI ROLE LOAD / PARENT RESET CLOSEOUT RECONCILIATION. |
-| Last verified checkpoint | Parent package `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` COMPLETED; JE `main` `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; task slots NONE/NONE; Source and Documentation Validation both SUCCESS on their exact SHAs. |
+| Last verified checkpoint | Parent package `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` COMPLETED; JE documentation content commit `42d808453902094f413162f2095f55af3f5a656c`; task slots NONE/NONE; Source Validation and both documentation closeout runs are SUCCESS on their exact SHAs. |
+| Status-marker validation | NOT RUN — the status-only commit is excluded by the Documentation Validation path filter; the four-document content commit above is independently verified by run `47214561360`. |
 | Next action | Await a new explicit owner request or a new READY Parent package. Do not reopen the completed reset, dispatch a Child task, or run/trigger an App build from this checkpoint. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
