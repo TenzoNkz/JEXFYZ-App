@@ -1,5 +1,41 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
+## JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001 — READY_FOR_EXECUTION_COMMAND — 2026-12-03
+
+| Field | Value |
+|---|---|
+| Task ID | JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001 |
+| Status | READY_FOR_EXECUTION_COMMAND — exact-path Source Validation recovery; no implementation has started in this Diskusi chat. |
+| Workspace | EKSEKUSI_CODE — dedicated Eksekusi Code Full! conversation only. |
+| Authorization basis | REQUIRED PREDECESSOR of Parent owner-approved `BRAIN-GLOBAL-EXECUTION-LANES-001`. Parent active checkpoint says remove only the three appended console-output lines, preserve all Dart test behavior, and obtain exact-SHA Source Validation SUCCESS before the global package can be refreshed. The Parent migration itself remains OWNER-APPROVED / QUEUED, not READY or active. |
+| Objective | Restore JE Flutter Source Validation by removing the single accidental trailing formatter-console line from each of the three named Dart test files. This is narrowly scoped test-source cleanup, not a feature or product behavior change. |
+| Main base | `main` `638a29396153ad2e6f9c39924037fb3fc5bea4c2`; complete recursive tree: 337 entries, `truncated=false`. This HEAD differs from validation source `1f68b3ab610c38f81eb2dccce9099a900ad65c19` only by the Diskusi status-file commit; re-fetch live base/tree/targets before execution. |
+| Failed validation | JE X FYZ — Validation Only run `46823609144`, job `143263122836`, exact source SHA `1f68b3ab610c38f81eb2dccce9099a900ad65c19`, terminal FAILURE. Locked dependency resolution passed; formatter, analyzer and full tests failed. Full Flutter test step reported 324 passed / 3 failed to load. |
+| Failure mechanism | The exact `1f68b3ab...` commit patch appended formatter stdout to the end of each affected test file after the final `}`. Compiler diagnostics point to those trailing lines; the three appended lines are not Dart source. |
+| Current target blobs | `app/test/firmware_qc_contract_test.dart` — `c9c413fd5ff5139e8cf187a632bbdeb92c50001c`; `app/test/firmware_touch_adaptive_sync_test.dart` — `7308720de28963f8bbb6e9ce23eee0c92a1e822c`; `app/test/github_actions_workflow_contract_test.dart` — `eb509f951eed3583316e26bfce98dc635a99126d`. |
+| Operation | MODIFY only the three allowlisted files below; remove exactly the one trailing `Formatted 1 file (1 changed) in … seconds.` console-output line after each file's closing brace. Preserve imports, declarations, every test, assertion, expectation, setup, comments and ordering. Do not reformat unrelated code. |
+| Acceptance | The full diff contains exactly three deleted trailing lines and no additions/other edits. All three Dart files remain syntactically valid. The non-publishing Validation Only workflow passes locked dependency resolution, formatter (zero changed), analyzer (no warnings/errors) and the complete Flutter test suite on the exact resulting main SHA. Record exact final SHA, run/job and real results. |
+| Stop conditions | Stop if any target blob differs unexpectedly, a trailing line differs from the observed formatter output, any additional change is needed, or tests expose a separate behavior regression. Return scope to Diskusi; do not expand this allowlist. |
+| Exclusions | No App feature/source/UI/config/dependency/lockfile/workflow change; no Firmware source/test, BLE/P1, OTA, hardware, release/signing, Build App workflow, APK/build/QC, physical/device/serial action or safety-rule change. `BUILD_APP_TASK` remains NONE. |
+
+### Exact Code Full allowlist
+
+| Operation | Path | Required edit |
+|---|---|---|
+| MODIFY | `app/test/firmware_qc_contract_test.dart` | Delete only the trailing `Formatted 1 file (1 changed) in 0.02 seconds.` line. |
+| MODIFY | `app/test/firmware_touch_adaptive_sync_test.dart` | Delete only the trailing `Formatted 1 file (1 changed) in 0.00 seconds.` line. |
+| MODIFY | `app/test/github_actions_workflow_contract_test.dart` | Delete only the trailing `Formatted 1 file (1 changed) in 0.01 seconds.` line. |
+
+### Code Full execution sequence
+
+1. Re-fetch current `main`, complete recursive tree and the three exact blob SHAs. Reconcile if any source commit moved.
+2. Inspect the final lines, remove only the one recorded formatter-output line from each file, and review the complete three-path diff. Expected diff: **3 deletions, 0 additions**.
+3. Run the exact non-publishing JE Validation Only workflow on the resulting SHA. Do not infer a pass from a partial step; require terminal SUCCESS for the workflow/job and record dependency, formatter, analyzer and complete test outcomes.
+4. Re-fetch and verify all three final blobs, full changed-path set, commit and complete recursive tree. Close this Code task only when exact-SHA acceptance passes.
+5. Do not issue `BUILD_APP_TASK` or start Eksekusi Build App! for this recovery. The owner-deferred Build App state remains NONE. The Parent global-lanes migration can be refreshed only after this predecessor's successful exact-SHA validation and fresh three-repository baselines.
+
+---
+
 ## Workflow alignment addendum — 2026-11-30
 
 ## Parent workflow adoption — 2026-11-30
