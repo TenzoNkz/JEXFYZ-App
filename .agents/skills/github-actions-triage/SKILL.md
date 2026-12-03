@@ -24,3 +24,8 @@ Provide a timeline with run/job/step IDs, source SHA, timestamps, exact log evid
 
 ## Guardrails
 A retry is justified only by a concrete repair or evidence-backed transient infrastructure cause. Never weaken guards, use push/PR bypasses, expose secrets or report success from an ambiguous API state.
+
+
+## DEC-BRAIN-017 — task-scoped Build App repair
+
+When a valid BUILD_APP_TASK authorizes a bounded repair loop, Build App is not globally read-only. Read the complete repository and the exact task packet before acting. Change only the packet's REPAIR_ALLOWLIST, record each repair commit and validation, and stop when MAX_REPAIR_CYCLES is reached (default 3). Base every repair on actual failed-step logs; do not weaken checks, alter requirements, add features or touch Firmware. Reject dependency/lockfile, signing/secret, permission, release or physical changes unless separately authorized. Verify the complete diff since the task source base is wholly within the allowed paths before any guarded retry.

@@ -24,3 +24,8 @@ Provide a timeline with run/job/step IDs, source SHA, timestamps, exact log evid
 
 ## Guardrails
 A retry is justified only by a concrete repair or evidence-backed transient infrastructure cause. Never weaken guards, use push/PR bypasses, expose secrets or report success from an ambiguous API state.
+
+
+## DEC-BRAIN-017 — Build App repair-loop gate
+
+Build App is task-scoped, not globally read-only. Before a repair, load the active BUILD_APP_TASK and verify its exact source SHA/tree, exact REPAIR_ALLOWLIST, permitted operations and MAX_REPAIR_CYCLES. Use failed-step logs to justify a minimal repair. Recheck the complete diff from the task source base; only an all-in-allowlist diff may enter a guarded retry. Track repair-cycle count and exact repair commits. Stop at the configured cap (default 3) or if a change needs a dependency/lockfile, new package, signing/secret, permission, release, Firmware or physical path. Preserve the independent production signed-release workflow.

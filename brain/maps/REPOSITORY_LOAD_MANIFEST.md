@@ -1,27 +1,28 @@
 # Repository Load Manifest — JE X FYZ
 
-Load the complete recursive Git tree from live `main` with `truncated=false`. Load this file together with MASTER_POLICY, OPERATING_MODEL, CHAT_RULES, current status, active checkpoint, starters, memory, project state, handover, Parent integration, layout profile and skills index.
+Load the complete recursive Git tree from live `main` and require `truncated=false`. Every role reads the complete repository; progressive content loading is allowed after the tree inventory is verified. Read the Master Policy, Operating Model, Chat Rules, status, active checkpoint, starters, memory index, project state, handover, Parent integration, layout profile and relevant skills.
 
 ## Diskusi!
 
-May inspect and maintain every repository path EXCEPT `app/**` and `firmware/**`. This includes docs, brain, evidence, hardware records, workflows, scripts, tests and repository configuration within the approved scope.
+Read all repository areas, source, tests, policies, docs, scripts, workflows, evidence and hardware/safety records. Write only approved decisions, task packets, discussion checkpoint, status, handover and durable memory. Do not implement source or trigger builds.
 
 ## Eksekusi Code Full!
 
-Has full repository read/write for the approved CODE_WORK_PACKAGE. Load all relevant App/Firmware source, tests, docs, configuration, workflows, scripts, hardware and safety requirements. Preserve task, product, release, OTA and physical-safety gates.
+Read all repository areas. Consume only one active CODE_WORK_PACKAGE. Write only the exact paths and operations in that task or the current Parent global work order. Inspect callers, tests, workflows, configs, product requirements and safety constraints relevant to the objective.
 
 ## Eksekusi Build App!
 
-Strictly read-only to the entire repository. Run dependency resolution, Dart formatter check, analyzer, tests, Android build, QC and artifact/checksum inspection. Never create/edit/delete/move/format-in-place/commit files. Return every file defect to Code Full.
+Read all repository areas plus App source, Pub/Android configuration, validation/build workflows, task packet and relevant callers/tests. Consume only one active BUILD_APP_TASK. Run locked dependency resolution, formatter check, analyzer, tests, Android Debug APK build, QC and artifact/checksum verification. Repair a build-blocking App/build defect only within the task's exact REPAIR_ALLOWLIST; enforce MAX_REPAIR_CYCLES (default 3) and reject any out-of-scope diff.
 
 ## Canonical structure
 
-- `app/`: full Flutter package root.
-- `firmware/sketches/JEXFYZ-V7.2/`: primary sketch.
-- `brain/`: policy, operations, memory, maps, Parent integration and local registry indexes.
-- `docs/`: canonical specs and procedures.
-- `evidence/`: source-revision-linked reports.
-- `hardware/`: verified hardware records only.
+- `app/`: complete Flutter application and App-owned tests.
+- `firmware/`: ESP32-C3 source and owner-operated Firmware handoff.
+- `brain/`: policy, operations, memory, Parent integration and local registries.
+- `docs/`: canonical specs and validation procedures.
+- `evidence/`: exact-SHA reports.
 - `scripts/`, `tests/`: repository tools and tests.
-- `.agents/skills/`: skill source; `.github/skills/`: byte-identical mirrors.
-- `archive/`: immutable history.
+- `.agents/skills/`: canonical skills; `.github/skills/`: byte-identical mirrors.
+- `archive/`: immutable historical records.
+
+Folder load scope does not grant writes. Before every write, verify live HEAD and target blob SHA; after every write, inspect full diff, read back exact content and run applicable validators.

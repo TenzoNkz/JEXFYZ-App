@@ -13,10 +13,13 @@ JE X FYZ is the Flutter companion application and ESP32-C3 firmware repository.
 - `.agents/skills/` — canonical skills; matching `.github/skills/` files are byte-identical mirrors.
 - `scripts/` and `tests/` — repository validation and maintainer tooling.
 
-## Role boundaries
+## Shared execution lanes
 
-- Diskusi! may modify repository files except `app/**` and `firmware/**`.
-- Eksekusi Code Full! has full repository read/write for the approved task.
-- Eksekusi Build App! is strictly repository read-only and performs checks/build/QC only. All file changes return to Code Full; no repair allowlist exists.
+- All three Child conversations have full-repository read access.
+- **Diskusi!** owns decisions, discussion, approved task packets and durable memory/checkpoint/status writes. It does not implement or run builds.
+- **Eksekusi Code Full!** implements its exact task-scoped repository work package.
+- **Eksekusi Build App!** runs Flutter/Android QC and may repair build-blocking App/build files only within the active task's exact `REPAIR_ALLOWLIST`, with `MAX_REPAIR_CYCLES` defaulting to 3.
 
-Read `AGENTS.md`, then `brain/maps/REPOSITORY_LOAD_MANIFEST.md`, `brain/policy/MASTER_POLICY.md` and `brain/operations/CHAT_TRANSFER.md` before starting work. Product, OTA, firmware and physical-safety limits remain binding.
+The Parent Brain package is the single authorization for its enumerated multi-repository paths; do not request duplicate local approval. Task-scoped writes, product invariants and separate high-impact gates remain mandatory.
+
+Read `AGENTS.md`, then the load manifest, Master Policy and active checkpoint before starting. The Debug APK workflow is non-publishing and separate from the existing production signing/release workflow. Product, OTA, Firmware and physical-safety limits remain binding.

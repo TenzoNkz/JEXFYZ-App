@@ -1,5 +1,18 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
+## Parent global execution-lanes adoption — BRAIN-GLOBAL-EXECUTION-LANES-001 — 2026-12-03
+
+- Status: IN_PROGRESS — Parent-authorized DEC-BRAIN-017 adoption is being executed directly by Parent Eksekusi. This Child repository does not require a duplicate local approval or READY slot for the Parent package's enumerated paths.
+- Parent decision: DEC-BRAIN-017 — all Child roles have full-repository read; Diskusi owns decisions/task packets/durable memory; Code Full has task-scoped implementation; Build App performs App/Android QC and bounded build repairs using exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3).
+- JE local task state is preserved: CODE_WORK_PACKAGE = COMPLETED — JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001; BUILD_APP_TASK = NONE — no current build objective or APK dispatch. HOME-STATUS-ANIMATION-001 remains COMPLETED; product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
+- New non-publishing Debug APK workflow: .github/workflows/jexfyz-app-debug-build.yml. Existing production signed-release workflow .github/workflows/jexfyz-app-build-trigger.yml is unchanged and remains release-only.
+- The Build App task template/checker require exact source SHA/tree, Source Validation run/job SUCCESS, explicit App/build REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES <= 3. This does not create a JE Build App task.
+- Historical issue audit: 17 open Build App trigger issues (#51,#50,#49,#48,#47,#46,#44,#43,#42,#41,#40,#39,#38,#37,#36,#35,#33). Issues #51–#46 map to six terminal legacy Build runs (three SUCCESS, three FAILURE). Preserve each historical outcome; no active/queued Build App run exists. No issue was closed or new issue created by this migration.
+- Current migration scope: Parent amended JE allowlist only. No production release workflow, Firmware, dependencies/lockfiles, secrets/signing, permission escalation, hardware/device/serial/GPIO, flashing or physical operation is included.
+- Completed task records and all historical failures/success evidence below remain immutable.
+
+
+
 ## JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001 — COMPLETED — 2026-12-03
 
 | Field | Value |

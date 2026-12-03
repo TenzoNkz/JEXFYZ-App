@@ -2,6 +2,10 @@
 
 Last reconciled: 2026-11-30 (Asia/Jakarta).
 
+## DEC-BRAIN-017 — current shared execution-lane contract — 2026-12-03
+
+Brain-Memory Parent is the central authority for enumerated cross-repository work orders. A Parent package is sufficient authorization for its exact JE paths; no duplicate Child approval or local READY slot is required. All Child roles read the complete repository. Diskusi owns decisions, approved task packets and canonical durable memory; Code Full owns task-scoped implementation; Build App owns Flutter/Android QC and bounded build-blocking repairs inside the active task's exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3). Preserve local JE product, BLE/P1, OTA, Firmware, release/security and physical-safety contracts. The production release workflow remains distinct from non-publishing Debug APK validation.
+
 ## Shared Brain integration — owner decision — 2026-11-30
 
 **TenzoNkz/Brain-Memory is the global shared brain; this repository is the canonical JE X FYZ project body.** JE uses three independent subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Brain-Memory's one-chat/two-mode design is Parent-local and does not apply to JE. GitHub is durable memory, but global reusable standards and project-specific product truth have separate canonical owners.

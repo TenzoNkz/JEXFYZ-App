@@ -1,3 +1,6 @@
-# Repository Category Index
+# Documentation Templates
 
-This is the canonical navigation point for this directory. Keep authoritative content here, link to related records instead of duplicating them, and update the recursive load manifest and tracked-file inventory whenever paths change.
+- [CODE_WORK_PACKAGE_TEMPLATE.md](CODE_WORK_PACKAGE_TEMPLATE.md) — bounded implementation task packet.
+- [BUILD_APP_TASK_TEMPLATE.md](BUILD_APP_TASK_TEMPLATE.md) — exact-SHA Flutter/Android build, QC and bounded repair task.
+
+Keep templates generic. Current project authorization and evidence belong in the active checkpoint and work-status files, not in template defaults.

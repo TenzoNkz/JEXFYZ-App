@@ -40,3 +40,10 @@ Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta). Authority: [MASTER_PR
 ## History ownership
 
 [APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md) is the append-only source of truth for attempt-by-attempt Build and Validation evidence. [CHANGELOG.md](../../brain/memory/CHANGELOG.md) records dated project decisions and changes. This file intentionally contains only the current package pointer and guarded procedure; do not copy historical attempt narratives back here.
+
+
+## Non-publishing Debug APK validation
+
+Routine Android Debug APK build/QC uses the dedicated `.github/workflows/jexfyz-app-debug-build.yml` workflow. It is separate from the production signed-release workflow above and has only `contents: read` permissions. It requires an owner-authored task trigger (or guarded owner workflow dispatch), exact BUILD_APP_TASK identity and source SHA, locked Pub resolution, formatter/analyzer/tests, Debug APK creation and artifact checksum/round-trip validation.
+
+The active BUILD_APP_TASK may authorize bounded build-blocking App/build repairs only through its exact `REPAIR_ALLOWLIST` and `MAX_REPAIR_CYCLES` (default 3). Every retry must verify the complete source-base-to-head diff against that allowlist. Dependency/lockfile changes, signing/secrets, permission escalation, production publication, Firmware and physical operations remain excluded. Never use or repurpose `jexfyz-app-build-trigger.yml` for a Debug APK.

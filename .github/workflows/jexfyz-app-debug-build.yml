@@ -1,0 +1,183 @@
+# Non-publishing Android Debug APK validation. Never signs or publishes a release.
+name: JE X FYZ — App Debug Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_id:
+        description: Exact BUILD_APP_TASK identifier
+        required: true
+        type: string
+      expected_source_sha:
+        description: Exact source SHA recorded in BUILD_APP_TASK
+        required: true
+        type: string
+  issues:
+    types: [opened, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jexfyz-app-debug-build
+  cancel-in-progress: false
+
+jobs:
+  debug:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
+      (github.event_name == 'issues' &&
+       github.event.issue.user.login == github.repository_owner &&
+       github.event.issue.title == 'JE X FYZ — EKSEKUSI BUILD APP DEBUG TRIGGER' &&
+       contains(github.event.issue.body, 'JEXFYZ_APP_DEBUG_BUILD_V1'))
+    name: Guarded Android Debug APK and artifact verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout complete main history without persistent credentials
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify owner trigger, task slot, exact source SHA and task ancestry
+        shell: bash
+        env:
+          TASK_ID_INPUT: ${{ inputs.task_id }}
+          SOURCE_SHA_INPUT: ${{ inputs.expected_source_sha }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            test "$GITHUB_ACTOR" = "$GITHUB_REPOSITORY_OWNER"
+            task_id="$TASK_ID_INPUT"
+            expected="$SOURCE_SHA_INPUT"
+          else
+            test "$ISSUE_AUTHOR" = "$GITHUB_REPOSITORY_OWNER"
+            test "$ISSUE_TITLE" = "JE X FYZ — EKSEKUSI BUILD APP DEBUG TRIGGER"
+            printf '%s\n' "$ISSUE_BODY" | grep -Fxq "JEXFYZ_APP_DEBUG_BUILD_V1"
+            test "$(printf '%s\n' "$ISSUE_BODY" | grep -c '^TASK_ID=' || true)" = "1"
+            test "$(printf '%s\n' "$ISSUE_BODY" | grep -c '^EXPECTED_SOURCE_SHA=' || true)" = "1"
+            task_id="$(printf '%s\n' "$ISSUE_BODY" | sed -n 's/^TASK_ID=//p')"
+            expected="$(printf '%s\n' "$ISSUE_BODY" | sed -n 's/^EXPECTED_SOURCE_SHA=//p')"
+          fi
+          [[ "$task_id" =~ ^[A-Z0-9-]+$ ]]
+          [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags origin main
+          git cat-file -e "$expected^{commit}"
+          git merge-base --is-ancestor "$expected" origin/main
+          git show "origin/main:brain/operations/00_WORK_STATUS.md" | grep -Fq "READY_FOR_BUILD_COMMAND — $task_id"
+          packet="$(git show "origin/main:brain/operations/CHAT_TRANSFER.md")"
+          grep -Fq "### BUILD_APP_TASK — $task_id" <<< "$packet"
+          grep -Fq "Exact source SHA: $expected" <<< "$packet"
+          grep -Fq "Status: READY_FOR_BUILD_COMMAND" <<< "$packet"
+          grep -Fq "MAX_REPAIR_CYCLES:" <<< "$packet"
+          grep -Fq "REPAIR_ALLOWLIST:" <<< "$packet"
+          git checkout --detach "$expected"
+          test "$(git rev-parse HEAD)" = "$expected"
+          echo "SOURCE_SHA=$expected" >> "$GITHUB_ENV"
+          echo "TASK_ID=$task_id" >> "$GITHUB_ENV"
+          echo "VERIFIED_SOURCE_SHA=$expected"
+
+      - name: Verify complete Flutter project
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s pubspec.yaml
+          test -s pubspec.lock
+          test -x android/gradlew
+          test -f android/gradlew.bat
+          test -s android/gradle/wrapper/gradle-wrapper.jar
+
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: zulu
+          java-version: "17"
+
+      - name: Set up pinned Flutter stable
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.47.2"
+          channel: stable
+          cache: false
+
+      - name: Resolve locked dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Check Dart formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze Flutter application
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run Flutter tests
+        run: flutter test
+
+      - name: Build Android Debug APK
+        run: flutter build apk --debug
+
+      - name: Verify APK and record SHA-256
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="build/app/outputs/flutter-apk/app-debug.apk"
+          test -s "$apk"
+          size="$(stat --printf='%s' "$apk")"
+          sha="$(sha256sum "$apk" | awk '{print $1}')"
+          echo "size_bytes=$size" >> "$GITHUB_OUTPUT"
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          echo "APK_SIZE_BYTES=$size"
+          echo "APK_SHA256=$sha"
+
+      - name: Upload Android Debug APK
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: jexfyz-debug-apk
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Download uploaded Debug APK for round-trip verification
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: jexfyz-debug-apk
+          path: ${{ runner.temp }}/jexfyz-debug-apk
+
+      - name: Verify artifact contents and byte-for-byte round trip
+        shell: bash
+        env:
+          EXPECTED_SHA256: ${{ steps.apk.outputs.sha256 }}
+          EXPECTED_SIZE: ${{ steps.apk.outputs.size_bytes }}
+        run: |
+          set -euo pipefail
+          original="build/app/outputs/flutter-apk/app-debug.apk"
+          downloaded="$RUNNER_TEMP/jexfyz-debug-apk/app-debug.apk"
+          test -s "$original"
+          test -s "$downloaded"
+          mapfile -t files < <(find "$RUNNER_TEMP/jexfyz-debug-apk" -type f -print)
+          test "${#files[@]}" -eq 1
+          test "${files[0]}" = "$downloaded"
+          test "$(stat --printf='%s' "$downloaded")" = "$EXPECTED_SIZE"
+          test "$(sha256sum "$original" | awk '{print $1}')" = "$EXPECTED_SHA256"
+          test "$(sha256sum "$downloaded" | awk '{print $1}')" = "$EXPECTED_SHA256"
+          cmp --silent "$original" "$downloaded"
+          {
+            echo "## JE X FYZ Debug APK — verified"
+            echo
+            echo "- Task: $TASK_ID"
+            echo "- Exact source SHA: $SOURCE_SHA"
+            echo "- Size: $EXPECTED_SIZE bytes"
+            echo "- SHA-256: $EXPECTED_SHA256"
+            echo "- Artifact count: 1"
+            echo "- Byte-for-byte round trip: PASS"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "ARTIFACT_ROUND_TRIP=PASS"

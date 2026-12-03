@@ -1599,3 +1599,11 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Updated the master policy, Chat Rules, all three starters, checkpoint, load manifest, agent entry, README and Parent Brain pin.
 - CODE_WORK_PACKAGE and BUILD_APP_TASK remain NONE. The hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE.
 - Firmware remains one .ino deliverable for owner-manual ArduinoDroid compilation. No App/Firmware source, dependencies, tests, workflow, build, release, device or physical operation changed/performed.
+
+
+## 2026-12-03 — Adopt DEC-BRAIN-017 shared Child execution lanes
+
+- Adopted the Parent-led global work-order model for the exact Parent-authorized JE path set. All Child roles have full-repository read; Diskusi owns durable decision/task/memory records; Code Full has task-scoped implementation; Build App has bounded repair permission within the task's explicit REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3).
+- Added a separate non-publishing Debug APK workflow with contents:read, owner/task/source-SHA guards, locked dependencies, formatter/analyzer/tests, Debug APK and artifact checksum/round-trip checks. The existing production signed-release workflow remains unchanged.
+- Added a task-slot checker, contract tests and reusable Code/Build task templates. JE BUILD_APP_TASK remains NONE; this migration does not create or dispatch a JE build.
+- Preserved completed tasks, past Build run success/failure results and the 17 legacy open issue triggers for audited disposition. No issue, APK, release, signing, Firmware, device or physical operation was started.

@@ -1,6 +1,6 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` COMPLETED and exact-SHA Validation Only SUCCESS. Parent global-lanes predecessor is satisfied but Parent package remains QUEUED pending Parent refresh/reissue. Build App remains NONE; hardware/product remains PAUSED — WAITING_FOR_HARDWARE.
+> **Current disposition:** `BRAIN-GLOBAL-EXECUTION-LANES-001` is being implemented under the Parent global allowlist and DEC-BRAIN-017; no local Child approval is required for these exact paths. JE Source Validation recovery and HOME-STATUS-ANIMATION-001 remain COMPLETED. `BUILD_APP_TASK = NONE`; product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
 
 ## Current status
 
@@ -17,7 +17,7 @@
 
 ## Immediate next action
 
-Wait for the Parent Diskusi/Eksekusi workflow to refresh the Parent, JE and LOGOS baselines, clear the superseded JE validation blocker and reissue `BRAIN-GLOBAL-EXECUTION-LANES-001` as a bounded READY Parent package. Do not locally adopt the proposed global Child lane changes or modify Parent-owned records from this Child Diskusi chat. Resume only from the refreshed exact allowlist.
+Parent Eksekusi is applying the exact global package now. After the JE governance/checker/debug-workflow commit is merged, inspect the exact-main Documentation Validation result and verify the complete changed-path set. Keep BUILD_APP_TASK = NONE unless a later owner objective requires a build.
 
 ## Protected boundaries
 

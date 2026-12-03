@@ -25,11 +25,11 @@ At each substantive JE task, inspect live Brain main and relevant advisories new
 
 JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER_PROMPTS.md and uses REPOSITORY_LOAD_MANIFEST.md to load current files recursively. The three commands are not workspace switches inside one chat.
 
-| Subchat | Exclusive implementation scope | Task authority |
+| Subchat | Work specialization | Task-scoped authority |
 |---|---|---|
 | Diskusi! | Discussion, research, requirements and direct maintenance of ordinary repository files. It may change documentation, notes, memory, prompts, indexes, configuration, scripts, tooling, workflows, repository tests and non-App/non-Firmware code. It must not change App or Firmware implementation source or App-owned implementation/verification code. | Prepares CODE_WORK_PACKAGE for approved App/Firmware implementation; issues BUILD_APP_TASK only after successful Code Full closeout. |
 | Eksekusi Code Full! | Approved Flutter App implementation source, App-owned implementation tests, ESP32-C3 Firmware .ino source, Firmware tests/contracts, and explicitly assigned repository Code/tooling. | CODE_WORK_PACKAGE only. |
-| Eksekusi Build App! | Flutter/Android build, formatter/analyzer/test execution, debug APK creation, build diagnostics and bounded App-only source/configuration repairs required to reach build acceptance. It is not the primary feature-implementation lane. | BUILD_APP_TASK only, issued after successful Code Full closeout for new implementation work. |
+| Eksekusi Build App! | Flutter/Android validation, Debug APK/QC/artifact verification and bounded build-blocking App/build repairs. It is not the primary feature-implementation lane. | BUILD_APP_TASK with explicit REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES. |
 
 ### Diskusi! — active file-maintenance and planning subchat
 
@@ -367,3 +367,17 @@ This current owner-approved rule supersedes any conflicting earlier wording.
 - Build App is strictly repository read-only. It executes commands/build/QC only and MUST NOT create, edit, delete, move, format-in-place or commit any file. Every file defect returns to Code Full. No repair exception or allowlist.
 - The common Parent/JE/LOGOS root skeleton and equivalent relative paths are defined by `docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md`.
 - New/modified text uses UTF-8 without BOM, LF, one final newline, consistent Markdown indentation/headings/tables and no trailing whitespace.
+
+
+## DEC-BRAIN-017 — current Child execution contract — adopted 2026-12-03
+
+This section is the current operative Child role policy and supersedes any conflicting older folder-based permission or Build App read-only wording in this file. Brain-Memory Parent retains its separate Diskusi!/Eksekusi! two-chat topology.
+
+- All Child roles have full-repository read access. Folder loading is not a permission boundary.
+- Diskusi! is the decision, discussion, task-packet and durable-memory lane. It may write only canonical checkpoint/status/handover/memory/decision/task-packet records and performs no implementation or external build effect.
+- Eksekusi Code Full! implements the exact task-scoped repository objective. It may write any repository area explicitly named by the active CODE_WORK_PACKAGE or Parent global work order.
+- Eksekusi Build App! consumes an active BUILD_APP_TASK and performs Flutter/Android checks, non-publishing Debug APK build/QC, artifact verification and bounded build-blocking App/build repairs. It may write only the exact paths and operations in that task's REPAIR_ALLOWLIST. Every task sets MAX_REPAIR_CYCLES; default 3.
+- A valid Parent global package is the single authorization for its exact enumerated cross-repository paths and operations. Do not demand duplicate Child-local approval or READY slots for those paths.
+- Every repair is evidence-led, minimal and validated on the new exact commit. Reject out-of-scope diffs, cycle-cap overflow, tests weakened to pass, feature changes, dependency/lockfile mutations, new packages, Firmware, signing/secrets, permission escalation, releases, device/serial/GPIO, flashing or physical work unless separately authorized.
+- The production signed-release workflow remains separate and must never be used for routine Debug APK build/QC.
+

@@ -1,11 +1,13 @@
 # JE X FYZ — Agent Entry
 
-Load the complete recursive tree from live `main`. Read `brain/maps/REPOSITORY_LOAD_MANIFEST.md`, then `brain/policy/MASTER_POLICY.md`, `brain/policy/OPERATING_MODEL.md`, `brain/policy/CHAT_RULES.md`, `brain/operations/00_WORK_STATUS.md`, `brain/operations/CHAT_TRANSFER.md`, `brain/operations/CHAT_TRANSFER_PROMPTS.md`, `brain/memory/MEMORY_INDEX.md`, `brain/memory/PROJECT_STATE.md`, `brain/memory/HANDOVER.md`, `brain/integration/PARENT_BRAIN.md` and `brain/maps/SKILLS_INDEX.md`.
+Load the complete recursive tree from live `main` (`truncated=false`). Read `brain/maps/REPOSITORY_LOAD_MANIFEST.md`, then the Master Policy, Operating Model, Chat Rules, current status/checkpoint, starters, memory index, project state, handover, Parent integration and skills index.
 
 ## Three dedicated conversations
 
-- Diskusi! — repository-wide discussion and maintenance, except `app/**` and `firmware/**`.
-- Eksekusi Code Full! — full repository read/write for the approved `CODE_WORK_PACKAGE`, including App, Firmware, tests, configs, workflows, scripts and docs.
-- Eksekusi Build App! — repository read-only; run dependency, formatter check, analyzer, test, Android build/QC and artifact/checksum commands only. Never modify, format-in-place or commit files. Return defects to Code Full.
+- **Diskusi!** — full-repository read; decision, discussion and durable memory/task-packet writes only. Maintain approved task packets, decisions, checkpoints, status and memory. Do not perform implementation or build operations.
+- **Eksekusi Code Full!** — full-repository read; task-scoped implementation writes across any repository area explicitly included in its CODE_WORK_PACKAGE or global Parent work order.
+- **Eksekusi Build App!** — full-repository read; consumes one valid BUILD_APP_TASK and performs Flutter/Android checks, Debug APK/QC/artifact verification, plus bounded App/build repairs only inside the task's exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES.
 
-The task sequence is `CODE_WORK_PACKAGE` → Code Full closeout at exact SHA → dependent `BUILD_APP_TASK` → Build App read-only verification. Preserve JE product, BLE/P1, OTA, release, firmware and physical-safety invariants. Never claim device, flashing or manual firmware compile without owner evidence.
+All three roles read the complete repository. A folder load scope is not a write permission. Every write requires exact live-main and target-blob verification, a full diff review, read-back and evidence. Parent authorization for enumerated JE paths is the single cross-repository work order; no duplicate Child approval is required.
+
+Preserve JE product, BLE/P1, OTA, Firmware, release/signing, security and physical-safety invariants. The production workflow `.github/workflows/jexfyz-app-build-trigger.yml` remains release-only and must never be used for routine Debug APK validation. No device, flashing, serial, GPIO, actuator or physical operation is implied by a CI result.

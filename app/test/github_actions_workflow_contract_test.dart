@@ -353,4 +353,23 @@ void main() {
     );
     expect(androidBuild, contains('versionName "Telegram @horizontalzzz"'));
   });
+
+  test('Debug Build App workflow is separately guarded, non-publishing and task-scoped', () {
+    final debugWorkflow = File('../.github/workflows/jexfyz-app-debug-build.yml')
+        .readAsStringSync();
+    expect(debugWorkflow, contains('JEXFYZ_APP_DEBUG_BUILD_V1'));
+    expect(debugWorkflow, contains("github.event.issue.user.login == github.repository_owner"));
+    expect(debugWorkflow, contains('READY_FOR_BUILD_COMMAND'));
+    expect(debugWorkflow, contains('Exact source SHA:'));
+    expect(debugWorkflow, contains('REPAIR_ALLOWLIST:'));
+    expect(debugWorkflow, contains('MAX_REPAIR_CYCLES:'));
+    expect(debugWorkflow, contains('permissions:\n  contents: read'));
+    expect(debugWorkflow, isNot(contains('contents: write')));
+    expect(debugWorkflow, isNot(contains('secrets.')));
+    expect(debugWorkflow, isNot(contains('flutter build apk --release')));
+    expect(debugWorkflow, contains('flutter build apk --debug'));
+    expect(debugWorkflow, contains('sha256sum'));
+    expect(debugWorkflow, contains('cmp --silent'));
+  });
+
 }
