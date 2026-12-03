@@ -1,4 +1,16 @@
-## Current Parent-led reset — DEC-BRAIN-019 — COMPLETED — 2026-12-04
+## Current JE App pipeline task — READY — 2026-12-04
+
+- Owner-approved sequence: first harden the non-publishing Debug APK provenance and metadata gates through Code Full; then run the latest Debug APK build through the Child-local Build App lane.
+- Active task: `JE-DEBUG-PIPELINE-HARDENING-001` — `READY_FOR_EXECUTION_COMMAND`.
+- Exact base: main `023cf567bdb550402912f19b7b4ed62903d82c84`; recursive tree `9d041c8df387eb052d43977d761d2dc579cc711d`; 342 entries; `truncated=false`.
+- Exact Code Full allowlist: `.github/workflows/jexfyz-app-debug-build.yml`, `.github/workflows/jexfyz-app-validation.yml`, and `tests/repository/test_je_app_workflow_contract.py` (MODIFY only).
+- Objective: compare the task's recursive tree SHA with the actual selected Git tree; verify the cited Source Validation run/job through the GitHub Actions API against the exact source SHA and terminal SUCCESS; inspect APK application ID, exact version name, debuggable flag and Android Debug certificate before upload; preserve non-publishing artifact round-trip checks.
+- Required closeout: full diff limited to the three paths; complete recursive tree read-back; Documentation Validation and Validation Only terminal SUCCESS on the exact final Code Full SHA. Preserve exact run/job IDs and test outcomes.
+- Linked Build App task: not yet issued. After successful Code Full closeout, issue `JE-DEBUG-APK-LATEST-001` with the exact final source SHA/tree and Source Validation run/job, `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, and `MAX_REPAIR_CYCLES=0`. Code Full must not build an APK.
+- Both Child task lanes remain independent. Current state: Code Full READY; Build App NONE. No APK, release, signing, emulator, Firmware, BLE/P1, OTA or physical operation has been performed by this task preparation.
+- The last successful pre-hardening Source Validation remains run `47210696537` / job `144626984790` on `dbc3f47762baf72683b5e5e152921004d8bcb54c`; it is historical input evidence, not acceptance for the new task's final SHA.
+
+## Historical Parent-led reset — DEC-BRAIN-019 — COMPLETED — 2026-12-04
 
 - Parent package `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` is COMPLETED. Parent Diskusi is the global Child-Diskusi equivalent; Parent Eksekusi is global Child Code Full for exact READY paths and source-level checks only, never App builds. Child Build App remains JE-local with exact task `WRITE_OBJECTIVE`/`WRITE_SCOPE`.
 - Parent policy decision: DEC-BRAIN-019, policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. JE's adopted Parent pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest reviewed Parent `main` is `4822958f4b987556d7c22c8207533cffc405372e`.
@@ -42,9 +54,9 @@ JE X FYZ participates in Tenzo Brain-Memory through [BRAIN_MEMORY.md](../integra
 
 JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Parent Diskusi is the global Child-Diskusi equivalent; Parent Eksekusi is the global Child Code Full executor for exact Parent package paths and never runs App builds. Child Build App remains Child-local, owns its own App build/QC/artifact work and may repair only through exact task `WRITE_OBJECTIVE`/`WRITE_SCOPE`. `WRITE_SCOPE=NONE` is run-only; non-empty scopes require a bounded task retry cap. Each Child subchat retains its own starter and task lane. Parent Brain's two-chat topology remains local to Brain-Memory.
 
-## Current task routing
+## Historical task routing at Parent reset closeout — superseded 2026-12-04
 
-- `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. The completed Parent reset does not dispatch a new Child task.
+- At Parent reset closeout, both Child task slots were NONE. This historical snapshot is superseded by the active `JE-DEBUG-PIPELINE-HARDENING-001` package at the top of this file.
 - `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED historical Code Full records.
 - A future App/Firmware feature requires a new bounded `CODE_WORK_PACKAGE`; Build App remains Child-local and may receive a linked task only after successful Code Full closeout.
 - Product/hardware remains PAUSED — WAITING_FOR_HARDWARE. No current App build, Firmware operation, device task or physical work is authorized.

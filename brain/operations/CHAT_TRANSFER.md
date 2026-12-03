@@ -11,8 +11,57 @@
 - The former Child mirror of `BRAIN-GLOBAL-EXECUTION-LANES-001` is SUPERSEDED. The 17 legacy JE Build App trigger issues (#33, #35–#44, #46–#51) were re-fetched by Parent and were already `closed / not_planned`; no issue mutation was needed.
 - No Android/Gradle App build, APK/AAB, Build App workflow, signing, release publication, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation was performed. Product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
 
-### CODE_WORK_PACKAGE — NONE
-- Status: `NONE`
+### CODE_WORK_PACKAGE — JE-DEBUG-PIPELINE-HARDENING-001 — Fail-closed Debug APK provenance and metadata gates
+
+- Status: READY_FOR_EXECUTION_COMMAND.
+- Owner / Parent authorization reference: Owner-approved execution sequence in the JE Diskusi conversation on 2026-12-04. This packet defines the exact scope; no Parent global package is required.
+- Objective: Harden the non-publishing Android Debug APK workflow so it independently verifies the exact source commit tree and the real completed Source Validation run/job for that exact SHA, then validates the APK application identity, debugability and debug signing certificate before artifact upload.
+- Base main SHA and recursive tree SHA: `023cf567bdb550402912f19b7b4ed62903d82c84` / `9d041c8df387eb052d43977d761d2dc579cc711d` (342 recursive entries; `truncated=false`).
+- Exact allowed paths and operations:
+  - MODIFY `.github/workflows/jexfyz-app-debug-build.yml`
+  - MODIFY `.github/workflows/jexfyz-app-validation.yml`
+  - MODIFY `tests/repository/test_je_app_workflow_contract.py`
+- Dependencies and preconditions:
+  - The current Debug Build workflow records a source-tree SHA but only checks its hexadecimal format; it does not compare it with the selected commit's actual Git tree.
+  - The current workflow checks the Source Validation run/job/result field as text only; it does not verify the referenced run, workflow path, head SHA, terminal conclusion or job identity through the GitHub Actions API.
+  - The current Validation Only workflow watches its own workflow file and App source/tests/assets, but does not explicitly watch the Debug Build workflow. Add the Debug Build workflow path so changes to the guarded build pipeline trigger a fresh exact-SHA Validation Only run.
+  - Documentation Validation already runs all `tests/repository/test_*.py` tests when `tests/repository/**` changes. Keep the new workflow contract tests within that existing gate.
+  - The current Android identity contract is `applicationId=com.horizontalzzz.jexfyz` and `versionName=Telegram @horizontalzzz`; the Debug APK must remain debuggable and use the Android Debug certificate identity.
+  - The active Build App workflow is non-publishing and owner-gated. The separate production signed-release workflow is protected and excluded.
+- Product and safety invariants:
+  - Preserve the current Android application ID and exact version name.
+  - Debug APK only: require `debuggable=true` and the Android Debug certificate identity; do not use production signing credentials or create a Release variant.
+  - Keep Actions permissions read-only. Add only the minimum `actions: read` permission needed to verify the cited run/job; retain `contents: read`; grant no write permissions.
+  - Preserve owner-only trigger checks, main-branch checks, exact source-SHA ancestry, task-slot authorization, WRITE_SCOPE enforcement, repair ancestry, marker checks, cycle caps, Flutter gates and one-artifact SHA-256/byte-for-byte round-trip verification.
+  - Preserve BLE/P1, Firmware, OTA, persisted data, localization, Firebase, release/signing and physical-safety contracts.
+- Acceptance criteria:
+  1. Parse the task's exact recursive source tree SHA and compare it with the actual tree returned by `git rev-parse "$expected^{tree}"`; fail closed on mismatch.
+  2. Parse the recorded Source Validation run ID and job ID and query the GitHub Actions API using the workflow token. Require the run to be completed with conclusion SUCCESS, belong to `.github/workflows/jexfyz-app-validation.yml`, target branch `main`, and have `head_sha` exactly equal to the selected source SHA. Require the cited job ID to belong to that run and be completed with conclusion SUCCESS. Reject missing, ambiguous, mismatched, in-progress, cancelled or failed evidence.
+  3. Require the Debug Build workflow token to have only `contents: read` and `actions: read` permissions; do not add write permissions or secrets.
+  4. Ensure the Validation Only path filter explicitly includes `.github/workflows/jexfyz-app-debug-build.yml`, so future changes to the protected Debug pipeline produce a Source Validation run on the changed commit.
+  5. Before uploading the APK, inspect the built manifest and signing certificate using Android SDK tooling. Require application ID `com.horizontalzzz.jexfyz`, version name `Telegram @horizontalzzz`, `debuggable=true`, and the Android Debug certificate subject/identity. Fail before artifact upload if any value differs or cannot be inspected.
+  6. Include the inspected package ID, version name, debuggable state and certificate identity in the workflow summary alongside source SHA, APK size and SHA-256.
+  7. Preserve the one-file artifact upload and exact byte-for-byte round trip. Keep every direct GitHub Action pinned to a full 40-character commit SHA.
+  8. Extend `NonPublishingDebugWorkflowContractTests` to assert the live tree comparison, Actions API provenance checks, minimum token permissions, validation path trigger and APK metadata/signature checks. Assert that no release publication or write permission is introduced.
+  9. Pass the full repository Python suite through Documentation Validation and pass Validation Only on the exact final Code Full commit SHA. Both workflows/jobs must reach terminal SUCCESS and be read back against that exact SHA. Record run/job IDs, test outcomes and final recursive tree.
+- Required verification:
+  - Run `PYTHONPATH=scripts python3 -m unittest discover -s tests/repository -p 'test_*.py' -v` locally when Python is available.
+  - Require Documentation Validation terminal SUCCESS on the exact final Code Full SHA; it must execute the complete repository test discovery and Markdown-link checker.
+  - Require Validation Only terminal SUCCESS on the exact final Code Full SHA; record locked dependency, formatter, analyzer and full Flutter test results from the actual run/job.
+  - Re-fetch the complete recursive main tree (`truncated=false`), final commit, all three changed blobs and the complete base-to-final diff. The changed path set must equal the three-path allowlist above.
+  - Do not build an APK in Code Full. After successful closeout, issue the linked Child-local `BUILD_APP_TASK` for `JE-DEBUG-APK-LATEST-001` with exact final source SHA/tree and verified Source Validation run/job. Set `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`, `REPAIR_RETRY_ENABLED=NO`, `REPAIR_COMMIT_MARKER=NONE`, `REPAIR_BASE_SHA` equal to the exact source SHA, and `Failing step record=NONE`. The Build App lane alone may run the Debug APK build/QC/artifact workflow.
+- Exclusions:
+  - No App feature/UI/Dart source, App-owned implementation tests, Firmware source/tests, hardware, BLE/P1, OTA, Firebase production configuration or persisted-data changes.
+  - No dependency, lockfile, Gradle wrapper, Android Gradle configuration, SDK version, signing configuration, secret, permission escalation, production-release workflow or release/publication change.
+  - No APK build or artifact operation in Diskusi or Code Full; no signed Release, AAB, store upload, device/emulator, serial, GPIO, flashing or physical operation.
+  - Emulator install/launch smoke tests, screenshots and whole-App visual acceptance are a separate QA task and are not part of this bounded pipeline-hardening package.
+- Stop conditions:
+  - Stop if the Source Validation run/job API evidence cannot be read or cannot be tied unambiguously to the exact source SHA; do not replace live verification with a regex, status text or manual assumption.
+  - Stop if a tree mismatch, wrong workflow path, wrong branch, wrong head SHA, missing job, non-success conclusion, APK identity/signature mismatch or unavailable SDK inspection tool occurs.
+  - Stop if any required change falls outside the three-path allowlist, needs dependency/lockfile/build-signing/release changes, or conflicts with a stricter product/safety contract. Return to Diskusi rather than widening this package.
+- Rollback/containment: Preserve all commits and CI evidence. If a changed gate is defective, revert only the exact in-scope workflow/test changes in a new commit after documenting the failure; never force-push or rewrite history. Do not dispatch Build App while any gate is failing or unverified.
+- Cross-repository findings: NOT APPLICABLE — no new reusable Parent Brain bug/tool finding is asserted by this task.
+
 
 ### BUILD_APP_TASK — NONE
 - Status: `NONE`
