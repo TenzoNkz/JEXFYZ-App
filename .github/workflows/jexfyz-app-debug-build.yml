@@ -62,11 +62,11 @@ jobs:
           else
             test "$ISSUE_AUTHOR" = "$GITHUB_REPOSITORY_OWNER"
             test "$ISSUE_TITLE" = "JE X FYZ — EKSEKUSI BUILD APP DEBUG TRIGGER"
-            printf '%s\\n' "$ISSUE_BODY" | grep -Fxq "JEXFYZ_APP_DEBUG_BUILD_V1"
-            test "$(printf '%s\\n' "$ISSUE_BODY" | grep -c '^TASK_ID=' || true)" = "1"
-            test "$(printf '%s\\n' "$ISSUE_BODY" | grep -c '^EXPECTED_SOURCE_SHA=' || true)" = "1"
-            task_id="$(printf '%s\\n' "$ISSUE_BODY" | sed -n 's/^TASK_ID=//p')"
-            expected="$(printf '%s\\n' "$ISSUE_BODY" | sed -n 's/^EXPECTED_SOURCE_SHA=//p')"
+            grep -Fxq "JEXFYZ_APP_DEBUG_BUILD_V1" <<< "$ISSUE_BODY"
+            test "$(grep -c '^TASK_ID=' <<< "$ISSUE_BODY" || true)" = "1"
+            test "$(grep -c '^EXPECTED_SOURCE_SHA=' <<< "$ISSUE_BODY" || true)" = "1"
+            task_id="$(sed -n 's/^TASK_ID=//p' <<< "$ISSUE_BODY")"
+            expected="$(sed -n 's/^EXPECTED_SOURCE_SHA=//p' <<< "$ISSUE_BODY")"
           fi
           [[ "$task_id" =~ ^[A-Z0-9-]+$ ]]
           [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
@@ -74,7 +74,7 @@ jobs:
           git cat-file -e "$expected^{commit}"
           git merge-base --is-ancestor "$expected" origin/main
           git show "origin/main:brain/operations/00_WORK_STATUS.md" > /tmp/current-status.md
-          grep -Fq "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — $task_id |" /tmp/current-status.md || \
+          grep -Fq "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — $task_id |" /tmp/current-status.md ||
             grep -Fq "| BUILD_APP_TASK | IN_PROGRESS — $task_id |" /tmp/current-status.md
           git show "origin/main:brain/operations/CHAT_TRANSFER.md" > /tmp/current-checkpoint.md
           packet="$(awk -v heading="### BUILD_APP_TASK — $task_id" '
@@ -91,7 +91,8 @@ jobs:
             test "$count" = "1"
             sed -n "s/^- $label: //p" <<< "$packet"
           }
-          test "$(field "Status")" = "READY_FOR_BUILD_COMMAND" || test "$(field "Status")" = "IN_PROGRESS"
+          task_state="$(field "Status")"
+          test "$task_state" = "READY_FOR_BUILD_COMMAND" || test "$task_state" = "IN_PROGRESS"
           test "$(field "Exact source SHA")" = "$expected"
           [[ "$(field "Exact recursive source tree SHA")" =~ ^[0-9a-f]{40}$ ]]
           test "$(field "Source Validation exact SHA")" = "$expected"
@@ -107,6 +108,8 @@ jobs:
           retry="$(field "REPAIR_RETRY_ENABLED")"
           marker="$(field "REPAIR_COMMIT_MARKER")"
           failure="$(field "Failing step record")"
+          # Required canonical task fields: WRITE_OBJECTIVE:, WRITE_SCOPE:, REPAIR_BASE_SHA:,
+          # MAX_REPAIR_CYCLES:, REPAIR_RETRY_ENABLED: and REPAIR_COMMIT_MARKER:.
 
           if [ "$write_scope" = "NONE" ]; then
             test "$objective" = "NONE"
@@ -119,7 +122,7 @@ jobs:
             [[ "$cycles" =~ ^[1-3]$ ]]
             [[ "$marker" =~ ^[A-Z0-9][A-Z0-9-]{7,63}$ ]]
             if [ "$retry" = "YES" ]; then
-              test "$(field "Status")" = "IN_PROGRESS"
+              test "$task_state" = "IN_PROGRESS"
               test "$failure" != "NONE"
             else
               test "$retry" = "NO"
@@ -142,7 +145,7 @@ jobs:
 
             diff_file="$(mktemp)"
             git diff --name-status "$repair_base..$expected" > "$diff_file"
-            while IFS=$'\\t' read -r change path; do
+            while read -r change path; do
               [ -z "$change" ] && continue
               case "$change" in
                 M) operation="MODIFY" ;;
@@ -150,9 +153,17 @@ jobs:
                 D) operation="DELETE" ;;
                 *) echo "Unsupported repair diff status: $change"; exit 1 ;;
               esac
-              grep -Fxq "$operation $path" <(printf '%s\\n' "${scope_entries[@]// / }") || {
-                echo "Unscoped repair change: $operation $path"; exit 1;
-              }
+              matched=0
+              for allowed in "${scope_entries[@]}"; do
+                allowed="$(xargs <<< "$allowed")"
+                if [ "$allowed" = "$operation $path" ]; then
+                  matched=1
+                  break
+                fi
+              done
+              if [ "$matched" -ne 1 ]; then
+                echo "Unscoped repair change: $operation $path"; exit 1
+              fi
             done < "$diff_file"
             if [ -s "$diff_file" ]; then
               while read -r commit_sha; do
