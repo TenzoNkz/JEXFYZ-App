@@ -355,10 +355,14 @@ void main() {
   });
 
   test('Debug Build App workflow is separately guarded, non-publishing and task-scoped', () {
-    final debugWorkflow = File('../.github/workflows/jexfyz-app-debug-build.yml')
-        .readAsStringSync();
+    final debugWorkflow = File(
+      '../.github/workflows/jexfyz-app-debug-build.yml',
+    ).readAsStringSync();
     expect(debugWorkflow, contains('JEXFYZ_APP_DEBUG_BUILD_V1'));
-    expect(debugWorkflow, contains("github.event.issue.user.login == github.repository_owner"));
+    expect(
+      debugWorkflow,
+      contains("github.event.issue.user.login == github.repository_owner"),
+    );
     expect(debugWorkflow, contains('READY_FOR_BUILD_COMMAND'));
     expect(debugWorkflow, contains('Exact source SHA:'));
     expect(debugWorkflow, contains('REPAIR_ALLOWLIST:'));
@@ -371,5 +375,4 @@ void main() {
     expect(debugWorkflow, contains('sha256sum'));
     expect(debugWorkflow, contains('cmp --silent'));
   });
-
 }
