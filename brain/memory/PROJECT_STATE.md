@@ -15,10 +15,10 @@ Last reconciled: 2026-12-03 (Asia/Jakarta). Authority: [MASTER_POLICY.md](../pol
 ## Current App source and validation
 
 - **Last verified passing source/test SHA:** `671360fc17e195c895353a8b9520afa2f0bc43f3`; Validation Only run `46815164664` / job `143234890107`, terminal SUCCESS. Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS (158 informational issues, no warnings/errors); full Flutter tests 365/365 PASS. This is the completed HOME-STATUS-ANIMATION-001 source, not the current post-migration main head.
-- **Current JE main:** `638a29396153ad2e6f9c39924037fb3fc5bea4c2`; complete recursive tree 337 entries, `truncated=false`. Its immediately preceding source commit is `1f68b3ab610c38f81eb2dccce9099a900ad65c19`; the current 638a status commit adds only the Diskusi current-status record.
-- **Latest Source Validation:** FAILURE — [run 46823609144](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46823609144), job `143263122836`, tested exact source SHA `1f68b3ab610c38f81eb2dccce9099a900ad65c19`. Dependency resolution passed; formatter, analyzer and Flutter tests failed. The full test step reported 324 passed / 3 failed to load.
+- **Current JE main at Code Full closeout:** `100fef0960061d4e312e4684b9c81aa41866b29a`; complete recursive tree 337 entries, `truncated=false`. The implementation commit removes only three appended formatter-output lines from the three App test files; exact final blobs and diff are recorded in `brain/operations/CHAT_TRANSFER.md`.
+- **Recovered Source Validation:** SUCCESS — [run 47096590590](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47096590590), job `144219080147`, exact source SHA `100fef0960061d4e312e4684b9c81aa41866b29a`. Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS (158 informational issues, no warnings/errors); full Flutter tests 365/365 PASS. The previous failure run `46823609144` is resolved by the three-line cleanup.
 - **Confirmed failure mechanism:** commit `1f68b3ab...` appended one terminal formatter-output line after the final Dart brace in each of `app/test/firmware_qc_contract_test.dart`, `app/test/firmware_touch_adaptive_sync_test.dart` and `app/test/github_actions_workflow_contract_test.dart`. The three appended lines are not Dart source; the commit patch and complete Actions job log confirm the parse errors.
-- **Current Code Full package:** `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` is `READY_FOR_EXECUTION_COMMAND`; it permits deletion of exactly those three trailing lines and no other change. Exact path/blob evidence and acceptance gates are in [CHAT_TRANSFER.md](../operations/CHAT_TRANSFER.md). No App source feature or Firmware task is being opened.
+- **Code Full recovery package:** `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` is COMPLETED on exact SHA `100fef0960061d4e312e4684b9c81aa41866b29a`; exact full diff was 3 deletions / 0 additions, followed by exact-SHA Validation Only SUCCESS. No App feature or Firmware task was opened.
 - **Build App:** `BUILD_APP_TASK = NONE` by explicit owner deferral. This repair uses the non-publishing Validation Only workflow only; no Android build, APK, signing, release, device or physical operation is authorized.
 - **Latest recorded published package:** Build App #174 remains the last published build, on immutable source `c1408fff0fae10bf6b98237c4485c2c5fb77c368`. This is historical release evidence and does not validate the newer `671360...` or current `638a...` source.
 ## Build App #174 — COMPLETED / SUCCESS
@@ -46,7 +46,7 @@ JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` an
 ## Current task routing
 
 - `HOME-STATUS-ANIMATION-001` is COMPLETED on exact source SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; exact-SHA Validation Only passed 365/365 tests. Visual acceptance remains NOT VERIFIED.
-- `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` is the sole READY `CODE_WORK_PACKAGE`. Code Full removes only the three recorded terminal formatter-output lines from the three named App test files, then must pass exact-SHA Validation Only. No feature or Firmware work is included.
+- `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` is COMPLETED on exact SHA `100fef0960061d4e312e4684b9c81aa41866b29a`, with exact diff of 3 deletions / 0 additions and Validation Only run `47096590590` / job `144219080147` SUCCESS (365/365 tests). No feature or Firmware work was included.
 - `BUILD_APP_TASK = NONE` by owner deferral. No APK/build/QC now or automatically after Code Full closeout. Physical hardware/product work remains PAUSED — WAITING_FOR_HARDWARE.
 
 
@@ -55,7 +55,7 @@ JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` an
 | WP-REPO-0 — Documentation Cleanup | COMPLETED |
 | WP-REPO-1 — Repository Hygiene & Documentation CI | COMPLETED / VERIFIED CI |
 | WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration | COMPLETED / VERIFIED CI |
-| Next App/Firmware execution task | READY_FOR_EXECUTION_COMMAND — JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001 (delete only three appended formatter-output lines from exact App test allowlist; no behavior change) |
+| Next App/Firmware execution task | NONE — Code Full recovery COMPLETED; no new JE CODE_WORK_PACKAGE dispatched. Await Parent global-lanes task refresh/reissue before changing Child governance. |
 | Build / release task | NONE — owner explicitly defers Build App until a later separate request; no App build/QC now or automatically after Code Full closeout |
 | Hardware-dependent JE Cooler work | PAUSED — WAITING_FOR_HARDWARE |
 
@@ -79,7 +79,7 @@ The four authorized paths are implemented directly on main: .gitignore, scripts/
 
 ## Current disposition
 
-Build App #174 remains the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. HOME-STATUS-ANIMATION-001 is a completed Code Full task with its exact-SHA source validation pass. A separate exact-path Code Full recovery task is now READY because Source Validation run 46823609144 failed on three accidentally appended formatter-output lines in App-owned test files. `BUILD_APP_TASK` remains NONE and no APK/build/QC is authorized. Hardware-dependent cooler work remains PAUSED — WAITING_FOR_HARDWARE. BLE, telemetry, Firmware interaction, thermal/electrical behavior and whole-App/device acceptance remain unverified or deferred. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized.
+Build App #174 remains the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. HOME-STATUS-ANIMATION-001 and JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001 are both completed Code Full tasks with exact-SHA Validation Only passes. The recovery resolved run 46823609144's three malformed trailing test-file lines. `BUILD_APP_TASK` remains NONE; no APK/build/QC is authorized. Parent `BRAIN-GLOBAL-EXECUTION-LANES-001` predecessor is now satisfied, but Parent status remains QUEUED pending its own fresh three-repository rebase and package reissue. Hardware-dependent cooler work remains PAUSED — WAITING_FOR_HARDWARE. BLE, telemetry, Firmware interaction, thermal/electrical behavior and whole-App/device acceptance remain unverified or deferred. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized.
 
 
 ## Tenzo Shared Brain integration — verified 2026-11-30
