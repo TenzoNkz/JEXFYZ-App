@@ -5,17 +5,18 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
-| Parent workflow pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c — live Brain main reviewed through f39693f18ca4453d2b72dab0a35755ceedbab986; no newer policy or shared-registry changes |
-| Parent Brain live main reviewed | f39693f18ca4453d2b72dab0a35755ceedbab986; recursive tree 38 entries, truncated=false; 15 commits after adopted pin, with no changes to shared policy or registries |
-| Session status | IN_PROGRESS — Child Diskusi interaction opened 2026-12-03 18:10 (Asia/Jakarta) for LOAD + CONTINUE and current-state reconciliation. |
-| Work status | COMPLETED — Home Voltage pulse restored and cached bolt contour geometry implemented within the three-path allowlist. Exact-SHA CI passed: dependency resolution PASS; formatter 63 files / 0 changed; analyzer PASS (158 informational issues, no warnings/errors); Flutter tests 365/365 PASS. Visual remains NOT VERIFIED; Build App deferred. |
+| Parent workflow pin | Adopted policy `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; live Parent main last reviewed `7e6508e5d0186f217443964746d0f16f8dd5e92e` (156 entries, `truncated=false`, 90 commits ahead). New Parent global-lanes task remains OWNER-APPROVED / QUEUED, not adopted or active. |
+| Parent Brain live main reviewed | `7e6508e5d0186f217443964746d0f16f8dd5e92e`; recursive tree 156 entries, `truncated=false`; 90 commits after adopted pin. Current policy, operating model, chat rules, sync protocol, standards, decisions, bug/tool registries, status and checkpoint reviewed. |
+| Session status | COMPLETED — Child Diskusi recursive load and current-state reconciliation closed 2026-12-03. The exact-path Code Full recovery package is prepared and read-back verified; no App or Firmware source was edited by Diskusi. |
+| Work status | SOURCE VALIDATION FAILURE — run `46823609144` / job `143263122836` on source SHA `1f68b3ab610c38f81eb2dccce9099a900ad65c19`; 324 tests passed / 3 test files failed to load because formatter output was appended after the closing Dart braces. Exact-path Code Full recovery package READY. |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
-| CODE_WORK_PACKAGE | COMPLETED — HOME-STATUS-ANIMATION-001 accepted on exact source SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; see the active checkpoint for full diff/read-back/CI evidence. No further Code task opened. |
+| Current Source Validation | FAILURE — [run `46823609144`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46823609144), job `143263122836`, exact source SHA `1f68b3ab610c38f81eb2dccce9099a900ad65c19`; 324 passed / 3 failed to load. |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001`; remove only the three exact trailing formatter-output lines from the App test allowlist in the active checkpoint. |
 | BUILD_APP_TASK | NONE — owner defers Build App to a later separate request; no APK/build/QC now or automatically after Code Full closeout |
-| Task | HOME-STATUS-ANIMATION-001 — Code Full implementation and exact-SHA source validation COMPLETE; visual capture not supplied; owner explicitly defers Build App. |
-| Brain policy pin | 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c via BRAIN_MEMORY.md |
+| Task | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` — Source Validation recovery only; no feature change; parent global-lanes prerequisite. `HOME-STATUS-ANIMATION-001` remains COMPLETED. |
+| Brain policy pin | `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c` via `brain/integration/PARENT_BRAIN.md`; live-main review pointer is recorded separately and does not change the adopted pin. |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Home animation design commit | f631e0dde386a61259af0861d2b7328263437df2 — Voltage pulse restoration + geometry cache design |
@@ -27,18 +28,18 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 | Documentation Validation (expanded Home animation package) | SUCCESS — run 46761398021, job 143050681386; exact content SHA `bc1a1cbba0c2ba9123863fa894b3573278d55b36`; 19/19 checker tests; 66 tracked Markdown files; no broken local links or heading fragments. Documentation only; not Flutter validation or App build. |
 | Earlier documentation content validation | SUCCESS — run 46312822004, job 141502871327; exact commit d2f14dd573821d15a7e16066be133a301544167d; 19/19 tests; 65 tracked Markdown files |
 | Skill ownership alignment | Four Flutter canonical skill files and four `.github/skills/` mirrors are byte-identical and aligned to Master Prompt / DEC-BRAIN-014 |
-| Latest source baseline | Code SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; recursive tree 209 entries, `truncated=false`; target blobs: Home `9e7af0bebd00e99d94850e3ef6deed244316ebff`, icon `5b47a6f33270089615547fb4282ab56f05705fb9`, tests `35f1715a71ef74d563aad55eaa345b28afcccbb3`. |
-| Active execution task | HOME-STATUS-ANIMATION-001 — COMPLETED; three approved paths implemented, diff-reviewed, read back and validated on exact SHA. |
+| Latest source baseline | Last passing Home-animation source: `671360fc17e195c895353a8b9520afa2f0bc43f3` (Validation Only run `46815164664`, 365/365). Current main `638a29396153ad2e6f9c39924037fb3fc5bea4c2`; latest source validation tested `1f68b3ab610c38f81eb2dccce9099a900ad65c19` and failed; current source repair targets are listed in the active recovery package. |
+| Active execution task | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` — READY_FOR_EXECUTION_COMMAND; Code Full only; three App-owned test paths; expected diff 3 deletions / 0 additions. |
 | Product / hardware state | PAUSED — WAITING_FOR_HARDWARE; no change to the owner hold |
-| App/Firmware source | APP SOURCE CHANGED only in the three approved paths; FIRMWARE NOT CHANGED. |
-| Latest source review baseline | Code SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; Home `9e7af0bebd00e99d94850e3ef6deed244316ebff`, animated icon `5b47a6f33270089615547fb4282ab56f05705fb9`, widget tests `35f1715a71ef74d563aad55eaa345b28afcccbb3`; exact source blobs verified at recursive tree. |
+| App/Firmware source | No App/Firmware source changed during this Diskusi interaction. Existing source validation defect is confined to three App test files; Firmware is not in the recovery allowlist and is unchanged. |
+| Latest source review baseline | Source SHA `1f68b3ab610c38f81eb2dccce9099a900ad65c19`; failing test blobs and the three trailing strings were read from live main and matched the commit patch. Diskusi prepared, but did not edit, those App test files. |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Current request | LOAD + CONTINUE — JE X FYZ / DISKUSI; no new App/Firmware implementation request supplied. |
+| Current request | LOAD + CONTINUE — JE X FYZ / DISKUSI; current Parent prerequisite reconciled and exact-path Code Full recovery package prepared. |
 | Interaction phase | BOOTSTRAP / recursive scope load / active-state reconciliation. |
-| Last verified checkpoint | HOME-STATUS-ANIMATION-001 — COMPLETED on exact source SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; `BUILD_APP_TASK = NONE` by owner deferral; visual acceptance NOT VERIFIED. |
+| Last verified checkpoint | `HOME-STATUS-ANIMATION-001` — COMPLETED on exact source SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; recovery task `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` is now READY; `BUILD_APP_TASK = NONE`; visual acceptance NOT VERIFIED. |
 | External operation | NONE — no Actions/build/release/signing/flashing/device/physical operation currently authorized or reported active. |
-| Next action | Complete current Parent Brain and applicable canonical-file checks; reconcile `main` changes after the completed source SHA; close this Diskusi load interaction with exact evidence and retain both task slots unless a new owner request authorizes work. |
+| Next action | Start the dedicated Eksekusi Code Full! conversation with its complete starter; re-fetch live main/tree/target blobs; remove only the three appended formatter-output lines; pass exact-SHA Validation Only. Parent global-lanes package remains QUEUED until this predecessor passes and all repository bases are refreshed. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
