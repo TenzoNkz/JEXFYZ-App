@@ -1,3 +1,14 @@
+## 2026-12-03 — Source Validation failure triage and Code Full recovery package
+
+- Loaded live JE `main` and its complete recursive tree (337 entries; `truncated=false`). The last completed feature task remains `HOME-STATUS-ANIMATION-001` on exact source SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; Validation Only run `46815164664` / job `143234890107` passed with 365/365 Flutter tests. Visual acceptance remains NOT VERIFIED and Build App remains owner-deferred.
+- Current Source Validation run `46823609144` / job `143263122836` failed on source SHA `1f68b3ab610c38f81eb2dccce9099a900ad65c19`: 324 tests passed and three test files failed to load. Complete job logs and the exact commit patch identify one appended formatter-console line after the closing Dart brace in each of `app/test/firmware_qc_contract_test.dart`, `app/test/firmware_touch_adaptive_sync_test.dart` and `app/test/github_actions_workflow_contract_test.dart`. The lines were introduced in `1f68b3a` (`style(tests): apply canonical Dart formatting after path migration`); they are not Dart source.
+- Prepared `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` as the sole READY `CODE_WORK_PACKAGE`. Its allowlist contains only those three test files and its required diff is exactly three deletions, zero additions. All current target blob SHAs, source evidence, acceptance gates and stop conditions are in the active `CHAT_TRANSFER.md` checkpoint.
+- Diskusi did not change App or Firmware source. The current main head `638a29396153ad2e6f9c39924037fb3fc5bea4c2` contains only Diskusi metadata commits since the failed validation source. The recovery package must re-fetch its base and target blobs before implementation.
+- Parent Brain live main `7e6508e5d0186f217443964746d0f16f8dd5e92e` was reviewed (156 entries; complete). `BRAIN-GLOBAL-EXECUTION-LANES-001` remains OWNER-APPROVED / QUEUED and depends on this exact-SHA JE source validation recovery before all three repositories can be refreshed. Parent policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; no new global-required bug/tool adoption was identified.
+- `BUILD_APP_TASK = NONE`; no Build App workflow, APK, Android build, release, signing, Firmware operation, device access or physical test was started. Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE.
+
+---
+
 ## 2026-12-02 — Restore Home Voltage pulse and cache bolt geometry (Code Full)
 
 - Restored the Home Voltage icon's existing two staggered closed-contour pulses using its 1000 ms phase loop. The loop remains gated by BLE connection and known displayed Voltage; 5V/9V/12V colors, static bolt face/core, Battery/Hotside non-loop policy and other status-icon contracts remain unchanged.
