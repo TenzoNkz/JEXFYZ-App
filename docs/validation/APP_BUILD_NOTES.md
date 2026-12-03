@@ -1,6 +1,14 @@
 # JE X FYZ / JE Cooler — Current App Build Procedure
 
-Last reconciled: 2026-11-29T03:12:00+07:00 (Asia/Jakarta). Authority: [MASTER_PROMPT.md](../../brain/policy/MASTER_POLICY.md).
+Last reconciled: 2026-12-04 (Asia/Jakarta). Authority: [MASTER_POLICY.md](../../brain/policy/MASTER_POLICY.md).
+
+## Parent global reset — source-only validation — 2026-12-04
+
+- JE main source validation: SUCCESS — run `47210696537`, job `144626984790`, exact source SHA `dbc3f47762baf72683b5e5e152921004d8bcb54c`.
+- Toolchain: Flutter 3.47.2 / Dart 3.13.2; locked dependency resolution PASS; formatter PASS (63 Dart files, zero changed); analyzer PASS; Flutter tests 366/366 PASS.
+- The only source/test correction after the initial Parent reset validation was canonical formatting of `app/test/github_actions_workflow_contract_test.dart`, an exact Parent-authorized MODIFY path.
+- Both Child task slots remain `CODE_WORK_PACKAGE = NONE` and `BUILD_APP_TASK = NONE`. This run was Source Validation only: no Android build, APK, Build App workflow, artifact, signing, release or physical operation was performed.
+
 
 ## Current package baseline — Build #174 RELEASED / VERIFIED — 2026-11-28
 
