@@ -371,6 +371,7 @@ void main() {
     expect(debugWorkflow, contains('MAX_REPAIR_CYCLES:'));
     expect(debugWorkflow, contains('REPAIR_RETRY_ENABLED:'));
     expect(debugWorkflow, contains('REPAIR_COMMIT_MARKER:'));
+    expect(debugWorkflow, contains('Failing step record:'));
     expect(debugWorkflow, contains('git diff --name-status'));
     expect(debugWorkflow, isNot(contains('REPAIR_ALLOWLIST:')));
     expect(debugWorkflow, contains('permissions:\n  contents: read'));

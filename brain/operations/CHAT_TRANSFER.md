@@ -1,14 +1,33 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Parent global execution-lanes adoption — BRAIN-GLOBAL-EXECUTION-LANES-001 — 2026-12-03
+## BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 — Parent-owned global task reset — 2026-12-04
 
-- Status: IN_PROGRESS — Parent-authorized DEC-BRAIN-017 adoption is being executed directly by Parent Eksekusi. This Child repository does not require a duplicate local approval or READY slot for the Parent package's enumerated paths.
-- Parent decision: DEC-BRAIN-017 — all Child roles have full-repository read; Diskusi owns decisions/task packets/durable memory; Code Full has task-scoped implementation; Build App performs App/Android QC and bounded build repairs using exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3).
-- JE local task state is preserved: CODE_WORK_PACKAGE = COMPLETED — JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001; BUILD_APP_TASK = NONE — no current build objective or APK dispatch. HOME-STATUS-ANIMATION-001 remains COMPLETED; product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
+- Status: IN_PROGRESS — current global work order is owned and executed by Parent Eksekusi. This checkpoint is a Child state record, not a second authorization.
+- Parent authority: DEC-BRAIN-019, adopted in Brain-Memory policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`; Parent governance closeout HEAD `d290e458c7526182e921689a1e755aed467c7a35`.
+- JE Parent package commits so far: `8643578471c9ad30f4b5a81ba76ed9a378522f61`, `715d0f6fc08a747ab1951717c266415d9113ef60`, `c74f406b672d7bb6075fdd371ab973ff67447073`, `741565e631c51dfbaffb0fc8b6ef7bcc82520e1c`, and `83af84a0b4eb84b18de4e9805c3e0b4c461fbe59`; exact-SHA validation pending after this slot/status commit.
+- Final required Child task slots: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = NONE. Completed Code Full recovery evidence remains immutable history; no task is dispatched from this Child checkpoint.
+- The Child mirror of BRAIN-GLOBAL-EXECUTION-LANES-001 is SUPERSEDED. Parent Eksekusi owns the global work order. JE hardware/product remains PAUSED — WAITING_FOR_HARDWARE.
+- No Android Debug APK/Build App, production release, signing, Firmware compile/flash, BLE/P1, OTA, device, serial/GPIO or physical action is part of this reset.
+
+### CODE_WORK_PACKAGE — NONE
+- Status: `NONE`
+
+### BUILD_APP_TASK — NONE
+- Status: `NONE`
+
+### Reset evidence
+- The pointer-only JE starters retain numbered headings 1–3 and begin with their exact bare command tokens.
+- The task-slot checker requires one explicit NONE placeholder per empty slot, checks all three starters, and validates task-scoped Build App WRITE_OBJECTIVE/WRITE_SCOPE for future packets.
+
+## Historical Parent global execution-lanes adoption — BRAIN-GLOBAL-EXECUTION-LANES-001 — SUPERSEDED 2026-12-04
+
+- Status: SUPERSEDED — Parent-owned BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 replaces this mirrored Child task. Do not dispatch or resume the old Parent package from this checkpoint.
+- Historical role snapshot: DEC-BRAIN-017 was the prior adoption baseline. Current operative authority is Parent DEC-BRAIN-019: Parent Eksekusi is global Code Full and never App-builds; Child Build App remains local and task-scoped through WRITE_OBJECTIVE/WRITE_SCOPE.
+- JE historical task evidence is preserved: JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001 and HOME-STATUS-ANIMATION-001 remain COMPLETED records. Both current Child-local task slots are NONE under the Parent-owned reset. Product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
 - New non-publishing Debug APK workflow: .github/workflows/jexfyz-app-debug-build.yml. Existing production signed-release workflow .github/workflows/jexfyz-app-build-trigger.yml is unchanged and remains release-only.
-- The Build App task template/checker require exact source SHA/tree, Source Validation run/job SUCCESS, explicit App/build REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES <= 3. This does not create a JE Build App task.
+- The Child-local Build App template/checker now require exact source SHA/tree, successful Source Validation, WRITE_OBJECTIVE, exact WRITE_SCOPE, REPAIR_BASE_SHA, retry state, marker and a declared 0–3 cycle cap. This reset does not create or dispatch a JE Build App task.
 - Historical issue audit: 17 open Build App trigger issues (#51,#50,#49,#48,#47,#46,#44,#43,#42,#41,#40,#39,#38,#37,#36,#35,#33). Issues #51–#46 map to six terminal legacy Build runs (three SUCCESS, three FAILURE). Preserve each historical outcome; no active/queued Build App run exists. No issue was closed or new issue created by this migration.
-- Current migration scope: Parent amended JE allowlist only. No production release workflow, Firmware, dependencies/lockfiles, secrets/signing, permission escalation, hardware/device/serial/GPIO, flashing or physical operation is included.
+- Current Parent reset scope is governance, task-slot/checker/workflow contract and memory only. No App feature source, Firmware, dependencies/lockfiles, signing/secrets, release, hardware/device/serial/GPIO, flashing or physical operation is authorized or performed.
 - Completed task records and all historical failures/success evidence below remain immutable.
 
 
@@ -125,12 +144,12 @@
 
 ### Queue and stop condition
 
-- CODE_WORK_PACKAGE: NONE — no App/Firmware implementation package is READY_FOR_EXECUTION_COMMAND. New Flutter App and Firmware .ino source implementation is dispatched only through Eksekusi Code Full!.
-- BUILD_APP_TASK: NONE — no App build/QC/repair package is READY_FOR_BUILD_COMMAND. For new implementation, Code Full issues this slot only after successful exact-SHA closeout; Build App owns the build and bounded App-only repair loop.
+- CODE_WORK_PACKAGE: NONE — Parent owns the current global update package; no Child-local Code Full task is dispatchable.
+- BUILD_APP_TASK: NONE — no Child Build App task is dispatchable. Any future App build/QC requires a new Child-local BUILD_APP_TASK with WRITE_OBJECTIVE/WRITE_SCOPE. Parent Eksekusi never starts this build lane.
 - Firmware output is a single .ino sketch for owner-manual ArduinoDroid compilation. No compilation/flash result may be claimed without owner-provided evidence.
 - The legacy CODE_EXECUTION_TASK and APP_EXECUTION_TASK names are retired, not active aliases.
-- App/Firmware implementation is completed by Code Full within CODE_WORK_PACKAGE. The subsequent App build/QC work is a dependent BUILD_APP_TASK issued only after Code Full closes successfully. Neither subchat may consume the other slot.
-- Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE. Return to Diskusi; do not start another WP in this execution.
+- Parent Eksekusi currently owns the global Code Full-equivalent work order. Child Code Full and Build App lanes remain separate and empty until future Child-local work is expressly prepared.
+- Hardware/product work remains PAUSED — WAITING_FOR_HARDWARE. Parent global reset remains the only active cross-repository package.
 
 
 ## Parent canonical brain/ path reconciliation — 2026-12-02

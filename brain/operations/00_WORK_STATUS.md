@@ -1,22 +1,22 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-03 (Asia/Jakarta)
+Last updated: 2026-12-04 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
-| Parent workflow pin | Adopted policy `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; live Parent main last reviewed `7e6508e5d0186f217443964746d0f16f8dd5e92e` (156 entries, `truncated=false`, 90 commits ahead). New Parent global-lanes task remains OWNER-APPROVED / QUEUED, not adopted or active. |
-| Parent Brain live main reviewed | `7e6508e5d0186f217443964746d0f16f8dd5e92e`; recursive tree 156 entries, `truncated=false`; 90 commits after adopted pin. Current policy, operating model, chat rules, sync protocol, standards, decisions, bug/tool registries, status and checkpoint reviewed. |
-| Session status | IN_PROGRESS — Parent BRAIN-GLOBAL-EXECUTION-LANES-001 is adopting DEC-BRAIN-017 in JE; no Child-specific approval is required for the exact Parent allowlist. |
-| Work status | IN_PROGRESS — governance, task-slot checker, non-publishing Debug workflow and memory/status reconciliation are being implemented within the 22 MODIFY + 5 ADD JE package paths. |
-| Workspace | DISKUSI |
+| Parent workflow pin | Child's recorded adopted pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; this reset adopts DEC-BRAIN-019 from Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Live Parent main closeout `d290e458c7526182e921689a1e755aed467c7a35`; the legacy global-lanes package is superseded. |
+| Parent Brain live main reviewed | `d290e458c7526182e921689a1e755aed467c7a35`; recursive tree `a7071199126b4a6c480061e7ba141d3e2e5bedce`, 156 entries, `truncated=false`. DEC-BRAIN-019 policy, operating model, chat rules, sync protocol, standards, decisions, project registries, status and checkpoint reviewed. |
+| Session status | IN_PROGRESS — Parent BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 is adopting DEC-BRAIN-019 in JE; Parent Eksekusi owns this exact cross-repository task. |
+| Work status | IN_PROGRESS — all 25 ordinary JE allowlist paths committed; task slots and Parent-owned checkpoint/status reset committed next, then exact-SHA checker tests, Documentation Validation and Source Validation. |
+| Workspace | EKSEKUSI_CODE |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
 | Current Source Validation | SUCCESS — [run `47096590590`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47096590590), job `144219080147`, exact source SHA `100fef0960061d4e312e4684b9c81aa41866b29a`; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS (158 informational issues, no warnings/errors); Flutter tests 365/365 PASS. |
 | Documentation Validation (final recovery closeout records) | SUCCESS — [run `47103293196`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47103293196), job `144242357932`, exact documentation SHA `31487fbc0ad79cbbdca0fe1964bf25be7d7ef816`; 28 checker tests; 135 Markdown files; no broken local links or heading fragments. |
-| CODE_WORK_PACKAGE | COMPLETED — `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` committed at `100fef0960061d4e312e4684b9c81aa41866b29a`; exact diff 3 deletions / 0 additions; Validation Only run `47096590590` SUCCESS. |
-| BUILD_APP_TASK | NONE — owner defers Build App to a later separate request; no APK/build/QC now or automatically after Code Full closeout |
-| Task | JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001 remains COMPLETED; HOME-STATUS-ANIMATION-001 remains COMPLETED; BUILD_APP_TASK remains NONE; product/hardware remains PAUSED — WAITING_FOR_HARDWARE. |
+| CODE_WORK_PACKAGE | NONE — Child-local dispatch is disabled during the Parent-owned reset; `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` remains historical COMPLETED evidence. |
+| BUILD_APP_TASK | NONE — no Child-local App build/QC task; Parent Eksekusi does not run or trigger App builds. |
+| Task | Current Child-local slots are NONE/NONE. `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain historical COMPLETED tasks; product/hardware remains PAUSED — WAITING_FOR_HARDWARE. |
 | Brain policy pin | `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c` via `brain/integration/PARENT_BRAIN.md`; live-main review pointer is recorded separately and does not change the adopted pin. |
 | Governance / transfer commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
 | Documentation content commit | c139c51b609466a9cc2cff4cb1da8162c623094d — Parent pointer/path adoption |
@@ -32,15 +32,15 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 | Latest source baseline | Current Code Full source SHA `100fef0960061d4e312e4684b9c81aa41866b29a`; recursive tree 337 entries, `truncated=false`; final target blobs: `firmware_qc_contract_test.dart` `c073cce0f9ea734aad60075b3929ccd5064716b6`, `firmware_touch_adaptive_sync_test.dart` `588d2c4d54307597567b7eb21c92de54aa68bba9`, `github_actions_workflow_contract_test.dart` `53cfc6819ba864b2c3f327d66ebbaf3a355ddd77`. |
 | Active execution task | NONE — `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` COMPLETED; no current Code Full task in progress. |
 | Product / hardware state | PAUSED — WAITING_FOR_HARDWARE; no change to the owner hold |
-| App/Firmware source | Code Full changed only the three allowlisted App test files (3 deletions / 0 additions). No App feature/UI source, Firmware source, dependency or workflow changed. |
+| App/Firmware source | Parent reset changed only allowlisted governance/checker/workflow contracts and one App-owned static workflow contract test; no App feature source, Firmware source, dependency/lockfile, production release workflow or product behavior changed. |
 | Latest source review baseline | Exact Code Full closeout SHA `100fef0960061d4e312e4684b9c81aa41866b29a`; three changed test-file blobs read back and matched the recursive tree; final files contain no appended formatter output. |
 | External operation | NONE — no build, release, signing, flashing, serial/device access, production or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filter |
-| Current request | Follow-up — owner reports Code Full completed; exact commit, CI run, changed paths and task closeout independently verified in Diskusi. |
-| Interaction phase | BOOTSTRAP / recursive scope load / active-state reconciliation. |
-| Last verified checkpoint | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` — COMPLETED on exact source SHA `100fef0960061d4e312e4684b9c81aa41866b29a`; Validation Only 47096590590 SUCCESS (365/365); `BUILD_APP_TASK = NONE`; visual acceptance NOT VERIFIED. |
+| Current request | Parent-led global Child execution reset: adopt DEC-BRAIN-019, retire Child-local task mirrors, normalize Build App task-scoped repair contract, and reconcile JE slots to NONE/NONE. |
+| Interaction phase | PARENT GLOBAL ROLE ADOPTION / JE governance, task-slot reset and exact-SHA validation. |
+| Last verified checkpoint | Parent-owned `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` — JE governance commits `8643578471c9ad30f4b5a81ba76ed9a378522f61`, `715d0f6fc08a747ab1951717c266415d9113ef60`, `c74f406b672d7bb6075fdd371ab973ff67447073`, `741565e631c51dfbaffb0fc8b6ef7bcc82520e1c`, and `83af84a0b4eb84b18de4e9805c3e0b4c461fbe59`; task slot reset is being committed in this interaction. |
 | External operation | NONE — no Actions/build/release/signing/flashing/device/physical operation currently authorized or reported active. |
-| Next action | Run repository checker/contract tests and exact-main Documentation Validation; inspect all changed paths and exact tree before closing JE adoption. |
+| Next action | Run exact-HEAD task checker/contract tests, Documentation Validation and non-publishing Source Validation; then complete LOGOS reset and conditionally close only the 17 verified stale JE trigger issues. No APK/build is authorized. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
@@ -81,3 +81,11 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 - Latest exact-code-SHA Validation Only run `46764106561` for `2c5024aae425c1bbee4445feaf0338e456fd01fd` remains PENDING with no runner job. Superseded run `46763844778` for `de237867f6da96ef2e018cafb8429e5c807c5a9b` remains IN_PROGRESS but exposes no steps or logs. Final formatter/analyzer/full-test acceptance is therefore NOT VERIFIED; do not close task as accepted.
 - Local Flutter/Dart were unavailable. No local formatter, analyzer or test execution is claimed. Visual state is NOT VERIFIED. No Build App, APK build, firmware change/compile/flash, device, BLE or hardware operation was performed.
 - Owner override preserved: `BUILD_APP_TASK = NONE`; no Build App dispatch or APK build.
+
+## Parent-owned global reset — DEC-BRAIN-019 — 2026-12-04
+
+- Parent global task: `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` — IN_PROGRESS; Parent Eksekusi is sole cross-repository executor.
+- Active Child task slots: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. Both have explicit matching NONE placeholders in the active checkpoint; completed task packets/evidence remain historical.
+- Parent Eksekusi is global Child Code Full and does not run/trigger App builds. Child Build App remains Child-local and task-scoped through WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only and non-empty scopes use exact path/operation entries, a task marker, retry evidence and a 1–3 cap.
+- JE ordinary paths are committed in `8643578471c9ad30f4b5a81ba76ed9a378522f61`, `715d0f6fc08a747ab1951717c266415d9113ef60`, `c74f406b672d7bb6075fdd371ab973ff67447073`, `741565e631c51dfbaffb0fc8b6ef7bcc82520e1c` and `83af84a0b4eb84b18de4e9805c3e0b4c461fbe59`. Exact final validation results are pending.
+- No App build, APK, production release, signing, Firmware compile/flash, BLE/P1, OTA, device, serial/GPIO or physical operation was performed. Hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE.
