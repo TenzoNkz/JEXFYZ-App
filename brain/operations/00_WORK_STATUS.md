@@ -5,11 +5,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | COMPLETED — Diskusi starter load, Parent DEC-BRAIN-019 review and reconciliation of JE's stale reset records are complete. |
-| Work status | COMPLETED — Parent-owned `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` is closed; JE checkpoint, status, handover and project-state summaries now reflect verified closeout. No new task was created. |
+| Session status | IN_PROGRESS — Diskusi is preparing the owner-approved first Code Full task, Build Pipeline Hardening. |
+| Work status | IN_PROGRESS — preparing `JE-DEBUG-PIPELINE-HARDENING-001`; task slots remain unchanged until the package and handoff are committed. |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
+| Conversation prompt budget | PROMPT 3/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 from Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Adopted JE policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest reviewed Parent `main` is `4822958f4b987556d7c22c8207533cffc405372e` (tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, untruncated). |
 | Latest documentation content commit | `42d808453902094f413162f2095f55af3f5a656c`; tree `2015f03234438b2f8d91103480f880b8625f86e8`; 342 entries; `truncated=false`. A following status-only commit is excluded from the Documentation Validation path filter. |
 | Parent reset | COMPLETED — exactly 27 JE allowlisted paths read back against the final tree; both Child task slots are NONE/NONE. |
@@ -21,11 +21,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — no App build, APK, release, signing, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation. The 17 legacy trigger issues were already closed as `not_planned`; no issue was changed. |
-| Current request | Load and continue the JE Diskusi role under the live repository policy; reconcile the Child reset summary with the Parent's verified closeout. |
-| Interaction phase | DISKUSI ROLE LOAD / PARENT RESET CLOSEOUT RECONCILIATION. |
-| Last verified checkpoint | Parent package `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` COMPLETED; JE documentation content commit `42d808453902094f413162f2095f55af3f5a656c`; task slots NONE/NONE; Source Validation and both documentation closeout runs are SUCCESS on their exact SHAs. |
+| Current request | Owner approved the sequence: Code Full Build Pipeline Hardening first, then the latest Child Build App Debug APK task after exact-SHA closeout. |
+| Interaction phase | BUILD PIPELINE HARDENING PACKAGE PREPARATION. |
+| Last verified checkpoint | Main base `5ca47a0ba15e90e523d77bb7a4ff04ecf6c4317e`, recursive tree `cec2ce5a4bc8bcf82ddab0f6a2bb35e812b7307a`, 342 entries / `truncated=false`; task slots NONE/NONE before package authoring. |
 | Status-marker validation | NOT RUN — the status-only commit is excluded by the Documentation Validation path filter; the four-document content commit above is independently verified by run `47214561360`. |
-| Next action | Await a new explicit owner request or a new READY Parent package. Do not reopen the completed reset, dispatch a Child task, or run/trigger an App build from this checkpoint. |
+| Next action | Complete and validate the `JE-DEBUG-PIPELINE-HARDENING-001` packet; no implementation or App build runs in Diskusi. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
