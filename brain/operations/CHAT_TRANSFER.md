@@ -17,6 +17,7 @@
 - Owner / Parent authorization reference: Owner-approved execution sequence in the JE Diskusi conversation on 2026-12-04. This packet defines the exact scope; no Parent global package is required.
 - Objective: Harden the non-publishing Android Debug APK workflow so it independently verifies the exact source commit tree and the real completed Source Validation run/job for that exact SHA, then validates the APK application identity, debugability and debug signing certificate before artifact upload.
 - Base main SHA and recursive tree SHA: `023cf567bdb550402912f19b7b4ed62903d82c84` / `9d041c8df387eb052d43977d761d2dc579cc711d` (342 recursive entries; `truncated=false`).
+- Execution-base rule: Immediately before its first write, Code Full must re-fetch live `main`, record that exact execution-start SHA and recursive tree SHA, and verify it descends from the pre-packet review baseline. The baseline-to-execution-start delta must contain only the four Diskusi-owned checkpoint/status/handover/project-state files committed for this packet. Measure the Code Full implementation diff from the recorded execution-start SHA to its final SHA; that diff must contain exactly the three-path implementation allowlist below.
 - Exact allowed paths and operations:
   - MODIFY `.github/workflows/jexfyz-app-debug-build.yml`
   - MODIFY `.github/workflows/jexfyz-app-validation.yml`
@@ -43,7 +44,7 @@
   6. Include the inspected package ID, version name, debuggable state and certificate identity in the workflow summary alongside source SHA, APK size and SHA-256.
   7. Preserve the one-file artifact upload and exact byte-for-byte round trip. Keep every direct GitHub Action pinned to a full 40-character commit SHA.
   8. Extend `NonPublishingDebugWorkflowContractTests` to assert the live tree comparison, Actions API provenance checks, minimum token permissions, validation path trigger and APK metadata/signature checks. Assert that no release publication or write permission is introduced.
-  9. Pass the full repository Python suite through Documentation Validation and pass Validation Only on the exact final Code Full commit SHA. Both workflows/jobs must reach terminal SUCCESS and be read back against that exact SHA. Record run/job IDs, test outcomes and final recursive tree.
+  9. Record the exact live-main execution-start SHA/tree immediately before the first Code Full write. Verify that the pre-packet-baseline-to-execution-start delta contains only the four Diskusi-owned checkpoint/status/handover/project-state files. The complete execution-start-to-final Code Full diff must contain exactly the three-path implementation allowlist and no other path. Pass Documentation Validation and Validation Only on the exact final Code Full SHA; both workflows/jobs must reach terminal SUCCESS and be read back against that exact SHA. Record run/job IDs, test outcomes and the final recursive tree.
 - Required verification:
   - Run `PYTHONPATH=scripts python3 -m unittest discover -s tests/repository -p 'test_*.py' -v` locally when Python is available.
   - Require Documentation Validation terminal SUCCESS on the exact final Code Full SHA; it must execute the complete repository test discovery and Markdown-link checker.

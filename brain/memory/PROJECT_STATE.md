@@ -2,7 +2,9 @@
 
 - Owner-approved sequence: first harden the non-publishing Debug APK provenance and metadata gates through Code Full; then run the latest Debug APK build through the Child-local Build App lane.
 - Active task: `JE-DEBUG-PIPELINE-HARDENING-001` — `READY_FOR_EXECUTION_COMMAND`.
-- Exact base: main `023cf567bdb550402912f19b7b4ed62903d82c84`; recursive tree `9d041c8df387eb052d43977d761d2dc579cc711d`; 342 entries; `truncated=false`.
+- Pre-packet review baseline: main `023cf567bdb550402912f19b7b4ed62903d82c84`; recursive tree `9d041c8df387eb052d43977d761d2dc579cc711d`; 342 entries; `truncated=false`.
+- Task packet commit: `dcdd41e883d6e5e32c0b3b9f0cff7cbddc509720`; root tree `2dd91a0fa3a854aa67eb37f33fb0631cd5ddeaee`; Documentation Validation run `47219122164` / job `144656364065` SUCCESS (49 repository tests; 137 Markdown files).
+- Before implementation, Code Full must record the exact live-main execution-start SHA/tree; baseline-to-start metadata changes are limited to the four canonical Diskusi handoff files, and the execution-start-to-final implementation diff is limited to the three Code Full paths.
 - Exact Code Full allowlist: `.github/workflows/jexfyz-app-debug-build.yml`, `.github/workflows/jexfyz-app-validation.yml`, and `tests/repository/test_je_app_workflow_contract.py` (MODIFY only).
 - Objective: compare the task's recursive tree SHA with the actual selected Git tree; verify the cited Source Validation run/job through the GitHub Actions API against the exact source SHA and terminal SUCCESS; inspect APK application ID, exact version name, debuggable flag and Android Debug certificate before upload; preserve non-publishing artifact round-trip checks.
 - Required closeout: full diff limited to the three paths; complete recursive tree read-back; Documentation Validation and Validation Only terminal SUCCESS on the exact final Code Full SHA. Preserve exact run/job IDs and test outcomes.
