@@ -1,29 +1,24 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** HOME-STATUS-ANIMATION-001 expanded and READY for Code Full; Build App explicitly deferred; physical hardware work remains PAUSED — WAITING_FOR_HARDWARE
+> **Current disposition:** JE Source Validation is blocked by three formatter-output lines accidentally committed in App test files. Exact-path Code Full recovery is READY; Build App remains NONE; hardware/product work remains PAUSED — WAITING_FOR_HARDWARE.
 
 ## Current status
 
 | Topic | Current record |
 |---|---|
-| Global Brain | Integrated; adopted Parent policy/path revision: 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c ([BRAIN_MEMORY.md](../integration/PARENT_BRAIN.md)) |
-| Conversation model | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
-| Active checkpoint | HOME-STATUS-ANIMATION-001 — READY_FOR_EXECUTION_COMMAND; three-path animation/geometry-cache scope |
-| Build / release | BUILD_APP_TASK = NONE — owner deferred Build App until a later separate request; no App build/QC now |
-| Product hold | Hardware-dependent work remains paused until the owner confirms that the physical cooler is available for testing |
-| Latest validated Parent-pointer adoption | Commit c139c51b609466a9cc2cff4cb1da8162c623094d; Parent pin 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c |
-| Current App task | HOME-STATUS-ANIMATION-001 — restore Voltage edge pulses and cache stable bolt geometry; implementation has not started; exact three-path allowlist in CHAT_TRANSFER.md |
-| Task design record | DESIGN_NOTES.md updated at `f631e0dde386a61259af0861d2b7328263437df2`; active three-path Code Full package at `7555e6ca0dac40527cb062a3b55d1ff3fe7e2b33`; changelog update at `7ea1a5452dc108a45eceb9c7f2023a824a72ba8d` |
-| Documentation Validation | SUCCESS — [run 46578179563](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46578179563), job 142405821239; exact commit above; 19/19 checker tests and 66 tracked Markdown files passed |
-| Latest documentation/skill validation | SUCCESS — [run 46759832792](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46759832792), job 143045186904; exact content SHA 803a76a4154db7c6ec7bccabef9f261dd21d6c3f; 19/19 checker tests, 66 tracked Markdown files, no broken local links/fragments |
-| Current main revision | Fetch live main at the start of the next interaction; do not use an old handover SHA as a write target |
+| Current main | `638a29396153ad2e6f9c39924037fb3fc5bea4c2`; 337 recursive entries; `truncated=false`. Re-fetch before execution. |
+| Parent Brain | Adopted policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest live Parent main reviewed at `7e6508e5d0186f217443964746d0f16f8dd5e92e`, 156 entries. Parent global-lanes migration is owner-approved/queued, not active. |
+| Last completed Code Full task | `HOME-STATUS-ANIMATION-001` — exact source SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; Validation Only run `46815164664` / job `143234890107`, SUCCESS; 365/365 tests. Visual evidence remains NOT VERIFIED. |
+| Current Code task | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` — READY_FOR_EXECUTION_COMMAND; exact three-file test-only cleanup in `brain/operations/CHAT_TRANSFER.md`. |
+| Failed Validation Only | [Run 46823609144](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46823609144) / job `143263122836`; source SHA `1f68b3ab610c38f81eb2dccce9099a900ad65c19`; 324 passed / 3 test files failed to load due appended formatter output. |
+| Build / release | `BUILD_APP_TASK = NONE` — owner-deferred; no APK/build/QC, issue trigger, signing or release for this task. |
+| Product hold | Hardware-dependent work remains PAUSED — WAITING_FOR_HARDWARE. |
 
 ## Immediate next action
 
-Send the complete Eksekusi Code Full! starter from `CHAT_TRANSFER_PROMPTS.md` exactly once in its dedicated conversation. It consumes only the READY `HOME-STATUS-ANIMATION-001` package and must re-fetch live `main` and all three allowlisted target blob SHAs before writing. Implement only Home Voltage loop restoration plus cached Voltage Path/PathMetric geometry and its regressions. After successful Code Full closeout, leave `BUILD_APP_TASK = NONE`; the owner explicitly deferred Build App to a later separate request.
+Start the dedicated Eksekusi Code Full! conversation with its complete starter from `brain/operations/CHAT_TRANSFER_PROMPTS.md`. It must load the READY `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` package, re-fetch the live branch/tree and all three target blobs, remove only the exact appended formatter-output line from each named test file, and pass the non-publishing Validation Only workflow on the exact resulting SHA.
 
-The physical JE Cooler hold remains `PAUSED — WAITING_FOR_HARDWARE`. This App-only motion task does not authorize physical connection, BLE commands, Firmware, flashing, OTA, release or other device operations.
-
+Do not start Build App or build an APK. The global-lanes Parent task remains queued until this exact Source Validation recovery is verified and all repository baselines are refreshed.
 
 ## Protected boundaries
 
