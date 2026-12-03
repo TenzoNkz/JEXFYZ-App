@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Current Project State
 
-Last reconciled: 2026-11-29 15:46 Asia/Jakarta. Authority: [MASTER_PROMPT.md](../policy/MASTER_POLICY.md).
+Last reconciled: 2026-12-03 (Asia/Jakarta). Authority: [MASTER_POLICY.md](../policy/MASTER_POLICY.md).
 
 ## Agent Tooling — WP-AGENT-1 — COMPLETED / VERIFIED CI
 
@@ -14,9 +14,13 @@ Last reconciled: 2026-11-29 15:46 Asia/Jakarta. Authority: [MASTER_PROMPT.md](..
 
 ## Current App source and validation
 
-- **Latest validated App/test SHA:** `c6206989cb0e30c94578c95b4d9c13bde5d36d71`. Validation Only #339 / run `46127470525` / job `140925152695`, terminal SUCCESS: locked dependencies PASS; formatter 63 files / 0 changed; analyzer 157 info / 0 warnings / 0 errors; Flutter 362/362 PASS.
-- **Current published package:** Build App #174 / run `46128979174` / job `140929762652`, terminal SUCCESS on immutable source `c1408fff0fae10bf6b98237c4485c2c5fb77c368`; Release #403010611 and tag `jexfyz-latest` target that SHA. Full gate, signing, asset and checksum evidence is in [APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md); the current procedure is in [BUILD_NOTES.md](../../docs/validation/APP_BUILD_NOTES.md).
-
+- **Last verified passing source/test SHA:** `671360fc17e195c895353a8b9520afa2f0bc43f3`; Validation Only run `46815164664` / job `143234890107`, terminal SUCCESS. Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS (158 informational issues, no warnings/errors); full Flutter tests 365/365 PASS. This is the completed HOME-STATUS-ANIMATION-001 source, not the current post-migration main head.
+- **Current JE main:** `638a29396153ad2e6f9c39924037fb3fc5bea4c2`; complete recursive tree 337 entries, `truncated=false`. Its immediately preceding source commit is `1f68b3ab610c38f81eb2dccce9099a900ad65c19`; the current 638a status commit adds only the Diskusi current-status record.
+- **Latest Source Validation:** FAILURE — [run 46823609144](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/46823609144), job `143263122836`, tested exact source SHA `1f68b3ab610c38f81eb2dccce9099a900ad65c19`. Dependency resolution passed; formatter, analyzer and Flutter tests failed. The full test step reported 324 passed / 3 failed to load.
+- **Confirmed failure mechanism:** commit `1f68b3ab...` appended one terminal formatter-output line after the final Dart brace in each of `app/test/firmware_qc_contract_test.dart`, `app/test/firmware_touch_adaptive_sync_test.dart` and `app/test/github_actions_workflow_contract_test.dart`. The three appended lines are not Dart source; the commit patch and complete Actions job log confirm the parse errors.
+- **Current Code Full package:** `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` is `READY_FOR_EXECUTION_COMMAND`; it permits deletion of exactly those three trailing lines and no other change. Exact path/blob evidence and acceptance gates are in [CHAT_TRANSFER.md](../operations/CHAT_TRANSFER.md). No App source feature or Firmware task is being opened.
+- **Build App:** `BUILD_APP_TASK = NONE` by explicit owner deferral. This repair uses the non-publishing Validation Only workflow only; no Android build, APK, signing, release, device or physical operation is authorized.
+- **Latest recorded published package:** Build App #174 remains the last published build, on immutable source `c1408fff0fae10bf6b98237c4485c2c5fb77c368`. This is historical release evidence and does not validate the newer `671360...` or current `638a...` source.
 ## Build App #174 — COMPLETED / SUCCESS
 
 Build #174 passed the guarded Flutter, Android Gradle, signing, Release and fresh-download checks. Android `versionName` remains exactly `Telegram @horizontalzzz`; Flutter package version remains `1.0.0+3`. Native `:app:testDebugUnitTest` was NO-SOURCE, so no native JUnit test cases ran.
@@ -37,12 +41,13 @@ The V7.2 review was static only. It identified unresolved OTA trust/authenticati
 
 JE X FYZ participates in Tenzo Brain-Memory through [BRAIN_MEMORY.md](../integration/PARENT_BRAIN.md). The global Brain owns reusable cross-project rules, shared bug/tool intelligence and common engineering standards. This repository remains authoritative for JE App/Firmware source, BLE/P1, OTA, product requirements, release evidence and physical validation.
 
-JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Each subchat has a separate prefix-free starter in `CHAT_TRANSFER_PROMPTS.md` and may consume only its matching task lane. `CODE_WORK_PACKAGE` is for ESP32-C3 Firmware and explicitly scoped repository Code; `BUILD_APP_TASK` is for the complete Flutter App, App-owned tests/configuration and explicitly authorized App build/QC. Parent Brain's one-chat/two-mode topology applies only to Brain-Memory. GitHub remains durable memory; private chat transcripts are not synchronized. Each subchat loads `00_WORK_STATUS.md`, `BRAIN_MEMORY.md`, `MASTER_PROMPT.md`, the active `CHAT_TRANSFER.md` section, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, then inspects task-relevant evidence.
+JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Diskusi may write repository files except `app/**` and `firmware/**`; Code Full owns all approved task-scoped repository implementation, including Flutter App/App-owned tests and Firmware `.ino`; Build App is strictly repository read-only and runs only its approved build/QC task. A file defect returns to Code Full. Each subchat has a separate prefix-free starter and task slot. Parent Brain's two-chat topology applies only to Brain-Memory. GitHub is durable memory; private chat transcripts are not synchronized. Current canonical role/load files live under `brain/`.
 
 ## Current task routing
 
-- Current App implementation package: `HOME-STATUS-ANIMATION-001` is READY for the separate Eksekusi Code Full! conversation. Its exact three-path allowlist covers Home Voltage loop restoration, cached bolt Path/PathMetric geometry and regressions in `CHAT_TRANSFER.md`.
-- The owner explicitly defers Build App to a later separate request. `BUILD_APP_TASK` remains NONE even after Code Full closeout until that request; no APK/build/QC is authorized now. The physical hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE.
+- `HOME-STATUS-ANIMATION-001` is COMPLETED on exact source SHA `671360fc17e195c895353a8b9520afa2f0bc43f3`; exact-SHA Validation Only passed 365/365 tests. Visual acceptance remains NOT VERIFIED.
+- `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` is the sole READY `CODE_WORK_PACKAGE`. Code Full removes only the three recorded terminal formatter-output lines from the three named App test files, then must pass exact-SHA Validation Only. No feature or Firmware work is included.
+- `BUILD_APP_TASK = NONE` by owner deferral. No APK/build/QC now or automatically after Code Full closeout. Physical hardware/product work remains PAUSED — WAITING_FOR_HARDWARE.
 
 
 | Work item | Current state |
@@ -50,7 +55,7 @@ JE uses three independent project subchats: `Diskusi!`, `Eksekusi Code Full!` an
 | WP-REPO-0 — Documentation Cleanup | COMPLETED |
 | WP-REPO-1 — Repository Hygiene & Documentation CI | COMPLETED / VERIFIED CI |
 | WP-AGENT-1 — Codex Agent Tooling & Anti-AI-Slop Integration | COMPLETED / VERIFIED CI |
-| Next App/Firmware execution task | READY_FOR_EXECUTION_COMMAND — HOME-STATUS-ANIMATION-001 (restore Voltage edge pulses, cache stable bolt Path/PathMetric, add phase/lifecycle/cache tests; three paths in CHAT_TRANSFER.md) |
+| Next App/Firmware execution task | READY_FOR_EXECUTION_COMMAND — JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001 (delete only three appended formatter-output lines from exact App test allowlist; no behavior change) |
 | Build / release task | NONE — owner explicitly defers Build App until a later separate request; no App build/QC now or automatically after Code Full closeout |
 | Hardware-dependent JE Cooler work | PAUSED — WAITING_FOR_HARDWARE |
 
@@ -74,7 +79,7 @@ The four authorized paths are implemented directly on main: .gitignore, scripts/
 
 ## Current disposition
 
-Build App #174 is the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. The owner has placed the entire JE Cooler project on HOLD until the physical hardware is in their possession and available for testing. No further Code WP is selected or authorized; no BUILD_APP_TASK is ready. Physical cooler BLE, telemetry, Firmware interaction, thermal/electrical behavior and whole-App/device acceptance remain unverified or deferred. Resume only after the owner confirms hardware availability and Diskusi defines the next safe test plan. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized by this state summary.
+Build App #174 remains the latest recorded published package and WP0–WP10 App rework is complete. Repository WP-REPO-0 and WP-REPO-1 are COMPLETED. HOME-STATUS-ANIMATION-001 is a completed Code Full task with its exact-SHA source validation pass. A separate exact-path Code Full recovery task is now READY because Source Validation run 46823609144 failed on three accidentally appended formatter-output lines in App-owned test files. `BUILD_APP_TASK` remains NONE and no APK/build/QC is authorized. Hardware-dependent cooler work remains PAUSED — WAITING_FOR_HARDWARE. BLE, telemetry, Firmware interaction, thermal/electrical behavior and whole-App/device acceptance remain unverified or deferred. No Firmware compile/BIN, OTA, Firebase production, signing, flashing or device operation is authorized.
 
 
 ## Tenzo Shared Brain integration — verified 2026-11-30
@@ -82,7 +87,7 @@ Build App #174 is the latest recorded published package and WP0–WP10 App rewor
 | Field | Current record |
 |---|---|
 | Global Brain | [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory) |
-| Adopted policy pin | a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 ([BRAIN_MEMORY.md](../integration/PARENT_BRAIN.md)) |
+| Adopted policy pin | `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c` via [PARENT_BRAIN.md](../integration/PARENT_BRAIN.md); latest live Parent main reviewed at `7e6508e5d0186f217443964746d0f16f8dd5e92e` on 2026-12-03. The owner-approved global-lanes package remains QUEUED and has not been adopted locally. |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Validated governance/content commit | 79afa0ee66863045c617781d8b5e784d04b67aad |
 | Documentation Validation | SUCCESS — run 46310241970, job 141494757098; 19/19 checker tests and 65 tracked Markdown files passed |
