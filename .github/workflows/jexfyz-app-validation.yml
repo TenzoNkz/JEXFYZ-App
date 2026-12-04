@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - ".github/workflows/jexfyz-app-validation.yml"
+      - ".github/workflows/jexfyz-app-debug-build.yml"
       - "app/analysis_options.yaml"
       - "app/pubspec.yaml"
       - "app/pubspec.lock"

@@ -16,6 +16,7 @@ on:
     types: [opened, reopened]
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -44,7 +45,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Verify owner trigger, task contract, repair ancestry and exact source SHA
+      - name: Verify owner trigger, task contract, repair ancestry, source tree and Source Validation provenance
         shell: bash
         env:
           TASK_ID_INPUT: ${{ inputs.task_id }}
@@ -52,6 +53,7 @@ jobs:
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = "refs/heads/main"
@@ -94,10 +96,63 @@ jobs:
           task_state="$(field "Status")"
           test "$task_state" = "READY_FOR_BUILD_COMMAND" || test "$task_state" = "IN_PROGRESS"
           test "$(field "Exact source SHA")" = "$expected"
-          [[ "$(field "Exact recursive source tree SHA")" =~ ^[0-9a-f]{40}$ ]]
+          expected_tree="$(field "Exact recursive source tree SHA")"
+          [[ "$expected_tree" =~ ^[0-9a-f]{40}$ ]]
+          actual_tree="$(git rev-parse "$expected^{tree}")"
+          if [ "$actual_tree" != "$expected_tree" ]; then
+            echo "Source tree mismatch: task=$expected_tree actual=$actual_tree"
+            exit 1
+          fi
           test "$(field "Source Validation exact SHA")" = "$expected"
           validation="$(field "Source Validation run/job/result")"
-          grep -Eq '[0-9]{8,}.*[0-9]{8,}.*SUCCESS' <<< "$validation"
+          if [[ ! "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]; then
+            echo "Source Validation run/job/result must be an exact run ID / job ID / SUCCESS tuple."
+            exit 1
+          fi
+          validation_run_id="${BASH_REMATCH[1]}"
+          validation_job_id="${BASH_REMATCH[2]}"
+          validation_sha="$(field "Source Validation exact SHA")"
+          test "$validation_sha" = "$expected"
+
+          validation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$validation_run_id"
+          validation_run_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$validation_run_url")"
+          jq -e \
+            --argjson expected_run_id "$validation_run_id" \
+            --arg expected_sha "$expected" '
+              .id == $expected_run_id and
+              .status == "completed" and
+              .conclusion == "success" and
+              .path == ".github/workflows/jexfyz-app-validation.yml" and
+              .head_branch == "main" and
+              .head_sha == $expected_sha
+            ' <<< "$validation_run_json" >/dev/null
+
+          validation_jobs_url="$validation_run_url/jobs?per_page=100"
+          validation_jobs_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$validation_jobs_url")"
+          jq -e \
+            --argjson expected_run_id "$validation_run_id" \
+            --argjson expected_job_id "$validation_job_id" '
+              .total_count == (.jobs | length) and
+              ([.jobs[] | select(.id == $expected_job_id)] | length) == 1 and
+              ([.jobs[] | select(
+                .id == $expected_job_id and
+                .run_id == $expected_run_id and
+                .status == "completed" and
+                .conclusion == "success"
+              )] | length) == 1
+            ' <<< "$validation_jobs_json" >/dev/null
+
+          echo "SOURCE_TREE_SHA=$actual_tree" >> "$GITHUB_ENV"
+          echo "VALIDATION_RUN_ID=$validation_run_id" >> "$GITHUB_ENV"
+          echo "VALIDATION_JOB_ID=$validation_job_id" >> "$GITHUB_ENV"
           repair_base="$(field "REPAIR_BASE_SHA")"
           [[ "$repair_base" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$repair_base^{commit}"
@@ -218,19 +273,55 @@ jobs:
       - name: Build Android Debug APK
         run: flutter build apk --debug
 
-      - name: Verify APK and record SHA-256
+      - name: Verify Debug APK metadata, certificate and SHA-256
         id: apk
         shell: bash
         run: |
           set -euo pipefail
           apk="build/app/outputs/flutter-apk/app-debug.apk"
           test -s "$apk"
+
+          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          test -n "$sdk_root"
+          test -d "$sdk_root"
+          apkanalyzer="$(find "$sdk_root/cmdline-tools" -type f -name apkanalyzer -print 2>/dev/null | sort -V | tail -n 1)"
+          apksigner="$(find "$sdk_root/build-tools" -type f -name apksigner -print 2>/dev/null | sort -V | tail -n 1)"
+          test -n "$apkanalyzer"
+          test -x "$apkanalyzer"
+          test -n "$apksigner"
+          test -x "$apksigner"
+
+          application_id="$("$apkanalyzer" manifest application-id "$apk")"
+          version_name="$("$apkanalyzer" manifest version-name "$apk")"
+          debuggable="$("$apkanalyzer" manifest debuggable "$apk")"
+          test "$application_id" = "com.horizontalzzz.jexfyz"
+          test "$version_name" = "Telegram @horizontalzzz"
+          test "$debuggable" = "true"
+
+          signature_output="$("$apksigner" verify --verbose --print-certs "$apk" 2>&1)"
+          printf '%s\n' "$signature_output"
+          grep -Fq "Number of signers: 1" <<< "$signature_output"
+          certificate_identity="$(sed -n 's/^Signer #1 certificate DN: //p' <<< "$signature_output")"
+          test "$certificate_identity" = "CN=Android Debug, O=Android, C=US"
+          certificate_sha256="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$signature_output" | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
+          [[ "$certificate_sha256" =~ ^[0-9a-f]{64}$ ]]
+
           size="$(stat --printf='%s' "$apk")"
           sha="$(sha256sum "$apk" | awk '{print $1}')"
           echo "size_bytes=$size" >> "$GITHUB_OUTPUT"
           echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          echo "application_id=$application_id" >> "$GITHUB_OUTPUT"
+          echo "version_name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "debuggable=$debuggable" >> "$GITHUB_OUTPUT"
+          echo "certificate_identity=$certificate_identity" >> "$GITHUB_OUTPUT"
+          echo "certificate_sha256=$certificate_sha256" >> "$GITHUB_OUTPUT"
           echo "APK_SIZE_BYTES=$size"
           echo "APK_SHA256=$sha"
+          echo "APK_APPLICATION_ID=$application_id"
+          echo "APK_VERSION_NAME=$version_name"
+          echo "APK_DEBUGGABLE=$debuggable"
+          echo "APK_CERTIFICATE_IDENTITY=$certificate_identity"
+          echo "APK_CERTIFICATE_SHA256=$certificate_sha256"
 
       - name: Upload Android Debug APK
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -251,6 +342,14 @@ jobs:
         env:
           EXPECTED_SHA256: ${{ steps.apk.outputs.sha256 }}
           EXPECTED_SIZE: ${{ steps.apk.outputs.size_bytes }}
+          SOURCE_TREE_SHA: ${{ env.SOURCE_TREE_SHA }}
+          VALIDATION_RUN_ID: ${{ env.VALIDATION_RUN_ID }}
+          VALIDATION_JOB_ID: ${{ env.VALIDATION_JOB_ID }}
+          APPLICATION_ID: ${{ steps.apk.outputs.application_id }}
+          VERSION_NAME: ${{ steps.apk.outputs.version_name }}
+          DEBUGGABLE: ${{ steps.apk.outputs.debuggable }}
+          CERTIFICATE_IDENTITY: ${{ steps.apk.outputs.certificate_identity }}
+          CERTIFICATE_SHA256: ${{ steps.apk.outputs.certificate_sha256 }}
         run: |
           set -euo pipefail
           original="build/app/outputs/flutter-apk/app-debug.apk"
@@ -269,6 +368,13 @@ jobs:
             echo
             echo "- Task: $TASK_ID"
             echo "- Exact source SHA: $SOURCE_SHA"
+            echo "- Exact source tree SHA: $SOURCE_TREE_SHA"
+            echo "- Source Validation run/job: $VALIDATION_RUN_ID / $VALIDATION_JOB_ID (SUCCESS)"
+            echo "- Application ID: $APPLICATION_ID"
+            echo "- Version name: $VERSION_NAME"
+            echo "- Debuggable: $DEBUGGABLE"
+            echo "- Signing certificate: $CERTIFICATE_IDENTITY"
+            echo "- Signing certificate SHA-256: $CERTIFICATE_SHA256"
             echo "- Size: $EXPECTED_SIZE bytes"
             echo "- SHA-256: $EXPECTED_SHA256"
             echo "- Artifact count: 1"
