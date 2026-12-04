@@ -53,11 +53,11 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
     def _run_task_slot_parser(self, status: str, expected_task_id: str = "JE-DEBUG-APK-LATEST-001"):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
         parser_match = re.search(
-            r"(?ms)^          parse_build_app_task_row\\(\\) \\{\\n.*?^          \\}\\n",
+            r"(?ms)^          parse_build_app_task_row\(\) \{\n.*?^          \}\n",
             content,
         )
         self.assertIsNotNone(parser_match, "Workflow must define the tested task-slot parser.")
-        parser_source = "\\n".join(
+        parser_source = "\n".join(
             line[10:] if line.startswith("          ") else line
             for line in parser_match.group(0).splitlines()
         )
@@ -65,9 +65,9 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
             status_path = Path(directory) / "status.md"
             status_path.write_text(status, encoding="utf-8")
             command = (
-                "set -euo pipefail\\n"
+                "set -euo pipefail\n"
                 + parser_source
-                + '\\nparse_build_app_task_row "$1" "$2"'
+                + '\nparse_build_app_task_row "$1" "$2"'
             )
             return subprocess.run(
                 ["bash", "-c", command, "task-slot-parser-test", str(status_path), expected_task_id],
@@ -82,7 +82,7 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         status = (
             "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — "
             + tick + task_id + tick
-            + "; run-only, WRITE_SCOPE=NONE, MAX_REPAIR_CYCLES=0 |\\n"
+            + "; run-only, WRITE_SCOPE=NONE, MAX_REPAIR_CYCLES=0 |\n"
         )
         result = self._run_task_slot_parser(status)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -90,29 +90,29 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
 
     def test_status_row_parser_accepts_in_progress_exact_id_without_suffix(self):
         task_id = "JE-DEBUG-APK-LATEST-001"
-        status = f"| BUILD_APP_TASK | IN_PROGRESS — {chr(96)}{task_id}{chr(96)} |\\n"
+        status = f"| BUILD_APP_TASK | IN_PROGRESS — {chr(96)}{task_id}{chr(96)} |\n"
         result = self._run_task_slot_parser(status)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.splitlines(), ["IN_PROGRESS", task_id])
 
     def test_status_row_parser_rejects_missing_or_duplicate_rows(self):
-        missing = self._run_task_slot_parser("| CODE_WORK_PACKAGE | NONE |\\n")
+        missing = self._run_task_slot_parser("| CODE_WORK_PACKAGE | NONE |\n")
         self.assertNotEqual(missing.returncode, 0)
         self.assertIn("found 0", missing.stderr)
 
-        row = "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — " + chr(96) + "JE-DEBUG-APK-LATEST-001" + chr(96) + " |\\n"
+        row = "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — " + chr(96) + "JE-DEBUG-APK-LATEST-001" + chr(96) + " |\n"
         duplicate = self._run_task_slot_parser(row + row)
         self.assertNotEqual(duplicate.returncode, 0)
         self.assertIn("found 2", duplicate.stderr)
 
     def test_status_row_parser_rejects_wrong_and_prefix_colliding_ids(self):
         tick = chr(96)
-        wrong = f"| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — {tick}JE-OTHER-TASK-001{tick} |\\n"
+        wrong = f"| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — {tick}JE-OTHER-TASK-001{tick} |\n"
         result = self._run_task_slot_parser(wrong)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("task ID mismatch", result.stderr)
 
-        prefix = f"| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — {tick}JE-DEBUG-APK-LATEST-001-EXTRA{tick} |\\n"
+        prefix = f"| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — {tick}JE-DEBUG-APK-LATEST-001-EXTRA{tick} |\n"
         result = self._run_task_slot_parser(prefix)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("task ID mismatch", result.stderr)
@@ -121,14 +121,14 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         tick = chr(96)
         for state in ("NONE", "DRAFT", "UNKNOWN_STATE"):
             with self.subTest(state=state):
-                status = f"| BUILD_APP_TASK | {state} — {tick}JE-DEBUG-APK-LATEST-001{tick} |\\n"
+                status = f"| BUILD_APP_TASK | {state} — {tick}JE-DEBUG-APK-LATEST-001{tick} |\n"
                 result = self._run_task_slot_parser(status)
                 self.assertNotEqual(result.returncode, 0)
 
         malformed = (
             "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — "
             + tick + "JE-DEBUG-APK-LATEST-001"
-            + "; missing closing backtick |\\n"
+            + "; missing closing backtick |\n"
         )
         result = self._run_task_slot_parser(malformed)
         self.assertNotEqual(result.returncode, 0)
@@ -142,11 +142,11 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
 
     def test_debug_initial_build_triggers_remain_child_owned(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
-        trigger_block = re.search(r"(?ms)^on:\\n(.*?)^permissions:", content)
+        trigger_block = re.search(r"(?ms)^on:\n(.*?)^permissions:", content)
         self.assertIsNotNone(trigger_block)
         triggers = trigger_block.group(1)
         self.assertIn("  workflow_dispatch:", triggers)
-        self.assertRegex(triggers, r"(?m)^  issues:\\n    types: \\[opened, reopened\\]$")
+        self.assertRegex(triggers, r"(?m)^  issues:\n    types: \[opened, reopened\]$")
         self.assertNotRegex(triggers, r"(?m)^  (?:workflow_run|push):")
         self.assertIn("github.actor == github.repository_owner", content)
         self.assertIn("github.event.issue.user.login == github.repository_owner", content)
