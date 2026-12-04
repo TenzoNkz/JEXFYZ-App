@@ -104,7 +104,7 @@ jobs:
             slot_value="$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' <<< "$slot_value")"
 
             printf -v markdown_tick '\140'
-            slot_pattern="^(READY_FOR_BUILD_COMMAND|IN_PROGRESS)[[:space:]]+${markdown_tick}([A-Z][A-Z0-9]+(-[A-Z0-9]+)+)${markdown_tick}([[:space:]]*;[[:space:]]*[^|]+)?$"
+            slot_pattern="^(READY_FOR_BUILD_COMMAND|IN_PROGRESS)[[:space:]]+—[[:space:]]+${markdown_tick}([A-Z][A-Z0-9]+(-[A-Z0-9]+)+)${markdown_tick}([[:space:]]*;[[:space:]]*[^|]+)?$"
             if [[ ! "$slot_value" =~ $slot_pattern ]]; then
               echo "BUILD_APP_TASK status row must contain an allowed state, one backticked task ID and an optional semicolon suffix." >&2
               return 1
