@@ -20,7 +20,8 @@
 
 ### CODE_WORK_PACKAGE — JE-DEBUG-STATUS-ROW-PARSER-001 — Parse the canonical Build App task-slot row safely
 
-- Status: READY_FOR_EXECUTION_COMMAND.
+- Status: IN_PROGRESS.
+- Execution start main/tree: `27e3bcf8d2051cbc6653cc5fd9c99c15df666231` / `27e3bcf8d2051cbc6653cc5fd9c99c15df666231` (348 recursive entries, `truncated=false`). This start state is authoritative; exclude the later task-record/status persistence commits from the two-path implementation diff.
 - Objective: Correct the Debug Build preflight's active `BUILD_APP_TASK` status-row parser so it accepts the repository's canonical Markdown formatting (backticked exact task ID plus optional descriptive suffix) while still requiring exactly one row, an exact task ID, and an allowed `READY_FOR_BUILD_COMMAND` or `IN_PROGRESS` state. Add regression coverage for the actual status-row shape and invalid/ambiguous rows. Preserve all existing owner, task, source, validation, permission, repair, APK and artifact gates.
 - Execution baseline: Code Full resolves the latest live `main` automatically at task start. No package Base SHA, Tree SHA or manually copied target-blob values are required. Compare the implementation diff against the start state resolved by Code Full itself. Unrelated documentation, memory and status commits do not invalidate this READY package and must not cause a safe-stop or Diskusi re-issue.
 - Changed-file handling: Read the latest contents of the two implementation files before editing. Preserve current changes. If the requested parser fix still applies, proceed against current contents. Stop only if the objective no longer applies, an actual semantic conflict exists, a required path is outside the allowlist, or a genuine authorization/security/safety issue is discovered.
