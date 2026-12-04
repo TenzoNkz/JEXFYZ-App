@@ -8,7 +8,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
-| JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | READY_FOR_REPAIR | Debug Build preflight rejects the valid backticked/suffixed BUILD_APP_TASK status row before Flutter or APK steps. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
+| JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | FIX_APPLIED_NOT_VERIFIED | Parser fix and exact-SHA source/documentation CI pass; post-fix Child Build App dispatch, APK and artifact verification remain pending. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
 
 
 ## Resolved problems
