@@ -5,11 +5,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | COMPLETED — live Build App preflight failure diagnosed; scoped Code Full guard-fix task and durable handoff records saved and read back. |
+| Session status | IN_PROGRESS — implementing the owner-requested permanent Problem Memory intake, per-issue records and Diskusi auto-recall procedure. |
 | Work status | READY — `CODE_WORK_PACKAGE = JE-DEBUG-STATUS-ROW-PARSER-001` is READY_FOR_EXECUTION_COMMAND; `JE-DEBUG-APK-LATEST-001` remains READY but its first trigger failed before build at the task-slot parser. |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
+| Conversation prompt budget | PROMPT 2/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 remains the adopted JE policy pin `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`. Latest reviewed Parent `main` is `5a05b49443126bed80c6611a6bfe00bcdc96c660` (tree `b8d8231b21a6391b52fe50ad7ce57ba1c0904a2e`, 156 entries, untruncated), with owner decision DEC-BRAIN-020 and finding FIND-BRAIN-020. |
 | Latest Code Full source commit | `d738bab10174a80a12c3fe0468d930b1c2cb7850`; tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`; 342 entries; `truncated=false`. |
 | Parent reset | COMPLETED — historical reset closeout; its NONE/NONE snapshot was superseded by the later owner-approved Build App task and the new Code Full guard-fix task below. |
@@ -21,11 +21,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — Debug Build run 47294833623 completed FAILURE at preflight step 3; Flutter/Gradle/APK steps were skipped and zero artifacts exist. Production workflow run 47294833380 was SKIPPED. No retry, release, signing or physical operation occurred. |
-| Current request | Preserve DEC-BRAIN-020 lane separation. Fix the JE Debug Build task-slot parser without adding a Code Full-to-APK trigger; then Build App consumes the same READY task using owner-only workflow_dispatch because issue #52 is already open. LOGOS remains aligned and its superseded tasks stay closed. |
-| Interaction phase | BUILD APP PREFLIGHT FAILURE DIAGNOSED / CODE FULL STATUS-ROW GUARD TASK READY. |
+| Current request | Owner requires every project problem, complaint and failure to be saved as its own durable repository record, discoverable from a new Diskusi chat without repeating the original complaint. Establish an indexed per-problem memory registry and automatic unresolved-issue recall while preserving the active Code Full and Build App task lanes. |
+| Interaction phase | PROBLEM MEMORY DESIGN / DOCUMENTATION UPDATE. |
 | Last verified checkpoint | Diskusi handoff commit `3360bb8b528b53697a8188045b45646ff348154c`, root tree `3d854b27e9a765ab7e9b13f122f9d9ea0ec3e12e`, recursive tree 342 entries / `truncated=false`; Documentation Validation [run `47302086645`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47302086645) / job `144935874065` SUCCESS on the exact checkpoint SHA (54/54 repository tests; 137 Markdown files, no broken links/fragments). |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47302086645`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47302086645), job `144935874065`, exact checkpoint SHA `3360bb8b528b53697a8188045b45646ff348154c`; 54/54 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Start the dedicated `Eksekusi Code Full!` conversation and consume `JE-DEBUG-STATUS-ROW-PARSER-001`; run Documentation Validation and Source Validation on the exact final SHA. Code Full must not trigger or build App. After successful closeout, the dedicated Build App lane uses owner-only workflow_dispatch for the existing task/source; do not create a duplicate issue. |
+| Next action | Commit and validate the Problem Memory registry, operating policy, Diskusi loader/starter and current Build App defect record. Then the previously READY `JE-DEBUG-STATUS-ROW-PARSER-001` remains the next authorized Code Full task; this Diskusi request does not consume or alter either execution slot. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
