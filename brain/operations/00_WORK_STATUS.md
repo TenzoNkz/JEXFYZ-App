@@ -23,8 +23,8 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | External operation | NONE — no App build, APK, release, signing, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation. The 17 legacy trigger issues were already closed as `not_planned`; no issue was changed. |
 | Current request | Preserve separation: Code Full runs source-quality CI only; Child Build App initiates Android Debug Build through the exact owner-authored issue payload or owner-only workflow_dispatch. Report same pattern to Brain; LOGOS is source-inspected as already aligned. |
 | Interaction phase | BUILD APP TRIGGER CONTRACT CORRECTED / PARENT DECISION REPORTED. |
-| Last verified checkpoint | Pre-correction main `c74f96cefaba35f363d522fd1699aab02b79a6f7` / tree `35fbcc5eba8ade3dc74e2b6b9df82370e7745f4f`, 342 entries / `truncated=false`; owner issue trigger fields are now recorded in the active Build App task. |
-| Status-marker validation | PENDING — owner-corrected Build App issue payload, task packet, template and starter are committed in this interaction and await exact-content Documentation Validation. |
+| Last verified checkpoint | Corrected handoff commit `26cadb461921926702bae6ad286742e0a463732c`, root tree `6182ab60005654319ba0d4b0bcc0501a803e4539`, recursive tree 342 entries / `truncated=false`; Documentation Validation run `47285208594` / job `144880119252` SUCCESS (54 tests; 137 Markdown files). |
+| Status-marker validation | SUCCESS — Documentation Validation [run `47285208594`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47285208594), job `144880119252`, exact corrected-content SHA `26cadb461921926702bae6ad286742e0a463732c`; 54/54 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
 | Next action | Start the dedicated `Eksekusi Build App!` conversation; consume `JE-DEBUG-APK-LATEST-001` and create its exact owner-authored issue trigger, or use owner-only workflow_dispatch. Do not create the trigger from Diskusi or Code Full. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
