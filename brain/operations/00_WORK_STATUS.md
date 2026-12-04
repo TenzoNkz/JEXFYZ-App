@@ -5,8 +5,8 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | IN_PROGRESS — `JE-DEBUG-STATUS-ROW-PARSER-001` implementation and exact-SHA validation. |
-| Work status | IN_PROGRESS — `JE-DEBUG-STATUS-ROW-PARSER-001`; Build App remains separately READY_FOR_BUILD_COMMAND and run-only. |
+| Session status | COMPLETED — `JE-DEBUG-STATUS-ROW-PARSER-001` implemented, exact-SHA source and documentation validation passed, and closeout read-back verified. |
+| Work status | READY — `CODE_WORK_PACKAGE = COMPLETED`; `JE-DEBUG-APK-LATEST-001` remains READY_FOR_BUILD_COMMAND and run-only for the dedicated Build App lane. |
 | Workspace | EKSEKUSI_CODE |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
@@ -16,16 +16,16 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Source Validation | SUCCESS — [run `47277230951`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230951), job `144853834175`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; Flutter 3.47.2 / Dart 3.13.2; dependencies PASS; formatter 63/0 changed; analyzer step SUCCESS; Flutter tests 366/366 PASS. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — Code Full closeout | SUCCESS — [run `47277230947`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230947), job `144853834628`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; 54/54 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-DEBUG-STATUS-ROW-PARSER-001`; implementation scope is the Debug Build parser and its repository contract tests. Execution starts from the latest `main`; no package Base SHA/Tree SHA refresh is required. |
+| CODE_WORK_PACKAGE | COMPLETED — `JE-DEBUG-STATUS-ROW-PARSER-001`; exact-SHA Documentation Validation and Source Validation both SUCCESS. |
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-DEBUG-APK-LATEST-001`; run-only, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`; issue #52 is open; first Debug Build run failed before build. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
-| External operation | NONE — Debug Build run 47294833623 completed FAILURE at preflight step 3; Flutter/Gradle/APK steps were skipped and zero artifacts exist. Production workflow run 47294833380 was SKIPPED. No retry, release, signing or physical operation occurred. |
-| Current request | Execute `JE-DEBUG-STATUS-ROW-PARSER-001` against automatically resolved main HEAD `27e3bcf8d2051cbc6653cc5fd9c99c15df666231`; fix the canonical BUILD_APP_TASK row parser and regression tests only. |
-| Interaction phase | CODE FULL — PRE-IMPLEMENTATION / VALIDATION. |
-| Last verified checkpoint | Execution start main/tree `27e3bcf8d2051cbc6653cc5fd9c99c15df666231` / `27e3bcf8d2051cbc6653cc5fd9c99c15df666231`; recursive tree 348 entries, `truncated=false`. |
+| External operation | NONE — Code Full Documentation Validation run `47309636179` and Source Validation run `47309636633` completed SUCCESS on exact SHA `d9ba5fe15761765a7a44d0ef687c9d3f0bb31786`. No Build App run, APK/AAB, signing, release or physical operation was initiated by Code Full. Issue #52 remains open. |
+| Current request | Complete `JE-DEBUG-STATUS-ROW-PARSER-001`: repair the canonical BUILD_APP_TASK status-row parser and regression contract tests while preserving Child Build App ownership. |
+| Interaction phase | CODE FULL — IMPLEMENTATION / EXACT-SHA VALIDATION / CLOSEOUT COMPLETED. |
+| Last verified checkpoint | Implementation SHA `d9ba5fe15761765a7a44d0ef687c9d3f0bb31786`; tree `5bd6a42904e743af146760b4e4b357af0a388008`, 348 entries, `truncated=false`. Documentation Validation #47309636179 / job 144961367473 SUCCESS (60 tests; 141 Markdown files). Source Validation #47309636633 / job 144961371303 SUCCESS (Flutter 3.47.2 / Dart 3.13.2; dependencies and formatter PASS; analyzer SUCCESS; 366/366 tests). |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Implement and test the two allowlisted parser paths, then require exact-final-state Documentation Validation and Source Validation. Do not start Build App or any APK operation. |
+| Next action | Start the dedicated `Eksekusi Build App!` lane and consume the existing `JE-DEBUG-APK-LATEST-001` READY task. Issue #52 is already open; use owner-only `workflow_dispatch` with the unchanged task ID and source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`. Do not create a duplicate issue. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
