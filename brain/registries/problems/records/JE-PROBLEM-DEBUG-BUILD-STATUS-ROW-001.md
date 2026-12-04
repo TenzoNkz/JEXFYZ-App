@@ -1,6 +1,6 @@
 # JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 — Debug Build preflight rejects the valid BUILD_APP_TASK row
 
-- Status: READY_FOR_REPAIR.
+- Status: FIX_APPLIED_NOT_VERIFIED.
 - Category: CI-WORKFLOW / BUILD.
 - First reported: 2026-12-04 (Asia/Jakarta).
 - Last updated: 2026-12-04 (Asia/Jakarta).
@@ -57,7 +57,7 @@ Evidence links:
 - Explanation: The Debug Build preflight uses grep -Fq to match a status row with the task ID in bare text and directly before |. The canonical 00_WORK_STATUS.md row wraps the exact task ID in Markdown backticks and appends a semicolon plus WRITE_SCOPE=NONE and MAX_REPAIR_CYCLES=0 metadata. Both READY and IN_PROGRESS comparisons therefore fail even though the row is valid.
 - Supporting evidence: Complete log for job 144911714659, plus source inspection of .github/workflows/jexfyz-app-debug-build.yml and the exact status file at the run SHA.
 - Alternative causes ruled out: The issue title/marker/body and owner author matched; runner setup and checkout succeeded; the failure occurred at the task-row guard. This run does not establish whether later Source Validation API checks or Flutter/Android stages pass, because they were never reached.
-- Unknowns / limitations: The parser fix has not yet been implemented or revalidated. No Debug APK was built.
+- Unknowns / limitations: The parser correction passed exact-SHA Documentation Validation and Source Validation, but it has not yet been exercised by a post-fix Build App dispatch. No Debug APK or artifact has been produced.
 
 ## Resolution plan and authorization
 
@@ -78,11 +78,26 @@ Evidence links:
 
 ## Resolution evidence
 
-- Fix commit / exact SHA: NOT RUN.
-- Tests / CI on fix: NOT RUN.
-- Debug APK build / artifact: NOT RUN.
-- Current disposition: OPEN — READY_FOR_REPAIR.
-- No source fix or Build App retry is claimed.
+- Fix commit / exact SHA: d9ba5fe15761765a7a44d0ef687c9d3f0bb31786 — SOURCE-INSPECTED; parser fix committed and read back.
+- Documentation Validation: SUCCESS — run 47309636179 / job 144961367473 on exact SHA d9ba5fe15761765a7a44d0ef687c9d3f0bb31786; 60/60 repository tests passed, including parser regression coverage.
+- Source Validation: SUCCESS — run 47309636633 / job 144961371303 on exact SHA d9ba5fe15761765a7a44d0ef687c9d3f0bb31786; locked dependencies PASS, formatter 63 files / 0 changed, analyzer SUCCESS, Flutter tests 366/366 PASS.
+- Debug Build post-fix dispatch / APK / artifact: NOT RUN / NOT VERIFIED.
+- Current disposition: OPEN — FIX_APPLIED_NOT_VERIFIED.
+- The parser fix is verified at source/CI level; end-to-end Build App acceptance remains pending.
+
+## Update — parser fix implemented; Build App end-to-end verification pending
+
+- Updated: 2026-12-04 (Asia/Jakarta), following live Parent/Child repository audit.
+- Lifecycle status: `FIX_APPLIED_NOT_VERIFIED`. The original preflight defect has a source-level correction and exact-SHA validation, but this problem remains open until the Child-owned Build App task passes the post-fix preflight and its required build/QC/artifact gates.
+- Parser fix source commit: `d9ba5fe15761765a7a44d0ef687c9d3f0bb31786`.
+- Current workflow blob: `0d921569f04dea6eb8955f0559fcffdaaa9b21eb` at `.github/workflows/jexfyz-app-debug-build.yml`.
+- Regression test blob: `3a619e0a63e6271a22d493d95d37e6ebc50df93b` at `tests/repository/test_je_app_workflow_contract.py`.
+- Documentation Validation: SUCCESS — run `47309636179`, job `144961367473`, exact SHA `d9ba5fe15761765a7a44d0ef687c9d3f0bb31786`; 60/60 repository tests passed, including the Bash parser regression cases; 141 Markdown files passed link/fragment checking.
+- Source Validation: SUCCESS — run `47309636633`, job `144961371303`, exact SHA `d9ba5fe15761765a7a44d0ef687c9d3f0bb31786`; locked dependencies PASS, formatter 63 files / 0 changed, analyzer step SUCCESS, Flutter tests 366/366 PASS.
+- The live workflow remains registered/active at `.github/workflows/jexfyz-app-debug-build.yml`. Its initial entry points remain the owner-authored issue event and owner-only `workflow_dispatch`; no Code Full `workflow_run` or ordinary push-to-build trigger was introduced.
+- Issue [#52](https://github.com/TenzoNkz/JEXFYZ-App/issues/52) remains OPEN and already contains the exact task payload. Its initial issue event was consumed by pre-fix run [47294833623](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47294833623), which failed at preflight step 3; the downstream Flutter and APK steps were skipped. Do not create another issue.
+- Remaining acceptance: the dedicated Child `Eksekusi Build App!` lane must re-check task `JE-DEBUG-APK-LATEST-001` and use its existing owner-only `workflow_dispatch` fallback on `main`, with the unchanged source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`. Verify the post-fix task preflight, then formatter/analyzer/tests, Debug APK metadata/certificate, artifact SHA-256 and byte-for-byte round trip. Parent Diskusi and Parent Eksekusi must not dispatch or build.
+- No APK, artifact, release, signing, Firmware/device/physical operation is claimed.
 
 ## Occurrence and handoff history
 
@@ -91,9 +106,8 @@ Evidence links:
 ## Resume without the original chat
 
 - Search terms: Debug Build preflight; BUILD_APP_TASK; exact task ID row; backticks; run-only suffix; issue #52; run #47294833623.
-- Current exact problem status: READY_FOR_REPAIR.
-- Files and evidence to re-fetch: active CHAT_TRANSFER.md, 00_WORK_STATUS.md, .github/workflows/jexfyz-app-debug-build.yml, tests/repository/test_je_app_workflow_contract.py, issue #52, Debug Build run/job #47294833623/144911714659 and Source Validation run #47277230951.
-- Task packet to consume: JE-DEBUG-STATUS-ROW-PARSER-001 in CHAT_TRANSFER.md.
-- One precise next action: Start Eksekusi Code Full!, consume the READY parser-fix task, fix the guard and regression tests, and require exact-SHA Documentation Validation and Source Validation; do not build or dispatch the APK from Code Full.
-- After Code Full closeout: Start Eksekusi Build App!, re-check the same Build App task and use its owner-only workflow_dispatch fallback with the unchanged task ID and source SHA. Issue #52 is already open; do not create a duplicate issue.
+- Current exact problem status: FIX_APPLIED_NOT_VERIFIED.
+- Files and evidence to re-fetch: active CHAT_TRANSFER.md, 00_WORK_STATUS.md, .github/workflows/jexfyz-app-debug-build.yml, tests/repository/test_je_app_workflow_contract.py, issue #52, original pre-fix run/job #47294833623/144911714659, parser-fix SHA d9ba5fe15761765a7a44d0ef687c9d3f0bb31786 and exact-SHA Source/Documentation Validation runs #47309636633/#47309636179.
+- Task packet already closed: JE-DEBUG-STATUS-ROW-PARSER-001. Do not reopen or duplicate it.
+- One precise next action: Start/continue the dedicated Child Eksekusi Build App! conversation and consume READY task JE-DEBUG-APK-LATEST-001. Use owner-only workflow_dispatch on main with task_id=JE-DEBUG-APK-LATEST-001 and expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850. Issue #52 is already open; do not create a duplicate issue.
 - Owner input required: NONE at this checkpoint; ask only if live evidence introduces a new material choice or authorization requirement.
