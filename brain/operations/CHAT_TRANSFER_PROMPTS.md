@@ -51,7 +51,8 @@ READ:
 - All task paths, source folders, callers, tests, configs, scripts, workflows, skills, requirements and safety files named by the manifest/task.
 
 CONTINUE:
-- Consume the live Code Full task and follow its acceptance/evidence fields.
+- Consume the live READY Code Full task and follow its objective, exact path allowlist, acceptance criteria and safety exclusions.
+- Start from the latest `main` automatically. Do not stop or request Diskusi to republish the task because historical Base SHA/Tree SHA values differ or unrelated documentation/status commits were added. Inspect current in-scope files and reconcile relevant edits. Git identifiers are executor-side evidence only, not owner inputs.
 - Follow the loaded Code Full role, write and validation rules.
 ~~~
 

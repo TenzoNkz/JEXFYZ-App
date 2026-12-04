@@ -16,6 +16,13 @@ All three Child conversations have full-repository read access. Role boundaries 
 - Repairs are minimal and based on observed job logs. Do not add features, change product requirements, weaken tests, hide failures or modify Firmware.
 - Dependency/lockfile changes, new packages, signing/secrets, permission escalation, production release/publication, device/serial/GPIO, flashing and physical actions remain separately gated and excluded by default.
 
+## Code Full task continuity
+
+- `CODE_WORK_PACKAGE` readiness is based on the approved change, exact path/operation allowlist, acceptance criteria and exclusions—not a pinned starting commit/tree or manually supplied file hashes.
+- Code Full automatically starts from current live `main` and current file contents. Documentation/status commits made after Diskusi prepares a task do not invalidate it and do not require task re-issuance.
+- If an allowlisted file changed, inspect and reconcile the current content. Continue when the same objective and scope still apply; stop only for a real conflict or missing authorization. Compare the final implementation diff with the start state resolved by Code Full itself.
+- Preserve exact commit/source provenance inside CI/build records where reproducibility requires it. Do not make the owner or Diskusi maintain those identifiers as a prerequisite to execution.
+
 ## Authorization and evidence
 
 A READY Parent Brain package may authorize exact JE paths across repositories without a duplicate JE-local task slot. Local task slots remain authoritative for JE-only work. Every commit and CI run must identify the exact source SHA; preserve completed history and failure evidence. The production signed-release workflow remains separate and must not be repurposed for Debug APK work.

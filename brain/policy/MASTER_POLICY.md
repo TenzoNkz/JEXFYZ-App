@@ -10,6 +10,8 @@ Status: canonical operating policy for every project chat. Read this file before
 - This repository contains the App, Firmware source, tests, workflow and canonical project memory. The separate TenzoNkz/JEXFYZ-Firmware artifact repository is restricted to JEXFYZ.cpp.bin; do not turn it into a documentation mirror or inspect/mutate its payload during ordinary App repository cleanup.
 - Owner instructions and explicit decisions control requirements and authorization. Live main source/config/tests/workflow and current Actions/Release records establish what is actually implemented or released. Canonical notes explain intent and contracts. Checkpoints and chat recollection never override newer verified evidence.
 - Label owner reports, source inspection, static checks, executed tests, CI, published artifacts and physical-device results separately. Never promote one evidence class into another.
+- **Task continuity:** A `CODE_WORK_PACKAGE` is authorized by its approved objective, explicit path/operation allowlist, acceptance criteria and exclusions. A package base commit, tree identifier or target-blob identifier is not a readiness prerequisite. Executors resolve the current `main` state and current file contents automatically when work starts. Unrelated documentation/status commits do not invalidate a READY task and must never cause a SHA-refresh/reissue loop. If an allowlisted file changed after task preparation, inspect its current contents and continue when the approved objective and scope still apply; stop only for a real scope, requirement, authorization, safety or material source conflict. Git identifiers are executor-side audit/CI evidence, not owner action items.
+
 
 ## 1A. Parent Brain authority and shared-intelligence obligations
 
@@ -30,6 +32,14 @@ JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER
 | Diskusi! | Discussion, research, requirements and direct maintenance of ordinary repository files. It may change documentation, notes, memory, prompts, indexes, configuration, scripts, tooling, workflows, repository tests and non-App/non-Firmware code. It must not change App or Firmware implementation source or App-owned implementation/verification code. | Prepares CODE_WORK_PACKAGE for approved App/Firmware implementation; issues BUILD_APP_TASK only after successful Code Full closeout. |
 | Eksekusi Code Full! | Approved Flutter App implementation source, App-owned implementation tests, ESP32-C3 Firmware .ino source, Firmware tests/contracts, and explicitly assigned repository Code/tooling. | CODE_WORK_PACKAGE only. |
 | Eksekusi Build App! | Flutter/Android validation, Debug APK/QC/artifact verification and task-scoped build-blocking repairs. It is not the primary feature-implementation lane. | BUILD_APP_TASK with WRITE_OBJECTIVE, exact WRITE_SCOPE and MAX_REPAIR_CYCLES. |
+
+### CODE_WORK_PACKAGE baseline and continuity
+
+- READY is determined by the task objective, exact allowed paths/operations, acceptance criteria and protected boundaries. Do not require a package Base SHA, Tree SHA or manually copied target-blob identifiers.
+- At execution start, Code Full reads the current live `main`, resolves its working baseline automatically, and inspects the latest contents of every allowlisted path. Store Git identifiers in execution evidence only when useful for audit or CI provenance.
+- Commits outside the task's implementation scope—including Diskusi's documentation, memory and status updates—do not invalidate the package. Do not safe-stop or ask Diskusi to reissue READY solely because main advanced.
+- If an allowed file has relevant changes since task preparation, reconcile against its current content and preserve those changes. Continue when the same requested change remains applicable. Escalate only an actual semantic conflict, changed requirement, missing authorization, scope expansion or safety issue.
+- Compare the implementation diff against the executor-resolved start state, not a stale base copied into the task packet. This is an internal control, not an owner-facing SHA/Tree workflow.
 
 ### Diskusi! — active file-maintenance and planning subchat
 
@@ -52,7 +62,7 @@ JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER
 
 - Send only the complete Eksekusi Code Full! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
 - Consume only the one CODE_WORK_PACKAGE marked READY_FOR_EXECUTION_COMMAND. Never infer work from the other slot or chat history.
-- Own approved Flutter/Dart App implementation source, App-owned tests, ESP32-C3 Firmware .ino source, Firmware-specific tests/contracts and explicitly scoped repository Code/tooling. Implement only the exact CODE_WORK_PACKAGE allowlist. Do not claim Android APK build success unless the actual build ran and is evidenced.
+- Own approved Flutter/Dart App implementation source, App-owned tests, ESP32-C3 Firmware .ino source, Firmware-specific tests/contracts and explicitly scoped repository Code/tooling. Implement only the exact CODE_WORK_PACKAGE allowlist. Always start from the latest live `main`; a changed historical base/tree or unrelated commit is not a blocker and does not require Diskusi to refresh the packet. Do not claim Android APK build success unless the actual build ran and is evidenced.
 - Diagnose and repair failures that are inside the authorized scope; do not weaken tests, gates or safety requirements to force a pass.
 - The Firmware source deliverable is one .ino sketch file; its sketch directory and .ino basename must match. The owner compiles it manually in ArduinoDroid. Record ArduinoDroid compilation as OWNER-MANUAL / NOT VERIFIED until owner evidence is supplied. Never claim that ChatGPT compiled, flashed or physically tested Firmware.
 - Code Full closes its implementation only after the allowlist is complete, source-level checks pass, final SHA and diff are read back, and the linked App build handoff is ready.
@@ -73,7 +83,7 @@ JE has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER
 - One selected executor consumes only its matching READY slot and leaves the other untouched.
 - Parent Eksekusi may carry an exact cross-repository package that includes JE paths, including App/Firmware source, only when those exact paths and operations are explicitly listed in the Parent READY checkpoint. The Child's local technical and safety policies remain binding.
 - No Child prompt or task slot authorizes flashing, serial/device access, BLE/device actuation, OTA execution, electrical loads, signing, production or publication unless separately and explicitly authorized with the required safety/release gates.
-- Read live source and connected callers/tests/configuration before editing; fetch current main and target blob SHAs before every write; inspect the full diff and read back every changed path.
+- Read live source and connected callers/tests/configuration before editing. Resolve current `main` and target contents automatically before every write; inspect the full diff and read back every changed path. Any Git identifiers needed for safe operations or validation are resolved by the executor, never requested from the owner.
 
 ## 2A. Per-interaction status lifecycle
 

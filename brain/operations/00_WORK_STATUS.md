@@ -5,27 +5,27 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | BLOCKED — Code Full preflight safe-stop: active package baseline reconciliation failed; no implementation paths were modified. |
-| Work status | BLOCKED — `JE-DEBUG-STATUS-ROW-PARSER-001` is DRAFT pending a refreshed execution baseline; `JE-DEBUG-APK-LATEST-001` remains READY_FOR_BUILD_COMMAND and run-only. |
-| Workspace | EKSEKUSI_CODE |
+| Session status | IN_PROGRESS — Diskusi removed the stale-baseline reissue gate and restored the parser task to READY; Documentation Validation is pending. |
+| Work status | READY — `JE-DEBUG-STATUS-ROW-PARSER-001` is READY_FOR_EXECUTION_COMMAND; `JE-DEBUG-APK-LATEST-001` remains READY_FOR_BUILD_COMMAND and run-only. |
+| Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
+| Conversation prompt budget | PROMPT 3/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 remains the adopted JE policy pin `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`. Latest reviewed Parent `main` is `5a05b49443126bed80c6611a6bfe00bcdc96c660` (tree `b8d8231b21a6391b52fe50ad7ce57ba1c0904a2e`, 156 entries, untruncated), with owner decision DEC-BRAIN-020 and finding FIND-BRAIN-020. |
-| Latest Code Full source commit | `d738bab10174a80a12c3fe0468d930b1c2cb7850`; tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`; 342 entries; `truncated=false`. |
+| Build App source baseline (internal provenance) | The linked run-only Build App task retains its existing validated source and Source Validation evidence. Code Full must not ask Diskusi or the owner to copy or refresh Git identifiers for this parser-only task. |
 | Parent reset | COMPLETED — historical reset closeout; its NONE/NONE snapshot was superseded by the later owner-approved Build App task and the new Code Full guard-fix task below. |
 | Source Validation | SUCCESS — [run `47277230951`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230951), job `144853834175`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; Flutter 3.47.2 / Dart 3.13.2; dependencies PASS; formatter 63/0 changed; analyzer step SUCCESS; Flutter tests 366/366 PASS. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — Code Full closeout | SUCCESS — [run `47277230947`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230947), job `144853834628`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; 54/54 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
-| CODE_WORK_PACKAGE | DRAFT — `JE-DEBUG-STATUS-ROW-PARSER-001`; blocked pending baseline refresh and re-issuance by Diskusi. |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-DEBUG-STATUS-ROW-PARSER-001`; implementation scope is the Debug Build parser and its repository contract tests. Execution starts from the latest `main`; no package Base SHA/Tree SHA refresh is required. |
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-DEBUG-APK-LATEST-001`; run-only, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`; issue #52 is open; first Debug Build run failed before build. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — Debug Build run 47294833623 completed FAILURE at preflight step 3; Flutter/Gradle/APK steps were skipped and zero artifacts exist. Production workflow run 47294833380 was SKIPPED. No retry, release, signing or physical operation occurred. |
-| Current request | Execute `JE-DEBUG-STATUS-ROW-PARSER-001`; preflight detected 14 changed paths across 8 commits from the packet base instead of the four-path reconciliation declared by the package. |
-| Interaction phase | CODE FULL PREFLIGHT / SAFE STOP — baseline mismatch. |
-| Last verified checkpoint | Code Full safe-stop checkpoint commit `7f4591021a4e61b88ce0cf446e5feeb7fa1d4eb4`; `CHAT_TRANSFER.md` task status read back as DRAFT. No implementation changes or workflow operations were made. |
+| Current request | Remove the stale Base SHA/Tree SHA reissue gate and let the approved parser repair proceed from current `main`. |
+| Interaction phase | DISKUSI / TASK-CONTINUITY POLICY RESET — VALIDATION PENDING. |
+| Last verified checkpoint | Diskusi restored `JE-DEBUG-STATUS-ROW-PARSER-001` to READY and limited implementation to the two approved parser/test paths. No implementation source or build operation was performed by Diskusi. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Start Diskusi to refresh the Code Work Package base SHA/tree and target-blob preconditions against current `main`, document the existing 14-path governance delta, preserve the exact two implementation paths, then re-issue READY. Only after that may Code Full repeat preflight. |
+| Next action | After Documentation Validation succeeds, start `Eksekusi Code Full!` and consume the existing READY `JE-DEBUG-STATUS-ROW-PARSER-001` task. Code Full reads current `main`, repairs only the two implementation paths, and runs Documentation Validation plus Source Validation. Do not dispatch or build APK; Build App remains separate. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
