@@ -88,7 +88,7 @@ jobs:
             local slot_task_id
 
             mapfile -t rows < <(
-              grep -E '^[[:space:]]*\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\|' "$status_file" || true
+              grep -E '^[[:space:]]*\\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\\|' "$status_file" || true
             )
             if [ "${#rows[@]}" -ne 1 ]; then
               echo "Expected exactly one BUILD_APP_TASK status row; found ${#rows[@]}." >&2
@@ -96,14 +96,14 @@ jobs:
             fi
 
             row="${rows[0]}"
-            if [[ ! "$row" =~ ^[[:space:]]*\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\|([^|]*)\|[[:space:]]*$ ]]; then
+            if [[ ! "$row" =~ ^[[:space:]]*\\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\\|([^|]*)\\|[[:space:]]*$ ]]; then
               echo "BUILD_APP_TASK status row is malformed." >&2
               return 1
             fi
             slot_value="${BASH_REMATCH[1]}"
             slot_value="$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' <<< "$slot_value")"
 
-            printf -v markdown_tick '\140'
+            printf -v markdown_tick '\\140'
             slot_pattern="^(READY_FOR_BUILD_COMMAND|IN_PROGRESS)[[:space:]]+—[[:space:]]+${markdown_tick}([A-Z][A-Z0-9]+(-[A-Z0-9]+)+)${markdown_tick}([[:space:]]*;[[:space:]]*[^|]+)?$"
             if [[ ! "$slot_value" =~ $slot_pattern ]]; then
               echo "BUILD_APP_TASK status row must contain an allowed state, one backticked task ID and an optional semicolon suffix." >&2
@@ -117,16 +117,15 @@ jobs:
               return 1
             fi
 
-            printf '%s\n%s\n' "$slot_state" "$slot_task_id"
+            printf '%s\\n%s\\n' "$slot_state" "$slot_task_id"
           }
 
           slot_values="$(parse_build_app_task_row /tmp/current-status.md "$task_id")"
           mapfile -t slot_values_array <<< "$slot_values"
           test "${#slot_values_array[@]}" = "2"
-          task_state="${slot_values_array[0]}"
+          task_slot_state="${slot_values_array[0]}"
           slot_task_id="${slot_values_array[1]}"
           test "$slot_task_id" = "$task_id"
-
           git show "origin/main:brain/operations/CHAT_TRANSFER.md" > /tmp/current-checkpoint.md
           packet="$(awk -v heading="### BUILD_APP_TASK — $task_id" '
             $0 == heading { found=1 }
@@ -143,330 +142,7 @@ jobs:
             sed -n "s/^- $label: //p" <<< "$packet"
           }
           task_state="$(field "Status")"
-          test "$task_state" = "READY_FOR_BUILD_COMMAND" || test "$task_state" = "IN_PROGRESS"
-          test "$(field "Exact source SHA")" = "$expected"
-          expected_tree="$(field "Exact recursive source tree SHA")"
-          [[ "$expected_tree" =~ ^[0-9a-f]{40}$ ]]
-          actual_tree="$(git rev-parse "$expected^{tree}")"
-          if [ "$actual_tree" != "$expected_tree" ]; then
-            echo "Source tree mismatch: task=$expected_tree actual=$actual_tree"
-            exit 1
-          fi
-          test "$(field "Source Validation exact SHA")" = "$expected"
-          validation="$(field "Source Validation run/job/result")"
-          if [[ ! "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]; then
-            echo "Source Validation run/job/result must be an exact run ID / job ID / SUCCESS tuple."
-            exit 1
-          fi
-          validation_run_id="${BASH_REMATCH[1]}"
-          validation_job_id="${BASH_REMATCH[2]}"
-          validation_sha="$(field "Source Validation exact SHA")"
-          test "$validation_sha" = "$expected"
-
-          validation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$validation_run_id"
-          validation_run_json="$(curl --fail --silent --show-error \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "$validation_run_url")"
-          jq -e \
-            --argjson expected_run_id "$validation_run_id" \
-            --arg expected_sha "$expected" '
-              .id == $expected_run_id and
-              .status == "completed" and
-              .conclusion == "success" and
-              .path == ".github/workflows/jexfyz-app-validation.yml" and
-              .head_branch == "main" and
-              .head_sha == $expected_sha
-            ' <<< "$validation_run_json" >/dev/null
-
-          validation_jobs_url="$validation_run_url/jobs?per_page=100"
-          validation_jobs_json="$(curl --fail --silent --show-error \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "$validation_jobs_url")"
-          jq -e \
-            --argjson expected_run_id "$validation_run_id" \
-            --argjson expected_job_id "$validation_job_id" '
-              .total_count == (.jobs | length) and
-              ([.jobs[] | select(.id == $expected_job_id)] | length) == 1 and
-              ([.jobs[] | select(
-                .id == $expected_job_id and
-                .run_id == $expected_run_id and
-                .status == "completed" and
-                .conclusion == "success"
-              )] | length) == 1
-            ' <<< "$validation_jobs_json" >/dev/null
-
-          echo "SOURCE_TREE_SHA=$actual_tree" >> "$GITHUB_ENV"
-          echo "VALIDATION_RUN_ID=$validation_run_id" >> "$GITHUB_ENV"
-          echo "VALIDATION_JOB_ID=$validation_job_id" >> "$GITHUB_ENV"
-          repair_base="$(field "REPAIR_BASE_SHA")"
-          [[ "$repair_base" =~ ^[0-9a-f]{40}$ ]]
-          git cat-file -e "$repair_base^{commit}"
-          git merge-base --is-ancestor "$repair_base" "$expected"
-          objective="$(field "WRITE_OBJECTIVE")"
-          write_scope="$(field "WRITE_SCOPE")"
-          cycles="$(field "MAX_REPAIR_CYCLES")"
-          retry="$(field "REPAIR_RETRY_ENABLED")"
-          marker="$(field "REPAIR_COMMIT_MARKER")"
-          failure="$(field "Failing step record")"
-          # Required canonical task fields: WRITE_OBJECTIVE:, WRITE_SCOPE:, REPAIR_BASE_SHA:,
-          # MAX_REPAIR_CYCLES:, REPAIR_RETRY_ENABLED: and REPAIR_COMMIT_MARKER:.
-
-          if [ "$write_scope" = "NONE" ]; then
-            test "$objective" = "NONE"
-            test "$cycles" = "0"
-            test "$retry" = "NO"
-            test "$marker" = "NONE"
-            test "$repair_base" = "$expected"
-          else
-            test "$objective" != "NONE"
-            [[ "$cycles" =~ ^[1-3]$ ]]
-            [[ "$marker" =~ ^[A-Z0-9][A-Z0-9-]{7,63}$ ]]
-            if [ "$retry" = "YES" ]; then
-              test "$task_state" = "IN_PROGRESS"
-              test "$failure" != "NONE"
-            else
-              test "$retry" = "NO"
-              test "$failure" = "NONE"
-            fi
-
-            IFS=';' read -r -a scope_entries <<< "$write_scope"
-            test "${#scope_entries[@]}" -gt 0
-            for entry in "${scope_entries[@]}"; do
-              entry="$(xargs <<< "$entry")"
-              [[ "$entry" =~ ^(MODIFY|ADD|DELETE)[[:space:]]+[A-Za-z0-9_./-]+$ ]]
-              path="${entry#* }"
-              [[ "$path" != /* ]]
-              [[ "$path" != *..* ]]
-              case "$path" in
-                firmware/*|hardware/*|secrets/*|credentials/*|keys/*|*pubspec.yaml|*pubspec.lock|*gradle-wrapper*|*key.properties|*.jks|*.keystore|*.p12|*.pem|*.lock|.github/workflows/jexfyz-app-build-trigger.yml)
-                  echo "WRITE_SCOPE path is explicitly prohibited: $path"; exit 1 ;;
-              esac
-            done
-
-            diff_file="$(mktemp)"
-            git diff --name-status "$repair_base..$expected" > "$diff_file"
-            while read -r change path; do
-              [ -z "$change" ] && continue
-              case "$change" in
-                M) operation="MODIFY" ;;
-                A) operation="ADD" ;;
-                D) operation="DELETE" ;;
-                *) echo "Unsupported repair diff status: $change"; exit 1 ;;
-              esac
-              matched=0
-              for allowed in "${scope_entries[@]}"; do
-                allowed="$(xargs <<< "$allowed")"
-                if [ "$allowed" = "$operation $path" ]; then
-                  matched=1
-                  break
-                fi
-              done
-              if [ "$matched" -ne 1 ]; then
-                echo "Unscoped repair change: $operation $path"; exit 1
-              fi
-            done < "$diff_file"
-            if [ -s "$diff_file" ]; then
-              while read -r commit_sha; do
-                git log -1 --format=%B "$commit_sha" | grep -Fxq "$marker" || {
-                  echo "Repair commit is missing required marker $marker: $commit_sha"; exit 1;
-                }
-              done < <(git rev-list "$repair_base..$expected")
-            fi
-          fi
-
-          git checkout --detach "$expected"
-          test "$(git rev-parse HEAD)" = "$expected"
-          echo "SOURCE_SHA=$expected" >> "$GITHUB_ENV"
-          echo "TASK_ID=$task_id" >> "$GITHUB_ENV"
-          echo "VERIFIED_SOURCE_SHA=$expected"
-
-      - name: Verify complete Flutter project
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s pubspec.yaml
-          test -s pubspec.lock
-          test -x android/gradlew
-          test -f android/gradlew.bat
-          test -s android/gradle/wrapper/gradle-wrapper.jar
-
-      - name: Set up Java 17
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
-        with:
-          distribution: zulu
-          java-version: "17"
-
-      - name: Set up pinned Flutter stable
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
-        with:
-          flutter-version: "3.47.2"
-          channel: stable
-          cache: false
-
-      - name: Resolve locked dependencies
-        run: flutter pub get --enforce-lockfile
-
-      - name: Check Dart formatting
-        run: dart format --output=none --set-exit-if-changed lib test
-
-      - name: Analyze Flutter application
-        run: flutter analyze --no-fatal-infos
-
-      - name: Run Flutter tests
-        run: flutter test
-
-      - name: Build Android Debug APK
-        run: flutter build apk --debug
-
-      - name: Verify Debug APK metadata, certificate and SHA-256
-        id: apk
-        shell: bash
-        run: |
-          set -euo pipefail
-          apk="build/app/outputs/flutter-apk/app-debug.apk"
-          test -s "$apk"
-
-          sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
-          test -n "$sdk_root"
-          test -d "$sdk_root"
-          apkanalyzer="$(find "$sdk_root/cmdline-tools" -type f -name apkanalyzer -print 2>/dev/null | sort -V | tail -n 1)"
-          apksigner="$(find "$sdk_root/build-tools" -type f -name apksigner -print 2>/dev/null | sort -V | tail -n 1)"
-          test -n "$apkanalyzer"
-          test -x "$apkanalyzer"
-          test -n "$apksigner"
-          test -x "$apksigner"
-
-          application_id="$("$apkanalyzer" manifest application-id "$apk")"
-          version_name="$("$apkanalyzer" manifest version-name "$apk")"
-          debuggable="$("$apkanalyzer" manifest debuggable "$apk")"
-          test "$application_id" = "com.horizontalzzz.jexfyz"
-          test "$version_name" = "Telegram @horizontalzzz"
-          test "$debuggable" = "true"
-
-          signature_output="$("$apksigner" verify --verbose --print-certs "$apk" 2>&1)"
-          printf '%s\n' "$signature_output"
-          grep -Fq "Number of signers: 1" <<< "$signature_output"
-          certificate_identity="$(sed -n 's/^Signer #1 certificate DN: //p' <<< "$signature_output")"
-          test "$certificate_identity" = "CN=Android Debug, O=Android, C=US"
-          certificate_sha256="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$signature_output" | tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]')"
-          [[ "$certificate_sha256" =~ ^[0-9a-f]{64}$ ]]
-
-          size="$(stat --printf='%s' "$apk")"
-          sha="$(sha256sum "$apk" | awk '{print $1}')"
-          echo "size_bytes=$size" >> "$GITHUB_OUTPUT"
-          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
-          echo "application_id=$application_id" >> "$GITHUB_OUTPUT"
-          echo "version_name=$version_name" >> "$GITHUB_OUTPUT"
-          echo "debuggable=$debuggable" >> "$GITHUB_OUTPUT"
-          echo "certificate_identity=$certificate_identity" >> "$GITHUB_OUTPUT"
-          echo "certificate_sha256=$certificate_sha256" >> "$GITHUB_OUTPUT"
-          echo "APK_SIZE_BYTES=$size"
-          echo "APK_SHA256=$sha"
-          echo "APK_APPLICATION_ID=$application_id"
-          echo "APK_VERSION_NAME=$version_name"
-          echo "APK_DEBUGGABLE=$debuggable"
-          echo "APK_CERTIFICATE_IDENTITY=$certificate_identity"
-          echo "APK_CERTIFICATE_SHA256=$certificate_sha256"
-
-      - name: Upload Android Debug APK
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: jexfyz-debug-apk
-          path: app/build/app/outputs/flutter-apk/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Download uploaded Debug APK for round-trip verification
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: jexfyz-debug-apk
-          path: ${{ runner.temp }}/jexfyz-debug-apk
-
-      - name: Verify artifact contents and byte-for-byte round trip
-        shell: bash
-        env:
-          EXPECTED_SHA256: ${{ steps.apk.outputs.sha256 }}
-          EXPECTED_SIZE: ${{ steps.apk.outputs.size_bytes }}
-          SOURCE_TREE_SHA: ${{ env.SOURCE_TREE_SHA }}
-          VALIDATION_RUN_ID: ${{ env.VALIDATION_RUN_ID }}
-          VALIDATION_JOB_ID: ${{ env.VALIDATION_JOB_ID }}
-          APPLICATION_ID: ${{ steps.apk.outputs.application_id }}
-          VERSION_NAME: ${{ steps.apk.outputs.version_name }}
-          DEBUGGABLE: ${{ steps.apk.outputs.debuggable }}
-          CERTIFICATE_IDENTITY: ${{ steps.apk.outputs.certificate_identity }}
-          CERTIFICATE_SHA256: ${{ steps.apk.outputs.certificate_sha256 }}
-        run: |
-          set -euo pipefail
-          original="build/app/outputs/flutter-apk/app-debug.apk"
-          downloaded="$RUNNER_TEMP/jexfyz-debug-apk/app-debug.apk"
-          test -s "$original"
-          test -s "$downloaded"
-          mapfile -t files < <(find "$RUNNER_TEMP/jexfyz-debug-apk" -type f -print)
-          test "${#files[@]}" -eq 1
-          test "${files[0]}" = "$downloaded"
-          test "$(stat --printf='%s' "$downloaded")" = "$EXPECTED_SIZE"
-          test "$(sha256sum "$original" | awk '{print $1}')" = "$EXPECTED_SHA256"
-          test "$(sha256sum "$downloaded" | awk '{print $1}')" = "$EXPECTED_SHA256"
-          cmp --silent "$original" "$downloaded"
-          {
-            echo "## JE X FYZ Debug APK — verified"
-            echo
-            echo "- Task: $TASK_ID"
-            echo "- Exact source SHA: $SOURCE_SHA"
-            echo "- Exact source tree SHA: $SOURCE_TREE_SHA"
-            echo "- Source Validation run/job: $VALIDATION_RUN_ID / $VALIDATION_JOB_ID (SUCCESS)"
-            echo "- Application ID: $APPLICATION_ID"
-            echo "- Version name: $VERSION_NAME"
-            echo "- Debuggable: $DEBUGGABLE"
-            echo "- Signing certificate: $CERTIFICATE_IDENTITY"
-            echo "- Signing certificate SHA-256: $CERTIFICATE_SHA256"
-            echo "- Size: $EXPECTED_SIZE bytes"
-            echo "- SHA-256: $EXPECTED_SHA256"
-            echo "- Artifact count: 1"
-            echo "- Byte-for-byte round trip: PASS"
-          } >> "$GITHUB_STEP_SUMMARY"
-          echo "ARTIFACT_ROUND_TRIP=PASS"
-
-            if [[ ! "$slot_value" =~ $slot_pattern ]]; then
-              echo "BUILD_APP_TASK status row must contain an allowed state, one backticked task ID and an optional semicolon suffix." >&2
-              return 1
-            fi
-
-            slot_state="\${BASH_REMATCH[1]}"
-            slot_task_id="\${BASH_REMATCH[2]}"
-            if [ "$slot_task_id" != "$expected_task_id" ]; then
-              echo "BUILD_APP_TASK task ID mismatch: expected $expected_task_id, found $slot_task_id." >&2
-              return 1
-            fi
-
-            printf '%s\n%s\n' "$slot_state" "$slot_task_id"
-          }
-
-          slot_values="$(parse_build_app_task_row /tmp/current-status.md "$task_id")"
-          mapfile -t slot_values_array <<< "$slot_values"
-          test "\${#slot_values_array[@]}" = "2"
-          task_state="\${slot_values_array[0]}"
-          slot_task_id="\${slot_values_array[1]}"
-          git show "origin/main:brain/operations/CHAT_TRANSFER.md" > /tmp/current-checkpoint.md
-          packet="$(awk -v heading="### BUILD_APP_TASK — $task_id" '
-            $0 == heading { found=1 }
-            found && /^### / && $0 != heading { exit }
-            found { print }
-          ' /tmp/current-checkpoint.md)"
-          test -n "$packet"
-
-          field() {
-            local label="$1"
-            local count
-            count="$(grep -c "^- $label: " <<< "$packet" || true)"
-            test "$count" = "1"
-            sed -n "s/^- $label: //p" <<< "$packet"
-          }
-          task_state="$(field "Status")"
+          test "$task_state" = "$task_slot_state"
           test "$task_state" = "READY_FOR_BUILD_COMMAND" || test "$task_state" = "IN_PROGRESS"
           test "$(field "Exact source SHA")" = "$expected"
           expected_tree="$(field "Exact recursive source tree SHA")"
