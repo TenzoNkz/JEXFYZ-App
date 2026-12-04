@@ -5,7 +5,7 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | IN_PROGRESS — Code Full status-row guard repair packet prepared; exact-SHA documentation validation and final checkpoint closeout remain in progress. |
+| Session status | COMPLETED — live Build App preflight failure diagnosed; scoped Code Full guard-fix task and durable handoff records saved and read back. |
 | Work status | READY — `CODE_WORK_PACKAGE = JE-DEBUG-STATUS-ROW-PARSER-001` is READY_FOR_EXECUTION_COMMAND; `JE-DEBUG-APK-LATEST-001` remains READY but its first trigger failed before build at the task-slot parser. |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
@@ -23,8 +23,8 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | External operation | NONE — Debug Build run 47294833623 completed FAILURE at preflight step 3; Flutter/Gradle/APK steps were skipped and zero artifacts exist. Production workflow run 47294833380 was SKIPPED. No retry, release, signing or physical operation occurred. |
 | Current request | Preserve DEC-BRAIN-020 lane separation. Fix the JE Debug Build task-slot parser without adding a Code Full-to-APK trigger; then Build App consumes the same READY task using owner-only workflow_dispatch because issue #52 is already open. LOGOS remains aligned and its superseded tasks stay closed. |
 | Interaction phase | BUILD APP PREFLIGHT FAILURE DIAGNOSED / CODE FULL STATUS-ROW GUARD TASK READY. |
-| Last verified checkpoint | Corrected handoff commit `26cadb461921926702bae6ad286742e0a463732c`, root tree `6182ab60005654319ba0d4b0bcc0501a803e4539`, recursive tree 342 entries / `truncated=false`; Documentation Validation run `47285208594` / job `144880119252` SUCCESS (54 tests; 137 Markdown files). |
-| Status-marker validation | SUCCESS — Documentation Validation [run `47285208594`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47285208594), job `144880119252`, exact corrected-content SHA `26cadb461921926702bae6ad286742e0a463732c`; 54/54 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
+| Last verified checkpoint | Diskusi handoff commit `06c697f6d1640c11f610e7b9438fa1e6f75842a1`, root tree `74eccbcdb795ae68f33f41ac1f138a245a819fa5`, recursive tree 342 entries / `truncated=false`; Documentation Validation [run `47301606435`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47301606435) / job `144934253882` SUCCESS on the exact checkpoint SHA (54/54 repository tests; 137 Markdown files, no broken links/fragments). |
+| Status-marker validation | Pending exact-SHA Documentation Validation for this final status closeout commit; the immediately preceding checkpoint commit passed run `47301606435` / job `144934253882`. |
 | Next action | Start the dedicated `Eksekusi Code Full!` conversation and consume `JE-DEBUG-STATUS-ROW-PARSER-001`; run Documentation Validation and Source Validation on the exact final SHA. Code Full must not trigger or build App. After successful closeout, the dedicated Build App lane uses owner-only workflow_dispatch for the existing task/source; do not create a duplicate issue. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30

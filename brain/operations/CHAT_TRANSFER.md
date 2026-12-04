@@ -1,15 +1,10 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 — Parent-owned global task reset — COMPLETED — 2026-12-04
+## Current Child task handoff — 2026-12-04
 
-- Status: COMPLETED — Parent Brain's live status and active checkpoint confirm that the single global reset package is closed. This Child checkpoint records the verified JE outcome; it is not a second authorization.
-- Parent authority: DEC-BRAIN-019, adopted in Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Latest reviewed Parent `main`: `4822958f4b987556d7c22c8207533cffc405372e`, tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, `truncated=false`. JE's adopted policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; the live review pointer does not silently change that pin.
-- JE final `main`: `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; recursive tree `b015fc0881ad315b98ed5b2526a9c5fea017e053`, 342 entries, `truncated=false`. Parent closeout verifies exactly 27 allowlisted paths (25 ordinary modifications plus the two JE persistence paths), all read back against the final tree.
-- Source Validation: SUCCESS — run [`47210696537`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47210696537), job `144626984790`, exact source SHA `dbc3f47762baf72683b5e5e152921004d8bcb54c`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS; Flutter tests 366/366 PASS.
-- Documentation Validation: SUCCESS — run [`47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact final JE HEAD `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49/49 repository tests passed and 137 Markdown files were scanned with no broken local links or heading fragments.
-- Active Child task slots: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = NONE`. Completed task evidence remains historical; no new Child-local implementation or build task is dispatched.
-- The former Child mirror of `BRAIN-GLOBAL-EXECUTION-LANES-001` is SUPERSEDED. The 17 legacy JE Build App trigger issues (#33, #35–#44, #46–#51) were re-fetched by Parent and were already `closed / not_planned`; no issue mutation was needed.
-- No Android/Gradle App build, APK/AAB, Build App workflow, signing, release publication, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation was performed. Product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
+- Active Code Full task: `JE-DEBUG-STATUS-ROW-PARSER-001` — READY_FOR_EXECUTION_COMMAND; only the Debug Build task-slot parser and its repository contract tests are in implementation scope.
+- Active Build App task: `JE-DEBUG-APK-LATEST-001` — READY_FOR_BUILD_COMMAND, run-only. Issue #52 is already open and its opened event has been consumed. Do not create another issue or retry the failed run; Build App uses the owner-only `workflow_dispatch` fallback after Code Full's exact-SHA CI closeout.
+- Code Full remains source-quality CI only. No automatic Code Full-to-APK trigger or Build App operation is part of this task.
 
 ## Child Build App trigger attempt — pre-build guard failure — 2026-12-04
 
@@ -46,7 +41,7 @@
   - Leave the production signed-release workflow `.github/workflows/jexfyz-app-build-trigger.yml` untouched. Preserve the existing Android app identity, Firmware, BLE/P1, OTA, security, release and physical-safety boundaries.
 - Acceptance criteria:
   1. The preflight uniquely locates the current `BUILD_APP_TASK` row and parses its state and task ID independently of Markdown backticks and optional descriptive suffix text.
-  2. Accept the actual current row format `READY_FOR_BUILD_COMMAND — `JE-DEBUG-APK-LATEST-001`; run-only, ...` for the exact task ID. Accept the same exact ID in `IN_PROGRESS` only where the task's repair gates allow it.
+  2. Accept the actual current row shape: `READY_FOR_BUILD_COMMAND`, an em dash, the exact task ID enclosed in Markdown backticks, a semicolon, and the run-only metadata suffix. Accept the same exact ID in `IN_PROGRESS` only where the task's repair gates allow it.
   3. Fail closed on zero or duplicate task rows, a mismatched/prefix-colliding task ID, `NONE`, `DRAFT`, unknown state, malformed row or ambiguous task ID.
   4. Extend `NonPublishingDebugWorkflowContractTests` to cover the actual backticked/suffixed row plus wrong-ID, duplicate-row and invalid-state cases; assert preservation of the existing issue and owner-only dispatch entry points.
   5. Keep task/source/tree/Source Validation provenance and every existing downstream build/QC/artifact gate unchanged. Do not weaken a guard to make the run pass.
@@ -62,6 +57,20 @@
 - Stop conditions: Any source/task/tree/validation mismatch; non-unique or ambiguous task-slot row; unexpected base-to-execution-start delta; change required outside the exact allowlist; failed/ambiguous validation; any request to add an automatic Code Full-to-APK path or weaken owner/security/build/artifact gates.
 - Rollback/containment: Preserve run #47294833623 and issue #52. If the guard fix fails, revert only the two implementation paths in a new commit; do not close/rewrite issue history or retry the Build App operation. Keep the existing Build App task READY and untriggered until the guard fix validates.
 - Cross-repository findings: JE-local workflow/parser defect. LOGOS source inspection found no equivalent issue: `app-validation.yml` extracts the active Build App task ID from its status row and already skips ordinary pushes. Parent DEC-BRAIN-020 and FIND-BRAIN-020 remain the cross-project process standard; do not claim a shared code defect.
+
+
+
+
+## BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 — Parent-owned global task reset — COMPLETED — 2026-12-04
+
+- Status: COMPLETED — Parent Brain's live status and active checkpoint confirm that the single global reset package is closed. This Child checkpoint records the verified JE outcome; it is not a second authorization.
+- Parent authority: DEC-BRAIN-019, adopted in Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Latest reviewed Parent `main`: `4822958f4b987556d7c22c8207533cffc405372e`, tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, `truncated=false`. JE's adopted policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; the live review pointer does not silently change that pin.
+- JE final `main`: `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; recursive tree `b015fc0881ad315b98ed5b2526a9c5fea017e053`, 342 entries, `truncated=false`. Parent closeout verifies exactly 27 allowlisted paths (25 ordinary modifications plus the two JE persistence paths), all read back against the final tree.
+- Source Validation: SUCCESS — run [`47210696537`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47210696537), job `144626984790`, exact source SHA `dbc3f47762baf72683b5e5e152921004d8bcb54c`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS; Flutter tests 366/366 PASS.
+- Documentation Validation: SUCCESS — run [`47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact final JE HEAD `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49/49 repository tests passed and 137 Markdown files were scanned with no broken local links or heading fragments.
+- Child task slots at this Parent reset closeout were `CODE_WORK_PACKAGE = NONE` and `BUILD_APP_TASK = NONE`; this is a historical reset snapshot. Current Child task pointers are recorded at the top of this checkpoint and in `00_WORK_STATUS.md`.
+- The former Child mirror of `BRAIN-GLOBAL-EXECUTION-LANES-001` is SUPERSEDED. The 17 legacy JE Build App trigger issues (#33, #35–#44, #46–#51) were re-fetched by Parent and were already `closed / not_planned`; no issue mutation was needed.
+- No Android/Gradle App build, APK/AAB, Build App workflow, signing, release publication, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation was performed. Product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
 
 ### CODE_WORK_PACKAGE — JE-DEBUG-AUTO-BUILD-TRIGGER-001 — SUPERSEDED
 

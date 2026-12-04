@@ -10,7 +10,7 @@
 
 - Code Full source changes/pushes trigger Source Validation (Flutter lockfile, formatter, analyzer and App tests) as code-quality CI only. Successful Code Full closeout does not automatically start the Android Debug Build workflow or create an APK.
 - Child Build App owns initial APK execution. For a READY `BUILD_APP_TASK`, it verifies exact source SHA/tree and Source Validation evidence, then creates the repository-owner-authored issue declared in the task packet. The `issues.opened/reopened` event starts the existing non-publishing Debug Build workflow. Owner-only `workflow_dispatch` is the fallback.
-- JE Debug Build workflow already supports the issue event; the previous failure was the task packet omitting the exact issue title and body, while stating only `workflow_dispatch`.
+- JE Debug Build workflow already supports the issue event. The earlier task-packet handoff omission (issue title/body) was corrected before issue #52 was opened; the latest run exposed the separate status-row parser defect documented above.
 - The mistaken `JE-DEBUG-AUTO-BUILD-TRIGGER-001` plan (`Code Full SUCCESS → workflow_run → APK`) is SUPERSEDED and must not be implemented.
 - Current task: `JE-DEBUG-APK-LATEST-001` remains `READY_FOR_BUILD_COMMAND`, run-only (`WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`), source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`, tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`, Source Validation `47277230951 / 144853834175 / SUCCESS`.
 - Exact issue title: `JE X FYZ — EKSEKUSI BUILD APP DEBUG TRIGGER`.
