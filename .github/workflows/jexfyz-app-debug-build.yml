@@ -88,7 +88,7 @@ jobs:
             local slot_task_id
 
             mapfile -t rows < <(
-              grep -E '^[[:space:]]*\\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\\|' "$status_file" || true
+              grep -E '^[[:space:]]*\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\|' "$status_file" || true
             )
             if [ "${#rows[@]}" -ne 1 ]; then
               echo "Expected exactly one BUILD_APP_TASK status row; found ${#rows[@]}." >&2
@@ -96,15 +96,15 @@ jobs:
             fi
 
             row="${rows[0]}"
-            if [[ ! "$row" =~ ^[[:space:]]*\\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\\|([^|]*)\\|[[:space:]]*$ ]]; then
+            if [[ ! "$row" =~ ^[[:space:]]*\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\|([^|]*)\|[[:space:]]*$ ]]; then
               echo "BUILD_APP_TASK status row is malformed." >&2
               return 1
             fi
             slot_value="${BASH_REMATCH[1]}"
             slot_value="$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' <<< "$slot_value")"
 
-            printf -v markdown_tick '\\140'
-            slot_pattern="^(READY_FOR_BUILD_COMMAND|IN_PROGRESS)[[:space:]]+\${markdown_tick}([A-Z][A-Z0-9]+(-[A-Z0-9]+)+)\${markdown_tick}([[:space:]]*;[[:space:]]*[^|]+)?$"
+            printf -v markdown_tick '\140'
+            slot_pattern="^(READY_FOR_BUILD_COMMAND|IN_PROGRESS)[[:space:]]+${markdown_tick}([A-Z][A-Z0-9]+(-[A-Z0-9]+)+)${markdown_tick}([[:space:]]*;[[:space:]]*[^|]+)?$"
             if [[ ! "$slot_value" =~ $slot_pattern ]]; then
               echo "BUILD_APP_TASK status row must contain an allowed state, one backticked task ID and an optional semicolon suffix." >&2
               return 1
@@ -117,7 +117,7 @@ jobs:
               return 1
             fi
 
-            printf '%s\\n%s\\n' "$slot_state" "$slot_task_id"
+            printf '%s\n%s\n' "$slot_state" "$slot_task_id"
           }
 
           slot_values="$(parse_build_app_task_row /tmp/current-status.md "$task_id")"
