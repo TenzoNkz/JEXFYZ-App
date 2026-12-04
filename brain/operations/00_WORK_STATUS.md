@@ -5,11 +5,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | COMPLETED — Task-continuity policy reset is saved and Documentation Validation passed on the policy commit. |
-| Work status | READY — `JE-DEBUG-STATUS-ROW-PARSER-001` is READY_FOR_EXECUTION_COMMAND; `JE-DEBUG-APK-LATEST-001` remains READY_FOR_BUILD_COMMAND and run-only. |
-| Workspace | DISKUSI |
+| Session status | IN_PROGRESS — `JE-DEBUG-STATUS-ROW-PARSER-001` implementation and exact-SHA validation. |
+| Work status | IN_PROGRESS — `JE-DEBUG-STATUS-ROW-PARSER-001`; Build App remains separately READY_FOR_BUILD_COMMAND and run-only. |
+| Workspace | EKSEKUSI_CODE |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 3/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
+| Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 remains the adopted JE policy pin `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`. Latest reviewed Parent `main` is `5a05b49443126bed80c6611a6bfe00bcdc96c660` (tree `b8d8231b21a6391b52fe50ad7ce57ba1c0904a2e`, 156 entries, untruncated), with owner decision DEC-BRAIN-020 and finding FIND-BRAIN-020. |
 | Build App source baseline (internal provenance) | The linked run-only Build App task retains its existing validated source and Source Validation evidence. Code Full must not ask Diskusi or the owner to copy or refresh Git identifiers for this parser-only task. |
 | Parent reset | COMPLETED — historical reset closeout; its NONE/NONE snapshot was superseded by the later owner-approved Build App task and the new Code Full guard-fix task below. |
@@ -21,11 +21,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — Debug Build run 47294833623 completed FAILURE at preflight step 3; Flutter/Gradle/APK steps were skipped and zero artifacts exist. Production workflow run 47294833380 was SKIPPED. No retry, release, signing or physical operation occurred. |
-| Current request | Remove the stale Base SHA/Tree SHA reissue gate and let the approved parser repair proceed from current `main`. |
-| Interaction phase | DISKUSI / TASK-CONTINUITY POLICY RESET — COMPLETED. |
-| Last verified checkpoint | Policy commit `817b94db2247d4f7299591bbf308bfb5f585edf4`; Documentation Validation run `47307578844`, job `144954398524`, terminal SUCCESS. The parser task is READY and still limited to its two implementation paths. No implementation source or build operation was performed by Diskusi. |
+| Current request | Execute `JE-DEBUG-STATUS-ROW-PARSER-001` against automatically resolved main HEAD `27e3bcf8d2051cbc6653cc5fd9c99c15df666231`; fix the canonical BUILD_APP_TASK row parser and regression tests only. |
+| Interaction phase | CODE FULL — PRE-IMPLEMENTATION / VALIDATION. |
+| Last verified checkpoint | Execution start main/tree `27e3bcf8d2051cbc6653cc5fd9c99c15df666231` / `27e3bcf8d2051cbc6653cc5fd9c99c15df666231`; recursive tree 348 entries, `truncated=false`. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Start `Eksekusi Code Full!` and consume the existing READY `JE-DEBUG-STATUS-ROW-PARSER-001` task. Code Full reads current `main`, repairs only the two implementation paths, and runs Documentation Validation plus Source Validation. Do not dispatch or build APK; Build App remains separate. |
+| Next action | Implement and test the two allowlisted parser paths, then require exact-final-state Documentation Validation and Source Validation. Do not start Build App or any APK operation. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
