@@ -1,3 +1,11 @@
+## Latest Debug Build trigger attempt — PRE-BUILD GUARD FAILURE — 2026-12-04
+
+- Owner-authored issue [#52](https://github.com/TenzoNkz/JEXFYZ-App/issues/52) is OPEN and contains the exact existing task title, marker, task ID and expected source SHA. Its `issues.opened` event started Debug Build run [47294833623](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47294833623).
+- Run `47294833623` / job `144911714659`, attempt 1, completed FAILURE at preflight step 3 (`Verify owner trigger, task contract, repair ancestry, source tree and Source Validation provenance`). Runner and main checkout succeeded; all Flutter/Android/build/QC/artifact steps were skipped.
+- Confirmed status-row mismatch: the workflow uses a fixed-string grep requiring a bare task ID followed immediately by `|`; the canonical status row wraps the ID in Markdown backticks and appends `; run-only, WRITE_SCOPE=NONE, MAX_REPAIR_CYCLES=0`. The guard therefore rejects the valid READY row before task-packet and Source Validation API checks.
+- Run `47294833380` for the separate production signed-release workflow completed SKIPPED. Debug Build run artifacts: zero. No APK, AAB, signing, Release, Firmware or physical operation occurred.
+- The Build App task remains READY and run-only. Issue #52 remains open. Do not create a duplicate issue or retry. A new Code Work Package repairs only the status-row parser and its repository contract tests; after its exact-SHA validations pass, the Build App lane must use the existing owner-only `workflow_dispatch` fallback.
+
 ## Current Build App trigger model — OWNER CORRECTION — 2026-12-04
 
 - Code Full source changes/pushes trigger Source Validation (Flutter lockfile, formatter, analyzer and App tests) as code-quality CI only. Successful Code Full closeout does not automatically start the Android Debug Build workflow or create an APK.
@@ -13,18 +21,18 @@ TASK_ID=JE-DEBUG-APK-LATEST-001
 EXPECTED_SOURCE_SHA=d738bab10174a80a12c3fe0468d930b1c2cb7850
 ~~~
 - LOGOS is already aligned: its `app-code-validation.yml` runs Source Validation on App pushes; its separate `app-validation.yml` starts the initial Build App from owner issue/workflow_dispatch and skips ordinary pushes, allowing push-based follow-up only for task-marked repair commits after task IN_PROGRESS/retry gates. Do not revive superseded LOGOS tasks 002/003; no LOGOS Build App task is currently READY.
-- No issue was created and no Android build/APK/artifact operation was triggered from Diskusi.
+- Diskusi did not create or mutate issue #52 and did not initiate a Build App operation. The dedicated Build App lane created issue #52; its first Debug Build run failed at preflight before any Flutter/Android build or artifact.
 
-## Current JE automatic Debug Build trigger task — READY — 2026-12-04
+## Historical JE automatic Debug Build trigger task — SUPERSEDED — 2026-12-04
 
 - Owner requested automatic GitHub Actions execution after code changes because the latest Child Build App task had no automatic trigger.
 - Diagnosis: `.github/workflows/jexfyz-app-debug-build.yml` had only `workflow_dispatch` and owner-created `issues` triggers. No automatic event followed successful Source Validation.
-- Active Code Full task: `JE-DEBUG-AUTO-BUILD-TRIGGER-001` — `READY_FOR_EXECUTION_COMMAND`; exact base `9f6d5d0fcede50ea141c220e9b376e02c0585dde`, tree `7365d36dbc6cfe4a1d00033de17a2968431f1408`, 342 entries, `truncated=false`. Packet commit `51e88434e0a59ef3c7dbf9971124df43d1b82f48`; Documentation Validation [run `47283072359`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47283072359) / job `144873123881` SUCCESS (54 repository tests; 137 Markdown files).
+- Historical Code Full plan: `JE-DEBUG-AUTO-BUILD-TRIGGER-001` — SUPERSEDED by the 2026-12-04 owner correction; exact base `9f6d5d0fcede50ea141c220e9b376e02c0585dde`, tree `7365d36dbc6cfe4a1d00033de17a2968431f1408`, 342 entries, `truncated=false`. Packet commit `51e88434e0a59ef3c7dbf9971124df43d1b82f48`; Documentation Validation [run `47283072359`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47283072359) / job `144873123881` SUCCESS (54 repository tests; 137 Markdown files).
 - Exact Code Full allowlist: `.github/workflows/jexfyz-app-debug-build.yml`, `tests/repository/test_je_app_workflow_contract.py`, `brain/operations/CHAT_TRANSFER.md`, and `brain/operations/00_WORK_STATUS.md` (MODIFY only).
-- Trigger design: the Debug Build workflow listens for completion of the main-branch Validation Only push workflow; it proceeds only after that run and the matching Documentation Validation run are SUCCESS, checks the final task commit marker, resolves the one READY Build App task and rejects any App source diff newer than the task's pinned source.
+- Superseded trigger design (preserved as history): the Debug Build workflow would listen for completion of the main-branch Validation Only push workflow; it proceeds only after that run and the matching Documentation Validation run are SUCCESS, checks the final task commit marker, resolves the one READY Build App task and rejects any App source diff newer than the task's pinned source.
 - Existing Build App task: `JE-DEBUG-APK-LATEST-001` — still `READY_FOR_BUILD_COMMAND`, run-only (`WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`), exact App source `d738bab10174a80a12c3fe0468d930b1c2cb7850` / tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`; Source Validation run/job `47277230951 / 144853834175 / SUCCESS`.
 - The five commits from the selected source SHA to the current main before this package changed only four canonical documents (status, checkpoint, handover, project state); no `app/**` path changed. The Debug Build workflow must enforce this no-stale-App-source condition at runtime.
-- Source Validation run `47277230951` verifies the selected App source; no Debug Build run existed for that source SHA. The new automatic trigger is not yet implemented; no APK or artifact has been created.
+- Source Validation run `47277230951` verifies the selected App source. The proposed workflow_run design was rejected; Code Full completion is not intended to start Build App.
 - Preserve owner-only `workflow_dispatch` and owner-issue manual fallback; no production Release, signing, device, Firmware, BLE/P1, OTA or physical work is authorized.
 
 ## Previous JE App pipeline hardening — CODE FULL COMPLETED / BUILD APP READY — 2026-12-04
