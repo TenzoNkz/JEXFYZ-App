@@ -21,11 +21,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — Debug Build run 47294833623 completed FAILURE at preflight step 3; Flutter/Gradle/APK steps were skipped and zero artifacts exist. Production workflow run 47294833380 was SKIPPED. No retry, release, signing or physical operation occurred. |
-| Current request | Owner requires every project problem, complaint and failure to be saved as its own durable repository record, discoverable from a new Diskusi chat without repeating the original complaint. Establish an indexed per-problem memory registry and automatic unresolved-issue recall while preserving the active Code Full and Build App task lanes. |
-| Interaction phase | PROBLEM MEMORY DESIGN / DOCUMENTATION UPDATE. |
+| Current request | Owner requires every distinct problem to have its own repository memory record and every new Diskusi chat to retrieve matching unresolved issues from a short request without repeating the original complaint. Establish and validate the Problem Memory index, record template, first defect record and mandatory Diskusi auto-recall procedure. |
+| Interaction phase | PROBLEM MEMORY REGISTRY, POLICY, AUTO-RECALL AND FIRST ISSUE RECORD. |
 | Last verified checkpoint | Diskusi handoff commit `3360bb8b528b53697a8188045b45646ff348154c`, root tree `3d854b27e9a765ab7e9b13f122f9d9ea0ec3e12e`, recursive tree 342 entries / `truncated=false`; Documentation Validation [run `47302086645`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47302086645) / job `144935874065` SUCCESS on the exact checkpoint SHA (54/54 repository tests; 137 Markdown files, no broken links/fragments). |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47302086645`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47302086645), job `144935874065`, exact checkpoint SHA `3360bb8b528b53697a8188045b45646ff348154c`; 54/54 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Commit and validate the Problem Memory registry, operating policy, Diskusi loader/starter and current Build App defect record. Then the previously READY `JE-DEBUG-STATUS-ROW-PARSER-001` remains the next authorized Code Full task; this Diskusi request does not consume or alter either execution slot. |
+| Next action | Verify the second Problem Memory commit, exact-SHA Documentation Validation and all index/record links. Then continue the previously READY `JE-DEBUG-STATUS-ROW-PARSER-001` in Eksekusi Code Full; the Build App task remains separate and unchanged. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 

@@ -2,6 +2,8 @@
 
 Load the complete recursive tree from live `main` (`truncated=false`). Read `brain/maps/REPOSITORY_LOAD_MANIFEST.md`, then the Master Policy, Operating Model, Chat Rules, current status/checkpoint, starters, memory index, project state, handover, Parent integration and skills index.
 
+Diskusi must consult `brain/registries/problems/README.md` at every start, match short owner requests to unresolved problem records, and preserve each distinct problem in its own record. Never ask the owner to repeat information already stored in the repository.
+
 ## Three dedicated conversations
 
 - **Diskusi!** — full-repository read; decision, discussion and durable memory/task-packet writes only. Maintain approved task packets, decisions, checkpoints, status and memory. Do not perform implementation or build operations.

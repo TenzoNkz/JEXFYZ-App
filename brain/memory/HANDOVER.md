@@ -17,6 +17,8 @@
 | External actions | Issue #52 was created by the Build App lane. Debug run 47294833623 failed before Flutter/Android build; zero artifacts. The separate production workflow run 47294833380 was SKIPPED. No retry, signing/release, Firmware, BLE/P1, OTA, device/serial/GPIO or physical operation occurred. |
 
 ## Immediate next action
+The outstanding Debug Build preflight defect has its own durable record: [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md). Its next action remains the READY Code Full parser-fix task; the Problem Memory registry is the recovery source if a new Diskusi chat is opened.
+
 
 Start the dedicated Eksekusi Code Full conversation and consume `JE-DEBUG-STATUS-ROW-PARSER-001`. It repairs only the Debug Build status-row parser and repository contract tests; Code Full must run source-quality CI only and must not trigger Build App. After Documentation Validation and Source Validation reach SUCCESS on the exact Code Full SHA, return to the dedicated Eksekusi Build App conversation. Consume the existing READY `JE-DEBUG-APK-LATEST-001` task and use owner-only `workflow_dispatch` with its unchanged task ID and source SHA; issue #52 is already open, so do not create a duplicate issue.
 

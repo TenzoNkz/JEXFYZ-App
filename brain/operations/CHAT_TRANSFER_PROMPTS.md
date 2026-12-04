@@ -20,10 +20,12 @@ READ:
 - `brain/memory/MEMORY_INDEX.md`
 - `brain/memory/HANDOVER.md`
 - `brain/memory/PROJECT_STATE.md`
+- `brain/registries/problems/README.md` — problem index; also read unresolved records relevant to the current request.
 - Relevant requirements, design, Firmware, hardware and safety files named by the manifest.
 
 CONTINUE:
 - Read the active request and relevant files/folders named by the manifest.
+- Match the request to the Problem Memory index before asking the owner to restate any complaint; continue from a unique matching record or create a new per-problem record.
 - Follow the loaded Diskusi role and repository rules.
 ~~~
 

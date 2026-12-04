@@ -1,3 +1,13 @@
+## 2026-12-04 — Permanent per-problem repository memory and Diskusi auto-recall
+
+- Owner decision: every distinct project problem, complaint, defect, regression, unwanted behavior, workflow/build/test failure or safety concern must be saved as its own standalone repository record. A new Diskusi chat must find the matching unresolved record from a short owner request without requiring the original complaint to be repeated.
+- Added the JE Problem Memory index at `brain/registries/problems/README.md`, the canonical record schema at `brain/registries/problems/PROBLEM_RECORD_TEMPLATE.md`, and the first issue record `JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001`.
+- Updated the Master Policy, recursive load manifest, Diskusi starter, memory index, active checkpoint, handover and tracked-file inventory to make per-problem intake and retrieval mandatory. One task slot remains one task slot; problem records preserve context but do not grant implementation or build permission.
+- Each problem record separates USER-REPORTED symptoms, source/log/test/CI evidence, confirmed causes, hypotheses, task links, status and next action. A record becomes RESOLVED_VERIFIED only after exact-source acceptance evidence passes. No raw transcript, secret or unrelated sensitive data is copied.
+- This is a documentation and memory-governance change. It does not alter App/Firmware implementation, workflow definitions, dependencies, signing, APK creation, release or physical operations.
+
+---
+
 ## 2026-12-03 — JE Source Validation recovery — Code Full COMPLETED
 
 - Code Full recovery commit: `100fef0960061d4e312e4684b9c81aa41866b29a` (`fix(tests): remove appended formatter output from test files`). The exact diff from base `638a29396153ad2e6f9c39924037fb3fc5bea4c2` is exactly three deletions and zero additions in `app/test/firmware_qc_contract_test.dart`, `app/test/firmware_touch_adaptive_sync_test.dart` and `app/test/github_actions_workflow_contract_test.dart`.

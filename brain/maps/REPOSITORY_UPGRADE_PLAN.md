@@ -1235,6 +1235,9 @@ The Firmware-safety and hardware/power skills are retained as protected project 
 | [brain/policy/README.md](../../brain/policy/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [brain/registries/README.md](../../brain/registries/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [brain/registries/bugs/README.md](../../brain/registries/bugs/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
+| [brain/registries/problems/README.md](../../brain/registries/problems/README.md) | JE Problem Memory index; one row per distinct problem with current status and canonical record link. | TRACKED |
+| [brain/registries/problems/PROBLEM_RECORD_TEMPLATE.md](../../brain/registries/problems/PROBLEM_RECORD_TEMPLATE.md) | Canonical per-problem record schema and lifecycle template. | TRACKED |
+| [brain/registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md](../../brain/registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) | Confirmed Debug Build preflight task-row parser defect; READY_FOR_REPAIR and linked to its active Code Full task. | TRACKED |
 | [brain/registries/decisions/README.md](../../brain/registries/decisions/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [brain/registries/discoveries/README.md](../../brain/registries/discoveries/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [brain/registries/projects/README.md](../../brain/registries/projects/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
