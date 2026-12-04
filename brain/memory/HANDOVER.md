@@ -1,6 +1,6 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** `JE-DEBUG-PIPELINE-HARDENING-001` is CODE FULL COMPLETED. The owner requested an automatic code-change trigger because the ready Build App task did not start; `JE-DEBUG-AUTO-BUILD-TRIGGER-001` is now READY for Code Full. The Child `JE-DEBUG-APK-LATEST-001` remains READY, run-only, with its exact validated source SHA preserved.
+> **Current disposition:** `JE-DEBUG-PIPELINE-HARDENING-001` is CODE FULL COMPLETED. Owner correction: Code Full source validation is quality-only and never starts APK creation. The mistaken `JE-DEBUG-AUTO-BUILD-TRIGGER-001` workflow_run proposal is SUPERSEDED. Child `JE-DEBUG-APK-LATEST-001` remains READY with its exact owner-authored issue payload for the existing Build App Actions trigger.
 
 ## Current verified baseline
 
@@ -12,13 +12,13 @@
 | Source Validation | [Run 47277230951](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230951) / job `144853834175`, exact SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`, SUCCESS: Flutter 3.47.2 / Dart 3.13.2; dependencies PASS; formatter 63/0 changed; analyzer step SUCCESS; Flutter tests 366/366. |
 | Documentation Validation | [Run 47277230947](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230947) / job `144853834628`, exact Code Full SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`, SUCCESS: 54 repository tests; 137 Markdown files scanned without broken local links or heading fragments. |
 | Automatic-trigger packet | `JE-DEBUG-AUTO-BUILD-TRIGGER-001` base `9f6d5d0fcede50ea141c220e9b376e02c0585dde` / tree `7365d36dbc6cfe4a1d00033de17a2968431f1408`; packet commit `51e88434e0a59ef3c7dbf9971124df43d1b82f48`; Documentation Validation run `47283072359` / job `144873123881` SUCCESS (54/54 tests; 137 Markdown files). |
-| Child task slots | `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — JE-DEBUG-AUTO-BUILD-TRIGGER-001`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — JE-DEBUG-APK-LATEST-001` (run-only, no writes). |
+| Child task slots | `CODE_WORK_PACKAGE = NONE` (mistaken workflow_run package SUPERSEDED); `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — JE-DEBUG-APK-LATEST-001` (run-only, owner issue-triggered, no repository writes). |
 | Product hold | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual, Firmware compile, BLE/P1, OTA, device and physical acceptance remain separate and unverified. |
 | External actions | No App build/APK, signing/release, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation was performed. Seventeen legacy JE Build App trigger issues were already `closed / not_planned`; no issue was mutated. |
 
 ## Immediate next action
 
-Start the dedicated Eksekusi Code Full conversation and consume `JE-DEBUG-AUTO-BUILD-TRIGGER-001`. It adds an automatic `workflow_run` from successful Validation Only, waits for successful Documentation Validation on the same SHA, and then starts the existing run-only Build App task. The `JE-DEBUG-APK-LATEST-001` task stays READY and its exact validated App source SHA is unchanged. Owner-only manual dispatch and issue triggers remain fallbacks.
+Start the dedicated Eksekusi Build App conversation and consume `JE-DEBUG-APK-LATEST-001`. After exact source/validation preflight, Build App creates the owner-authored issue with the exact task payload, which triggers the existing Debug Build workflow. The owner-only workflow_dispatch remains a fallback. Code Full pushes run source-quality validation only and never trigger APK creation.
 
 ## Protected boundaries
 

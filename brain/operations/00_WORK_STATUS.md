@@ -5,27 +5,27 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | COMPLETED — missing automatic trigger diagnosed; `JE-DEBUG-AUTO-BUILD-TRIGGER-001` is READY and its checkpoint/status handoff has passed Documentation Validation. |
-| Work status | READY — `JE-DEBUG-AUTO-BUILD-TRIGGER-001` is `READY_FOR_EXECUTION_COMMAND`; `JE-DEBUG-APK-LATEST-001` remains READY in the Child Build App lane. |
+| Session status | COMPLETED — owner correction applied: Code Full CI remains quality-only; the Build App task now contains the exact owner-issue payload for the existing automatic GitHub Actions trigger. |
+| Work status | READY — `CODE_WORK_PACKAGE = NONE` (the mistaken workflow_run proposal is SUPERSEDED); `JE-DEBUG-APK-LATEST-001` remains READY with an explicit Build App-owned issue trigger. |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 4/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
+| Conversation prompt budget | PROMPT 5/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 from Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Adopted JE policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest reviewed Parent `main` is `4822958f4b987556d7c22c8207533cffc405372e` (tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, untruncated). |
 | Latest Code Full source commit | `d738bab10174a80a12c3fe0468d930b1c2cb7850`; tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`; 342 entries; `truncated=false`. |
 | Parent reset | COMPLETED — exactly 27 JE allowlisted paths read back against the final tree; both Child task slots are NONE/NONE. |
 | Source Validation | SUCCESS — [run `47277230951`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230951), job `144853834175`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; Flutter 3.47.2 / Dart 3.13.2; dependencies PASS; formatter 63/0 changed; analyzer step SUCCESS; Flutter tests 366/366 PASS. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — Code Full closeout | SUCCESS — [run `47277230947`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230947), job `144853834628`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; 54/54 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-DEBUG-AUTO-BUILD-TRIGGER-001`. |
+| CODE_WORK_PACKAGE | NONE — `JE-DEBUG-AUTO-BUILD-TRIGGER-001` is SUPERSEDED; no Code Full workflow change is required for the existing issue trigger. |
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-DEBUG-APK-LATEST-001`; run-only, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — no App build, APK, release, signing, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation. The 17 legacy trigger issues were already closed as `not_planned`; no issue was changed. |
-| Current request | Implement an automatic GitHub Actions trigger for `JE-DEBUG-APK-LATEST-001` after successful exact-SHA Source and Documentation Validation; retain manual fallback. |
-| Interaction phase | AUTOMATIC DEBUG BUILD TRIGGER PACKAGE READY. |
-| Last verified checkpoint | Final Diskusi handoff commit `cfa0982ad1243c3276ca3c97d8a94586f5060aae`, tree `9d2cfe8207a0ab7045fc1ee8b307da6a9551dec5`, recursive tree 342 entries / `truncated=false`; Documentation Validation run `47283207642` / job `144873549541` SUCCESS (54 tests; 137 Markdown files). Code task READY; Build task READY. |
-| Status-marker validation | SUCCESS — Documentation Validation [run `47283207642`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47283207642), job `144873549541`, exact final handoff SHA `cfa0982ad1243c3276ca3c97d8a94586f5060aae`; 54/54 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Start the dedicated Eksekusi Code Full conversation with its complete starter and consume only `JE-DEBUG-AUTO-BUILD-TRIGGER-001`; the automatic build event is not active until Code Full implements and validates the workflow change. |
+| Current request | Preserve separation: Code Full runs source-quality CI only; Child Build App initiates Android Debug Build through the exact owner-authored issue payload or owner-only workflow_dispatch. Report same pattern to Brain; LOGOS is source-inspected as already aligned. |
+| Interaction phase | BUILD APP TRIGGER CONTRACT CORRECTED / PARENT DECISION REPORTED. |
+| Last verified checkpoint | Pre-correction main `c74f96cefaba35f363d522fd1699aab02b79a6f7` / tree `35fbcc5eba8ade3dc74e2b6b9df82370e7745f4f`, 342 entries / `truncated=false`; owner issue trigger fields are now recorded in the active Build App task. |
+| Status-marker validation | PENDING — owner-corrected Build App issue payload, task packet, template and starter are committed in this interaction and await exact-content Documentation Validation. |
+| Next action | Start the dedicated `Eksekusi Build App!` conversation; consume `JE-DEBUG-APK-LATEST-001` and create its exact owner-authored issue trigger, or use owner-only workflow_dispatch. Do not create the trigger from Diskusi or Code Full. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 

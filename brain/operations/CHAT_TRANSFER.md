@@ -11,10 +11,14 @@
 - The former Child mirror of `BRAIN-GLOBAL-EXECUTION-LANES-001` is SUPERSEDED. The 17 legacy JE Build App trigger issues (#33, #35–#44, #46–#51) were re-fetched by Parent and were already `closed / not_planned`; no issue mutation was needed.
 - No Android/Gradle App build, APK/AAB, Build App workflow, signing, release publication, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation was performed. Product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
 
-### CODE_WORK_PACKAGE — JE-DEBUG-AUTO-BUILD-TRIGGER-001 — Automatically start Debug APK after successful code validation
+### CODE_WORK_PACKAGE — NONE
+- Status: `NONE`
 
-- Status: READY_FOR_EXECUTION_COMMAND.
-- Owner / Parent authorization reference: Owner request in JE Diskusi on 2026-12-04: restore an automatic GitHub Actions Debug Build trigger driven by code changes. This bounded Child-local package is the exact authorization for the paths below; no Parent global package is required.
+### CODE_WORK_PACKAGE — JE-DEBUG-AUTO-BUILD-TRIGGER-001 — SUPERSEDED
+
+- Status: SUPERSEDED — owner correction on 2026-12-04. Code Full completion must not start Build App; the Debug Build workflow already has a Child Build App-initiated owner issue trigger and owner-only workflow_dispatch. No workflow implementation is authorized or required by this superseded package.
+- Supersession reason: the earlier proposed `workflow_run` design would incorrectly start APK creation immediately after Code Full validation. Preserve it as history only; do not dispatch or implement it.
+- Owner / Parent authorization reference: Owner correction in JE Diskusi on 2026-12-04. This bounded Child-local package is the exact authorization for the paths below; no Parent global package is required.
 - Objective: Make the existing non-publishing Android Debug APK workflow start automatically after an owner-approved Code Full change has been pushed to `main` and both exact-SHA Source Validation and Documentation Validation complete successfully. Retain the task-packet, source-provenance, APK metadata, artifact and no-release safety gates.
 - Base main SHA and recursive tree SHA: `9f6d5d0fcede50ea141c220e9b376e02c0585dde` / `7365d36dbc6cfe4a1d00033de17a2968431f1408` (342 recursive entries; `truncated=false`).
 - Exact allowed paths and operations:
@@ -137,7 +141,19 @@
 - Source Validation run/job/result: 47277230951 / 144853834175 / SUCCESS
 - Source Validation exact SHA: d738bab10174a80a12c3fe0468d930b1c2cb7850
 - Task objective: Run the guarded non-publishing Debug build and declared Flutter/Android QC gates against the exact Code Full source SHA; inspect APK application identity, debugability and Android Debug certificate; verify one artifact SHA-256 and byte-for-byte round trip.
-- Workflow and trigger: `.github/workflows/jexfyz-app-debug-build.yml`; automatic `workflow_run` after the exact-main-push Source Validation and Documentation Validation both reach SUCCESS, with the standalone Code Full commit marker `JE-DEBUG-AUTO-BUILD-TRIGGER-001`; owner-only `workflow_dispatch` and owner-issue triggers remain manual fallbacks with `task_id=JE-DEBUG-APK-LATEST-001` and `expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850`.
+- Workflow and trigger: `.github/workflows/jexfyz-app-debug-build.yml`; the Child Build App lane initiates the initial build using an owner-authored GitHub issue (`issues.opened` / `issues.reopened`). This is the automatic Actions event for the Build App lane; it is NOT triggered by Code Full completion.
+- Initial trigger issue title: `JE X FYZ — EKSEKUSI BUILD APP DEBUG TRIGGER`.
+- Initial trigger issue body (exact; create from the Child `Eksekusi Build App!` conversation only):
+~~~text
+JEXFYZ_APP_DEBUG_BUILD_V1
+TASK_ID=JE-DEBUG-APK-LATEST-001
+EXPECTED_SOURCE_SHA=d738bab10174a80a12c3fe0468d930b1c2cb7850
+~~~
+- Trigger precondition: task remains `READY_FOR_BUILD_COMMAND`; the workflow verifies the issue author is the repository owner, the exact title/marker, exactly one TASK_ID and EXPECTED_SOURCE_SHA, and matches both against this active Build App task.
+- Build App initiation: after reading the complete task and verifying source/tree/Source Validation provenance, create the exact owner-authored trigger issue through the GitHub connector. Record its issue URL/number and the resulting Actions run/job. If the connected issue creation does not author the issue as the repository owner, do not treat it as a valid trigger; use the owner-only manual workflow dispatch fallback.
+- Manual fallback: owner-only `workflow_dispatch` on `main` with `task_id=JE-DEBUG-APK-LATEST-001` and `expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850`.
+- CI/build separation: Code Full pushes and successful Source Validation run only the source-quality workflow; they never start Debug Build or create an APK. Initial APK creation is owned by the Child Build App task.
+- Repair-push behavior: NOT ENABLED for this JE workflow/task. This task is run-only (`WRITE_SCOPE=NONE`); no repair commit or retry is authorized.
 - Expected artifact: `jexfyz-debug-apk`; `app/build/app/outputs/flutter-apk/app-debug.apk`; retention 14 days; exactly one file with recorded size/SHA-256 and successful downloaded byte-for-byte comparison.
 - WRITE_OBJECTIVE: NONE
 - WRITE_SCOPE: NONE

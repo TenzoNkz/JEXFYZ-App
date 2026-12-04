@@ -8,7 +8,13 @@
 - Source Validation run/job/result: <run ID> / <job ID> / SUCCESS.
 - Source Validation exact SHA: <must equal Exact source SHA>.
 - Task objective: <locked dependencies, formatter/analyzer/tests, non-publishing Debug APK, QC and artifact verification>.
-- Workflow and trigger: <exact non-publishing workflow, title/token or guarded workflow_dispatch>.
+- Source-validation workflow: <Code Full source-quality CI workflow and push path filter; it must not generate an APK or start the Build App workflow>.
+- Initial Build App trigger mode: OWNER_ISSUE_EVENT or OWNER_WORKFLOW_DISPATCH (initiated by the Child Build App lane only).
+- Trigger issue event/title/marker: <exact issues event, repository-owner-only title, and unique workflow marker>.
+- Trigger issue body: <exact literal payload with one TASK_ID and one EXPECTED_SOURCE_SHA matching this task>.
+- Manual fallback: <owner-only workflow_dispatch workflow name plus exact task_id and expected_source_sha>.
+- Repair-push trigger: DISABLED unless the Build App workflow explicitly supports it; if enabled, require task IN_PROGRESS, REPAIR_RETRY_ENABLED=YES, a real failing-step record, exact task REPAIR_COMMIT_MARKER, exact WRITE_SCOPE diff and remaining cycle budget.
+- Trigger ownership invariant: Code Full completion or ordinary Code Full/source-validation pushes must never start Android build; Child Build App must explicitly initiate the task's owner issue/dispatch.
 - Expected artifact: <one non-empty artifact, path, retention and checksum/round-trip acceptance>.
 - WRITE_OBJECTIVE: <NONE for a run-only build, or exact evidence-backed minimum build-blocking repair outcome>.
 - WRITE_SCOPE: NONE; or semicolon-separated exact path/operation entries, with no wildcards.

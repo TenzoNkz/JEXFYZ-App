@@ -76,5 +76,7 @@ READ:
 
 CONTINUE:
 - Consume the live Build App task and follow its build/QC/artifact acceptance fields.
+- Use the exact initial trigger issue title/body in the task packet to create the owner-authored GitHub issue from this Build App conversation; verify the issue author and record the issue URL/number plus Actions run/job. Use owner-only workflow_dispatch only as the task's stated fallback.
+- Do not expect Code Full completion or Source Validation SUCCESS by itself to launch APK creation; ordinary Code Full pushes are source-quality CI only.
 - Follow the loaded Build App role, write and validation rules.
 ~~~
