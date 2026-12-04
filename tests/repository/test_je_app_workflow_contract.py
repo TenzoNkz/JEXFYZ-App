@@ -50,7 +50,7 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
 
     def test_debug_workflow_is_non_publishing_and_read_only_token(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("permissions:\n  actions: read\n  contents: read", content)
+        self.assertIn("permissions:\n  contents: read\n  actions: read", content)
         permission_match = re.search(r"(?ms)^permissions:\n((?:  [a-z_]+: [a-z]+\n)+)", content)
         self.assertIsNotNone(permission_match)
         permissions = dict(re.findall(r"(?m)^  ([a-z_]+): ([a-z]+)$", permission_match.group(1)))

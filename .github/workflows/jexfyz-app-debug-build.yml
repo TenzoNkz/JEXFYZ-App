@@ -16,8 +16,8 @@ on:
     types: [opened, reopened]
 
 permissions:
-  actions: read
   contents: read
+  actions: read
 
 concurrency:
   group: jexfyz-app-debug-build
