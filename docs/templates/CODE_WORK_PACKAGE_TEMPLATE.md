@@ -3,7 +3,7 @@
 - Status: DRAFT / READY_FOR_EXECUTION_COMMAND / IN_PROGRESS / COMPLETED / SUPERSEDED.
 - Owner / Parent authorization reference: <decision or exact Parent package>.
 - Objective: <measurable implementation objective>.
-- Base main SHA and recursive tree SHA: <exact values>.
+- Execution baseline: the Code Full executor automatically uses the latest `main` and current target-file contents when the task starts. Do not request or require a Base SHA, Tree SHA or target-blob identifiers from the owner.
 - Exact allowed paths and operations: <MODIFY/ADD/DELETE, exact paths>.
 - Dependencies and preconditions: <verified facts only>.
 - Product and safety invariants: <must remain unchanged>.
