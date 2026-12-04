@@ -5,7 +5,7 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | IN_PROGRESS — implementing the owner-requested permanent Problem Memory intake, per-issue records and Diskusi auto-recall procedure. |
+| Session status | COMPLETED — per-problem Problem Memory index, record template, first defect record, Diskusi auto-recall policy and repository navigation updates committed and read back. |
 | Work status | READY — `CODE_WORK_PACKAGE = JE-DEBUG-STATUS-ROW-PARSER-001` is READY_FOR_EXECUTION_COMMAND; `JE-DEBUG-APK-LATEST-001` remains READY but its first trigger failed before build at the task-slot parser. |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
@@ -22,10 +22,10 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — Debug Build run 47294833623 completed FAILURE at preflight step 3; Flutter/Gradle/APK steps were skipped and zero artifacts exist. Production workflow run 47294833380 was SKIPPED. No retry, release, signing or physical operation occurred. |
 | Current request | Owner requires every distinct problem to have its own repository memory record and every new Diskusi chat to retrieve matching unresolved issues from a short request without repeating the original complaint. Establish and validate the Problem Memory index, record template, first defect record and mandatory Diskusi auto-recall procedure. |
-| Interaction phase | PROBLEM MEMORY REGISTRY, POLICY, AUTO-RECALL AND FIRST ISSUE RECORD. |
-| Last verified checkpoint | Diskusi handoff commit `3360bb8b528b53697a8188045b45646ff348154c`, root tree `3d854b27e9a765ab7e9b13f122f9d9ea0ec3e12e`, recursive tree 342 entries / `truncated=false`; Documentation Validation [run `47302086645`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47302086645) / job `144935874065` SUCCESS on the exact checkpoint SHA (54/54 repository tests; 137 Markdown files, no broken links/fragments). |
-| Status-marker validation | SUCCESS — Documentation Validation [run `47302086645`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47302086645), job `144935874065`, exact checkpoint SHA `3360bb8b528b53697a8188045b45646ff348154c`; 54/54 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Verify the second Problem Memory commit, exact-SHA Documentation Validation and all index/record links. Then continue the previously READY `JE-DEBUG-STATUS-ROW-PARSER-001` in Eksekusi Code Full; the Build App task remains separate and unchanged. |
+| Interaction phase | PROBLEM MEMORY INTAKE AND AUTO-RECALL IMPLEMENTED / DOCUMENTATION VALIDATED. |
+| Last verified checkpoint | Problem Memory implementation commit `936ac1910308aa57d44b6d96d4bc56e9ef239f79`, root tree `e5f0f89073afcb93bf663c57278a89d36ad684b8`, recursive tree 347 entries / `truncated=false`; Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678) / job `144944482314` SUCCESS on the exact commit (54/54 repository tests; 140 Markdown files, no broken local links or heading fragments). |
+| Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
+| Next action | Start `Eksekusi Code Full!` and consume the already READY `JE-DEBUG-STATUS-ROW-PARSER-001` to fix the Debug Build status-row parser and regression tests. After exact-SHA Source Validation/Documentation Validation pass, the separate Build App lane consumes `JE-DEBUG-APK-LATEST-001` using owner-only `workflow_dispatch`; issue #52 is already open. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
