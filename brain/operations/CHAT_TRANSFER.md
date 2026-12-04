@@ -77,7 +77,7 @@
 - Source closeout type: CODE_FULL_COMPLETED.
 - Exact source SHA: d738bab10174a80a12c3fe0468d930b1c2cb7850
 - Exact recursive source tree SHA: e139de094ab4baccb3e2cbe76cc6f05c403b91d9
-- Source Validation run/job/result: 47277230951 / 144853834175 / SUCCESS.
+- Source Validation run/job/result: 47277230951 / 144853834175 / SUCCESS
 - Source Validation exact SHA: d738bab10174a80a12c3fe0468d930b1c2cb7850
 - Task objective: Run the guarded non-publishing Debug build and declared Flutter/Android QC gates against the exact Code Full source SHA; inspect APK application identity, debugability and Android Debug certificate; verify one artifact SHA-256 and byte-for-byte round trip.
 - Workflow and trigger: `.github/workflows/jexfyz-app-debug-build.yml`; owner-only `workflow_dispatch` with `task_id=JE-DEBUG-APK-LATEST-001` and `expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850`.
