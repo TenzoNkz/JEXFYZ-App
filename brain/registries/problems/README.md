@@ -9,7 +9,13 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
 | JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | READY_FOR_REPAIR | Debug Build preflight rejects the valid backticked/suffixed BUILD_APP_TASK status row before Flutter or APK steps. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
-| JE-PROBLEM-CODEFULL-BASELINE-GATE-001 | PROCESS / EXECUTION | FIX_APPLIED_NOT_VERIFIED | Code Full was blocked by stale Base SHA/Tree SHA reconciliation after unrelated documentation/status changes. | [Open record](records/JE-PROBLEM-CODEFULL-BASELINE-GATE-001.md) |
+
+
+## Resolved problems
+
+| Problem ID | Category | Status | Short summary | Canonical record |
+|---|---|---|---|---|
+| JE-PROBLEM-CODEFULL-BASELINE-GATE-001 | PROCESS / EXECUTION | RESOLVED_VERIFIED | Code Full no longer requires Base SHA/Tree SHA reissue after unrelated documentation/status changes. | [Open record](records/JE-PROBLEM-CODEFULL-BASELINE-GATE-001.md) |
 
 ## Lifecycle
 

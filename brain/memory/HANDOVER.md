@@ -1,6 +1,6 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** The Debug Build status-row parser repair is READY for Code Full, pending this policy update's Documentation Validation. Its implementation scope is exactly the Debug Build workflow and repository contract test. The task is not tied to a historical main baseline: Code Full starts from the latest main and must not return to Diskusi because unrelated documentation/status commits changed. The existing Build App task remains READY and run-only; after Code Full's source-quality validations, Build App executes separately through the existing owner-only fallback. No automatic Code Full-to-APK trigger is allowed.
+> **Current disposition:** The Debug Build status-row parser repair is READY for Code Full, validated by Documentation Validation run [47307578844](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47307578844) / job `144954398524` on policy commit `817b94db2247d4f7299591bbf308bfb5f585edf4`. Its implementation scope is exactly the Debug Build workflow and repository contract test. The task is not tied to a historical main baseline: Code Full starts from the latest main and must not return to Diskusi because unrelated documentation/status commits changed. The existing Build App task remains READY and run-only; after Code Full's source-quality validations, Build App executes separately through the existing owner-only fallback. No automatic Code Full-to-APK trigger is allowed.
 
 ## Current work
 
@@ -17,7 +17,7 @@
 
 ## Immediate next action
 
-After this policy update's Documentation Validation succeeds, start the dedicated Eksekusi Code Full conversation and consume the existing READY `JE-DEBUG-STATUS-ROW-PARSER-001` package. Code Full resolves the current main state itself, inspects the two implementation files as they exist now, fixes the row parser and regression tests, then runs Documentation Validation and Source Validation. Do not ask Diskusi to refresh hashes, reissue the same package or copy commit/tree values. Do not start Build App from Code Full.
+Start the dedicated Eksekusi Code Full conversation and consume the existing READY `JE-DEBUG-STATUS-ROW-PARSER-001` package. Code Full resolves the current main state itself, inspects the two implementation files as they exist now, fixes the row parser and regression tests, then runs Documentation Validation and Source Validation. Do not ask Diskusi to refresh hashes, reissue the same package or copy commit/tree values. Do not start Build App from Code Full.
 
 After Code Full closes with both required validations successful, start the dedicated Eksekusi Build App conversation. It consumes the unchanged READY `JE-DEBUG-APK-LATEST-001` task and uses its existing owner-only workflow-dispatch fallback. Issue #52 is already open; do not create another issue.
 

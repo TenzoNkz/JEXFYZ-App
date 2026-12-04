@@ -1,6 +1,6 @@
 # JE-PROBLEM-CODEFULL-BASELINE-GATE-001 — Code Full task blocked by stale baseline refresh loop
 
-- Status: FIX_APPLIED_NOT_VERIFIED.
+- Status: RESOLVED_VERIFIED.
 - Category: PROCESS / EXECUTION.
 - First reported: 2026-12-04 (Asia/Jakarta).
 - Last updated: 2026-12-04 (Asia/Jakarta).
@@ -51,7 +51,7 @@ Evidence classification: USER-REPORTED / SOURCE-INSPECTED / VERIFIED CI for safe
 - Explanation: The task packet introduced a historical base-to-execution-start path reconciliation as a readiness prerequisite. Any additional documentation/status/memory change caused a stop even when the approved implementation scope and objective were unchanged. The gate incorrectly promoted an audit comparison into a task-authorization precondition.
 - Supporting evidence: Active `CHAT_TRANSFER.md`, current `00_WORK_STATUS.md`, safe-stop commit and the two owner screenshots.
 - Alternative causes ruled out: No parser implementation, Flutter, Gradle, APK, tests or Source Validation failure was observed; implementation never started.
-- Unknowns / limitations: The policy reset has not yet passed its post-change Documentation Validation at the time this record is first written.
+- Unknowns / limitations: This verification covers the task-continuity policy and repository handoff text. It does not verify implementation of the separate Debug Build parser repair.
 
 ## Resolution plan and authorization
 
@@ -72,24 +72,24 @@ Evidence classification: USER-REPORTED / SOURCE-INSPECTED / VERIFIED CI for safe
 
 ## Resolution evidence
 
-- Fix commit / exact SHA: Pending.
+- Fix commit / exact SHA: `817b94db2247d4f7299591bbf308bfb5f585edf4`.
 - Changed paths: Governance, task handoff, status and Problem Memory only; no implementation source is included in this process fix.
-- Tests and commands actually run: Pending.
-- CI workflow / run / job / terminal conclusions: Pending.
+- Tests and commands actually run: Repository Documentation Validation completed on the exact policy commit; Markdown checker unit tests and tracked Markdown link/heading-fragment checks succeeded.
+- CI workflow / run / job / terminal conclusions: Documentation Validation run `47307578844`, job `144954398524`, exact commit `817b94db2247d4f7299591bbf308bfb5f585edf4`, terminal SUCCESS; all job steps completed SUCCESS.
 - Build / artifact / device evidence: Not applicable; none was run.
-- Final disposition: FIX_APPLIED_NOT_VERIFIED.
-- Verified by evidence: Pending Documentation Validation of the updated policy/checkpoint.
-- Date verified: Pending.
+- Final disposition: RESOLVED_VERIFIED.
+- Verified by evidence: Exact-commit Documentation Validation and recursive tree read-back (`truncated=false`).
+- Date verified: 2026-12-04.
 
 ## Occurrence and handoff history
 
-- 2026-12-04 — First confirmed loop. Code Full safe-stopped after fourteen unrelated administration/documentation paths advanced main. Diskusi removed the historical-base reissue gate and restored the same parser task to READY; the policy change awaits Documentation Validation.
+- 2026-12-04 — First confirmed loop. Code Full safe-stopped after fourteen unrelated administration/documentation paths advanced main. Diskusi removed the historical-base reissue gate and restored the same parser task to READY. Documentation Validation run `47307578844` passed on the exact policy commit; the process issue is closed as RESOLVED_VERIFIED. The separate parser repair remains READY for Code Full.
 
 ## Resume without the original chat
 
 - Search terms / recognizable symptom: "Base SHA", "Tree SHA", "baseline refresh", "package reissue", "14 changed paths", "Code Full safe-stop".
-- Current exact problem status: FIX_APPLIED_NOT_VERIFIED.
+- Current exact problem status: RESOLVED_VERIFIED.
 - Files and evidence to re-fetch: Master Policy, Operating Model, active checkpoint, Code Full starter, work status, handover, Problem Memory index and latest Documentation Validation run.
 - Task packet to consume (if any): `JE-DEBUG-STATUS-ROW-PARSER-001` — READY_FOR_EXECUTION_COMMAND.
-- One precise next action: After Documentation Validation succeeds, start Eksekusi Code Full and continue the same READY parser task from the latest main.
+- One precise next action: Start Eksekusi Code Full and continue the same READY parser task from the latest main.
 - Owner input required: NONE.
