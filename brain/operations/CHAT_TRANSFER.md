@@ -72,7 +72,7 @@
 - No Android/Gradle build, Debug APK, AAB, Release, upload, signing, device/emulator or artifact operation was performed by Code Full. The linked Child-local run-only Build App task below is READY.
 
 ### BUILD_APP_TASK — JE-DEBUG-APK-LATEST-001 — Latest non-publishing Android Debug APK
-- Status: READY_FOR_BUILD_COMMAND.
+- Status: READY_FOR_BUILD_COMMAND
 - Build authorization mode: DEPENDENT_CODE_FULL_BUILD.
 - Source closeout type: CODE_FULL_COMPLETED.
 - Exact source SHA: d738bab10174a80a12c3fe0468d930b1c2cb7850.
