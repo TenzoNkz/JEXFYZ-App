@@ -13,7 +13,7 @@
 
 ### CODE_WORK_PACKAGE — JE-DEBUG-PIPELINE-HARDENING-001 — Fail-closed Debug APK provenance and metadata gates
 
-- Status: READY_FOR_EXECUTION_COMMAND.
+- Status: COMPLETED — exact three-path implementation committed and both required validations reached terminal SUCCESS.
 - Owner / Parent authorization reference: Owner-approved execution sequence in the JE Diskusi conversation on 2026-12-04. This packet defines the exact scope; no Parent global package is required.
 - Objective: Harden the non-publishing Android Debug APK workflow so it independently verifies the exact source commit tree and the real completed Source Validation run/job for that exact SHA, then validates the APK application identity, debugability and debug signing certificate before artifact upload.
 - Base main SHA and recursive tree SHA: `023cf567bdb550402912f19b7b4ed62903d82c84` / `9d041c8df387eb052d43977d761d2dc579cc711d` (342 recursive entries; `truncated=false`).
@@ -63,9 +63,36 @@
 - Rollback/containment: Preserve all commits and CI evidence. If a changed gate is defective, revert only the exact in-scope workflow/test changes in a new commit after documenting the failure; never force-push or rewrite history. Do not dispatch Build App while any gate is failing or unverified.
 - Cross-repository findings: NOT APPLICABLE — no new reusable Parent Brain bug/tool finding is asserted by this task.
 
+- Code Full execution-start SHA/tree: `b7ea9a4ac3f44f638fae473bb3585b446d64b70b` / `4b16d8df3faa96440ec629533bdc6b997caaaffe` (342 entries, `truncated=false`); baseline-to-start delta was exactly the four Diskusi-owned persistence paths.
+- Code Full final source commit/tree: `d738bab10174a80a12c3fe0468d930b1c2cb7850` / `e139de094ab4baccb3e2cbe76cc6f05c403b91d9` (342 entries, `truncated=false`). The complete execution-start-to-final diff is exactly the three allowed MODIFY paths: `.github/workflows/jexfyz-app-debug-build.yml`, `.github/workflows/jexfyz-app-validation.yml`, `tests/repository/test_je_app_workflow_contract.py`.
+- Final Documentation Validation: SUCCESS — [run `47277230947`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230947), job `144853834628`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; 54/54 repository tests passed; 137 tracked Markdown files passed link/fragment checks.
+- Final Source Validation: SUCCESS — [run `47277230951`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230951), job `144853834175`, push on `main`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer step SUCCESS (158 informational issues under `--no-fatal-infos`); Flutter tests 366/366 PASS; summary and all job steps SUCCESS.
+- First Source Validation attempt on intermediate commit `c4ecdfd0665026cbadef9ee612c2f6a158464685` is retained as historical FAILURE: 365 tests passed and one legacy App workflow contract expected the `contents: read` permission line first. Fixed in-scope by retaining both permissions read-only and ordering `contents: read` before `actions: read`; no out-of-scope App test was changed. The final exact-SHA run above is SUCCESS.
+- Local test execution was not available because this runner could not resolve `github.com` when cloning the repository; full repository tests and Flutter tests were executed by the exact-SHA GitHub Actions workflows recorded above.
+- No Android/Gradle build, Debug APK, AAB, Release, upload, signing, device/emulator or artifact operation was performed by Code Full. The linked Child-local run-only Build App task below is READY.
 
-### BUILD_APP_TASK — NONE
-- Status: `NONE`
+### BUILD_APP_TASK — JE-DEBUG-APK-LATEST-001 — Latest non-publishing Android Debug APK
+- Status: READY_FOR_BUILD_COMMAND.
+- Build authorization mode: DEPENDENT_CODE_FULL_BUILD.
+- Source closeout type: CODE_FULL_COMPLETED.
+- Exact source SHA: d738bab10174a80a12c3fe0468d930b1c2cb7850.
+- Exact recursive source tree SHA: e139de094ab4baccb3e2cbe76cc6f05c403b91d9.
+- Source Validation run/job/result: 47277230951 / 144853834175 / SUCCESS.
+- Source Validation exact SHA: d738bab10174a80a12c3fe0468d930b1c2cb7850.
+- Task objective: Run the guarded non-publishing Debug build and declared Flutter/Android QC gates against the exact Code Full source SHA; inspect APK application identity, debugability and Android Debug certificate; verify one artifact SHA-256 and byte-for-byte round trip.
+- Workflow and trigger: `.github/workflows/jexfyz-app-debug-build.yml`; owner-only `workflow_dispatch` with `task_id=JE-DEBUG-APK-LATEST-001` and `expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850`.
+- Expected artifact: `jexfyz-debug-apk`; `app/build/app/outputs/flutter-apk/app-debug.apk`; retention 14 days; exactly one file with recorded size/SHA-256 and successful downloaded byte-for-byte comparison.
+- WRITE_OBJECTIVE: NONE
+- WRITE_SCOPE: NONE
+- MAX_REPAIR_CYCLES: 0
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: NONE
+- REPAIR_BASE_SHA: d738bab10174a80a12c3fe0468d930b1c2cb7850
+- Failing step record: NONE
+- Repair protocol: RUN-ONLY. Do not modify or commit repository files. On any failing gate, preserve logs, artifact metadata and step evidence; stop and return the exact failure to Diskusi/Code Full for a separate approved task. Do not bypass, soften or retry a failed gate.
+- Exclusions: signed Release/AAB, production signing credentials, release publication/store upload, dependency or lockfile changes, Firmware, hardware, device/emulator, serial/GPIO, flashing, BLE/P1, OTA and physical operation.
+- Stop conditions: wrong source/tree/Source Validation evidence; non-success or mismatched API provenance; failed formatter/analyzer/tests; missing or mismatched APK manifest/certificate; artifact count/size/SHA/round-trip mismatch; any request to change source or permissions.
+- Required evidence: exact source SHA/tree; Source Validation run/job; workflow run/job/step terminal states; Flutter/Dart/Android toolchain; dependency, formatter, analyzer and test outcomes; APK application ID, version name, debuggable flag, certificate DN/fingerprint; artifact name/count/size/SHA-256 and byte-for-byte verification.
 
 ## Historical Parent global execution-lanes adoption — BRAIN-GLOBAL-EXECUTION-LANES-001 — SUPERSEDED 2026-12-04
 

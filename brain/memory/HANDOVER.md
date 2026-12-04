@@ -1,23 +1,23 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** Parent-owned `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` remains COMPLETED. `JE-DEBUG-PIPELINE-HARDENING-001` is now the active READY Code Full package; Child `BUILD_APP_TASK` remains NONE until exact-SHA Code Full and Source Validation closeout.
+> **Current disposition:** `JE-DEBUG-PIPELINE-HARDENING-001` is CODE FULL COMPLETED on `d738bab10174a80a12c3fe0468d930b1c2cb7850`; exact-SHA Documentation Validation and Source Validation both SUCCESS. Child `JE-DEBUG-APK-LATEST-001` is READY_FOR_BUILD_COMMAND as a run-only, no-write Build App task.
 
 ## Current verified baseline
 
 | Topic | Current record |
 |---|---|
-| Code package review baseline | `023cf567bdb550402912f19b7b4ed62903d82c84`; recursive tree `9d041c8df387eb052d43977d761d2dc579cc711d`; 342 entries; `truncated=false`. |
+| Code Full execution-start / final source | `b7ea9a4ac3f44f638fae473bb3585b446d64b70b` / `d738bab10174a80a12c3fe0468d930b1c2cb7850`; final tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`, 342 entries, `truncated=false`; exact implementation diff is the three approved paths. |
 | Task packet commit | `dcdd41e883d6e5e32c0b3b9f0cff7cbddc509720`; root tree `2dd91a0fa3a854aa67eb37f33fb0631cd5ddeaee`; Documentation Validation run `47219122164` / job `144656364065` SUCCESS (49 tests; 137 Markdown files). |
 | Parent policy | DEC-BRAIN-019, adopted from policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. The JE adopted pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest live Parent main reviewed is `4822958f4b987556d7c22c8207533cffc405372e`. |
-| Source Validation | [Run 47210696537](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47210696537) / job `144626984790`, exact SHA `dbc3f47762baf72683b5e5e152921004d8bcb54c`, SUCCESS: locked dependencies, formatter (63 files / 0 changed), analyzer and 366/366 Flutter tests passed. |
-| Documentation Validation | [Run 47211446885](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885) / job `144629617343`, exact JE main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`, SUCCESS: 49 repository tests; 137 Markdown files scanned without broken local links or heading fragments. |
-| Child task slots | `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — JE-DEBUG-PIPELINE-HARDENING-001`; `BUILD_APP_TASK = NONE` until Code Full closes successfully. |
+| Source Validation | [Run 47277230951](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230951) / job `144853834175`, exact SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`, SUCCESS: Flutter 3.47.2 / Dart 3.13.2; dependencies PASS; formatter 63/0 changed; analyzer step SUCCESS; Flutter tests 366/366. |
+| Documentation Validation | [Run 47277230947](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230947) / job `144853834628`, exact Code Full SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`, SUCCESS: 54 repository tests; 137 Markdown files scanned without broken local links or heading fragments. |
+| Child task slots | `CODE_WORK_PACKAGE = COMPLETED — JE-DEBUG-PIPELINE-HARDENING-001`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — JE-DEBUG-APK-LATEST-001` (run-only, no writes). |
 | Product hold | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual, Firmware compile, BLE/P1, OTA, device and physical acceptance remain separate and unverified. |
 | External actions | No App build/APK, signing/release, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation was performed. Seventeen legacy JE Build App trigger issues were already `closed / not_planned`; no issue was mutated. |
 
 ## Immediate next action
 
-Dispatch `JE-DEBUG-PIPELINE-HARDENING-001` in the dedicated Eksekusi Code Full conversation. Its allowlist is limited to the Debug Build workflow, Validation Only path trigger and repository workflow contract tests. Require exact-SHA Documentation Validation and Source Validation SUCCESS. Only after that closeout may Code Full issue `JE-DEBUG-APK-LATEST-001` as a Child-local, run-only `BUILD_APP_TASK` (`WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`).
+Code Full is closed with exact-SHA Documentation Validation and Source Validation SUCCESS. The next action is to start the separate Child Eksekusi Build App conversation and consume `JE-DEBUG-APK-LATEST-001`; it is owner-gated and run-only (`WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`). Do not execute it from Code Full.
 
 ## Protected boundaries
 

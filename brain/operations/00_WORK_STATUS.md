@@ -1,31 +1,31 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-04T12:39+07:00 (Asia/Jakarta)
+Last updated: 2026-12-04 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | IN_PROGRESS — consuming `JE-DEBUG-PIPELINE-HARDENING-001` in the dedicated Code Full conversation. |
-| Work status | IN_PROGRESS — executing the exact three-path Code Full allowlist; Child Build App remains `NONE` until successful exact-SHA closeout. |
+| Session status | CODE FULL COMPLETED — `JE-DEBUG-PIPELINE-HARDENING-001` closed on exact-SHA SUCCESS; linked Child Build App task is READY in its separate lane. |
+| Work status | CODE_WORK_PACKAGE COMPLETED; `JE-DEBUG-APK-LATEST-001` READY_FOR_BUILD_COMMAND with WRITE_SCOPE=NONE and MAX_REPAIR_CYCLES=0. |
 | Workspace | EKSEKUSI_CODE |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | PROMPT 1/10 — NORMAL. This Code Full conversation has its own independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 from Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Adopted JE policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest reviewed Parent `main` is `4822958f4b987556d7c22c8207533cffc405372e` (tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, untruncated). |
-| Latest documentation content commit | `42d808453902094f413162f2095f55af3f5a656c`; tree `2015f03234438b2f8d91103480f880b8625f86e8`; 342 entries; `truncated=false`. A following status-only commit is excluded from the Documentation Validation path filter. |
+| Latest Code Full source commit | `d738bab10174a80a12c3fe0468d930b1c2cb7850`; tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`; 342 entries; `truncated=false`. |
 | Parent reset | COMPLETED — exactly 27 JE allowlisted paths read back against the final tree; both Child task slots are NONE/NONE. |
-| Source Validation | SUCCESS — [run `47210696537`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47210696537), job `144626984790`, exact source SHA `dbc3f47762baf72683b5e5e152921004d8bcb54c`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer PASS; Flutter tests 366/366 PASS. |
+| Source Validation | SUCCESS — [run `47277230951`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230951), job `144853834175`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; Flutter 3.47.2 / Dart 3.13.2; dependencies PASS; formatter 63/0 changed; analyzer step SUCCESS; Flutter tests 366/366 PASS. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
-| Documentation Validation — Diskusi reconciliation | SUCCESS — [run `47214561360`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47214561360), job `144640514595`, exact content SHA `42d808453902094f413162f2095f55af3f5a656c`; 49/49 tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-DEBUG-PIPELINE-HARDENING-001`. |
-| BUILD_APP_TASK | NONE — no active Child-local App build/QC task; Parent Eksekusi does not run or trigger App builds. |
+| Documentation Validation — Code Full closeout | SUCCESS — [run `47277230947`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230947), job `144853834628`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; 54/54 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
+| CODE_WORK_PACKAGE | COMPLETED — `JE-DEBUG-PIPELINE-HARDENING-001`. |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-DEBUG-APK-LATEST-001`; run-only, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — no App build, APK, release, signing, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation. The 17 legacy trigger issues were already closed as `not_planned`; no issue was changed. |
-| Current request | Implement `JE-DEBUG-PIPELINE-HARDENING-001`: exact Git-tree validation, GitHub Actions Source Validation provenance, least-privilege permissions, APK metadata/signature inspection and contract tests; do not build an APK. |
-| Interaction phase | G0/G1 complete; repository and active package loaded; workflow/test inspection and exact-scope implementation in progress. |
-| Last verified checkpoint | Live `main` before Code Full status transition: `bb3c32f3c108910fe2ce6a7b7dcbde55e28e0547`, tree verified recursively (342 entries, `truncated=false`); pre-packet review baseline: `023cf567bdb550402912f19b7b4ed62903d82c84` / `9d041c8df387eb052d43977d761d2dc579cc711d`. Baseline-to-live delta is exactly the four authorized Diskusi handoff/status files. |
+| Current request | Code Full closeout is complete; hand over the exact-SHA non-publishing Debug APK build to the separate Child Build App lane; do not build an APK in Code Full. |
+| Interaction phase | CODE FULL CLOSEOUT COMPLETE; linked Child BUILD_APP_TASK READY; no App build triggered. |
+| Last verified checkpoint | Execution-start `b7ea9a4ac3f44f638fae473bb3585b446d64b70b` / tree `4b16d8df3faa96440ec629533bdc6b997caaaffe`; final Code Full source `d738bab10174a80a12c3fe0468d930b1c2cb7850` / tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9` (342 entries, `truncated=false`); exact implementation diff: three approved paths. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47219392076`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47219392076), job `144657313194`, exact packet SHA `96f99ece239aa9e7b23a9ce30ff594de01e1874c`; 49/49 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Inspect the authorized workflows, callers and contract tests; implement only the three listed paths and validate on exact final SHA. |
+| Next action | Start the separate `Eksekusi Build App!` conversation with its matching starter; consume only `JE-DEBUG-APK-LATEST-001` and run its owner-gated non-publishing Debug build/QC. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 

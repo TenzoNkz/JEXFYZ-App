@@ -1,16 +1,12 @@
-## Current JE App pipeline task — READY — 2026-12-04
+## Current JE App pipeline task — CODE FULL COMPLETED / BUILD APP READY — 2026-12-04
 
-- Owner-approved sequence: first harden the non-publishing Debug APK provenance and metadata gates through Code Full; then run the latest Debug APK build through the Child-local Build App lane.
-- Active task: `JE-DEBUG-PIPELINE-HARDENING-001` — `READY_FOR_EXECUTION_COMMAND`.
-- Pre-packet review baseline: main `023cf567bdb550402912f19b7b4ed62903d82c84`; recursive tree `9d041c8df387eb052d43977d761d2dc579cc711d`; 342 entries; `truncated=false`.
-- Task packet commit: `dcdd41e883d6e5e32c0b3b9f0cff7cbddc509720`; root tree `2dd91a0fa3a854aa67eb37f33fb0631cd5ddeaee`; Documentation Validation run `47219122164` / job `144656364065` SUCCESS (49 repository tests; 137 Markdown files).
-- Before implementation, Code Full must record the exact live-main execution-start SHA/tree; baseline-to-start metadata changes are limited to the four canonical Diskusi handoff files, and the execution-start-to-final implementation diff is limited to the three Code Full paths.
-- Exact Code Full allowlist: `.github/workflows/jexfyz-app-debug-build.yml`, `.github/workflows/jexfyz-app-validation.yml`, and `tests/repository/test_je_app_workflow_contract.py` (MODIFY only).
-- Objective: compare the task's recursive tree SHA with the actual selected Git tree; verify the cited Source Validation run/job through the GitHub Actions API against the exact source SHA and terminal SUCCESS; inspect APK application ID, exact version name, debuggable flag and Android Debug certificate before upload; preserve non-publishing artifact round-trip checks.
-- Required closeout: full diff limited to the three paths; complete recursive tree read-back; Documentation Validation and Validation Only terminal SUCCESS on the exact final Code Full SHA. Preserve exact run/job IDs and test outcomes.
-- Linked Build App task: not yet issued. After successful Code Full closeout, issue `JE-DEBUG-APK-LATEST-001` with the exact final source SHA/tree and Source Validation run/job, `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, and `MAX_REPAIR_CYCLES=0`. Code Full must not build an APK.
-- Both Child task lanes remain independent. Current state: Code Full READY; Build App NONE. No APK, release, signing, emulator, Firmware, BLE/P1, OTA or physical operation has been performed by this task preparation.
-- The last successful pre-hardening Source Validation remains run `47210696537` / job `144626984790` on `dbc3f47762baf72683b5e5e152921004d8bcb54c`; it is historical input evidence, not acceptance for the new task's final SHA.
+- Code Full task `JE-DEBUG-PIPELINE-HARDENING-001`: COMPLETED on source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; recursive tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`, 342 entries, `truncated=false`.
+- Execution-start SHA/tree: `b7ea9a4ac3f44f638fae473bb3585b446d64b70b` / `4b16d8df3faa96440ec629533bdc6b997caaaffe`; complete implementation diff is exactly the three approved workflow/test paths.
+- Documentation Validation SUCCESS: run `47277230947` / job `144853834628`, exact source SHA above; 54/54 repository tests and 137 Markdown files passed.
+- Source Validation SUCCESS: run `47277230951` / job `144853834175`, exact source SHA above; Flutter 3.47.2 / Dart 3.13.2, locked dependencies PASS, formatter 63 files / 0 changed, analyzer step SUCCESS (158 informational issues under `--no-fatal-infos`), Flutter tests 366/366 PASS.
+- Active linked Build App task: `JE-DEBUG-APK-LATEST-001` — READY_FOR_BUILD_COMMAND. It is run-only: `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`, `REPAIR_RETRY_ENABLED=NO`, `REPAIR_COMMIT_MARKER=NONE`, and `REPAIR_BASE_SHA` equals the exact Code Full source SHA.
+- The Build App lane alone may run the owner-gated non-publishing Debug APK workflow and inspect the APK manifest/certificate/artifact. No APK, AAB, artifact, signing or release operation has been performed by Code Full.
+- Product/hardware remains PAUSED — WAITING_FOR_HARDWARE; firmware compile/flash, BLE/P1, OTA, device and physical acceptance remain outside this task.
 
 ## Historical Parent-led reset — DEC-BRAIN-019 — COMPLETED — 2026-12-04
 
