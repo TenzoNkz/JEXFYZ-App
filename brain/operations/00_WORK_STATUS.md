@@ -5,11 +5,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | COMPLETED — owner correction applied: Code Full CI remains quality-only; the Build App task now contains the exact owner-issue payload for the existing automatic GitHub Actions trigger. |
+| Session status | IN_PROGRESS — reviewing the first owner-triggered Build App attempt and preparing a bounded Code Full status-guard repair. |
 | Work status | READY — `CODE_WORK_PACKAGE = NONE` (the mistaken workflow_run proposal is SUPERSEDED); `JE-DEBUG-APK-LATEST-001` remains READY with an explicit Build App-owned issue trigger. |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 5/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
+| Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 from Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Adopted JE policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest reviewed Parent `main` is `4822958f4b987556d7c22c8207533cffc405372e` (tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, untruncated). |
 | Latest Code Full source commit | `d738bab10174a80a12c3fe0468d930b1c2cb7850`; tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`; 342 entries; `truncated=false`. |
 | Parent reset | COMPLETED — exactly 27 JE allowlisted paths read back against the final tree; both Child task slots are NONE/NONE. |
@@ -22,7 +22,7 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — no App build, APK, release, signing, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation. The 17 legacy trigger issues were already closed as `not_planned`; no issue was changed. |
 | Current request | Preserve separation: Code Full runs source-quality CI only; Child Build App initiates Android Debug Build through the exact owner-authored issue payload or owner-only workflow_dispatch. Report same pattern to Brain; LOGOS is source-inspected as already aligned. |
-| Interaction phase | BUILD APP TRIGGER CONTRACT CORRECTED / PARENT DECISION REPORTED. |
+| Interaction phase | LOAD + CONTINUE / BUILD APP PREFLIGHT FAILURE TRIAGE. |
 | Last verified checkpoint | Corrected handoff commit `26cadb461921926702bae6ad286742e0a463732c`, root tree `6182ab60005654319ba0d4b0bcc0501a803e4539`, recursive tree 342 entries / `truncated=false`; Documentation Validation run `47285208594` / job `144880119252` SUCCESS (54 tests; 137 Markdown files). |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47285208594`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47285208594), job `144880119252`, exact corrected-content SHA `26cadb461921926702bae6ad286742e0a463732c`; 54/54 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
 | Next action | Start the dedicated `Eksekusi Build App!` conversation; consume `JE-DEBUG-APK-LATEST-001` and create its exact owner-authored issue trigger, or use owner-only workflow_dispatch. Do not create the trigger from Diskusi or Code Full. |
