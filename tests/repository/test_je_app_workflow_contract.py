@@ -51,6 +51,7 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         self.assertNotIn("REPAIR_ALLOWLIST:", content)
 
     def _run_task_slot_parser(self, status: str, expected_task_id: str = "JE-DEBUG-APK-LATEST-001"):
+        """Execute the workflow's actual Bash parser against a temporary status file."""
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
         parser_match = re.search(
             r"(?ms)^          parse_build_app_task_row\(\) \{\n.*?^          \}\n",

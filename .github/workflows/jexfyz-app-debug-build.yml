@@ -76,6 +76,7 @@ jobs:
           git cat-file -e "$expected^{commit}"
           git merge-base --is-ancestor "$expected" origin/main
           git show "origin/main:brain/operations/00_WORK_STATUS.md" > /tmp/current-status.md
+          # Parse the canonical Markdown cell; fail closed on missing, duplicate or mismatched task rows.
           parse_build_app_task_row() {
             local status_file="$1"
             local expected_task_id="$2"
