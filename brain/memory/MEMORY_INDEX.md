@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Documentation Map & Retention Policy
 
-Last reconciled: 2026-11-30 (Asia/Jakarta).
+Last reconciled: 2026-12-04 (Asia/Jakarta).
 
 ## DEC-BRAIN-017 — current shared execution-lane contract — 2026-12-03
 
@@ -25,10 +25,12 @@ Brain-Memory Parent is the central authority for enumerated cross-repository wor
 6. `PROJECT_STATE.md` — current product/source/release/validation truth.
 7. `HANDOVER.md` — immediate next action and blockers.
 8. Relevant canonical subject notes plus live source/tests/Actions/Release evidence when required.
+9. `brain/registries/problems/README.md` — JE problem-memory index. Diskusi reads unresolved records at every start; execution lanes read the record(s) linked by their active task.
 
 ### Durable memory ownership
 
 - Owner decisions, requirements, task definitions, accepted/rejected options, invariants, risks, unresolved questions and ready-state changes: `CHAT_TRANSFER.md` plus the relevant subject note.
+- Each distinct owner complaint, defect, regression, unwanted behavior, requirement conflict, workflow/build/test failure or safety concern: one standalone `brain/registries/problems/records/<problem-id>.md` file, discoverable from `brain/registries/problems/README.md`; link active items from `CHAT_TRANSFER.md` and `HANDOVER.md`.
 - Current product, source, release and validation facts: `PROJECT_STATE.md`, corroborated by live repository evidence.
 - Immediate next action: `HANDOVER.md`.
 - Document map, authority, retention and evidence labels: `MEMORY_INDEX.md`.
@@ -66,6 +68,8 @@ This section supersedes the legacy one-chat/two-mode consolidation. Historical r
 
 ## Authority order
 
+The Problem Memory index is the discovery authority for JE-local incidents; each individual problem record owns its symptom, diagnosis, evidence, lifecycle and resume action. It supplements but does not replace the task checkpoint, live source or Parent Brain shared-bug register.
+
 1. Owner's explicit requirements and decisions determine intent and authorization.
 2. Live main source, tests, configuration, workflow, Actions/jobs/logs and Release/tag/artifacts establish implementation and release facts.
 3. Canonical subject notes establish durable contracts and design intent, but current implementation must still be checked against source.
@@ -78,6 +82,10 @@ This section supersedes the legacy one-chat/two-mode consolidation. Historical r
 | File | Role / authority | Class | Retention |
 |---|---|---|---|
 | BRAIN_MEMORY.md | Pinned global Brain revision, shared bug/tool registries, common engineering rules and cross-project adoption contract | Active integration pointer | KEEP; update pin only after a verified adoption commit |
+| brain/registries/problems/README.md | JE-local problem-memory index for owner complaints, defects, failures, status and links to one record per problem | Active problem index | KEEP current; every problem record must have one index entry; Diskusi reads unresolved entries on every start |
+| brain/registries/problems/PROBLEM_RECORD_TEMPLATE.md | Required schema for a standalone problem record, evidence labels, lifecycle and resume instructions | Active record template | KEEP; update only when the canonical problem-memory fields or lifecycle changes |
+| brain/registries/problems/records/*.md | One durable record per distinct JE problem, with symptom, reproduction, evidence, root cause, task links, status and next action | Problem evidence records | KEEP; preserve original report and chronology; mark resolved only with exact verified acceptance evidence |
+
 | 00_WORK_STATUS.md | Single root-level snapshot for every JE project interaction, with separate SESSION STATUS, WORK STATUS and EXTERNAL OPERATION STATUS, timestamps, last milestone and next action | Active operational marker | KEEP one concise snapshot; open IN_PROGRESS for every project-related owner message, refresh on real milestones/state transitions and close with observed result; event-driven, not a live heartbeat/history ledger |
 | README.md | Project entrypoint and navigation; links directly to the current work marker | Active index | KEEP; no duplicated build history |
 | MASTER_PROMPT.md | Local authority for Diskusi!, Eksekusi Code Full! and Eksekusi Build App! subchats, scope, safety, loading, memory cadence, evidence and JE-specific protected contracts | Active operating policy | KEEP; global reusable rules are pinned through BRAIN_MEMORY.md |
