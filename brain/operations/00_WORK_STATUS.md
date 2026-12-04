@@ -5,11 +5,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | CODE FULL COMPLETED — `JE-DEBUG-PIPELINE-HARDENING-001` closed on exact-SHA SUCCESS; linked Child Build App task is READY in its separate lane. |
-| Work status | CODE_WORK_PACKAGE COMPLETED; `JE-DEBUG-APK-LATEST-001` READY_FOR_BUILD_COMMAND with WRITE_SCOPE=NONE and MAX_REPAIR_CYCLES=0. |
-| Workspace | EKSEKUSI_CODE |
+| Session status | IN_PROGRESS — Diskusi is preparing the automatic Debug Build trigger package after confirming the missing workflow event. |
+| Work status | IN_PROGRESS — preparing `JE-DEBUG-AUTO-BUILD-TRIGGER-001`; existing Build App task remains READY but cannot auto-start until this trigger is implemented. |
+| Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 1/10 — NORMAL. This Code Full conversation has its own independent 10-message counter. |
+| Conversation prompt budget | PROMPT 4/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 from Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Adopted JE policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest reviewed Parent `main` is `4822958f4b987556d7c22c8207533cffc405372e` (tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, untruncated). |
 | Latest Code Full source commit | `d738bab10174a80a12c3fe0468d930b1c2cb7850`; tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`; 342 entries; `truncated=false`. |
 | Parent reset | COMPLETED — exactly 27 JE allowlisted paths read back against the final tree; both Child task slots are NONE/NONE. |
@@ -21,11 +21,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — no App build, APK, release, signing, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation. The 17 legacy trigger issues were already closed as `not_planned`; no issue was changed. |
-| Current request | Code Full closeout is complete; hand over the exact-SHA non-publishing Debug APK build to the separate Child Build App lane; do not build an APK in Code Full. |
-| Interaction phase | CODE FULL CLOSEOUT COMPLETE; linked Child BUILD_APP_TASK READY; no App build triggered. |
+| Current request | Owner requests an automatic GitHub Actions trigger for `JE-DEBUG-APK-LATEST-001`, preferably activated by code changes; keep validation and exact task gates. |
+| Interaction phase | DEBUG BUILD AUTO-TRIGGER DIAGNOSIS / CODE WORK PACKAGE PREPARATION. |
 | Last verified checkpoint | Execution-start `b7ea9a4ac3f44f638fae473bb3585b446d64b70b` / tree `4b16d8df3faa96440ec629533bdc6b997caaaffe`; final Code Full source `d738bab10174a80a12c3fe0468d930b1c2cb7850` / tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9` (342 entries, `truncated=false`); exact implementation diff: three approved paths. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47219392076`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47219392076), job `144657313194`, exact packet SHA `96f99ece239aa9e7b23a9ce30ff594de01e1874c`; 49/49 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Start the separate `Eksekusi Build App!` conversation with its matching starter; consume only `JE-DEBUG-APK-LATEST-001` and run its owner-gated non-publishing Debug build/QC. |
+| Next action | Prepare a bounded Code Full task to add automatic `workflow_run` after successful Validation Only; retain owner-only manual fallback and the active Build App task. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
