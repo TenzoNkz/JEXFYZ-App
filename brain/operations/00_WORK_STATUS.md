@@ -1,15 +1,15 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-04 (Asia/Jakarta)
+Last updated: 2026-12-04T12:39+07:00 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | COMPLETED — `JE-DEBUG-PIPELINE-HARDENING-001` is packetized, pinned to the verified main base and READY for the dedicated Code Full executor. |
-| Work status | READY — `JE-DEBUG-PIPELINE-HARDENING-001` is `READY_FOR_EXECUTION_COMMAND`; Child Build App remains `NONE` pending successful Code Full closeout. |
-| Workspace | DISKUSI |
+| Session status | IN_PROGRESS — consuming `JE-DEBUG-PIPELINE-HARDENING-001` in the dedicated Code Full conversation. |
+| Work status | IN_PROGRESS — executing the exact three-path Code Full allowlist; Child Build App remains `NONE` until successful exact-SHA closeout. |
+| Workspace | EKSEKUSI_CODE |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 3/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
+| Conversation prompt budget | PROMPT 1/10 — NORMAL. This Code Full conversation has its own independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 from Parent policy commit `7309b4c4a071536558423e9fb97ff4e51064395c`. Adopted JE policy pin remains `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`; latest reviewed Parent `main` is `4822958f4b987556d7c22c8207533cffc405372e` (tree `9284f83f8096e59217d79a81f0548f2a8e05b52a`, 156 entries, untruncated). |
 | Latest documentation content commit | `42d808453902094f413162f2095f55af3f5a656c`; tree `2015f03234438b2f8d91103480f880b8625f86e8`; 342 entries; `truncated=false`. A following status-only commit is excluded from the Documentation Validation path filter. |
 | Parent reset | COMPLETED — exactly 27 JE allowlisted paths read back against the final tree; both Child task slots are NONE/NONE. |
@@ -21,11 +21,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | NONE — no App build, APK, release, signing, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation. The 17 legacy trigger issues were already closed as `not_planned`; no issue was changed. |
-| Current request | Prepare and dispatch the first bounded Code Full task for Debug Build pipeline provenance and APK metadata hardening; Build App follows only after exact-SHA closeout. |
-| Interaction phase | CODE WORK PACKAGE READY / DISKUSI HANDOFF. |
-| Last verified checkpoint | Active package `JE-DEBUG-PIPELINE-HARDENING-001` READY; latest verified Documentation Validation commit `96f99ece239aa9e7b23a9ce30ff594de01e1874c`, tree `a30669baa838650b940f76a676ea4077dccf8bbc`, 342 entries / `truncated=false`; pre-packet review baseline is `023cf567bdb550402912f19b7b4ed62903d82c84` / `9d041c8df387eb052d43977d761d2dc579cc711d`. |
+| Current request | Implement `JE-DEBUG-PIPELINE-HARDENING-001`: exact Git-tree validation, GitHub Actions Source Validation provenance, least-privilege permissions, APK metadata/signature inspection and contract tests; do not build an APK. |
+| Interaction phase | G0/G1 complete; repository and active package loaded; workflow/test inspection and exact-scope implementation in progress. |
+| Last verified checkpoint | Live `main` before Code Full status transition: `bb3c32f3c108910fe2ce6a7b7dcbde55e28e0547`, tree verified recursively (342 entries, `truncated=false`); pre-packet review baseline: `023cf567bdb550402912f19b7b4ed62903d82c84` / `9d041c8df387eb052d43977d761d2dc579cc711d`. Baseline-to-live delta is exactly the four authorized Diskusi handoff/status files. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47219392076`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47219392076), job `144657313194`, exact packet SHA `96f99ece239aa9e7b23a9ce30ff594de01e1874c`; 49/49 repository tests passed; 137 Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Open the dedicated Eksekusi Code Full conversation and paste the complete Code Full starter; consume only `JE-DEBUG-PIPELINE-HARDENING-001`. |
+| Next action | Inspect the authorized workflows, callers and contract tests; implement only the three listed paths and validate on exact final SHA. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
