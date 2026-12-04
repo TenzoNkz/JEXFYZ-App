@@ -11,6 +11,63 @@
 - The former Child mirror of `BRAIN-GLOBAL-EXECUTION-LANES-001` is SUPERSEDED. The 17 legacy JE Build App trigger issues (#33, #35–#44, #46–#51) were re-fetched by Parent and were already `closed / not_planned`; no issue mutation was needed.
 - No Android/Gradle App build, APK/AAB, Build App workflow, signing, release publication, Firmware compile/flash, BLE/P1, OTA, device/serial/GPIO or physical operation was performed. Product/hardware remains PAUSED — WAITING_FOR_HARDWARE.
 
+### CODE_WORK_PACKAGE — JE-DEBUG-AUTO-BUILD-TRIGGER-001 — Automatically start Debug APK after successful code validation
+
+- Status: READY_FOR_EXECUTION_COMMAND.
+- Owner / Parent authorization reference: Owner request in JE Diskusi on 2026-12-04: restore an automatic GitHub Actions Debug Build trigger driven by code changes. This bounded Child-local package is the exact authorization for the paths below; no Parent global package is required.
+- Objective: Make the existing non-publishing Android Debug APK workflow start automatically after an owner-approved Code Full change has been pushed to `main` and both exact-SHA Source Validation and Documentation Validation complete successfully. Retain the task-packet, source-provenance, APK metadata, artifact and no-release safety gates.
+- Base main SHA and recursive tree SHA: `9f6d5d0fcede50ea141c220e9b376e02c0585dde` / `7365d36dbc6cfe4a1d00033de17a2968431f1408` (342 recursive entries; `truncated=false`).
+- Exact allowed paths and operations:
+  - MODIFY `.github/workflows/jexfyz-app-debug-build.yml`
+  - MODIFY `tests/repository/test_je_app_workflow_contract.py`
+  - MODIFY `brain/operations/CHAT_TRANSFER.md`
+  - MODIFY `brain/operations/00_WORK_STATUS.md`
+- Dependencies and preconditions:
+  - The current Debug Build workflow has only `workflow_dispatch` and owner-created `issues` triggers. It has no automatic event connected to code pushes or successful Source Validation.
+  - Source Validation already runs on relevant `push` changes to `main`; its path filter explicitly includes `.github/workflows/jexfyz-app-debug-build.yml`.
+  - Documentation Validation already runs the full `tests/repository/test_*.py` suite when `tests/repository/**` changes.
+  - Current linked Build App task `JE-DEBUG-APK-LATEST-001` is READY_FOR_BUILD_COMMAND, run-only, with exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`, tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`, and Source Validation run/job `47277230951 / 144853834175 / SUCCESS`. That source is the current App implementation baseline. Commits from that source SHA to this task's base are documentation/checkpoint/status-only; no App path changed.
+  - Source Validation for the selected build source is independently verified through the GitHub Actions API by the current Debug workflow. Keep this exact-source gate.
+- Trigger design:
+  - Add `workflow_run` for the exact upstream workflow name `JE X FYZ — Validation Only`, event type `completed`, branch `main`. Do not add a raw concurrent `push` build trigger; Source Validation must finish before Debug Build begins.
+  - Automatically continue only when the upstream run is a `push` on `main`, attempt 1, terminal `completed/success`, and the Actions API confirms its workflow path is `.github/workflows/jexfyz-app-validation.yml` and its `head_sha` equals the event SHA.
+  - Require the upstream commit's final commit message to contain the exact standalone marker `JE-DEBUG-AUTO-BUILD-TRIGGER-001`. Code Full must place this marker in the final implementation commit only; intermediate commits must not carry it. This prevents intermediate Code Full pushes from starting duplicate APK builds.
+  - Before building, query the Actions API for the matching Documentation Validation run on the exact same upstream SHA and require terminal SUCCESS. Fail closed if it fails, is missing after the bounded wait, or targets another SHA. Documentation Validation must not be treated as a substitute for Source Validation, or vice versa.
+  - Read the current `BUILD_APP_TASK` slot and require exactly one `READY_FOR_BUILD_COMMAND` task. Resolve its packet from `CHAT_TRANSFER.md`; keep using its exact source SHA/tree and its verified Source Validation run/job. Do not infer a task from a commit message or chat history.
+  - Require the task's exact source SHA to be an ancestor of the successful trigger commit and require `git diff --quiet <task-source-sha>..<trigger-sha> -- app`. This permits the current pipeline-only trigger commit to start the already validated App source `d738bab...`, but blocks a stale task from building if any App source/config/assets/tests changed after its pinned SHA. For a later App change, the corresponding Build App task must be updated to that exact validated source SHA.
+  - Preserve owner-only `workflow_dispatch` and the existing owner-issue fallback as manual recovery paths. Their existing task ID and exact source SHA inputs remain mandatory.
+- Product and safety invariants:
+  - Build only the Debug APK from the exact Build App task source SHA.
+  - Preserve task-slot READY/IN_PROGRESS checks, source tree equality, task Source Validation API run/job checks, APK application ID/version name/debuggable/certificate inspection, checksum, one-file artifact and byte-for-byte round trip.
+  - Keep `contents: read` and `actions: read` only. No write permissions, secrets or additional token scopes.
+  - Keep the production signed-release workflow untouched. No Release/AAB, signing credential, publication, device, emulator, Firmware, BLE/P1, OTA or physical operation.
+- Acceptance criteria:
+  1. A successful owner-authorized Code Full final push that changes the Debug Build workflow triggers Validation Only through its existing path filter; Debug Build begins automatically only after that exact-SHA Validation Only run succeeds.
+  2. The Debug Build workflow verifies the upstream run's ID, workflow path, push event, main branch, attempt, terminal conclusion and exact head SHA through the Actions API.
+  3. The workflow waits for and verifies Documentation Validation SUCCESS for the same upstream head SHA; a failure or timeout prevents APK build.
+  4. Only a final commit carrying the exact task marker can trigger the automatic route; intermediate Code Full commits cannot trigger it.
+  5. The workflow selects exactly one active READY Build App task, verifies its exact source SHA/tree and recorded Source Validation run/job, and refuses to build if App paths differ between that task source and the auto-trigger commit.
+  6. The existing owner-only manual dispatch and issue-trigger fallback still work with their original inputs and guards.
+  7. Extend `NonPublishingDebugWorkflowContractTests` to cover the workflow_run trigger, upstream API verification, exact-SHA Documentation Validation gate, final commit marker, active task selection, stale-App-source rejection, and preservation of manual fallback.
+  8. Full repository Documentation Validation and Flutter Source Validation reach terminal SUCCESS on the exact final Code Full implementation SHA. Re-fetch and record the complete recursive tree, complete diff and all task/status blob read-backs.
+  9. The Code Full implementation diff must contain only the four exact allowlisted paths. No APK or artifact operation is performed by Code Full.
+- Required verification:
+  - The final Code Full implementation commit message must contain `JE-DEBUG-AUTO-BUILD-TRIGGER-001` as a standalone line.
+  - Require Documentation Validation and Source Validation exact-SHA SUCCESS for the final marked commit.
+  - After the exact-SHA validation passes, record Code Full final source SHA/tree and both run/job results in this packet; update the Build App `Workflow and trigger` field to describe automatic `workflow_run` after the two successful validation gates, with the owner-only manual fallback retained.
+  - Preserve `JE-DEBUG-APK-LATEST-001` as READY_FOR_BUILD_COMMAND and run-only. Its selected App source SHA stays `d738bab10174a80a12c3fe0468d930b1c2cb7850` unless a real App implementation change is made and separately validated.
+  - Verify the full implementation diff from the recorded execution-start SHA has exactly the four allowlisted paths, and that the final tree is complete (`truncated=false`).
+- Exclusions:
+  - No App feature/Dart source, App-owned implementation tests, Firmware source/tests, Android Gradle config, dependencies/lockfiles, SDK/toolchain, release/signing configuration, secrets or permissions beyond read-only `actions`/ `contents`.
+  - No production signed-release workflow change, APK build in Diskusi/Code Full, AAB, store upload, artifact creation, device/emulator, serial/GPIO, flashing, BLE/P1, OTA or physical work.
+- Stop conditions:
+  - Stop if the upstream workflow path/branch/event/SHA/conclusion cannot be verified, the commit marker is missing, matching Documentation Validation does not reach SUCCESS, the active Build App task is not uniquely READY, the selected task source is not an ancestor, or any `app/**` path changed after the selected task SHA.
+  - Stop if the exact Source Validation run/job for the selected Build App source is absent, mismatched, non-success or cannot be verified through the API.
+  - Stop if any change is needed outside the exact four-path allowlist or would weaken owner, task, source, validation, signing, artifact or safety gates.
+- Rollback/containment: Preserve all commits and workflow-run evidence. Revert only the bounded Debug workflow/test changes in a new commit if the automatic event is defective; never force-push or rewrite history. Leave the existing Build App task READY but untriggered after any failed gate.
+- Cross-repository findings: NOT APPLICABLE — this is a JE-local automation fix; no new reusable Parent Brain bug/tool finding is asserted.
+
+
 ### CODE_WORK_PACKAGE — JE-DEBUG-PIPELINE-HARDENING-001 — Fail-closed Debug APK provenance and metadata gates
 
 - Status: COMPLETED — exact three-path implementation committed and both required validations reached terminal SUCCESS.
@@ -80,7 +137,7 @@
 - Source Validation run/job/result: 47277230951 / 144853834175 / SUCCESS
 - Source Validation exact SHA: d738bab10174a80a12c3fe0468d930b1c2cb7850
 - Task objective: Run the guarded non-publishing Debug build and declared Flutter/Android QC gates against the exact Code Full source SHA; inspect APK application identity, debugability and Android Debug certificate; verify one artifact SHA-256 and byte-for-byte round trip.
-- Workflow and trigger: `.github/workflows/jexfyz-app-debug-build.yml`; owner-only `workflow_dispatch` with `task_id=JE-DEBUG-APK-LATEST-001` and `expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850`.
+- Workflow and trigger: `.github/workflows/jexfyz-app-debug-build.yml`; automatic `workflow_run` after the exact-main-push Source Validation and Documentation Validation both reach SUCCESS, with the standalone Code Full commit marker `JE-DEBUG-AUTO-BUILD-TRIGGER-001`; owner-only `workflow_dispatch` and owner-issue triggers remain manual fallbacks with `task_id=JE-DEBUG-APK-LATEST-001` and `expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850`.
 - Expected artifact: `jexfyz-debug-apk`; `app/build/app/outputs/flutter-apk/app-debug.apk`; retention 14 days; exactly one file with recorded size/SHA-256 and successful downloaded byte-for-byte comparison.
 - WRITE_OBJECTIVE: NONE
 - WRITE_SCOPE: NONE

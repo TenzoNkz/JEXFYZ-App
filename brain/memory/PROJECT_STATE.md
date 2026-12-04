@@ -1,4 +1,16 @@
-## Current JE App pipeline task — CODE FULL COMPLETED / BUILD APP READY — 2026-12-04
+## Current JE automatic Debug Build trigger task — READY — 2026-12-04
+
+- Owner requested automatic GitHub Actions execution after code changes because the latest Child Build App task had no automatic trigger.
+- Diagnosis: `.github/workflows/jexfyz-app-debug-build.yml` had only `workflow_dispatch` and owner-created `issues` triggers. No automatic event followed successful Source Validation.
+- Active Code Full task: `JE-DEBUG-AUTO-BUILD-TRIGGER-001` — `READY_FOR_EXECUTION_COMMAND`; exact base `9f6d5d0fcede50ea141c220e9b376e02c0585dde`, tree `7365d36dbc6cfe4a1d00033de17a2968431f1408`, 342 entries, `truncated=false`.
+- Exact Code Full allowlist: `.github/workflows/jexfyz-app-debug-build.yml`, `tests/repository/test_je_app_workflow_contract.py`, `brain/operations/CHAT_TRANSFER.md`, and `brain/operations/00_WORK_STATUS.md` (MODIFY only).
+- Trigger design: the Debug Build workflow listens for completion of the main-branch Validation Only push workflow; it proceeds only after that run and the matching Documentation Validation run are SUCCESS, checks the final task commit marker, resolves the one READY Build App task and rejects any App source diff newer than the task's pinned source.
+- Existing Build App task: `JE-DEBUG-APK-LATEST-001` — still `READY_FOR_BUILD_COMMAND`, run-only (`WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`), exact App source `d738bab10174a80a12c3fe0468d930b1c2cb7850` / tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`; Source Validation run/job `47277230951 / 144853834175 / SUCCESS`.
+- The five commits from the selected source SHA to the current main before this package changed only four canonical documents (status, checkpoint, handover, project state); no `app/**` path changed. The Debug Build workflow must enforce this no-stale-App-source condition at runtime.
+- Source Validation run `47277230951` verifies the selected App source; no Debug Build run existed for that source SHA. The new automatic trigger is not yet implemented; no APK or artifact has been created.
+- Preserve owner-only `workflow_dispatch` and owner-issue manual fallback; no production Release, signing, device, Firmware, BLE/P1, OTA or physical work is authorized.
+
+## Previous JE App pipeline hardening — CODE FULL COMPLETED / BUILD APP READY — 2026-12-04
 
 - Code Full task `JE-DEBUG-PIPELINE-HARDENING-001`: COMPLETED on source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; recursive tree `e139de094ab4baccb3e2cbe76cc6f05c403b91d9`, 342 entries, `truncated=false`.
 - Execution-start SHA/tree: `b7ea9a4ac3f44f638fae473bb3585b446d64b70b` / `4b16d8df3faa96440ec629533bdc6b997caaaffe`; complete implementation diff is exactly the three approved workflow/test paths.
