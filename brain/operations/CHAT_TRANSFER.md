@@ -2,10 +2,10 @@
 
 ## Current Child task handoff — 2026-12-04
 
-- Active Code Full task: `JE-DEBUG-STATUS-ROW-PARSER-001` — READY_FOR_EXECUTION_COMMAND; only the Debug Build task-slot parser and its repository contract tests are in implementation scope.
+- Current Code Full task state: `CODE_WORK_PACKAGE = COMPLETED` — `JE-DEBUG-STATUS-ROW-PARSER-001` is closed with exact-SHA Source Validation and Documentation Validation evidence; no Child-local Code Full task is currently dispatchable.
 - Active Build App task: `JE-DEBUG-APK-LATEST-001` — READY_FOR_BUILD_COMMAND, run-only. Issue #52 is already open and its opened event has been consumed. Do not create another issue or retry the failed run; Build App uses the owner-only `workflow_dispatch` fallback after Code Full's exact-SHA CI closeout.
 - Code Full remains source-quality CI only. No automatic Code Full-to-APK trigger or Build App operation is part of this task.
-- Problem Memory: the known Debug Build preflight defect is independently recorded as [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md), status `READY_FOR_REPAIR`, linked to `JE-DEBUG-STATUS-ROW-PARSER-001`. A future Diskusi chat should retrieve this record from the problem index rather than asking the owner to repeat the failure.
+- Problem Memory: [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) is `FIX_APPLIED_NOT_VERIFIED`: parser correction and exact-SHA source/documentation CI passed; post-fix Build App acceptance remains pending. The linked parser-fix Code Full task is COMPLETED.
 
 ## Child Build App trigger attempt — pre-build guard failure — 2026-12-04
 
