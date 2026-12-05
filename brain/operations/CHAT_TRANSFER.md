@@ -5,6 +5,12 @@
 - Current Code Full task state: `CODE_WORK_PACKAGE = COMPLETED` — `JE-DEBUG-STATUS-ROW-PARSER-001` is closed with exact-SHA Source Validation and Documentation Validation evidence; no Child-local Code Full task is currently dispatchable.
 - Active Build App task: `JE-DEBUG-APK-LATEST-001` — READY_FOR_BUILD_COMMAND, run-only. Issue #52 is already open and its opened event has been consumed. Do not create another issue or retry the failed run; Build App uses the owner-only `workflow_dispatch` fallback after Code Full's exact-SHA CI closeout.
 - Code Full remains source-quality CI only. No automatic Code Full-to-APK trigger or Build App operation is part of this task.
+
+## DEC-BRAIN-021 — Parent-authorized Child App delivery adoption
+
+- The Debug Build workflow retains only owner-authored issue/owner-only dispatch for initial execution. Ordinary pushes remain no-op; a marked repair push is eligible only when the same active task is IN_PROGRESS with retry enabled, observed failure evidence, exact task marker, complete WRITE_SCOPE diff and remaining cycle budget.
+- Before APK packaging after a repair push, the workflow must query Actions and verify terminal SUCCESS for the Source Validation run and job on the exact pushed commit SHA. The task's original source-validation evidence alone is not sufficient for a later repair SHA.
+- The checker, task template and tests must enforce exact path/operation scopes, safe relative paths, no wildcards, no workflow self-write, task-specific markers and WRITE_SCOPE=NONE → WRITE_OBJECTIVE=NONE / zero cycles. The existing run-only JE-DEBUG-APK-LATEST-001 and issue #52 remain unchanged; no new task or trigger was created.
 - Problem Memory: [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) is `FIX_APPLIED_NOT_VERIFIED`: parser correction and exact-SHA source/documentation CI passed; post-fix Build App acceptance remains pending. The linked parser-fix Code Full task is COMPLETED.
 
 ## Child Build App trigger attempt — pre-build guard failure — 2026-12-04

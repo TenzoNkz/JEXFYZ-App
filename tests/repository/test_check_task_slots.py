@@ -121,6 +121,16 @@ class TaskSlotContractTests(unittest.TestCase):
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
         self.assertEqual(errors, [])
 
+    def test_build_workflow_self_write_is_rejected(self):
+        packet = build_packet(write_scope="MODIFY .github/workflows/jexfyz-app-debug-build.yml")
+        errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
+        self.assertTrue(any("prohibited high-impact or dependency path" in error for error in errors))
+
+    def test_repair_marker_must_identify_the_active_task(self):
+        packet = build_packet(marker="OTHER-TASK-001-REPAIR")
+        errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
+        self.assertTrue(any("must contain the exact active task ID" in error for error in errors))
+
     def test_dependency_and_lockfile_repairs_are_rejected(self):
         packet = build_packet(write_scope="MODIFY app/pubspec.lock")
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)

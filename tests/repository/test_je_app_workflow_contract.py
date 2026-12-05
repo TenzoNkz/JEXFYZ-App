@@ -141,6 +141,42 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         result = self._run_task_slot_parser(missing_delimiter)
         self.assertNotEqual(result.returncode, 0)
 
+    def test_repair_push_requires_task_state_scope_marker_and_cycle_budget(self):
+        content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("github.event_name == 'push'", content)
+        self.assertIn("JE-BUILD-APP-REPAIR:", content)
+        for required in (
+            'test "$task_slot_state" = "IN_PROGRESS"',
+            'test "$task_state" = "IN_PROGRESS"',
+            'test "$retry" = "YES"',
+            'test "$write_scope" != "NONE"',
+            'test "$failure" != "NONE"',
+            'grep -Fxq "$marker"',
+            'grep -Fxq "JE-BUILD-APP-REPAIR: $task_id"',
+            'test "$repair_count" -le "$cycles"',
+            'test -s "$diff_file"',
+            'git diff-tree --no-commit-id --name-status -r "$commit_sha"',
+            'test "${#commit_changes[@]}" -gt 0',
+        ):
+            self.assertIn(required, content)
+
+    def test_repair_push_waits_for_exact_commit_source_validation_api_success(self):
+        content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
+        for required in (
+            '/actions/runs?branch=main&head_sha=$expected_sha&per_page=100',
+            '.path == ".github/workflows/jexfyz-app-validation.yml"',
+            '.head_sha == $sha',
+            '.head_branch == "main"',
+            '.event == "push"',
+            '.status == "completed"',
+            '.conclusion == "success"',
+            '/jobs?per_page=100',
+            'Flutter quality checks (non-publishing)',
+            'VALIDATION_RUN_ID=$run_id',
+            'VALIDATION_JOB_ID=$job_id',
+        ):
+            self.assertIn(required, content)
+
     def test_debug_initial_build_triggers_remain_child_owned(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
         trigger_block = re.search(r"(?ms)^on:\n(.*?)^permissions:", content)
@@ -148,7 +184,9 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         triggers = trigger_block.group(1)
         self.assertIn("  workflow_dispatch:", triggers)
         self.assertRegex(triggers, r"(?m)^  issues:\n    types: \[opened, reopened\]$")
-        self.assertNotRegex(triggers, r"(?m)^  (?:workflow_run|push):")
+        self.assertRegex(triggers, r"(?m)^  push:\n    branches: \[main\]$")
+        self.assertNotRegex(triggers, r"(?m)^  workflow_run:")
+        self.assertIn("JE-BUILD-APP-REPAIR:", content)
         self.assertIn("github.actor == github.repository_owner", content)
         self.assertIn("github.event.issue.user.login == github.repository_owner", content)
         self.assertIn('test "$task_state" = "$task_slot_state"', content)

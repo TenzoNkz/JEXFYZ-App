@@ -129,3 +129,8 @@ Parent reset `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` is COMPLETED. Both JE Chil
 ## Current reset outcome
 
 The Parent-owned DEC-BRAIN-019 reset is COMPLETED and verified on JE main. Current task slots are `CODE_WORK_PACKAGE = NONE` and `BUILD_APP_TASK = NONE`. The former Child mirror of BRAIN-GLOBAL-EXECUTION-LANES-001 is SUPERSEDED and must not be dispatched. No App build/APK, release, Firmware compile/flash, BLE/P1, OTA, device or physical operation was authorized or performed. Hardware-dependent work remains PAUSED — WAITING_FOR_HARDWARE.
+
+
+## DEC-BRAIN-021 adoption — task-marked repair continuation
+
+Parent-authorized adoption is limited to governance, task-checker, contract-test and Debug Build workflow behavior. The existing JE-DEBUG-APK-LATEST-001 remains READY_FOR_BUILD_COMMAND and run-only (WRITE_OBJECTIVE=NONE, WRITE_SCOPE=NONE, MAX_REPAIR_CYCLES=0); issue #52 remains OPEN and unchanged. Initial Build App execution still requires the owner-authored issue or owner-only workflow_dispatch from the Child Build App conversation. A subsequent push may continue only the same active task while IN_PROGRESS with retry enabled, a real failure record, its exact task-specific marker and complete diff limited to exact WRITE_SCOPE paths/operations within the remaining cycle cap. Before Android packaging, Actions API must confirm a completed successful jexfyz-app-validation.yml run and job on the exact repair commit SHA. No Build App execution, APK, Release, signing, issue operation or physical activity was performed by Parent Eksekusi.

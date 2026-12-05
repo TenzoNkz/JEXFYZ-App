@@ -1,13 +1,13 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-04 (Asia/Jakarta)
+Last updated: 2026-12-06 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | COMPLETED — `JE-DEBUG-STATUS-ROW-PARSER-001` implemented, exact-SHA source and documentation validation passed, and closeout read-back verified. |
+| Session status | IN_PROGRESS — Parent-authorized DEC-BRAIN-021 lifecycle adoption is being applied only to the governance, task-checker, tests and Debug Build workflow paths in the live Parent package. No Build App run, APK, issue mutation, Release or physical operation is authorized. |
 | Work status | READY — `CODE_WORK_PACKAGE = COMPLETED`; `JE-DEBUG-APK-LATEST-001` remains READY_FOR_BUILD_COMMAND and run-only for the dedicated Build App lane. |
-| Workspace | EKSEKUSI_CODE |
+| Workspace | PARENT_AUTHORIZED_ADOPTION — Parent Eksekusi; Child Build App remains Child-local. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
 | Parent authority | DEC-BRAIN-019 remains the adopted JE policy pin `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`. Latest reviewed Parent `main` is `5a05b49443126bed80c6611a6bfe00bcdc96c660` (tree `b8d8231b21a6391b52fe50ad7ce57ba1c0904a2e`, 156 entries, untruncated), with owner decision DEC-BRAIN-020 and finding FIND-BRAIN-020. |
@@ -20,12 +20,12 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-DEBUG-APK-LATEST-001`; run-only, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`; issue #52 is open; first Debug Build run failed before build. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
-| External operation | NONE — Code Full Documentation Validation run `47309636179` and Source Validation run `47309636633` completed SUCCESS on exact SHA `d9ba5fe15761765a7a44d0ef687c9d3f0bb31786`. No Build App run, APK/AAB, signing, release or physical operation was initiated by Code Full. Issue #52 remains open. |
-| Current request | Complete `JE-DEBUG-STATUS-ROW-PARSER-001`: repair the canonical BUILD_APP_TASK status-row parser and regression contract tests while preserving Child Build App ownership. |
+| External operation | NONE — this Parent adoption does not create/close issues, dispatch Actions, or run Build App. No APK/AAB, artifact, signing, release or physical operation is part of this package. Issue #52 remains open. |
+| Current request | Adopt DEC-BRAIN-021: add task-gated repair-push continuation and exact-commit Source Validation API verification while preserving owner-only initial Build App, run-only task `JE-DEBUG-APK-LATEST-001`, issue #52 and the production Release boundary. |
 | Interaction phase | CODE FULL — IMPLEMENTATION / EXACT-SHA VALIDATION / CLOSEOUT COMPLETED. |
 | Last verified checkpoint | Implementation SHA `d9ba5fe15761765a7a44d0ef687c9d3f0bb31786`; tree `5bd6a42904e743af146760b4e4b357af0a388008`, 348 entries, `truncated=false`. Documentation Validation #47309636179 / job 144961367473 SUCCESS (60 tests; 141 Markdown files). Source Validation #47309636633 / job 144961371303 SUCCESS (Flutter 3.47.2 / Dart 3.13.2; dependencies and formatter PASS; analyzer SUCCESS; 366/366 tests). |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Start the dedicated `Eksekusi Build App!` lane and consume the existing `JE-DEBUG-APK-LATEST-001` READY task. Issue #52 is already open; use owner-only `workflow_dispatch` with the unchanged task ID and source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`. Do not create a duplicate issue. |
+| Next action | Child Build App remains a separate later owner-authorized action. `JE-DEBUG-APK-LATEST-001` remains READY and run-only; issue #52 is unchanged. Do not trigger it from Parent Eksekusi. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 

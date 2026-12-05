@@ -84,7 +84,7 @@ def _scope_errors(scope: str) -> list[str]:
                 "pubspec.yaml", "pubspec.lock", "gradle-wrapper", "key.properties",
                 ".jks", ".keystore", ".p12", ".pem", ".lock",
             ))
-            or path == ".github/workflows/jexfyz-app-build-trigger.yml"
+            or path in {".github/workflows/jexfyz-app-build-trigger.yml", ".github/workflows/jexfyz-app-debug-build.yml"}
         )
         if prohibited:
             errors.append(f"BUILD_APP_TASK: prohibited high-impact or dependency path: {path}")
@@ -200,6 +200,8 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
             errors.append("BUILD_APP_TASK: scoped repairs require a task-specific REPAIR_COMMIT_MARKER.")
         elif not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{7,63}", marker):
             errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must be a unique uppercase task marker.")
+        elif task_id not in marker:
+            errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must contain the exact active task ID.")
     if retry not in {"YES", "NO"}:
         errors.append("BUILD_APP_TASK: REPAIR_RETRY_ENABLED must be YES or NO.")
     if retry == "YES" and (state != "IN_PROGRESS" or not failure or failure.upper() == "NONE"):

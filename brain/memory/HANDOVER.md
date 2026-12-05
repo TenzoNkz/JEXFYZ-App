@@ -1,6 +1,6 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** The Debug Build status-row parser repair is READY for Code Full, validated by Documentation Validation run [47307578844](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47307578844) / job `144954398524` on policy commit `817b94db2247d4f7299591bbf308bfb5f585edf4`. Its implementation scope is exactly the Debug Build workflow and repository contract test. The task is not tied to a historical main baseline: Code Full starts from the latest main and must not return to Diskusi because unrelated documentation/status commits changed. The existing Build App task remains READY and run-only; after Code Full's source-quality validations, Build App executes separately through the existing owner-only fallback. No automatic Code Full-to-APK trigger is allowed.
+> **Current disposition:** JE-DEBUG-STATUS-ROW-PARSER-001 is COMPLETED with exact-SHA Documentation Validation and Source Validation SUCCESS. The existing Child Build App task remains READY and run-only; this Parent adoption does not consume it. The Debug Build workflow now receives a separate, task-marked repair-push continuation only when its active task is IN_PROGRESS with retry/failure/marker/scope/cycle gates and exact-commit Source Validation API verification. Initial execution remains owner-triggered; Code Full and ordinary pushes cannot start APK creation.
 
 ## Current work
 
@@ -28,3 +28,8 @@ After Code Full closes with both required validations successful, start the dedi
 - Parent Eksekusi is global Code Full for exact READY Parent paths and source-level validation; it never runs or triggers Child Build App or APK/AAB operations.
 - Child Build App remains local to JE and may repair only minimum evidence-backed blockers within its exact task-declared write scope. `WRITE_SCOPE=NONE` is run-only.
 - No Firmware flashing, OTA execution, signing, release publication, device operation or physical work without separate explicit owner authorization and required safety gates.
+
+
+## DEC-BRAIN-021 adoption — task-marked repair continuation
+
+Parent-authorized adoption is limited to governance, task-checker, contract-test and Debug Build workflow behavior. The existing JE-DEBUG-APK-LATEST-001 remains READY_FOR_BUILD_COMMAND and run-only (WRITE_OBJECTIVE=NONE, WRITE_SCOPE=NONE, MAX_REPAIR_CYCLES=0); issue #52 remains OPEN and unchanged. Initial Build App execution still requires the owner-authored issue or owner-only workflow_dispatch from the Child Build App conversation. A subsequent push may continue only the same active task while IN_PROGRESS with retry enabled, a real failure record, its exact task-specific marker and complete diff limited to exact WRITE_SCOPE paths/operations within the remaining cycle cap. Before Android packaging, Actions API must confirm a completed successful jexfyz-app-validation.yml run and job on the exact repair commit SHA. No Build App execution, APK, Release, signing, issue operation or physical activity was performed by Parent Eksekusi.
