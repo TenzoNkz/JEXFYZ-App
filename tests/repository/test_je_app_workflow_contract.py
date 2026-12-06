@@ -476,21 +476,21 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
     def _extract_debug_step_script(step_name: str) -> str:
         """Extract a workflow step's real Bash body for contract execution."""
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
-        heading = f"      - name: {step_name}\\n"
+        heading = f"      - name: {step_name}\n"
         start = content.find(heading)
         if start < 0:
             raise AssertionError(f"Workflow step not found: {step_name}")
-        next_step = content.find("\\n      - name:", start + len(heading))
+        next_step = content.find("\n      - name:", start + len(heading))
         step = content[start:next_step if next_step >= 0 else len(content)]
-        run_marker = "        run: |\\n"
+        run_marker = "        run: |\n"
         run_start = step.find(run_marker)
         if run_start < 0:
             raise AssertionError(f"Workflow step has no literal run block: {step_name}")
         script = step[run_start + len(run_marker):]
-        return "\\n".join(
+        return "\n".join(
             line[10:] if line.startswith("          ") else line
             for line in script.splitlines()
-        ).rstrip() + "\\n"
+        ).rstrip() + "\n"
 
     def test_gradle_runtime_setup_and_project_check_are_ordered_and_pinned(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
@@ -559,7 +559,7 @@ exec gradle "$@"
                 check=False,
             )
             self.assertEqual(run.returncode, 0, run.stderr)
-            self.assertEqual("--no-daemon\\n:app:help\\n", args_file.read_text(encoding="utf-8"))
+            self.assertEqual("--no-daemon\n:app:help\n", args_file.read_text(encoding="utf-8"))
             self.assertFalse((android / "gradlew.bat").exists())
             self.assertFalse((android / "gradle" / "wrapper" / "gradle-wrapper.jar").exists())
             self.assertFalse((android / "gradle" / "wrapper" / "gradle-wrapper.properties").exists())
@@ -609,10 +609,10 @@ echo preserved
             root = Path(directory)
             app = root / "app"
             (app / "android" / "app").mkdir(parents=True)
-            (app / "pubspec.yaml").write_text("name: test\\n", encoding="utf-8")
-            (app / "pubspec.lock").write_text("packages: {}\\n", encoding="utf-8")
-            (app / "android" / "settings.gradle").write_text("include ':app'\\n", encoding="utf-8")
-            (app / "android" / "app" / "build.gradle").write_text("plugins {}\\n", encoding="utf-8")
+            (app / "pubspec.yaml").write_text("name: test\n", encoding="utf-8")
+            (app / "pubspec.lock").write_text("packages: {}\n", encoding="utf-8")
+            (app / "android" / "settings.gradle").write_text("include ':app'\n", encoding="utf-8")
+            (app / "android" / "app" / "build.gradle").write_text("plugins {}\n", encoding="utf-8")
             launcher = app / "android" / "gradlew"
             launcher.write_text("""#!/usr/bin/env sh
 exec gradle "$@"
