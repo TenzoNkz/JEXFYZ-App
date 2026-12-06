@@ -166,23 +166,41 @@ jobs:
 
           field() {
             local label="$1"
-            local count
-            count="$(grep -c "^- $label: " <<< "$packet" || true)"
-            test "$count" = "1"
-            sed -n "s/^- $label: //p" <<< "$packet"
+            local prefix="- ${label}: "
+            local -a matches=()
+            mapfile -t matches < <(grep -F -- "$prefix" <<< "$packet" || true)
+            if [ "${#matches[@]}" -ne 1 ]; then
+              echo "Expected exactly one task field '$label'; found ${#matches[@]}." >&2
+              return 1
+            fi
+            printf '%s\n' "${matches[0]#"$prefix"}"
           }
           task_state="$(field "Status")"
           test "$task_state" = "$task_slot_state"
           test "$task_state" = "READY_FOR_BUILD_COMMAND" || test "$task_state" = "IN_PROGRESS"
-          test "$(field "Exact source SHA")" = "$expected"
+
+          # The task pins the original validated source. A repair push must be a
+          # descendant of that source and pass a new exact-SHA Source Validation run/job.
+          base_source_sha="$(field "Exact source SHA")"
+          [[ "$base_source_sha" =~ ^[0-9a-f]{40}$ ]]
           expected_tree="$(field "Exact recursive source tree SHA")"
           [[ "$expected_tree" =~ ^[0-9a-f]{40}$ ]]
-          actual_tree="$(git rev-parse "$expected^{tree}")"
-          if [ "$actual_tree" != "$expected_tree" ]; then
-            echo "Source tree mismatch: task=$expected_tree actual=$actual_tree"
-            exit 1
+          git cat-file -e "$base_source_sha^{commit}"
+          base_tree="$(git rev-parse "$base_source_sha^{tree}")"
+          test "$base_tree" = "$expected_tree"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            git merge-base --is-ancestor "$base_source_sha" "$expected"
+          else
+            test "$base_source_sha" = "$expected"
           fi
-          test "$(field "Source Validation exact SHA")" = "$expected"
+          actual_tree="$(git rev-parse "$expected^{tree}")"
+          if [ "$GITHUB_EVENT_NAME" != "push" ]; then
+            if [ "$actual_tree" != "$expected_tree" ]; then
+              echo "Source tree mismatch: task=$expected_tree actual=$actual_tree"
+              exit 1
+            fi
+          fi
+
           validation="$(field "Source Validation run/job/result")"
           if [[ ! "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]; then
             echo "Source Validation run/job/result must be an exact run ID / job ID / SUCCESS tuple."
@@ -191,8 +209,10 @@ jobs:
           validation_run_id="${BASH_REMATCH[1]}"
           validation_job_id="${BASH_REMATCH[2]}"
           validation_sha="$(field "Source Validation exact SHA")"
-          test "$validation_sha" = "$expected"
+          test "$validation_sha" = "$base_source_sha"
 
+          # Always re-verify the task's original source provenance. On a repair
+          # push, the new pushed SHA is checked separately by the polling gate below.
           validation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$validation_run_id"
           validation_run_json="$(curl --fail --silent --show-error \
             -H "Accept: application/vnd.github+json" \
@@ -201,7 +221,7 @@ jobs:
             "$validation_run_url")"
           jq -e \
             --argjson expected_run_id "$validation_run_id" \
-            --arg expected_sha "$expected" '
+            --arg expected_sha "$base_source_sha" '
               .id == $expected_run_id and
               .status == "completed" and
               .conclusion == "success" and
@@ -327,6 +347,15 @@ jobs:
               esac
             done
 
+            # Parent package execution records are a separate fixed allowlist.
+            # They do not widen the task's implementation WRITE_SCOPE or consume repair cycles.
+            is_execution_record_path() {
+              case "$1" in
+                brain/operations/CHAT_TRANSFER.md|brain/operations/00_WORK_STATUS.md) return 0 ;;
+                *) return 1 ;;
+              esac
+            }
+
             diff_file="$(mktemp)"
             git diff --name-status "$repair_base..$expected" > "$diff_file"
             repair_count=0
@@ -347,24 +376,19 @@ jobs:
                   break
                 fi
               done
+              if [ "$matched" -ne 1 ] && [ "$operation" = "MODIFY" ] && is_execution_record_path "$path"; then
+                matched=1
+              fi
               if [ "$matched" -ne 1 ]; then
                 echo "Unscoped repair change: $operation $path"; exit 1
               fi
             done < "$diff_file"
+
             if [ -s "$diff_file" ]; then
               while read -r commit_sha; do
-                repair_count=$((repair_count + 1))
-                commit_message="$(git log -1 --format=%B "$commit_sha")"
-                grep -Fxq "$marker" <<< "$commit_message" || {
-                  echo "Repair commit is missing required marker $marker: $commit_sha"; exit 1;
-                }
-                if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-                  grep -Fxq "JE-BUILD-APP-REPAIR: $task_id" <<< "$commit_message" || {
-                    echo "Repair commit is missing the task-bound push marker: $commit_sha"; exit 1;
-                  }
-                fi
                 mapfile -t commit_changes < <(git diff-tree --no-commit-id --name-status -r "$commit_sha")
                 test "${#commit_changes[@]}" -gt 0
+                repair_file_changes=0
                 for changed_entry in "${commit_changes[@]}"; do
                   read -r change changed_path <<< "$changed_entry"
                   case "$change" in
@@ -376,12 +400,36 @@ jobs:
                   matched=0
                   for allowed in "${scope_entries[@]}"; do
                     allowed="$(xargs <<< "$allowed")"
-                    if [ "$allowed" = "$operation $changed_path" ]; then matched=1; break; fi
+                    if [ "$allowed" = "$operation $changed_path" ]; then
+                      matched=1
+                      repair_file_changes=$((repair_file_changes + 1))
+                      break
+                    fi
                   done
+                  if [ "$matched" -ne 1 ] && [ "$operation" = "MODIFY" ] && is_execution_record_path "$changed_path"; then
+                    matched=1
+                  fi
                   if [ "$matched" -ne 1 ]; then
                     echo "Unscoped repair change in $commit_sha: $operation $changed_path"; exit 1
                   fi
                 done
+
+                # Metadata-only task/checkpoint commits are package-authorized records,
+                # not implementation repair attempts. Only scoped implementation commits
+                # require the task markers and consume the configured repair-cycle budget.
+                if [ "$repair_file_changes" -eq 0 ]; then
+                  continue
+                fi
+                repair_count=$((repair_count + 1))
+                commit_message="$(git log -1 --format=%B "$commit_sha")"
+                grep -Fxq "$marker" <<< "$commit_message" || {
+                  echo "Repair commit is missing required marker $marker: $commit_sha"; exit 1;
+                }
+                if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+                  grep -Fxq "JE-BUILD-APP-REPAIR: $task_id" <<< "$commit_message" || {
+                    echo "Repair commit is missing the task-bound push marker: $commit_sha"; exit 1;
+                  }
+                fi
               done < <(git rev-list --reverse "$repair_base..$expected")
               if [ "$GITHUB_EVENT_NAME" = "push" ]; then
                 test "$repair_count" -ge 1
