@@ -1,6 +1,17 @@
 # JE X FYZ / JE Cooler — Current App Build Procedure
 
-Last reconciled: 2026-12-04 (Asia/Jakarta). Authority: [MASTER_POLICY.md](../../brain/policy/MASTER_POLICY.md).
+Last reconciled: 2026-12-07 (Asia/Jakarta). Authority: [MASTER_POLICY.md](../../brain/policy/MASTER_POLICY.md).
+
+## DEC-BRAIN-023 Amendment 1 — Debug runtime Gradle bootstrap aligned — 2026-12-07
+
+- Stage A implementation COMPLETED at exact source SHA 7e465596a302efa6aec4720732558ed425cbd1b5, recursive tree 3ca00bc4fb382c478dbc3d0faf681ea52a75b391 (348 entries; complete).
+- Exact implementation diff from base b6c3452e320ce4b8fb911a8205a162a8d6c9e25e: only MODIFY .github/workflows/jexfyz-app-debug-build.yml and MODIFY tests/repository/test_je_app_workflow_contract.py.
+- Debug workflow uses immutable Gradle setup action pin 8da46b539cd8fe6ab27ca75128919a18d757604c for Gradle 9.3.1 and creates a temporary executable gradlew shell shim only when no executable launcher is present. It invokes installed runtime Gradle; no wrapper binary, Windows launcher or wrapper properties are committed or required.
+- Java 17, Flutter 3.47.2, exact-source/tree and Source Validation API checks, owner/task/repair/cycle gates, read-only permissions, locked dependencies, formatter/analyzer/tests, APK identity/debug-certificate controls and artifact round-trip integrity remain required. Signed Release workflow was not modified.
+- Exact-SHA Documentation Validation: run 47700300551 / job 146242574406 / SUCCESS. Exact-SHA Flutter Source Validation: run 47700300623 / job 146242611317 / SUCCESS. Both validated identical final SHA 7e465596a302efa6aec4720732558ed425cbd1b5.
+- Ordinary-push Debug run 47700300741 / job 146242576538 completed SKIPPED with zero artifacts. It did not build an APK.
+- Fresh run-only JE-DEBUG-APK-LATEST-003 is READY_FOR_BUILD_COMMAND with WRITE_SCOPE=NONE, zero repair cycles and retry NO; exact source/tree and validation provenance are stored in brain/operations/CHAT_TRANSFER.md. APK/QC/artifact acceptance remains pending its fresh owner-authored issue trigger.
+
 
 ## Parent global reset — source-only validation — 2026-12-04
 

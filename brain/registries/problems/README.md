@@ -1,6 +1,6 @@
 # JE X FYZ — Problem Memory Index
 
-Last reconciled: 2026-12-04 (Asia/Jakarta).
+Last reconciled: 2026-12-07 (Asia/Jakarta).
 
 This is the canonical discovery index for JE project problems. Every distinct owner complaint, defect, regression, unwanted behavior, requirement conflict, workflow/build/test failure or safety concern that may need follow-up receives one standalone record under `records/`. The index stores a concise summary, lifecycle state and link; the individual record stores the durable diagnosis and recovery context.
 
@@ -15,6 +15,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
+| JE-PROBLEM-DEBUG-GRADLE-BOOTSTRAP-MISMATCH-001 | CI-WORKFLOW / BUILD | RESOLVED_VERIFIED | Debug workflow incorrectly required committed Gradle wrapper binaries instead of using the established Gradle 9.3.1 runtime launcher pattern. | [Open record](records/JE-PROBLEM-DEBUG-GRADLE-BOOTSTRAP-MISMATCH-001.md) |
 | JE-PROBLEM-CODEFULL-BASELINE-GATE-001 | PROCESS / EXECUTION | RESOLVED_VERIFIED | Code Full no longer requires Base SHA/Tree SHA reissue after unrelated documentation/status changes. | [Open record](records/JE-PROBLEM-CODEFULL-BASELINE-GATE-001.md) |
 
 ## Lifecycle
