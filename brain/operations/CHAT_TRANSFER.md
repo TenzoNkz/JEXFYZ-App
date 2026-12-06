@@ -558,6 +558,14 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Four Flutter canonical skills and four `.github/skills/` mirrors remain byte-identical and align with JE `MASTER_PROMPT.md` / Parent DEC-BRAIN-014: Code Full owns new App implementation/App-owned tests; Build App owns subsequent build/QC and explicitly allowlisted minimum repairs.
 - Parent Brain `main` was re-read at `f39693f18ca4453d2b72dab0a35755ceedbab986`; its current decision log contains DEC-BRAIN-014. The older shared-engineering-standard Section 13 still describes the retired App lane ownership, but DEC-BRAIN-014 and the current JE Master Prompt explicitly assign new App implementation to Code Full. Apply the current Master Prompt/decision, not the stale sentence.
 - The Documentation Validation run `46760109957` / job `143046174304` is successful on handover content SHA `c3fe0153f54620a1ed12b17e976a12afa7b356ca`: 19/19 Markdown checker tests and 66 tracked Markdown files. This is documentation evidence only, not Flutter validation or App build.
+
+### Transfer starter synchronization — 2026-12-07
+
+- All three JE role starters in `brain/operations/CHAT_TRANSFER_PROMPTS.md` were normalized to the common Parent/Child contract. Each starts with the exact bare command, has the same repository/branch/counter/READ/CONTINUE structure, reloads live `main` and active task state, preserves independent counters and includes cold-start recovery guidance.
+- Starter commit `d2812f650c242c1915ab3a02d3ccdc62bc05c4e0` passed Documentation Validation run `47693629450`; this active checkpoint correction was committed in `f3251ea2f7e758ba522ec292beaf4477241b8165` and passed Documentation Validation run `47693685173`.
+- Ordinary-push Debug run `47693685199` was SKIPPED by the workflow's no-build guard, as expected. No Build App issue, dispatch, APK, artifact or Release was created by this transfer update.
+- Current Parent DEC-BRAIN-023 routing remains authoritative: Parent Eksekusi owns the named Amendment 1 Stage A; task 002 remains BLOCKED at 3/3 with retry NO; task 003 remains conditional on Stage A and exact-SHA validations.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
