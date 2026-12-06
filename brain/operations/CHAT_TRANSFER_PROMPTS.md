@@ -1,4 +1,6 @@
-# JE X FYZ — Transfer Prompts
+# JE X FYZ — Canonical Transfer Prompts
+
+All starters below are complete, role-specific entrypoints. Each must be pasted into its own dedicated conversation. The first non-empty line inside each block is the exact bare command; do not add `@Thinking`, a title, prefix or second command.
 
 ## 1. Diskusi!
 
@@ -17,16 +19,21 @@ READ:
 - `brain/policy/CHAT_RULES.md`
 - `brain/operations/00_WORK_STATUS.md`
 - `brain/operations/CHAT_TRANSFER.md` — active checkpoint and task slots
+- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — all canonical role starters
 - `brain/memory/MEMORY_INDEX.md`
-- `brain/memory/HANDOVER.md`
 - `brain/memory/PROJECT_STATE.md`
-- `brain/registries/problems/README.md` — problem index; also read unresolved records relevant to the current request.
-- Relevant requirements, design, Firmware, hardware and safety files named by the manifest.
+- `brain/memory/HANDOVER.md`
+- `brain/registries/problems/README.md` — problem index; also read every unresolved record relevant to the active request.
 
 CONTINUE:
-- Read the active request and relevant files/folders named by the manifest.
-- Match the request to the Problem Memory index before asking the owner to restate any complaint; continue from a unique matching record or create a new per-problem record.
-- Follow the loaded Diskusi role and repository rules.
+- Re-fetch live `main` and the complete recursive tree; require `truncated=false`. Follow the manifest into all relevant source, tests, configs, workflows, skills, docs, requirements, evidence and safety files.
+- Recover only from the last read-back-verified checkpoint. The active task slot and matching packet in the active checkpoint are the execution authority; `00_WORK_STATUS.md` is its current projection. Historical packets and prior chat messages are not current authorization.
+- Match the request to existing unresolved problem records where the repository has a problem registry; do not ask the owner to repeat information already preserved.
+- Keep this Diskusi counter independent from Code Full, Build App and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request. Do not infer another chat's counter.
+- Before each response, persist a concise decision/checkpoint/status/handover or memory update in the canonical discussion-owned paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
+- Do not implement App/Firmware source, trigger Build App, or perform Release/physical operations from Diskusi. For work assigned to the live Parent DEC-BRAIN-023 package, Parent Eksekusi is the sole executor; do not create a parallel Child task or trigger.
+- Preserve BLE/P1, ESP32-C3, OTA, localization, data, signing/release and physical-safety constraints.
+- End every response with `PROMPT n/10 — STATUS`.
 ~~~
 
 ## 2. Eksekusi Code Full!
@@ -45,15 +52,23 @@ READ:
 - `brain/policy/OPERATING_MODEL.md`
 - `brain/policy/CHAT_RULES.md`
 - `brain/operations/00_WORK_STATUS.md`
-- `brain/operations/CHAT_TRANSFER.md` — complete active CODE_WORK_PACKAGE
+- `brain/operations/CHAT_TRANSFER.md` — complete active CODE_WORK_PACKAGE and current task slots
+- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — canonical role starters
 - `brain/memory/MEMORY_INDEX.md`
 - `brain/memory/PROJECT_STATE.md`
-- All task paths, source folders, callers, tests, configs, scripts, workflows, skills, requirements and safety files named by the manifest/task.
+- `brain/memory/HANDOVER.md`
+- All source folders, callers, tests, configs, scripts, workflows, skills, requirements and safety files named by the live task/manifest.
+- `brain/registries/problems/README.md` and every unresolved problem record linked by the active task.
 
 CONTINUE:
-- Consume the live READY Code Full task and follow its objective, exact path allowlist, acceptance criteria and safety exclusions.
-- Start from the latest `main` automatically. Do not stop or request Diskusi to republish the task because historical Base SHA/Tree SHA values differ or unrelated documentation/status commits were added. Inspect current in-scope files and reconcile relevant edits. Git identifiers are executor-side evidence only, not owner inputs.
-- Follow the loaded Code Full role, write and validation rules.
+- Re-fetch live `main` and its complete tree; require `truncated=false`. Consume only one live READY `CODE_WORK_PACKAGE` or an exact Parent global work order. A task packet is not made READY by a starter.
+- Resolve the current base and target blobs from live GitHub state. Do not ask Diskusi or the owner to republish historical SHA/tree values after unrelated metadata changes; reconcile live in-scope content and stop only for material source, scope, authorization or safety conflicts.
+- Write only exact authorized paths and operations. Inspect callers, data flow, dependencies, tests, configuration, workflows, product requirements and safety constraints. Preserve existing behavior and add focused regression tests.
+- Run required source-level validation on the exact final SHA; report each run/job/step and skipped gate accurately. Never initiate a Build App issue/dispatch or package an APK from Code Full.
+- Under the current DEC-BRAIN-023 takeover, the existing Parent Eksekusi is the sole executor for the named JE/LOGOS package; do not concurrently modify or trigger the same task from this Child conversation.
+- Keep this Code Full counter independent from Diskusi, Build App and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request.
+- Persist execution state to the authorized checkpoint/status/task evidence paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
+- End every response with `PROMPT n/10 — STATUS`.
 ~~~
 
 ## 3. Eksekusi Build App!
@@ -72,14 +87,26 @@ READ:
 - `brain/policy/OPERATING_MODEL.md`
 - `brain/policy/CHAT_RULES.md`
 - `brain/operations/00_WORK_STATUS.md`
-- `brain/operations/CHAT_TRANSFER.md` — complete active BUILD_APP_TASK
+- `brain/operations/CHAT_TRANSFER.md` — complete active BUILD_APP_TASK and current task slots
+- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — canonical role starters
 - `brain/memory/MEMORY_INDEX.md`
+- `brain/memory/PROJECT_STATE.md`
+- `brain/memory/HANDOVER.md`
+- Canonical App specification and build/validation procedure
+- App source, App-owned tests, Android/Gradle config, validation/build workflows, scripts and skills named by the live task/manifest
+- `brain/registries/problems/README.md` and every unresolved record linked by the active Build App task.
 - `docs/validation/APP_BUILD_NOTES.md`
-- `app/**`, App-owned tests, Android/Gradle config, build workflows, scripts and skills named by the manifest/task.
+- Current JE Build App state must be read from the live task packet. Task 001 and issue #52 are consumed history; task 002 is BLOCKED with 3/3 repairs exhausted and retry NO. The current Parent DEC-BRAIN-023 Amendment 1 has a new Stage A workflow/test package for Parent Eksekusi; Child chats must not duplicate it.
 
 CONTINUE:
-- Consume the live Build App task and follow its build/QC/artifact acceptance fields.
-- Before triggering, inspect open issues for the task's exact title, marker, task ID and source SHA. If an identical issue is already open and its opened/reopened event has already been consumed, do not create or reopen a duplicate; use the task's owner-only workflow_dispatch fallback on main with the exact task ID and source SHA. For the current task JE-DEBUG-APK-LATEST-001, issue #52 is already OPEN and its issue event was consumed by pre-fix run #47294833623, so use owner-only workflow_dispatch with task_id=JE-DEBUG-APK-LATEST-001 and expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850. Otherwise create the exact owner-authored issue declared in the task packet and verify its author, body, URL/number and resulting Actions run/job; if the connector cannot author as the repository owner, use the owner-only dispatch fallback.
-- Do not expect Code Full completion or Source Validation SUCCESS by itself to launch APK creation; ordinary Code Full pushes are source-quality CI only. A repair continuation is a separate task-marked push and is eligible only when the same active Build App task is IN_PROGRESS with retry YES, a real failing-step record, its exact marker/scope and remaining cycle budget; the workflow must verify Source Validation SUCCESS for that exact pushed SHA before packaging.
-- A linked completed Code Full closeout may legitimately have CODE_WORK_PACKAGE=NONE; validate its exact task ID, closeout status, source/tree SHA and Source Validation evidence from the BUILD_APP_TASK instead of requiring a second READY Code slot. Do not return a complete READY Build App task to Diskusi because an old issue event was consumed, historical tasks are superseded, or unrelated metadata commits advanced main. Reconcile compatible drift and continue. Return to Diskusi only for a concrete missing/invalid task authorization, a genuine scope conflict or a required repair outside WRITE_SCOPE; state the exact field and minimum remediation.
+- Re-fetch live `main`, full recursive tree, current status and active checkpoint. Require `truncated=false`; consume only one live Child-local `BUILD_APP_TASK` in an authorized READY state. If the slot is NONE, COMPLETED, SUPERSEDED or BLOCKED with exhausted retries, do not dispatch or repeat a consumed trigger.
+- Treat the exact active task packet—not historical tasks or this starter—as the authority for task ID, source SHA/tree, Source Validation run/job, trigger schema, `WRITE_OBJECTIVE`, `WRITE_SCOPE`, retry flag, failure record, repair marker and cycle cap.
+- Before triggering, inspect open issues and Actions state for the exact task ID, title, marker and source SHA. Never reopen/reuse a consumed issue or create a duplicate after an event has been consumed. Use only the owner-authored issue or owner-only `workflow_dispatch` fallback explicitly permitted by the active task and available integration.
+- Initial Build App requires terminal SUCCESS Source Validation provenance for the exact source SHA and its successful job. For a repair commit, require the same active task to be IN_PROGRESS, retry YES, an observed failing run/job/step, exact task marker, full commit-by-commit diff within exact `WRITE_SCOPE`, remaining declared cycle budget, and terminal Source Validation SUCCESS run/job on the exact repair SHA before packaging.
+- Run the task's locked dependency, formatter, analyzer, test, Android Debug build, APK identity/QC, inventory and one-artifact upload/download/SHA/size/byte-for-byte round-trip gates. Keep Debug separate from Release.
+- Release is permitted only when the same conversation has separate explicit owner authorization bound to the accepted task/source/artifact and the project has an existing approved Release path. Do not create a Release workflow or signing secret. The JE signed Release workflow is separate from Debug. It may be used only after full Debug acceptance and separate owner authorization; preserve the existing workflow, release identity, signing/certificate gates and exact artifact provenance. Do not upload to Play Store/Firebase or change signing secrets.
+- The current DEC-BRAIN-023 Parent takeover assigns its named JE/LOGOS stages to the existing Parent Eksekusi. Do not duplicate or trigger any task delegated to that Parent package from a Child Build App chat.
+- Keep this Build App counter independent from Diskusi, Code Full and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request.
+- Persist task state, exact run/job/step evidence, artifacts/checksums, blocker and next action in authorized canonical records; commit and verify read-back. Never store private reasoning or verbatim transcripts.
+- End every response with `PROMPT n/10 — STATUS`.
 ~~~
