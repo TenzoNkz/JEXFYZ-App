@@ -1,6 +1,16 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Current Parent takeover handoff — 2026-12-06
+## Current Parent execution handoff — 2026-12-07 — DEC-BRAIN-023
+
+- Sole executor: Parent Eksekusi consumes Parent package BRAIN-JE-LOGOS-CLEAR-001. Parent Diskusi and all Child chats must not execute or trigger this package in parallel.
+- Live JE main at package preflight: 0697991672d0fad8aa86fc3f3bab486c5c70858f; exact recursive root tree 406a78846898b252ef5d5f2b41824190b38b20a6; 348 entries; truncated=false.
+- Code Package JE-DEBUG-PACKET-HEADING-EXTRACTOR-001: COMPLETED. Exact-SHA Documentation Validation run 47677941977 / job 146171998140 and Flutter Source Validation run 47677942097 / job 146171998396 both SUCCESS on the same SHA 0697991672d0fad8aa86fc3f3bab486c5c70858f.
+- Previous Build App task JE-DEBUG-APK-LATEST-001 is consumed/blocked; issue #52 remains OPEN with its original task-001 payload and consumed event. Never reopen, edit or reuse it.
+- Current BUILD_APP_TASK: READY_FOR_BUILD_COMMAND — JE-DEBUG-APK-LATEST-002. Exact source/tree and validation evidence are pinned in its task packet below; repair scope is restricted to the two task-named workflow-contract paths, maximum 3 cycles, retries disabled until actual failure evidence exists.
+- Trigger route: current GitHub connector has no workflow_dispatch action. Authenticated owner identity is verified as TenzoNkz. The package-approved owner-authored issue fallback uses a NEW issue and the exact required title/token/task/SHA body; it is not a retry of issue #52.
+- Debug acceptance remains pending until an Actions run/job reaches terminal SUCCESS through the preflight, locked dependencies, formatter, analyzer, Flutter tests, Debug APK identity/debug-certificate checks, one-artifact upload/download, SHA-256 and byte-for-byte round trip.
+- Existing signed Release is separately owner-authorized only after Debug acceptance. Keep workflow, signing configuration and secrets unchanged; stop on absent secret, certificate mismatch or any failed signing/release gate.
+- Product/Firmware/hardware/OTA/BLE/serial/GPIO/device and physical work are outside this task and remain NOT PERFORMED / WAITING_OWNER under local safety records.
 
 - Parent Diskusi is the sole executor for this named takeover under Parent DEC-BRAIN-022. The previous Child chat lanes and Parent Eksekusi must not concurrently change or trigger these tasks.
 - Current code task: JE-DEBUG-PACKET-HEADING-EXTRACTOR-001 — fix exact-heading packet extraction and add direct Bash regression tests.
@@ -28,9 +38,45 @@
 - The existing Build App task remains `READY_FOR_BUILD_COMMAND`, run-only (`WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`). Do not create a duplicate issue or retry the consumed issue-open event. After the Code Full guard repair and exact-SHA CI pass, the dedicated Build App lane must use the task's existing owner-only `workflow_dispatch` fallback with the unchanged task ID and source SHA.
 
 
+### BUILD_APP_TASK — JE-DEBUG-APK-LATEST-002 — Latest non-publishing Android Debug APK
+
+- Status: READY_FOR_BUILD_COMMAND
+- Objective: Build and QC one non-publishing JE X FYZ Android Debug APK from the exact parser-fixed source SHA, then verify APK identity, debug certificate, artifact count, SHA-256 and byte-for-byte download round trip. Make only minimum evidence-led repairs to the Debug Build workflow contract when a real failing run/job/step proves a task-relevant blocker; preserve all security and owner gates.
+- Owner authorization reference: Parent DEC-BRAIN-023 and READY Parent package BRAIN-JE-LOGOS-CLEAR-001; Parent Eksekusi is the sole executor for this exact task. Existing owner-authorized signed Release remains a separate conditional phase after Debug acceptance.
+- Exact source SHA: 0697991672d0fad8aa86fc3f3bab486c5c70858f
+- Exact recursive source tree SHA: 406a78846898b252ef5d5f2b41824190b38b20a6
+- Source Validation run/job/result: 47677942097 / 146171998396 / SUCCESS
+- Source Validation exact SHA: 0697991672d0fad8aa86fc3f3bab486c5c70858f
+- Documentation Validation run/job/result: 47677941977 / 146171998140 / SUCCESS
+- Documentation Validation exact SHA: 0697991672d0fad8aa86fc3f3bab486c5c70858f
+- Prior Code Package: JE-DEBUG-PACKET-HEADING-EXTRACTOR-001 — COMPLETED; exact task-heading parser fix is included in the source SHA above.
+- Trigger: Owner-authored GitHub issue title `JE X FYZ — EKSEKUSI BUILD APP DEBUG TRIGGER`; exact body:
+  ```text
+  JEXFYZ_APP_DEBUG_BUILD_V1
+  TASK_ID=JE-DEBUG-APK-LATEST-002
+  EXPECTED_SOURCE_SHA=0697991672d0fad8aa86fc3f3bab486c5c70858f
+  ```
+  Issue #52 is immutable consumed history for task 001; do not reuse it. Since this execution connector does not expose workflow_dispatch, create one fresh issue via the owner-authenticated account only after this READY task has been persisted and read-back verified.
+- Expected build: GitHub-hosted ubuntu-24.04; Java 17; Flutter 3.47.2 stable; Dart from pinned Flutter toolchain; locked Pub dependencies.
+- Expected Android identity: application ID `com.horizontalzzz.jexfyz`; Flutter package version `1.0.0+3`; Debug manifest must remain debuggable=true and use Android debug certificate identity `CN=Android Debug, O=Android, C=US`. Record generated certificate SHA-256 from the run; do not invent or pre-pin it.
+- Required gates: exact owner/title/body/task ID and READY status; exact source SHA/tree; exact Source Validation run and successful job API provenance; locked dependencies; formatter; analyzer; all Flutter tests; APK exists/non-empty; expected application ID; debuggable=true; Android debug-certificate identity; APK SHA-256; exactly one artifact named `jexfyz-debug-apk`; download the same APK; verify file count, size, SHA-256 and byte-for-byte equality. Record every run/job/step result and toolchain.
+- Expected APK: `app/build/app/outputs/flutter-apk/app-debug.apk`; exactly one artifact file. Release/signing is not part of this Debug task.
+- WRITE_OBJECTIVE: Repair only a demonstrated task-preflight or Android Debug build/QC contract blocker for JE-DEBUG-APK-LATEST-002. Preserve owner authorization, main-branch restriction, task identity, exact source/tree and Source Validation API checks, read-only token permissions, APK identity/debug-certificate gates and artifact integrity; add regression coverage for any changed workflow contract. No App feature change.
+- WRITE_SCOPE: MODIFY .github/workflows/jexfyz-app-debug-build.yml; MODIFY tests/repository/test_je_app_workflow_contract.py
+- REPAIR_BASE_SHA: 0697991672d0fad8aa86fc3f3bab486c5c70858f
+- MAX_REPAIR_CYCLES: 3
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-BUILD-APP-REPAIR-JE-DEBUG-APK-LATEST-002
+- Failing step record: NONE
+- Repair protocol: Initial attempt is run-only while READY. Only after a real terminal failing run/job/step, move this same task to IN_PROGRESS, set retry YES and record exact failure evidence. Every repair commit must carry the exact task marker and push marker required by the workflow; diff each commit against REPAIR_BASE_SHA and match only exact WRITE_SCOPE operation/path pairs; total repair commits may not exceed 3. After any repair SHA, run and verify terminal Source Validation SUCCESS for that exact pushed SHA and successful job before retrying Android packaging. Never weaken a guard.
+- Exclusions: App feature/UI behavior, firmware, hardware, BLE/P1, Wi-Fi/OTA, devices, serial/GPIO, build dependencies/lockfiles, Gradle/SDK/toolchain changes, secrets/credentials, permission escalation, production Release workflow, production signing, Play Store/Firebase, emulator/device install and physical operation.
+- Stop conditions: ambiguous/mismatched task slot or packet; stale SHA/tree; missing or non-success exact-SHA Source Validation run/job; any failed gate without a safe exact-scope repair; need for an unlisted write or dependency/secret/permission change; out-of-scope product/security/hardware defect; repair cycle cap reached; missing/extra/empty APK artifact; package identity/certificate mismatch; SHA or byte-round-trip mismatch.
+- Existing Release condition: Do not initiate the signed Release until this task reaches full Debug QC/artifact SUCCESS. The separately owner-authorized Release phase uses the existing workflow only, exact source SHA, existing release tag `jexfyz-latest`, existing Release ID 403010611, and all production secret/certificate/V1/V2/V3/download verification gates. Do not expose secret values or bypass any gate.
+- Current task state: READY_FOR_BUILD_COMMAND; Debug workflow has not yet been triggered; no APK or artifact for task 002 is claimed.
+
 ### CODE_WORK_PACKAGE — JE-DEBUG-PACKET-HEADING-EXTRACTOR-001 — Match descriptive Build App task packet headings safely
 
-- Status: IN_PROGRESS — owner-delegated Parent execution.
+- Status: COMPLETED — parser fix and regression coverage are on exact main SHA 0697991672d0fad8aa86fc3f3bab486c5c70858f; Documentation Validation 47677941977 / 146171998140 and Flutter Source Validation 47677942097 / 146171998396 both reached terminal SUCCESS on that exact SHA.
 - Owner authorization: Parent DEC-BRAIN-022 and the owner's current instruction to take over all repository code/build problems in Parent.
 - Objective: Correct Debug Build preflight task-packet extraction so a unique exact task ID accepts the canonical descriptive heading suffix; stop at the next Markdown task heading; prevent prefix-collision matches; add regression tests that execute the workflow's actual Bash extractor.
 - Exact implementation paths:
