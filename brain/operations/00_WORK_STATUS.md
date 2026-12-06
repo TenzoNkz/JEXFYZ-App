@@ -5,27 +5,27 @@ Last updated: 2026-12-06 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | IN_PROGRESS — Parent-authorized DEC-BRAIN-021 lifecycle adoption is being applied only to the governance, task-checker, tests and Debug Build workflow paths in the live Parent package. No Build App run, APK, issue mutation, Release or physical operation is authorized. |
-| Work status | READY — `CODE_WORK_PACKAGE = COMPLETED`; `JE-DEBUG-APK-LATEST-001` remains READY_FOR_BUILD_COMMAND and run-only for the dedicated Build App lane. |
-| Workspace | PARENT_AUTHORIZED_ADOPTION — Parent Eksekusi; Child Build App remains Child-local. |
+| Session status | IN_PROGRESS — Owner-delegated Parent takeover DEC-BRAIN-022. Repair the second JE Debug Build preflight parser defect; exact-SHA source/docs validation must pass before creating a fresh Build App task. |
+| Work status | IN_PROGRESS — JE-DEBUG-PACKET-HEADING-EXTRACTOR-001; previous JE-DEBUG-APK-LATEST-001 failed preflight twice and is no longer active. |
+| Workspace | OWNER-DELEGATED PARENT DISKUSI — DEC-BRAIN-022 single writer; Child chats do not run overlapping takeover tasks. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | PROMPT 1/10 — NORMAL. Each JE subchat has an independent 10-message counter. |
-| Parent authority | DEC-BRAIN-019 remains the adopted JE policy pin `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`. Latest reviewed Parent `main` is `5a05b49443126bed80c6611a6bfe00bcdc96c660` (tree `b8d8231b21a6391b52fe50ad7ce57ba1c0904a2e`, 156 entries, untruncated), with owner decision DEC-BRAIN-020 and finding FIND-BRAIN-020. |
+| Parent authority | DEC-BRAIN-022 owner-delegated Parent takeover; Parent Brain current policy is the controlling authority for this bounded operation. |
 | Build App source baseline (internal provenance) | The linked run-only Build App task retains its existing validated source and Source Validation evidence. Code Full must not ask Diskusi or the owner to copy or refresh Git identifiers for this parser-only task. |
 | Parent reset | COMPLETED — historical reset closeout; its NONE/NONE snapshot was superseded by the later owner-approved Build App task and the new Code Full guard-fix task below. |
 | Source Validation | SUCCESS — [run `47277230951`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230951), job `144853834175`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; Flutter 3.47.2 / Dart 3.13.2; dependencies PASS; formatter 63/0 changed; analyzer step SUCCESS; Flutter tests 366/366 PASS. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — Code Full closeout | SUCCESS — [run `47277230947`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47277230947), job `144853834628`, exact source SHA `d738bab10174a80a12c3fe0468d930b1c2cb7850`; 54/54 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
-| CODE_WORK_PACKAGE | COMPLETED — `JE-DEBUG-STATUS-ROW-PARSER-001`; exact-SHA Documentation Validation and Source Validation both SUCCESS. |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-DEBUG-APK-LATEST-001`; run-only, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`; issue #52 is open; first Debug Build run failed before build. |
+| CODE_WORK_PACKAGE | IN_PROGRESS — JE-DEBUG-PACKET-HEADING-EXTRACTOR-001; exact workflow packet-heading extractor and regression tests. |
+| BUILD_APP_TASK | NONE — JE-DEBUG-APK-LATEST-001 is blocked after preflight failures; create a new exact-source task only after the parser fix passes Source and Documentation Validation. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
-| External operation | NONE — this Parent adoption does not create/close issues, dispatch Actions, or run Build App. No APK/AAB, artifact, signing, release or physical operation is part of this package. Issue #52 remains open. |
-| Current request | Adopt DEC-BRAIN-021: add task-gated repair-push continuation and exact-commit Source Validation API verification while preserving owner-only initial Build App, run-only task `JE-DEBUG-APK-LATEST-001`, issue #52 and the production Release boundary. |
-| Interaction phase | CODE FULL — IMPLEMENTATION / EXACT-SHA VALIDATION / CLOSEOUT COMPLETED. |
+| External operation | Issue #52 reopened once by Parent; Debug run 47676755543 failed at preflight before build; release workflow skipped. No APK/artifact or physical operation. |
+| Current request | Parent-owned JE Debug recovery: correct packet heading extraction to accept the canonical descriptive suffix, add regression coverage, validate exact SHA, then create a fresh owner-gated Debug Build task. |
+| Interaction phase | PARENT-DIRECTED CODE FIX / SOURCE VALIDATION / DOCUMENTATION VALIDATION / BUILD APP QC. |
 | Last verified checkpoint | Implementation SHA `d9ba5fe15761765a7a44d0ef687c9d3f0bb31786`; tree `5bd6a42904e743af146760b4e4b357af0a388008`, 348 entries, `truncated=false`. Documentation Validation #47309636179 / job 144961367473 SUCCESS (60 tests; 141 Markdown files). Source Validation #47309636633 / job 144961371303 SUCCESS (Flutter 3.47.2 / Dart 3.13.2; dependencies and formatter PASS; analyzer SUCCESS; 366/366 tests). |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Child Build App remains a separate later owner-authorized action. `JE-DEBUG-APK-LATEST-001` remains READY and run-only; issue #52 is unchanged. Do not trigger it from Parent Eksekusi. |
+| Next action | Complete parser patch and contract tests, inspect exact diff, then verify Source Validation and Documentation Validation on the same implementation SHA. Build App task 002 is created only after both pass. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 

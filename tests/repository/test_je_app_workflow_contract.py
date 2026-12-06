@@ -38,6 +38,8 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         self.assertIn("EXPECTED_SOURCE_SHA=", content)
         self.assertIn("git merge-base --is-ancestor", content)
         self.assertIn("READY_FOR_BUILD_COMMAND", content)
+        self.assertIn('index($0, heading " — ") == 1', content)
+        self.assertIn("BUILD_APP_TASK packet heading not found for exact task ID", content)
         for field in (
             "WRITE_OBJECTIVE:",
             "WRITE_SCOPE:",
@@ -76,6 +78,58 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
                 text=True,
                 check=False,
             )
+
+    def _run_task_packet_extractor(self, checkpoint: str, expected_task_id: str):
+        """Execute the workflow's actual Bash packet-heading extractor."""
+        content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
+        parser_match = re.search(
+            r"(?ms)^          extract_build_app_task_packet\(\) \{\n.*?^          \}\n",
+            content,
+        )
+        self.assertIsNotNone(parser_match, "Workflow must define the tested task-packet extractor.")
+        parser_source = "\n".join(
+            line[10:] if line.startswith("          ") else line
+            for line in parser_match.group(0).splitlines()
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint_path = Path(directory) / "checkpoint.md"
+            checkpoint_path.write_text(checkpoint, encoding="utf-8")
+            command = (
+                "set -euo pipefail\n"
+                + parser_source
+                + '\nextract_build_app_task_packet "$1" "$2"'
+            )
+            return subprocess.run(
+                ["bash", "-c", command, "task-packet-extractor-test", str(checkpoint_path), expected_task_id],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+    def test_packet_extractor_accepts_descriptive_heading_and_stops_at_next_task(self):
+        task_id = "JE-DEBUG-APK-LATEST-001"
+        checkpoint = (
+            "### BUILD_APP_TASK — " + task_id + " — Latest non-publishing Android Debug APK\n"
+            "- Status: READY_FOR_BUILD_COMMAND\n"
+            "- Exact source SHA: abcdef0123456789\n"
+            "### BUILD_APP_TASK — JE-DEBUG-APK-LATEST-002 — Later task\n"
+            "- Status: READY_FOR_BUILD_COMMAND\n"
+            "- Exact source SHA: fedcba9876543210\n"
+        )
+        result = self._run_task_packet_extractor(checkpoint, task_id)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("- Exact source SHA: abcdef0123456789", result.stdout)
+        self.assertNotIn("JE-DEBUG-APK-LATEST-002", result.stdout)
+        self.assertNotIn("fedcba9876543210", result.stdout)
+
+    def test_packet_extractor_rejects_prefix_colliding_task_id(self):
+        checkpoint = (
+            "### BUILD_APP_TASK — JE-DEBUG-APK-LATEST-001-EXTRA — Colliding task\n"
+            "- Status: READY_FOR_BUILD_COMMAND\n"
+        )
+        result = self._run_task_packet_extractor(checkpoint, "JE-DEBUG-APK-LATEST-001")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, "")
 
     def test_status_row_parser_accepts_backticked_ready_row_with_suffix(self):
         task_id = "JE-DEBUG-APK-LATEST-001"

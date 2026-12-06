@@ -1,10 +1,14 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Current Child task handoff — 2026-12-04
+## Current Parent takeover handoff — 2026-12-06
 
-- Current Code Full task state: `CODE_WORK_PACKAGE = COMPLETED` — `JE-DEBUG-STATUS-ROW-PARSER-001` is closed with exact-SHA Source Validation and Documentation Validation evidence; no Child-local Code Full task is currently dispatchable.
-- Active Build App task: `JE-DEBUG-APK-LATEST-001` — READY_FOR_BUILD_COMMAND, run-only. Issue #52 is already open and its opened event has been consumed. Do not create another issue or retry the failed run; Build App uses the owner-only `workflow_dispatch` fallback after Code Full's exact-SHA CI closeout.
-- Code Full remains source-quality CI only. No automatic Code Full-to-APK trigger or Build App operation is part of this task.
+- Parent Diskusi is the sole executor for this named takeover under Parent DEC-BRAIN-022. The previous Child chat lanes and Parent Eksekusi must not concurrently change or trigger these tasks.
+- Current code task: JE-DEBUG-PACKET-HEADING-EXTRACTOR-001 — fix exact-heading packet extraction and add direct Bash regression tests.
+- Previous Build App task JE-DEBUG-APK-LATEST-001 is BLOCKED / consumed after two preflight failures; its original run-only scope is immutable. BUILD_APP_TASK is NONE until a fresh exact-source Source/Documentation validation closeout creates a replacement task.
+- Latest JE owner trigger: issue #52 reopened event triggered run 47676755543 / job 146168216491. Preflight step 3 failed because awk requires exact heading equality, while the canonical heading has a descriptive suffix. All following Flutter/Android/build/APK/artifact steps were SKIPPED.
+- Source Validation run 47277230951 / job 144853834175 independently passed on exact task source d738bab10174a80a12c3fe0468d930b1c2cb7850; this second failure is not a Dart/Flutter build failure.
+- No APK or artifact exists for this attempted task. Issue #52 remains open with its original consumed payload; do not reopen or retry it.
+- The pre-existing JE Release authorization remains distinct and can be used only after a fresh Debug APK/QC success. Firmware, OTA, BLE/P1, hardware and physical-operation boundaries remain unchanged.
 
 ## DEC-BRAIN-021 — Parent-authorized Child App delivery adoption
 
@@ -23,6 +27,27 @@
 - No APK, AAB, Debug Build artifact, signing, release, Firmware, BLE/P1, OTA, device or physical operation occurred. No retry was started.
 - The existing Build App task remains `READY_FOR_BUILD_COMMAND`, run-only (`WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`). Do not create a duplicate issue or retry the consumed issue-open event. After the Code Full guard repair and exact-SHA CI pass, the dedicated Build App lane must use the task's existing owner-only `workflow_dispatch` fallback with the unchanged task ID and source SHA.
 
+
+### CODE_WORK_PACKAGE — JE-DEBUG-PACKET-HEADING-EXTRACTOR-001 — Match descriptive Build App task packet headings safely
+
+- Status: IN_PROGRESS — owner-delegated Parent execution.
+- Owner authorization: Parent DEC-BRAIN-022 and the owner's current instruction to take over all repository code/build problems in Parent.
+- Objective: Correct Debug Build preflight task-packet extraction so a unique exact task ID accepts the canonical descriptive heading suffix; stop at the next Markdown task heading; prevent prefix-collision matches; add regression tests that execute the workflow's actual Bash extractor.
+- Exact implementation paths:
+  - MODIFY .github/workflows/jexfyz-app-debug-build.yml
+  - MODIFY tests/repository/test_je_app_workflow_contract.py
+- Exact incident evidence: Debug run 47676755543 / job 146168216491 failed at step 3 on main 414f681253183fe34b1815b37564ebaaaed05a4e. The active packet heading is "### BUILD_APP_TASK — JE-DEBUG-APK-LATEST-001 — Latest non-publishing Android Debug APK"; current awk uses exact $0 == heading equality and emits an empty packet. The subsequent test -n "$packet" is the silent failure. Flutter/Android and all later steps were skipped.
+- Source Validation prerequisite for the previous task: run 47277230951 / job 144853834175 / SUCCESS on exact SHA d738bab10174a80a12c3fe0468d930b1c2cb7850 and tree e139de094ab4baccb3e2cbe76cc6f05c403b91d9. This evidence does not validate the new workflow change.
+- Implementation constraints: use string-prefix matching with an exact task-ID delimiter, not a loose substring or regex prefix. Preserve support for the exact unsuffixed heading; reject task-ID prefixes such as JE-DEBUG-APK-LATEST-001-EXTRA; stop extraction at the next independent ### heading.
+- Preserve unchanged: owner/title/issue marker gates, main branch restriction, status slot parser, exact source SHA/tree, Source Validation run/job API proof, repair/write-scope gates, read-only GITHUB_TOKEN permissions, pinned actions, locked dependencies, formatter/analyzer/tests, APK package/version/debug flag/certificate checks, artifact count/SHA/round-trip and distinct production Release workflow.
+- Acceptance:
+  1. Python contract regression tests execute the actual workflow Bash extractor for canonical descriptive heading, next-packet boundary and prefix collision.
+  2. Repository Documentation Validation passes on the exact new commit.
+  3. Flutter Source Validation passes on the same exact new commit.
+  4. Full implementation diff contains exactly the two implementation paths above; status/checkpoint/problem record are closeout evidence only.
+- Exclusions: no app feature change, Dart/UI/Firmware/hardware/dependency/lockfile/Android signing/Release workflow change, no widening of prior task JE-DEBUG-APK-LATEST-001, and no APK/Release trigger until new exact-source task is READY.
+- Stop conditions: any need to weaken a gate, edit an unlisted implementation path, change dependencies/secrets/permissions, or mismatch Source/Documentation validation SHA.
+- Next: close this code task only after exact-SHA Documentation and Source Validation pass; then create JE-DEBUG-APK-LATEST-002 with that exact SHA/tree and fresh validation provenance.
 
 ### CODE_WORK_PACKAGE — JE-DEBUG-STATUS-ROW-PARSER-001 — Parse the canonical Build App task-slot row safely
 

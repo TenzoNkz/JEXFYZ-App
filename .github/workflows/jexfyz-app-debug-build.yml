@@ -148,12 +148,21 @@ jobs:
           if [ -z "$task_id" ]; then task_id="$slot_task_id"; fi
           test "$slot_task_id" = "$task_id"
           git show "origin/main:brain/operations/CHAT_TRANSFER.md" > /tmp/current-checkpoint.md
-          packet="$(awk -v heading="### BUILD_APP_TASK — $task_id" '
-            $0 == heading { found=1 }
-            found && /^### / && $0 != heading { exit }
-            found { print }
-          ' /tmp/current-checkpoint.md)"
-          test -n "$packet"
+          extract_build_app_task_packet() {
+            local checkpoint_file="$1"
+            local task_id="$2"
+            local heading="### BUILD_APP_TASK — $task_id"
+            awk -v heading="$heading" '
+              $0 == heading || index($0, heading " — ") == 1 { found=1 }
+              found && /^### / && $0 != heading && index($0, heading " — ") != 1 { exit }
+              found { print }
+            ' "$checkpoint_file"
+          }
+          packet="$(extract_build_app_task_packet /tmp/current-checkpoint.md "$task_id")"
+          if [ -z "$packet" ]; then
+            echo "BUILD_APP_TASK packet heading not found for exact task ID: $task_id" >&2
+            exit 1
+          fi
 
           field() {
             local label="$1"

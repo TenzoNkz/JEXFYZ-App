@@ -3,7 +3,7 @@
 - Status: FIX_APPLIED_NOT_VERIFIED.
 - Category: CI-WORKFLOW / BUILD.
 - First reported: 2026-12-04 (Asia/Jakarta).
-- Last updated: 2026-12-04 (Asia/Jakarta).
+- Last updated: 2026-12-06 (Asia/Jakarta).
 - Reporter / source: USER-REPORTED lane expectation, then SOURCE-INSPECTED and LOG-VERIFIED defect.
 - Severity / priority: MEDIUM.
 - Confidence: HIGH.
@@ -19,7 +19,7 @@ This record is the durable recovery entry for the first failed attempt. A new Di
 - Expected: The owner-authored Build App trigger for the exact READY task is accepted. The workflow validates the task packet, source SHA/tree and Source Validation run/job before continuing to Flutter/Android checks and Debug APK QC.
 - Observed: Issue #52 opened the non-publishing Debug Build workflow, but run #47294833623 failed in the preflight task-slot guard before the task packet or Source Validation API provenance was checked.
 - User impact: A valid READY Build App task could not reach the build/QC stages.
-- Frequency / recurrence: One confirmed attempt recorded so far; subsequent attempts must be appended here.
+- Frequency / recurrence: Two confirmed owner-triggered preflight failures with distinct parser causes; the first status-row defect was fixed, and the second task-heading extractor defect is now being repaired.
 
 ## Affected system and environment
 
@@ -111,3 +111,14 @@ Evidence links:
 - Task packet already closed: JE-DEBUG-STATUS-ROW-PARSER-001. Do not reopen or duplicate it.
 - One precise next action: Start/continue the dedicated Child Eksekusi Build App! conversation and consume READY task JE-DEBUG-APK-LATEST-001. Use owner-only workflow_dispatch on main with task_id=JE-DEBUG-APK-LATEST-001 and expected_source_sha=d738bab10174a80a12c3fe0468d930b1c2cb7850. Issue #52 is already open; do not create a duplicate issue.
 - Owner input required: NONE at this checkpoint; ask only if live evidence introduces a new material choice or authorization requirement.
+
+## Update — second independent task-packet heading preflight defect
+
+- Updated: 2026-12-06 (Asia/Jakarta), after the owner-authorized Parent takeover.
+- New occurrence: Owner issue #52 was reopened once to deliver its supported reopened event. Debug Build run [47676755543](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47676755543), job 146168216491, attempt 1, failed at step 3, "Verify owner trigger, task contract, repair ancestry, source tree and Source Validation provenance". Runner setup, checkout and owner/title/marker/body checks succeeded. Every Flutter/Android/dependency/formatter/analyzer/test/APK/metadata/artifact step was SKIPPED. No APK or artifact was produced.
+- Exact source/task evidence: run head/main SHA 414f681253183fe34b1815b37564ebaaaed05a4e; task source SHA d738bab10174a80a12c3fe0468d930b1c2cb7850; source tree e139de094ab4baccb3e2cbe76cc6f05c403b91d9; Source Validation run 47277230951 / job 144853834175 is API-verified SUCCESS on the exact task SHA.
+- Second root cause: the workflow extracts the task packet with awk condition "$0 == heading". The canonical heading is "### BUILD_APP_TASK — JE-DEBUG-APK-LATEST-001 — Latest non-publishing Android Debug APK", so the exact equality does not match. The resulting packet is empty and the subsequent silent test -n "$packet" exits the guard. This occurs after the status-row parser and Source Validation provenance fields would otherwise be read; it is independent of the earlier backtick/suffix status-row issue.
+- Fix objective: match the heading by exact task-ID prefix followed by the required em-dash delimiter, while accepting a bare exact heading for compatibility; stop at the next task heading. Reject prefix-colliding task IDs and add regression tests that execute the workflow's actual Bash extractor.
+- New code work package: JE-DEBUG-PACKET-HEADING-EXTRACTOR-001 in the Parent takeover. Implementation is limited to .github/workflows/jexfyz-app-debug-build.yml and tests/repository/test_je_app_workflow_contract.py; this record and the two task-state metadata files are closeout evidence.
+- Old Build App task JE-DEBUG-APK-LATEST-001 remains run-only and must not be broadened or retriggered. Issue #52 remains OPEN with its original payload; its reopened event is consumed. A fresh Build App task and owner issue are required after the corrected source SHA passes exact-SHA Source Validation and Documentation Validation.
+- Current disposition: IN_PROGRESS — the parser correction has been committed for validation, but end-to-end Build App acceptance and APK/artifact remain NOT VERIFIED.
