@@ -379,7 +379,7 @@ jobs:
                   break
                 fi
               done
-              if [ "$matched" -ne 1 ] && [ "$operation" = "MODIFY" ] && is_execution_record_change "$operation" "$path"; then
+              if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$path"; then
                 matched=1
               fi
               if [ "$matched" -ne 1 ]; then
@@ -409,7 +409,7 @@ jobs:
                       break
                     fi
                   done
-                  if [ "$matched" -ne 1 ] && [ "$operation" = "MODIFY" ] && is_execution_record_change "$operation" "$changed_path"; then
+                  if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$changed_path"; then
                     matched=1
                   fi
                   if [ "$matched" -ne 1 ]; then
