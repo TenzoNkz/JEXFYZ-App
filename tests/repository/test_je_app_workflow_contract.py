@@ -472,6 +472,173 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         for reference in references:
             self.assertRegex(reference, r"^.+@[0-9a-f]{40}$")
 
+    @staticmethod
+    def _extract_debug_step_script(step_name: str) -> str:
+        """Extract a workflow step's real Bash body for contract execution."""
+        content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
+        heading = f"      - name: {step_name}\\n"
+        start = content.find(heading)
+        if start < 0:
+            raise AssertionError(f"Workflow step not found: {step_name}")
+        next_step = content.find("\\n      - name:", start + len(heading))
+        step = content[start:next_step if next_step >= 0 else len(content)]
+        run_marker = "        run: |\\n"
+        run_start = step.find(run_marker)
+        if run_start < 0:
+            raise AssertionError(f"Workflow step has no literal run block: {step_name}")
+        script = step[run_start + len(run_marker):]
+        return "\\n".join(
+            line[10:] if line.startswith("          ") else line
+            for line in script.splitlines()
+        ).rstrip() + "\\n"
+
+    def test_gradle_runtime_setup_and_project_check_are_ordered_and_pinned(self):
+        content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
+        names = (
+            "Set up Java 17",
+            "Set up pinned Flutter stable",
+            "Set up Gradle 9.3.1",
+            "Restore temporary Gradle launcher if missing",
+            "Verify complete Flutter project",
+            "Resolve locked dependencies",
+        )
+        positions = [content.index(f"- name: {name}") for name in names]
+        self.assertEqual(sorted(positions), positions)
+        self.assertIn(
+            "uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c",
+            content,
+        )
+        self.assertIn('gradle-version: "9.3.1"', content)
+        self.assertIn('java-version: "17"', content)
+        self.assertIn('flutter-version: "3.47.2"', content)
+        self.assertIn("working-directory: app/android", content)
+
+    def test_temporary_gradle_launcher_executes_runtime_gradle_and_is_executable(self):
+        script = self._extract_debug_step_script(
+            "Restore temporary Gradle launcher if missing"
+        )
+        self.assertIn("if [ ! -x gradlew ]; then", script)
+        self.assertIn('exec gradle "$@"', script)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            android = root / "app" / "android"
+            binary_dir = root / "bin"
+            android.mkdir(parents=True)
+            binary_dir.mkdir()
+            args_file = root / "gradle-args.txt"
+            fake_gradle = binary_dir / "gradle"
+            fake_gradle.write_text("""#!/usr/bin/env sh
+printf '%s\\n' "$@" > "$GRADLE_ARGS_FILE"
+echo 'Gradle 9.3.1'
+""", encoding="utf-8")
+            fake_gradle.chmod(0o755)
+            environment = dict(__import__("os").environ)
+            environment["PATH"] = str(binary_dir) + ":" + environment.get("PATH", "")
+            environment["GRADLE_ARGS_FILE"] = str(args_file)
+            result = subprocess.run(
+                ["bash", "-euo", "pipefail", "-c", script],
+                cwd=android,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            launcher = android / "gradlew"
+            self.assertTrue(launcher.is_file())
+            self.assertTrue(launcher.stat().st_mode & 0o111)
+            self.assertEqual("""#!/usr/bin/env sh
+exec gradle "$@"
+""", launcher.read_text(encoding="utf-8"))
+            run = subprocess.run(
+                ["./gradlew", "--no-daemon", ":app:help"],
+                cwd=android,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual("--no-daemon\\n:app:help\\n", args_file.read_text(encoding="utf-8"))
+            self.assertFalse((android / "gradlew.bat").exists())
+            self.assertFalse((android / "gradle" / "wrapper" / "gradle-wrapper.jar").exists())
+            self.assertFalse((android / "gradle" / "wrapper" / "gradle-wrapper.properties").exists())
+
+    def test_existing_executable_gradle_launcher_is_not_overwritten(self):
+        script = self._extract_debug_step_script(
+            "Restore temporary Gradle launcher if missing"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            android = Path(directory) / "android"
+            android.mkdir()
+            launcher = android / "gradlew"
+            original = """#!/usr/bin/env sh
+echo preserved
+"""
+            launcher.write_text(original, encoding="utf-8")
+            launcher.chmod(0o755)
+            result = subprocess.run(
+                ["bash", "-euo", "pipefail", "-c", script],
+                cwd=android,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(original, launcher.read_text(encoding="utf-8"))
+
+    def test_project_verification_checks_tracked_inputs_and_runtime_gradle(self):
+        script = self._extract_debug_step_script("Verify complete Flutter project")
+        for required in (
+            "test -s pubspec.yaml",
+            "test -s pubspec.lock",
+            "test -s android/settings.gradle",
+            "test -s android/app/build.gradle",
+            "test -x android/gradlew",
+            "gradle --version",
+            'grep -Fxq "Gradle 9.3.1"',
+        ):
+            self.assertIn(required, script)
+        for forbidden in (
+            "gradlew.bat",
+            "gradle-wrapper.jar",
+            "gradle-wrapper.properties",
+        ):
+            self.assertNotIn(forbidden, script)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            app = root / "app"
+            (app / "android" / "app").mkdir(parents=True)
+            (app / "pubspec.yaml").write_text("name: test\\n", encoding="utf-8")
+            (app / "pubspec.lock").write_text("packages: {}\\n", encoding="utf-8")
+            (app / "android" / "settings.gradle").write_text("include ':app'\\n", encoding="utf-8")
+            (app / "android" / "app" / "build.gradle").write_text("plugins {}\\n", encoding="utf-8")
+            launcher = app / "android" / "gradlew"
+            launcher.write_text("""#!/usr/bin/env sh
+exec gradle "$@"
+""", encoding="utf-8")
+            launcher.chmod(0o755)
+            binary_dir = root / "bin"
+            binary_dir.mkdir()
+            fake_gradle = binary_dir / "gradle"
+            fake_gradle.write_text("""#!/usr/bin/env sh
+echo 'Gradle 9.3.1'
+""", encoding="utf-8")
+            fake_gradle.chmod(0o755)
+            environment = dict(__import__("os").environ)
+            environment["PATH"] = str(binary_dir) + ":" + environment.get("PATH", "")
+            environment["RUNNER_TEMP"] = str(root)
+            result = subprocess.run(
+                ["bash", "-euo", "pipefail", "-c", script],
+                cwd=app,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+
+
 
 if __name__ == "__main__":
     unittest.main()
