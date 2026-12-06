@@ -349,8 +349,11 @@ jobs:
 
             # Parent package execution records are a separate fixed allowlist.
             # They do not widen the task's implementation WRITE_SCOPE or consume repair cycles.
-            is_execution_record_path() {
-              case "$1" in
+            is_execution_record_change() {
+              local operation="$1"
+              local path="$2"
+              [ "$operation" = "MODIFY" ] || return 1
+              case "$path" in
                 brain/operations/CHAT_TRANSFER.md|brain/operations/00_WORK_STATUS.md) return 0 ;;
                 *) return 1 ;;
               esac
@@ -376,7 +379,7 @@ jobs:
                   break
                 fi
               done
-              if [ "$matched" -ne 1 ] && [ "$operation" = "MODIFY" ] && is_execution_record_path "$path"; then
+              if [ "$matched" -ne 1 ] && [ "$operation" = "MODIFY" ] && is_execution_record_change "$operation" "$path"; then
                 matched=1
               fi
               if [ "$matched" -ne 1 ]; then
@@ -406,7 +409,7 @@ jobs:
                       break
                     fi
                   done
-                  if [ "$matched" -ne 1 ] && [ "$operation" = "MODIFY" ] && is_execution_record_path "$changed_path"; then
+                  if [ "$matched" -ne 1 ] && [ "$operation" = "MODIFY" ] && is_execution_record_change "$operation" "$changed_path"; then
                     matched=1
                   fi
                   if [ "$matched" -ne 1 ]; then

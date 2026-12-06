@@ -198,24 +198,24 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
     def test_task_field_reader_handles_slash_delimited_labels(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
         parser_match = re.search(
-            r"(?ms)^          field\\(\\) \\{\\n.*?^          \\}\\n",
+            r"(?ms)^          field\(\) \{\n.*?^          \}\n",
             content,
         )
         self.assertIsNotNone(parser_match, "Workflow must define the task-field reader.")
-        parser_source = "\\n".join(
+        parser_source = "\n".join(
             line[10:] if line.startswith("          ") else line
             for line in parser_match.group(0).splitlines()
         )
         packet = (
-            "- Status: READY_FOR_BUILD_COMMAND\\n"
-            "- Source Validation run/job/result: 47677942097 / 146171998396 / SUCCESS\\n"
+            "- Status: READY_FOR_BUILD_COMMAND\n"
+            "- Source Validation run/job/result: 47677942097 / 146171998396 / SUCCESS\n"
         )
         command = (
-            "set -euo pipefail\\n"
-            "packet=\\\"$1\\\"\\n"
-            "shift\\n"
+            "set -euo pipefail\n"
+            "packet=\"$1\"\n"
+            "shift\n"
             + parser_source
-            + '\\nfield "$1"'
+            + '\nfield "$1"'
         )
         result = subprocess.run(
             [
@@ -233,7 +233,7 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual("47677942097 / 146171998396 / SUCCESS", result.stdout.strip())
 
-        duplicate_packet = packet + "- Source Validation run/job/result: duplicate\\n"
+        duplicate_packet = packet + "- Source Validation run/job/result: duplicate\n"
         duplicate = subprocess.run(
             [
                 "bash",
@@ -252,42 +252,62 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
     def test_repair_scope_keeps_execution_records_separate_from_write_scope(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
         parser_match = re.search(
-            r"(?ms)^            is_execution_record_path\\(\\) \\{\\n.*?^            \\}\\n",
+            r"(?ms)^            is_execution_record_change\(\) \{\n.*?^            \}\n",
             content,
         )
-        self.assertIsNotNone(parser_match, "Workflow must define the fixed execution-record allowlist.")
-        parser_source = "\\n".join(
+        self.assertIsNotNone(parser_match, "Workflow must define the fixed execution-record change allowlist.")
+        parser_source = "\n".join(
             line[12:] if line.startswith("            ") else line
             for line in parser_match.group(0).splitlines()
         )
-        command = "set -euo pipefail\\n" + parser_source + '\\nis_execution_record_path "$1"'
-        for path in (
-            "brain/operations/CHAT_TRANSFER.md",
-            "brain/operations/00_WORK_STATUS.md",
+        command = (
+            "set -euo pipefail\n"
+            + parser_source
+            + '\nis_execution_record_change "$1" "$2"'
+        )
+        for operation, path in (
+            ("MODIFY", "brain/operations/CHAT_TRANSFER.md"),
+            ("MODIFY", "brain/operations/00_WORK_STATUS.md"),
         ):
             result = subprocess.run(
-                ["bash", "-c", command, "execution-record-path-test", path],
+                ["bash", "-c", command, "execution-record-change-test", operation, path],
                 capture_output=True,
                 text=True,
                 check=False,
             )
             self.assertEqual(0, result.returncode, result.stderr)
-        for path in (
-            "brain/operations/OTHER.md",
-            "app/lib/main.dart",
-            ".github/workflows/jexfyz-app-build-trigger.yml",
+        for operation, path in (
+            ("ADD", "brain/operations/CHAT_TRANSFER.md"),
+            ("DELETE", "brain/operations/00_WORK_STATUS.md"),
+            ("MODIFY", "brain/operations/OTHER.md"),
+            ("MODIFY", "app/lib/main.dart"),
+            ("MODIFY", ".github/workflows/jexfyz-app-build-trigger.yml"),
         ):
             result = subprocess.run(
-                ["bash", "-c", command, "execution-record-path-test", path],
+                ["bash", "-c", command, "execution-record-change-test", operation, path],
                 capture_output=True,
                 text=True,
                 check=False,
             )
             self.assertNotEqual(0, result.returncode)
 
-        self.assertIn('if [ "$operation" = "MODIFY" ] && is_execution_record_path "$path"; then', content)
+        self.assertIn(
+            'if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$path"; then',
+            content,
+        )
+        self.assertIn(
+            'if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$changed_path"; then',
+            content,
+        )
         self.assertIn('if [ "$repair_file_changes" -eq 0 ]; then', content)
         self.assertIn('test "$repair_count" -le "$cycles"', content)
+
+        checkpoint = Path(__file__).resolve().parents[2] / "brain" / "operations" / "CHAT_TRANSFER.md"
+        checkpoint_content = checkpoint.read_text(encoding="utf-8")
+        self.assertIn(
+            "- WRITE_SCOPE: MODIFY .github/workflows/jexfyz-app-debug-build.yml; MODIFY tests/repository/test_je_app_workflow_contract.py",
+            checkpoint_content,
+        )
 
     def test_repair_push_validates_new_sha_without_replacing_pinned_baseline(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
