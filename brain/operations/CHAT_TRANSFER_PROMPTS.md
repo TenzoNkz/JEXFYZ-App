@@ -96,7 +96,7 @@ READ:
 - App source, App-owned tests, Android/Gradle config, validation/build workflows, scripts and skills named by the live task/manifest
 - `brain/registries/problems/README.md` and every unresolved record linked by the active Build App task.
 - `docs/validation/APP_BUILD_NOTES.md`
-- Current JE Build App state must be read from the live task packet. Task 001 and issue #52 are consumed history; task 002 is BLOCKED with 3/3 repairs exhausted and retry NO. The current Parent DEC-BRAIN-023 Amendment 1 has a new Stage A workflow/test package for Parent Eksekusi; Child chats must not duplicate it.
+- Determine the active task, issue event, trigger schema, source SHA, retry state and cycle cap from the live checkpoint and current Actions state. Never hardcode or revive a historical task/issue. Do not dispatch any work delegated to the existing Parent Eksekusi under the live DEC-BRAIN-023 package.
 
 CONTINUE:
 - Re-fetch live `main`, full recursive tree, current status and active checkpoint. Require `truncated=false`; consume only one live Child-local `BUILD_APP_TASK` in an authorized READY state. If the slot is NONE, COMPLETED, SUPERSEDED or BLOCKED with exhausted retries, do not dispatch or repeat a consumed trigger.
