@@ -12,13 +12,21 @@
 - Existing signed Release is separately owner-authorized only after Debug acceptance. Keep workflow, signing configuration and secrets unchanged; stop on absent secret, certificate mismatch or any failed signing/release gate.
 - Product/Firmware/hardware/OTA/BLE/serial/GPIO/device and physical work are outside this task and remain NOT PERFORMED / WAITING_OWNER under local safety records.
 
-- Parent Diskusi is the sole executor for this named takeover under Parent DEC-BRAIN-022. The previous Child chat lanes and Parent Eksekusi must not concurrently change or trigger these tasks.
-- Current code task: JE-DEBUG-PACKET-HEADING-EXTRACTOR-001 — fix exact-heading packet extraction and add direct Bash regression tests.
-- Previous Build App task JE-DEBUG-APK-LATEST-001 is BLOCKED / consumed after two preflight failures; its original run-only scope is immutable. BUILD_APP_TASK is NONE until a fresh exact-source Source/Documentation validation closeout creates a replacement task.
-- Latest JE owner trigger: issue #52 reopened event triggered run 47676755543 / job 146168216491. Preflight step 3 failed because awk requires exact heading equality, while the canonical heading has a descriptive suffix. All following Flutter/Android/build/APK/artifact steps were SKIPPED.
-- Source Validation run 47277230951 / job 144853834175 independently passed on exact task source d738bab10174a80a12c3fe0468d930b1c2cb7850; this second failure is not a Dart/Flutter build failure.
-- No APK or artifact exists for this attempted task. Issue #52 remains open with its original consumed payload; do not reopen or retry it.
-- The pre-existing JE Release authorization remains distinct and can be used only after a fresh Debug APK/QC success. Firmware, OTA, BLE/P1, hardware and physical-operation boundaries remain unchanged.
+### Superseded pre-DEC-BRAIN-023 handoff — historical only
+
+- The following older state described a Parent Diskusi-led DEC-BRAIN-022 handoff for task 001. It is retained only as historical context and is superseded by the live DEC-BRAIN-023 authority and Amendment 1 package.
+- Historical Code Full task `JE-DEBUG-PACKET-HEADING-EXTRACTOR-001` completed the task-heading parser correction. Documentation Validation run `47677941977` / job `146171998140` and Flutter Source Validation run `47677942097` / job `146171998396` succeeded on exact SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`.
+- Historical Build App task `JE-DEBUG-APK-LATEST-001` and issue #52 are consumed; issue #52 must not be reopened, edited or reused. The old trigger failure and its preflight evidence remain below as history.
+- The old statement that Parent Diskusi was the sole executor is superseded. Under DEC-BRAIN-023, the existing Parent Eksekusi conversation is the only executor for `BRAIN-JE-LOGOS-CLEAR-001`; Parent Diskusi prepares and persists handoff only. Child conversations must not concurrently change or trigger the named takeover.
+
+### Current DEC-BRAIN-023 Amendment 1 routing
+
+- Current Parent package: `BRAIN-JE-LOGOS-CLEAR-001 Amendment 1 / Phase 2`; its full scope and acceptance remain in Parent `brain/operations/PARENT_EXECUTION_PACKAGE.md`.
+- Current READY Stage A Code Work Package: `JE-DEBUG-GRADLE-BOOTSTRAP-ALIGNMENT-001`. It is a Parent-authorized workflow/test-only implementation, limited to `.github/workflows/jexfyz-app-debug-build.yml` and `tests/repository/test_je_app_workflow_contract.py`. Parent Eksekusi consumes it; do not open a parallel Child Code Full task.
+- `JE-DEBUG-APK-LATEST-002` remains `IN_PROGRESS / BLOCKED`: 3/3 repair cycles used, retry `NO`, final Debug run `47683021824` / job `146188191395` failed because the repository intentionally does not track generated Gradle wrapper binaries. Do not retry task 002, add wrapper files, reuse issues #52/#53 or trigger a build from this Child chat.
+- Fresh run-only task `JE-DEBUG-APK-LATEST-003` is conditional and is not active yet. It may be created only after Stage A closes and Documentation Validation plus Flutter Source Validation reach terminal SUCCESS on the same final SHA.
+- The previously owner-authorized existing JE signed Release remains conditional on task 003 Debug/QC/artifact acceptance and all existing signing/certificate gates. Do not change the Release workflow, credentials or secrets; no store upload is authorized.
+- Firmware, BLE/P1, OTA, device, serial, GPIO, hardware and physical work remain outside this software package and WAITING_OWNER / BLOCKED under local safety records.
 
 ## DEC-BRAIN-021 — Parent-authorized Child App delivery adoption
 
