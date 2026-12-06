@@ -1,9 +1,9 @@
 # JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 — Debug Build preflight rejects the valid BUILD_APP_TASK row
 
-- Status: FIX_APPLIED_NOT_VERIFIED.
+- Status: BLOCKED — task 002 Debug Build is blocked by absent Android Gradle wrapper files; parser/CI gates pass, but repair cap 3/3 is exhausted.
 - Category: CI-WORKFLOW / BUILD.
 - First reported: 2026-12-04 (Asia/Jakarta).
-- Last updated: 2026-12-06 (Asia/Jakarta).
+- Last updated: 2026-12-07 (Asia/Jakarta).
 - Reporter / source: USER-REPORTED lane expectation, then SOURCE-INSPECTED and LOG-VERIFIED defect.
 - Severity / priority: MEDIUM.
 - Confidence: HIGH.
@@ -122,3 +122,13 @@ Evidence links:
 - New code work package: JE-DEBUG-PACKET-HEADING-EXTRACTOR-001 in the Parent takeover. Implementation is limited to .github/workflows/jexfyz-app-debug-build.yml and tests/repository/test_je_app_workflow_contract.py; this record and the two task-state metadata files are closeout evidence.
 - Old Build App task JE-DEBUG-APK-LATEST-001 remains run-only and must not be broadened or retriggered. Issue #52 remains OPEN with its original payload; its reopened event is consumed. A fresh Build App task and owner issue are required after the corrected source SHA passes exact-SHA Source Validation and Documentation Validation.
 - Current disposition: IN_PROGRESS — the parser correction has been committed for validation, but end-to-end Build App acceptance and APK/artifact remain NOT VERIFIED.
+
+
+## Update — DEC-BRAIN-023 task 002 reaches Android project wrapper gate — 2026-12-07
+
+- Owner-authorized task: `JE-DEBUG-APK-LATEST-002`, owner-authored issue [#53](https://github.com/TenzoNkz/JEXFYZ-App/issues/53), exact source baseline `0697991672d0fad8aa86fc3f3bab486c5c70858f`. Issue #52 remains immutable consumed history for task 001.
+- Workflow repair commits were limited to the task's two exact implementation paths and two package-authorized execution metadata paths: cycle 1 `a5323a2bdf0b1eff24e1beb201da8b438b4b80e7`, cycle 2 `88f66e1b532f23d709a09265cb5f3242a11d6403`, cycle 3 `ae2f6490c3d40ad01c5818a75c04c3f2839d9ed2`. Exact `WRITE_SCOPE` remained `.github/workflows/jexfyz-app-debug-build.yml` and `tests/repository/test_je_app_workflow_contract.py`; repair budget is 3/3 exhausted.
+- Exact-SHA Documentation Validation [run 47683021774](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47683021774) / job `146188190907` SUCCESS and Flutter Source Validation [run 47683021831](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47683021831) / job `146188191136` SUCCESS on final repair SHA `ae2f6490c3d40ad01c5818a75c04c3f2839d9ed2`.
+- Owner-triggered Debug Build [run 47683021824](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47683021824) / job `146188191395`, attempt 1: owner/task/source/repair/validation preflight passed; step 4 `Verify complete Flutter project` failed before Java/Flutter. The exact tree contains `app/pubspec.yaml` and `app/pubspec.lock` but does not contain `app/android/gradlew`, `app/android/gradlew.bat` or `app/android/gradle/wrapper/gradle-wrapper.jar`. API lookups for each missing path returned 404. All Java, Flutter, dependency, formatter, analyzer, tests, APK build, signing-metadata, upload/download and artifact-round-trip steps were SKIPPED; artifact list is empty.
+- Disposition: BLOCKED — `ANDROID_WRAPPER_FILES_MISSING` and `MAX_REPAIR_CYCLES_REACHED (3/3)`. Retry flag is NO. Do not commit a fourth repair or add these project files under this task's workflow/test-only WRITE_SCOPE. A separately authorized task/package must supply/restore the Android wrapper baseline before a fresh Debug build attempt.
+- Existing signed Release is NOT STARTED; no Release issue, tag update, signing secret access or asset mutation occurred because Debug APK/artifact acceptance failed. No App source/dependency/lockfile change, Firmware compile/flash, device/serial/GPIO or physical action occurred.
