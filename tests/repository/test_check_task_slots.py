@@ -391,7 +391,7 @@ class TaskSlotContractTests(unittest.TestCase):
             "increment exactly once",
             "implementation repair commits",
             "REPAIR_BASE_SHA..Exact source SHA",
-            "metadata-only task/status commits",
+            "Metadata-only task/status commits",
             "failed attempts without an implementation repair commit are excluded",
         ):
             self.assertIn(required, declaration)
