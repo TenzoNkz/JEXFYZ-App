@@ -22,8 +22,8 @@ JE's normal App delivery path is now Diskusi → Code Full → Build App → exi
 ### Workflow integrity work required before the next Build App trigger
 
 - The current Release workflow is owner-issue gated and already publishes `jexfyz-latest`, but it does not yet require the new task-specific `TASK_ID` / `EXPECTED_SOURCE_SHA` payload and exact-SHA Source Validation API proof described by DEC-BRAIN-024. This must be implemented and regression-tested in the active Code Full package before Build App is triggered under the new flow.
-- The current Source Validation path filter must cover `tests/repository/**` and the approved `app/android/**` source/config paths, so repository-contract or native Android changes can receive exact-SHA validation. Keep the workflow read-only and non-publishing.
-- Code Full must validate those guards on the same exact final SHA before it creates the first linked Build App task. No issue, release workflow, signing or publication is triggered from Code Full.
+- The current Source Validation path filter must cover `tests/repository/**`, `scripts/**` and the approved `app/android/**` source/config paths, so repository-contract, task-slot checker or native Android changes can receive exact-SHA validation. Keep the workflow read-only and non-publishing.
+- Code Full must validate those guards on the same exact final SHA before it creates the first linked Build App task. The task-slot checker and template must recognize `MAX_REPAIR_CYCLES=UNBOUNDED` only for the DEC-BRAIN-024 `SIGNED_GITHUB_RELEASE` task with its explicit continuous repair mode; historical finite 1–3-cycle tasks and run-only `NONE/0` contracts must continue to work. No issue, release workflow, signing or publication is triggered from Code Full.
 
 ### Immutable history
 
