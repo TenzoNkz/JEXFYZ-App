@@ -1,6 +1,6 @@
 # JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001 — Completed Build App task remains advertised as active
 
-- Status: READY_FOR_REPAIR.
+- Status: RESOLVED_VERIFIED.
 - Category: CI-WORKFLOW / PROCESS / TEST.
 - First reported: 2026-12-08 (Asia/Jakarta).
 - Last updated: 2026-12-08 (Asia/Jakarta).
@@ -87,3 +87,13 @@ No separate owner complaint. Diskusi closed the completed signed Release task in
 - `tests/repository/test_je_app_workflow_contract.py::test_live_signed_release_status_row_is_accepted_by_the_signed_workflow_parser` has a stale live-state assumption: it always tries to parse the live status row as the old task, instead of recognizing a cleared slot. Its fixture tests already independently cover valid READY parsing.
 - Fix route: Diskusi clears the current status row to `BUILD_APP_TASK = NONE` and retains the completed packet in historical checkpoint records. Code Full updates only the live-state contract test to accept the canonical NONE slot while retaining the valid READY parser fixtures.
 - No workflow/parser/security gate is to be weakened. The new icon task's exact-SHA validation acceptance includes passing Documentation Validation after this correction.
+
+## Resolution verified — 2026-12-08
+
+- Diskusi cleared the active `BUILD_APP_TASK` status row to `NONE` and retained exactly one matching `### BUILD_APP_TASK — NONE` placeholder in the active checkpoint. The completed `JE-APP-REPAIR-TO-RELEASE-001` packet remains preserved as historical `COMPLETED` evidence.
+- Code/test correction commit: `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`, modifying only `tests/repository/test_je_app_workflow_contract.py`. The live test now accepts a canonical NONE slot and validates its explicit placeholder; when a task is active, it validates the READY/IN_PROGRESS row against the real signed workflow parser. Dedicated fixture tests still reject malformed rows and NONE as a dispatchable trigger.
+- Documentation Validation: SUCCESS — run `47895998974` / job `146898596789`, exact SHA `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`. All repository tests and Markdown link/heading checks passed.
+- Flutter Source Validation: SUCCESS — run `47895999004` / job `146898596029`, same exact SHA. Dependency resolution, formatter, analyzer and all Flutter tests passed.
+- No task-slot checker, signed workflow parser, release security gate or trigger condition was weakened. No APK/Build App trigger was run by this correction.
+- Final disposition: RESOLVED_VERIFIED for the live task-slot lifecycle regression only. Preserve the completed Release issue #61/run #47885089634 as separate historical publication evidence.
+
