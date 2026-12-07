@@ -1,5 +1,129 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
+## Current owner direction — DEC-BRAIN-024 — simple three-lane repair-to-release — 2026-12-07
+
+- **Current routing:** future JE App work runs through the three Child conversations: Diskusi! → Eksekusi Code Full! → Eksekusi Build App!. The latest owner decision supersedes the Parent Eksekusi takeover for future JE work only. Parent DEC-BRAIN-023 remains immutable history for its named package; LOGOS remains unaffected.
+- **Normal result:** Code Full validates source and tests on exact SHA until clean. Build App uses the existing signed Release pipeline directly; a separate Debug APK is not mandatory. Build App may repair observed App code/build failures, revalidate each repair SHA and retrigger with a fresh owner-authored issue until the existing `jexfyz-latest` GitHub Release and its downloaded assets are verified or a genuine blocker remains.
+- **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
+- **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
+- **Current BUILD_APP_TASK slot:** NONE until Code Full closes and creates the linked release task. No Build App workflow is triggered by this Code Full package.
+
+### CODE_WORK_PACKAGE — JE-APP-FULL-REBUILD-001 — Full JE App source cleanup and delivery-pipeline integrity
+
+- **Status:** READY_FOR_EXECUTION_COMMAND.
+- **Owner authorization:** DEC-BRAIN-024, explicitly confirmed by the owner on 2026-12-07: Diskusi plans/saves; Code Full implements and validates until clean; Build App repairs App build errors and completes the existing signed GitHub Release after all gates pass.
+- **Objective:** Audit and clean the full JE X FYZ Flutter/Android App against its product requirements, fix all confirmed in-scope defects, strengthen real regression tests, restore complete Source Validation path coverage, and harden the existing signed Build App trigger so it requires exact task/source/Source Validation provenance before Release.
+- **Execution baseline:** start from latest live `main`; do not request Base SHA/Tree SHA from Diskusi. Inspect current paths/blobs and compare the full implementation diff to the executor-resolved start state.
+- **Exact implementation WRITE_SCOPE — MODIFY only:**
+- MODIFY `app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt`
+- MODIFY `app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/JeForegroundService.kt`
+- MODIFY `app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/JexNotificationUtils.kt`
+- MODIFY `app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt`
+- MODIFY `app/lib/app_bootstrap.dart`
+- MODIFY `app/lib/app_root.dart`
+- MODIFY `app/lib/app_security.dart`
+- MODIFY `app/lib/app_settings.dart`
+- MODIFY `app/lib/connection_scan_coordinator.dart`
+- MODIFY `app/lib/connection_scan_state.dart`
+- MODIFY `app/lib/connection_sheet.dart`
+- MODIFY `app/lib/dashboard_control_components.dart`
+- MODIFY `app/lib/dashboard_control_tabs.dart`
+- MODIFY `app/lib/dashboard_display_menu.dart`
+- MODIFY `app/lib/dashboard_home_tab.dart`
+- MODIFY `app/lib/dashboard_shared_components.dart`
+- MODIFY `app/lib/dashboard_temperature_tab.dart`
+- MODIFY `app/lib/floating_monitor.dart`
+- MODIFY `app/lib/floating_monitor_bridge.dart`
+- MODIFY `app/lib/floating_monitor_models.dart`
+- MODIFY `app/lib/floating_monitor_settings_view.dart`
+- MODIFY `app/lib/floating_monitor_state.dart`
+- MODIFY `app/lib/floating_monitor_store.dart`
+- MODIFY `app/lib/home_notify.dart`
+- MODIFY `app/lib/jex_animated_glyph.dart`
+- MODIFY `app/lib/jex_animated_icon.dart`
+- MODIFY `app/lib/jex_design_tokens.dart`
+- MODIFY `app/lib/led_controls.dart`
+- MODIFY `app/lib/main.dart`
+- MODIFY `app/lib/p1_ack_waiters.dart`
+- MODIFY `app/lib/p1_command_contract.dart`
+- MODIFY `app/lib/p1_frame_decoder.dart`
+- MODIFY `app/lib/p1_telemetry_contract.dart`
+- MODIFY `app/lib/settings_pages.dart`
+- MODIFY `app/lib/usage_statistics.dart`
+- MODIFY `app/test/app_bootstrap_test.dart`
+- MODIFY `app/test/app_protocol_notify_contract_test.dart`
+- MODIFY `app/test/app_security_test.dart`
+- MODIFY `app/test/app_settings_model_test.dart`
+- MODIFY `app/test/app_settings_store_test.dart`
+- MODIFY `app/test/connection_scan_coordinator_test.dart`
+- MODIFY `app/test/connection_scan_state_test.dart`
+- MODIFY `app/test/dashboard_battery_telemetry_contract_test.dart`
+- MODIFY `app/test/dashboard_control_components_test.dart`
+- MODIFY `app/test/dashboard_display_menu_test.dart`
+- MODIFY `app/test/dashboard_shared_components_test.dart`
+- MODIFY `app/test/device_copy_notification_contract_test.dart`
+- MODIFY `app/test/firmware_qc_contract_test.dart`
+- MODIFY `app/test/firmware_touch_adaptive_sync_test.dart`
+- MODIFY `app/test/floating_monitor_accessibility_test.dart`
+- MODIFY `app/test/floating_monitor_bridge_test.dart`
+- MODIFY `app/test/floating_monitor_layout_contract_test.dart`
+- MODIFY `app/test/floating_monitor_store_test.dart`
+- MODIFY `app/test/github_actions_workflow_contract_test.dart`
+- MODIFY `app/test/home_notify_ota_copy_test.dart`
+- MODIFY `app/test/jex_design_tokens_test.dart`
+- MODIFY `app/test/led_controls_accessibility_test.dart`
+- MODIFY `app/test/localization_contract_test.dart`
+- MODIFY `app/test/p1_ack_waiters_test.dart`
+- MODIFY `app/test/p1_command_contract_test.dart`
+- MODIFY `app/test/p1_frame_decoder_test.dart`
+- MODIFY `app/test/p1_telemetry_contract_test.dart`
+- MODIFY `app/test/settings_pages_accessibility_test.dart`
+- MODIFY `app/test/support/source_contract_helpers.dart`
+- MODIFY `app/test/temperature_accessibility_test.dart`
+- MODIFY `app/test/usage_statistics_test.dart`
+- MODIFY `app/test/widget_test.dart`
+- MODIFY `app/android/app/build.gradle`
+- MODIFY `app/android/build.gradle`
+- MODIFY `app/android/settings.gradle`
+- MODIFY `app/android/gradle.properties`
+- MODIFY `app/android/app/proguard-rules.pro`
+- MODIFY `.github/workflows/jexfyz-app-validation.yml`
+- MODIFY `.github/workflows/jexfyz-app-build-trigger.yml`
+- MODIFY `tests/repository/test_je_app_workflow_contract.py`
+- MODIFY `docs/validation/APP_BUILD_NOTES.md`
+- MODIFY `evidence/app/audits/APP_PREBUILD_AUDIT.md`
+- `brain/operations/CHAT_TRANSFER.md` — active checkpoint region only; add Code Full closeout and the linked Build App task after all Code Full acceptance passes. Preserve old tasks/attempts byte-for-byte.
+- `brain/operations/00_WORK_STATUS.md` — current status rows only; preserve dated history.
+- No new source files, deletes, renames or binary changes in this package. A genuinely required new source path is proposed to Diskusi with evidence before it is added.
+
+#### Required implementation
+
+1. Audit every current `app/lib/` module, `app/test/` file, Kotlin/native App component, Android build file and delivery workflow listed in the exact scope. Produce module/caller/state-owner and requirement→test traceability in `evidence/app/audits/APP_PREBUILD_AUDIT.md`.
+2. Review app startup/security, Home/control surfaces, BLE scan/session ownership, P1 parsing/ACK/telemetry, notifications/permissions, settings/persistence/localization/theme, Usage Statistics/SQLite, Floating Monitor Flutter/native bridge/services, Android lifecycle/build configuration, error paths and all relevant tests. Fix only evidenced defects or architecture/test weaknesses; do not rewrite healthy code merely because a file is large.
+3. Preserve P1 command/frame/token/ACK/telemetry semantics, one authoritative BLE/session owner, command ordering and physical-state truth; preserve persisted schema/storage keys and existing user data; preserve Floating Monitor channel/method/payload and service lifecycle contracts; preserve JE Cooler identity, localization, approved artwork and design geometry.
+4. OTA remains frozen. Do not change BLE App identity/security, P1 protocol/security, OTA transport/state machine, Firmware, physical safety or backend enrollment. Record these as separate blockers rather than implementing an incomplete cross-layer security change.
+5. In `.github/workflows/jexfyz-app-validation.yml`, add `tests/repository/**` and the approved `app/android/**` paths to the existing main-only push filter. Preserve current App source/test paths, workflow self-path, immutable action pins, Flutter 3.47.2, `permissions: contents: read`, and all read-only validation gates. Do not add a Build App or Release trigger.
+6. In `.github/workflows/jexfyz-app-build-trigger.yml`, retain the owner-authored issue-only trigger and every existing Java/Flutter/Gradle, architecture/security, signing/certificate, APK metadata, source archive, GitHub Release and downloaded asset-integrity gate. Extend the issue schema to require exactly one task ID and one `EXPECTED_SOURCE_SHA`; verify that SHA is the current intended main commit and query GitHub Actions to prove a terminal-success Source Validation run and successful job on that exact SHA before production signing/build/publication. Ensure every repair attempt uses a fresh issue event and exact current source SHA. Normal pushes and Code Full completion must never publish.
+7. Add or update `tests/repository/test_je_app_workflow_contract.py` and relevant App tests for Source Validation path coverage, owner/task/source SHA parsing, successful exact-SHA Source Validation API preflight, no push/PR release trigger, and preservation of existing release/signing/artifact integrity gates. Keep tests behavioral where feasible and structural only for real workflow/security contracts.
+8. Keep dependency manifests/lockfiles, new packages, SDK/toolchain upgrades, Firebase config/secrets, app identity, approved image/icon binaries, production signing secret/certificate, exported components/permissions and the production Release workflow's publication/signing logic outside the repair scope. Build App owns observed App code repairs only; workflow-definition defects remain Code Full work.
+
+#### Validation and handoff acceptance
+
+- Focused repository tests pass; Documentation Validation reaches terminal SUCCESS.
+- Flutter Source Validation is actually triggered and reaches terminal SUCCESS on the exact same final SHA; record run/job/step evidence, locked dependency resolution, formatter, analyzer and full Flutter test counts.
+- Review all analyzer findings. Require zero warnings/errors; safely resolve owned findings, document retained info-level findings without suppressing lints. Formatter must report zero changed files.
+- Ordinary pushes and Code Full commits do not trigger signed Build App/Release. No Debug APK or signed Release is run from Code Full.
+- Exact diff/read-back proves only the listed MODIFY paths changed, with a complete final recursive tree (`truncated=false`). Append the audit report, preserve old WP/task/issue/CI history and update current status.
+- Only after terminal exact-SHA Documentation and Source Validation SUCCESS may Code Full create `BUILD_APP_TASK — JE-APP-REPAIR-TO-RELEASE-001`, bound to the final SHA/tree and successful run/job IDs. Set its repair mode to `CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER`; its repair envelope is approved App Dart/test/native build paths, not workflow definitions or protected surfaces. Do not trigger it from Code Full.
+
+#### Protected boundaries and stop conditions
+
+- No changes to `app/pubspec.yaml`, `app/pubspec.lock`, new packages, `app/android/app/google-services.json`, approved binary assets/icons, Firebase/backend production, signing secrets/certificates, app ID/version, permission escalation, Firmware/hardware, BLE/P1 protocol/security, protected OTA, serial/GPIO/device, flashing or physical testing.
+- No weakening/deleting tests, no analyzer suppression, no `continue-on-error` change to hide a failing validation gate, no new Release/push trigger, no workflow permission escalation, no Release workflow self-modification by Build App.
+- Stop and report exact evidence for out-of-scope security, product, dependency, credential, external runner, owner or safety blockers. Do not claim whole product or hardware completion based on source CI/Release.
+
+- **Current expected next step:** Child Eksekusi Code Full! consumes this package. After exact-SHA closeout it prepares the linked `JE-APP-REPAIR-TO-RELEASE-001` task for Child Eksekusi Build App!. No Build App issue, build, signing or Release has been started by Diskusi.
+
 ## Owner override and Child Code Full successor handoff — 2026-12-07
 
 - OWNER OVERRIDE — 2026-12-07: the owner explicitly confirmed that the remaining JE Debug workflow remediation transfers from Parent Eksekusi to the dedicated Child Eksekusi Code Full lane. This supersedes the prior Parent Eksekusi-only routing for the new JE successor package below. It does not reopen task 003, authorize reuse of issue #54, transfer LOGOS work, or authorize a Build App trigger, Release, signing or physical operation. The completed Parent Stage A remains historical evidence; task 003 remains terminal BLOCKED.
@@ -17,8 +141,8 @@
 
 ### CODE_WORK_PACKAGE — JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001 — Test the live Build App status-row contract
 
-- Status: BLOCKED
-- Owner authorization: OWNER-DECIDED — on 2026-12-07 the owner explicitly transferred the remaining JE Debug status-row remediation from Parent Eksekusi to the dedicated Child Eksekusi Code Full lane. This successor package does not reopen, amend or retry Build App task 003.
+- Status: SUPERSEDED — the test-only objective is incorporated into `JE-APP-FULL-REBUILD-001`; preserve its commit and validation history. Do not execute or trigger old Build App tasks under this packet.
+- Supersession authority: owner decision DEC-BRAIN-024 on 2026-12-07 restores the three JE Child lanes and full-App delivery flow.
 - Objective: Add a regression test that reads the actual canonical `brain/operations/00_WORK_STATUS.md`, runs its BUILD_APP_TASK row through the Debug workflow's real Bash parser, and verifies that the resulting task identity and state match the active Build App packet in `brain/operations/CHAT_TRANSFER.md`. This catches future status-row formatting drift before an owner trigger is consumed.
 - Confirmed failure and correction:
   - At the failed Debug run head SHA `53c6efb3313460d0e0b6e716c444153eab8c1150`, the status file blob was `ac4e3e59151ccfd3da74581ed9cf191f7a061444`; its BUILD_APP_TASK row contained a plain task ID without Markdown backticks. The existing strict parser rejected it at step 3 in run 47701429020 / job 146246137307.
