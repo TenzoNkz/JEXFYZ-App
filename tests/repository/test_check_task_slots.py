@@ -15,23 +15,19 @@ ALLOWED = "MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_te
 
 def status(code: str = "NONE — Child Code Full dispatch is disabled during Parent reset.",
            build: str = "NONE — no Child Build App task.") -> str:
+    if build != "NONE" and " — " in build:
+        state, value = build.split(" — ", 1)
+        match = re.match(r"^([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)(.*)$", value)
+        if match:
+            value = chr(96) + match.group(1) + chr(96) + match.group(2)
+            build = f"{state} — {value}"
     return (
         f"| CODE_WORK_PACKAGE | {code} |\n"
         f"| BUILD_APP_TASK | {build} |\n"
     )
 
-
 def none_packets(include_code: bool = True, include_build: bool = True) -> str:
-    packets = ["<!-- ACTIVE_CHECKPOINT_START -->"]
-    if include_code:
-        packets.extend(["### CODE_WORK_PACKAGE — NONE", "- Status: `NONE`"])
-    if include_build:
-        packets.extend(["### BUILD_APP_TASK — NONE", "- Status: `NONE`"])
-    packets.append("<!-- ACTIVE_CHECKPOINT_END -->")
-    return "\n".join(packets)
-
-
-def build_packet(
+    packets = ["<!-- ACTIVE_CHECKPOINTdef build_packet(
     task_id: str = "JE-APP-DEBUG-BUILD-001",
     write_objective: str = "Repair the observed App compile failure only.",
     write_scope: str = ALLOWED,
@@ -40,16 +36,38 @@ def build_packet(
     failing_step: str = "NONE",
     state: str = "DRAFT",
     marker: str = "JE-APP-DEBUG-BUILD-001-REPAIR",
+    build_mode: str = "",
+    repair_mode: str = "",
+    owner_authorization: str = "",
+    cycles_used: str = "",
 ) -> str:
+    extra = ""
+    if build_mode:
+        extra += f"- Build mode: {build_mode}\n"
+    if repair_mode:
+        extra += f"- Repair mode: {repair_mode}\n"
+    if owner_authorization:
+        extra += f"- Owner authorization: {owner_authorization}\n"
+    if cycles_used != "":
+        extra += f"- REPAIR_CYCLES_USED: {cycles_used}\n"
     return f"""<!-- ACTIVE_CHECKPOINT_START -->
 ### CODE_WORK_PACKAGE — NONE
-- Status: `NONE`
+- Status: {chr(96)}NONE{chr(96)}
 ### BUILD_APP_TASK — {task_id}
 - Status: {state}
 - Exact source SHA: {SHA}
 - Exact recursive source tree SHA: {TREE}
 - Source Validation run/job/result: {RUNS}
 - Source Validation exact SHA: {SHA}
+- REPAIR_BASE_SHA: {SHA}
+{extra}- WRITE_OBJECTIVE: {write_objective}
+- WRITE_SCOPE: {write_scope}
+- MAX_REPAIR_CYCLES: {cycles}
+- REPAIR_RETRY_ENABLED: {retry}
+- REPAIR_COMMIT_MARKER: {marker}
+- Failing step record: {failing_step}
+<!-- ACTIVE_CHECKPOINT_END -->
+"""urce Validation exact SHA: {SHA}
 - REPAIR_BASE_SHA: {SHA}
 - WRITE_OBJECTIVE: {write_objective}
 - WRITE_SCOPE: {write_scope}
@@ -168,6 +186,123 @@ class TaskSlotContractTests(unittest.TestCase):
         bad = status() + "| APP_EXECUTION_TASK | READY_FOR_EXECUTION — stale |\n"
         errors = validate(bad, none_packets(), STARTERS)
         self.assertTrue(any("Retired task alias" in error for error in errors))
+
+
+    def test_active_status_row_state_must_match_packet_state(self):
+        errors = validate(
+            status(build="READY_FOR_BUILD_COMMAND — JE-APP-DEBUG-BUILD-001"),
+            build_packet(state="IN_PROGRESS"),
+            STARTERS,
+        )
+        self.assertTrue(any("does not match packet state" in error for error in errors))
+
+    def test_dec_brain_024_signed_release_accepts_explicit_unbounded_repair(self):
+        packet = build_packet(
+            task_id="JE-APP-REPAIR-TO-RELEASE-001",
+            cycles="UNBOUNDED",
+            state="READY_FOR_BUILD_COMMAND",
+            marker="JE-APP-REPAIR-TO-RELEASE-001-REPAIR",
+            build_mode="SIGNED_GITHUB_RELEASE",
+            repair_mode="CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER",
+            owner_authorization="DEC-BRAIN-024",
+            cycles_used="0",
+        )
+        errors = validate(
+            status(build="READY_FOR_BUILD_COMMAND — JE-APP-REPAIR-TO-RELEASE-001"),
+            packet,
+            STARTERS,
+        )
+        self.assertEqual(errors, [])
+
+    def test_unbounded_debug_task_is_rejected(self):
+        packet = build_packet(cycles="UNBOUNDED")
+        errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
+        self.assertTrue(any("UNBOUNDED repair requires" in error for error in errors))
+
+    def test_unbounded_requires_dec_brain_024_authorization(self):
+        packet = build_packet(
+            task_id="JE-APP-REPAIR-TO-RELEASE-001",
+            cycles="UNBOUNDED",
+            state="READY_FOR_BUILD_COMMAND",
+            marker="JE-APP-REPAIR-TO-RELEASE-001-REPAIR",
+            build_mode="SIGNED_GITHUB_RELEASE",
+            repair_mode="CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER",
+            owner_authorization="DEC-BRAIN-023",
+            cycles_used="0",
+        )
+        errors = validate(
+            status(build="READY_FOR_BUILD_COMMAND — JE-APP-REPAIR-TO-RELEASE-001"),
+            packet,
+            STARTERS,
+        )
+        self.assertTrue(any("UNBOUNDED repair requires" in error for error in errors))
+
+    def test_run_only_task_rejects_unbounded_cycles(self):
+        packet = build_packet(
+            write_objective="NONE", write_scope="NONE", cycles="UNBOUNDED",
+            marker="NONE", retry="NO", failing_step="NONE",
+        )
+        errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
+        self.assertTrue(any("UNBOUNDED repair requires" in error for error in errors))
+        self.assertTrue(any("MAX_REPAIR_CYCLES=0" in error for error in errors))
+
+    def test_continuous_repair_counter_must_be_non_negative(self):
+        packet = build_packet(
+            task_id="JE-APP-REPAIR-TO-RELEASE-001",
+            cycles="UNBOUNDED",
+            state="READY_FOR_BUILD_COMMAND",
+            marker="JE-APP-REPAIR-TO-RELEASE-001-REPAIR",
+            build_mode="SIGNED_GITHUB_RELEASE",
+            repair_mode="CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER",
+            owner_authorization="DEC-BRAIN-024",
+            cycles_used="-1",
+        )
+        errors = validate(
+            status(build="READY_FOR_BUILD_COMMAND — JE-APP-REPAIR-TO-RELEASE-001"),
+            packet,
+            STARTERS,
+        )
+        self.assertTrue(any("non-negative integer" in error for error in errors))
+
+    def test_continuous_repair_retry_requires_positive_counter(self):
+        packet = build_packet(
+            task_id="JE-APP-REPAIR-TO-RELEASE-001",
+            cycles="UNBOUNDED",
+            retry="YES",
+            failing_step="47700000000 / 146000000000 / Build latest release APK",
+            state="IN_PROGRESS",
+            marker="JE-APP-REPAIR-TO-RELEASE-001-REPAIR",
+            build_mode="SIGNED_GITHUB_RELEASE",
+            repair_mode="CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER",
+            owner_authorization="DEC-BRAIN-024",
+            cycles_used="0",
+        )
+        errors = validate(
+            status(build="IN_PROGRESS — JE-APP-REPAIR-TO-RELEASE-001"),
+            packet,
+            STARTERS,
+        )
+        self.assertTrue(any("greater than zero" in error for error in errors))
+
+    def test_unbounded_signed_release_requires_non_empty_scope(self):
+        packet = build_packet(
+            task_id="JE-APP-REPAIR-TO-RELEASE-001",
+            write_objective="REPAIR_APP_BUILD_OR_QC_FAILURES",
+            write_scope="NONE",
+            cycles="UNBOUNDED",
+            state="READY_FOR_BUILD_COMMAND",
+            marker="JE-APP-REPAIR-TO-RELEASE-001-REPAIR",
+            build_mode="SIGNED_GITHUB_RELEASE",
+            repair_mode="CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER",
+            owner_authorization="DEC-BRAIN-024",
+            cycles_used="0",
+        )
+        errors = validate(
+            status(build="READY_FOR_BUILD_COMMAND — JE-APP-REPAIR-TO-RELEASE-001"),
+            packet,
+            STARTERS,
+        )
+        self.assertTrue(any("non-empty WRITE_SCOPE" in error for error in errors))
 
 
 if __name__ == "__main__":
