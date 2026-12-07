@@ -9,7 +9,9 @@ on:
       - ".github/workflows/jexfyz-app-validation.yml"
       - ".github/workflows/jexfyz-app-build-trigger.yml"
       - ".github/workflows/jexfyz-app-debug-build.yml"
+      # Includes native sources, manifests, Gradle configuration and local wrapper runtime.
       - "app/android/**"
+      - "app/android/gradle/**"
       - "scripts/**"
       - "tests/repository/**"
       - "app/analysis_options.yaml"
