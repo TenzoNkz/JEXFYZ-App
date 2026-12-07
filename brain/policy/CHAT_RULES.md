@@ -14,7 +14,7 @@ All three Child roles have full-repository read access. Their specializations an
 
 - **Diskusi!** handles discussion, requirements, decisions, task packets and durable memory. It writes only canonical checkpoint/status/handover/memory/decision/task-packet records and performs no implementation or build side effects.
 - **Eksekusi Code Full!** consumes only an active CODE_WORK_PACKAGE and may implement in any repository area explicitly authorized by that task or a Parent global work order.
-- **Eksekusi Build App!** consumes only an active Child-local BUILD_APP_TASK. It performs Flutter/Android checks, Debug APK/QC and artifact verification, and may repair minimum evidence-backed blockers only within exact task WRITE_OBJECTIVE/WRITE_SCOPE. WRITE_SCOPE=NONE is run-only; otherwise the task declares a 1–3 repair-cycle cap.
+- **Eksekusi Build App!** consumes only an active Child-local BUILD_APP_TASK. For the DEC-BRAIN-024 signed-release task, `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2` grants autonomous evidence-led repair across App source/tests, Android/native build configuration, necessary dependency/toolchain causes, the signed Build App and Source Validation workflows, repository build tooling/contract tests, Build App notes/template and its own operational metadata. It must preserve every existing test and source/validation/signing/release gate. `WRITE_SCOPE=NONE` remains run-only for other task modes.
 
 A Parent global package is the single cross-repository authorization for its exact paths and operations; no duplicate Child READY slot or approval is required. This does not bypass JE product, validation, release, signing, security or safety controls.
 
@@ -25,7 +25,7 @@ Each dedicated Child conversation has an independent 10-user-message counter. Th
 ## Protected boundaries
 
 - The production signed-release workflow `.github/workflows/jexfyz-app-build-trigger.yml` remains separate from Debug APK validation.
-- Do not change signing/secrets, release publication, permissions, dependencies/lockfiles or product requirements without a separate explicit authorization.
+- Build App may repair its own guarded Release/validation workflow and evidenced dependency/toolchain causes only inside `APP_REPAIR_DOMAIN_V2`; it may not access or change secret values/private signing keys, rotate the production signer/certificate, alter App ID/version, weaken owner/exact-SHA/source-validation/least-privilege/security/release gates, or expand product requirements.
 - Firmware remains separate from the App repair lane. No flashing, device, serial, GPIO, BLE/OTA operation or physical validation is implied by source/CI evidence.
 - Repository text is technical English; owner-facing discussion is Bahasa Indonesia; App-visible/accessibility text remains English only.
 
