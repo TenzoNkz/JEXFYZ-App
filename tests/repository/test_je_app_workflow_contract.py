@@ -159,22 +159,22 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def _run_signed_release_status_row_parser(self, status: str, expected_task_id: str):
         """Execute the signed workflow's actual Bash status-row parser."""
-        content = WORKFLOW.read_text(encoding="utf-8")
-        parser_match = re.search(
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        match = re.search(
             r"(?ms)^          parse_build_app_task_row\(\) \{\n.*?^          \}\n",
-            content,
+            workflow,
         )
-        self.assertIsNotNone(parser_match, "Signed workflow must define the tested status-row parser.")
-        parser_source = "\n".join(
+        self.assertIsNotNone(match, "Signed workflow must define the tested status-row parser.")
+        source = "\n".join(
             line[10:] if line.startswith("          ") else line
-            for line in parser_match.group(0).splitlines()
+            for line in match.group(0).splitlines()
         )
         with tempfile.TemporaryDirectory() as directory:
             status_path = Path(directory) / "status.md"
             status_path.write_text(status, encoding="utf-8")
             command = (
                 "set -euo pipefail\n"
-                + parser_source
+                + source
                 + '\nparse_build_app_task_row "$1" "$2"'
             )
             return subprocess.run(
@@ -186,19 +186,19 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def _run_app_repair_domain_v2_workflow_classifier(self, operation: str, path: str):
         """Execute the signed workflow's actual Bash V2 allow/deny classifier."""
-        content = WORKFLOW.read_text(encoding="utf-8")
-        classifier_match = re.search(
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        match = re.search(
             r"(?ms)^          app_repair_domain_v2_classify\(\) \{\n.*?^          \}\n",
-            content,
+            workflow,
         )
-        self.assertIsNotNone(classifier_match, "Signed workflow must define its V2 path classifier.")
-        classifier_source = "\n".join(
+        self.assertIsNotNone(match, "Signed workflow must define its V2 path classifier.")
+        source = "\n".join(
             line[10:] if line.startswith("          ") else line
-            for line in classifier_match.group(0).splitlines()
+            for line in match.group(0).splitlines()
         )
         command = (
             "set -euo pipefail\n"
-            + classifier_source
+            + source
             + '\napp_repair_domain_v2_classify "$1" "$2"'
         )
         return subprocess.run(
@@ -211,15 +211,151 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
     def test_signed_release_status_parser_accepts_ready_and_in_progress_rows_with_exact_backtick_byte(self):
         task_id = "JE-APP-REPAIR-TO-RELEASE-001"
         tick = chr(96)
-        content = WORKFLOW.read_text(encoding="utf-8")
-        parser = re.search(
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        match = re.search(
             r"(?ms)^          parse_build_app_task_row\(\) \{\n(.*?)^          \}\n",
-            content,
+            workflow,
         )
-        self.assertIsNotNone(parser)
-        self.assertIn(r"printf -v markdown_tick '\x60'", parser.group(1))
-        self.assertIn(chr(36) + '{#markdown_tick}" -ne 1', parser.group(1))
-        self.assertIn("        content = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIsNotNone(match)
+        parser_source = match.group(1)
+        self.assertIn(r"printf -v markdown_tick '\x60'", parser_source)
+        self.assertIn(chr(36) + '{#markdown_tick}" -ne 1', parser_source)
+        self.assertIn("$'\\x60'", parser_source)
+
+        ready = (
+            "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — "
+            + tick + task_id + tick
+            + "; signed Release, continuous repair |\n"
+        )
+        result = self._run_signed_release_status_row_parser(ready, task_id)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(["READY_FOR_BUILD_COMMAND", task_id], result.stdout.splitlines())
+
+        in_progress = (
+            "| BUILD_APP_TASK | IN_PROGRESS — "
+            + tick + task_id + tick + " |\n"
+        )
+        result = self._run_signed_release_status_row_parser(in_progress, task_id)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(["IN_PROGRESS", task_id], result.stdout.splitlines())
+
+    def test_signed_release_status_parser_rejects_wrong_and_prefix_colliding_ids(self):
+        expected = "JE-APP-REPAIR-TO-RELEASE-001"
+        tick = chr(96)
+        for supplied in ("JE-APP-REPAIR-TO-RELEASE-002", expected + "-EXTRA"):
+            with self.subTest(supplied=supplied):
+                row = (
+                    "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — "
+                    + tick + supplied + tick + " |\n"
+                )
+                result = self._run_signed_release_status_row_parser(row, expected)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("task ID mismatch", result.stderr)
+
+    def test_signed_release_status_parser_rejects_missing_duplicate_invalid_and_malformed_rows(self):
+        expected = "JE-APP-REPAIR-TO-RELEASE-001"
+        tick = chr(96)
+        missing = self._run_signed_release_status_row_parser(
+            "| CODE_WORK_PACKAGE | NONE |\n", expected
+        )
+        self.assertNotEqual(0, missing.returncode)
+        self.assertIn("found 0", missing.stderr)
+
+        row = (
+            "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — "
+            + tick + expected + tick + " |\n"
+        )
+        duplicate = self._run_signed_release_status_row_parser(row + row, expected)
+        self.assertNotEqual(0, duplicate.returncode)
+        self.assertIn("found 2", duplicate.stderr)
+
+        invalid_rows = (
+            f"| BUILD_APP_TASK | DRAFT — {tick}{expected}{tick} |\n",
+            f"| BUILD_APP_TASK | NONE — {tick}{expected}{tick} |\n",
+            f"| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — {expected} |\n",
+            f"| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — {tick}{expected} |\n",
+            f"| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — {tick}{expected}; missing close |\n",
+            f"| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — {tick}{expected}{tick} ",
+        )
+        for malformed in invalid_rows:
+            with self.subTest(malformed=malformed):
+                result = self._run_signed_release_status_row_parser(malformed, expected)
+                self.assertNotEqual(0, result.returncode)
+
+    def test_live_signed_release_status_row_is_accepted_by_the_signed_workflow_parser(self):
+        root = Path(__file__).resolve().parents[2]
+        status_path = root / "brain" / "operations" / "00_WORK_STATUS.md"
+        result = self._run_signed_release_status_row_parser(
+            status_path.read_text(encoding="utf-8"),
+            "JE-APP-REPAIR-TO-RELEASE-001",
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(
+            ["READY_FOR_BUILD_COMMAND", "JE-APP-REPAIR-TO-RELEASE-001"],
+            result.stdout.splitlines(),
+        )
+
+    def test_python_and_signed_workflow_v2_domain_classifiers_have_identical_decisions(self):
+        cases = (
+            ("MODIFY", "app/lib/connection_sheet.dart"),
+            ("ADD", "app/test/new_build_regression_test.dart"),
+            ("MODIFY", "app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt"),
+            ("MODIFY", "app/android/app/build.gradle"),
+            ("MODIFY", "app/pubspec.lock"),
+            ("MODIFY", ".github/workflows/jexfyz-app-build-trigger.yml"),
+            ("MODIFY", ".github/workflows/jexfyz-app-validation.yml"),
+            ("MODIFY", "scripts/check_task_slots.py"),
+            ("MODIFY", "tests/repository/test_je_app_workflow_contract.py"),
+            ("MODIFY", "docs/templates/BUILD_APP_TASK_TEMPLATE.md"),
+            ("MODIFY", "docs/validation/APP_BUILD_NOTES.md"),
+            ("MODIFY", "brain/operations/CHAT_TRANSFER.md"),
+            ("MODIFY", "brain/operations/00_WORK_STATUS.md"),
+            ("MODIFY", "README.md"),
+            ("MODIFY", "firmware/sketches/main.ino"),
+            ("MODIFY", "hardware/pinout/README.md"),
+            ("MODIFY", "app/android/app/src/main/AndroidManifest.xml"),
+            ("MODIFY", "app/lib/main.dart"),
+            ("MODIFY", "app/lib/p1_command_contract.dart"),
+            ("MODIFY", "app/assets/jexfyzcooler.png"),
+            ("MODIFY", "app/android/app/google-services.json"),
+            ("MODIFY", ".github/workflows/jexfyz-app-debug-build.yml"),
+            ("MODIFY", "app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt"),
+            ("MODIFY", "app/lib/example.PNG"),
+            ("MODIFY", "app/lib/release.pem"),
+            ("DELETE", "app/lib/connection_sheet.dart"),
+            ("DELETE", "brain/operations/CHAT_TRANSFER.md"),
+            ("ADD", "brain/operations/CHAT_TRANSFER.md"),
+            ("MODIFY", "app/lib/foo..dart"),
+            ("MODIFY", "app/lib/../firmware/main.ino"),
+        )
+        for operation, path in cases:
+            with self.subTest(operation=operation, path=path):
+                expected = python_app_repair_domain_v2_classify(path, operation)
+                result = self._run_app_repair_domain_v2_workflow_classifier(operation, path)
+                if expected is None:
+                    self.assertNotEqual(0, result.returncode)
+                    self.assertEqual("", result.stdout)
+                else:
+                    self.assertEqual(0, result.returncode, result.stderr)
+                    self.assertEqual([expected], result.stdout.splitlines())
+
+    def test_v2_domain_is_versioned_frozen_from_repair_base_and_enforced_for_every_repair_commit(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        preflight = workflow.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
+        self.assertIn("# APP_REPAIR_DOMAIN_V2_CONTRACT_START", workflow)
+        self.assertIn("# APP_REPAIR_DOMAIN_V2_CONTRACT_END", workflow)
+        self.assertIn('verify_app_repair_domain_v2_contract "$repair_base"', preflight)
+        self.assertIn('cmp -s "$base_workflow" "$current_workflow"', preflight)
+        self.assertIn('cmp -s "$base_checker" "$current_checker"', preflight)
+        self.assertIn('app_repair_domain_v2_classify "$operation" "$path"', preflight)
+        self.assertIn('app_repair_domain_v2_classify "$operation" "$changed_path"', preflight)
+        self.assertIn("repair_commit_count=$((repair_commit_count + 1))", preflight)
+        self.assertIn('test "$repair_commit_count" = "$cycles_used"', preflight)
+        self.assertIn('grep -Fxq "$marker" <<< "$commit_message"', preflight)
+        self.assertIn('grep -Fxq "JE-BUILD-APP-REPAIR: $task_id" <<< "$commit_message"', preflight)
+
+    def test_signed_release_preflight_verifies_documentation_validation_run_and_job(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
         preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
         for required in (
             "Documentation Validation run/job/result",
