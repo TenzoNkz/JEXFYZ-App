@@ -1060,7 +1060,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 
 ### CODE_WORK_PACKAGE — JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001 — Reduce abrupt Peltier soft-start load slew
 
-- **Status:** READY_FOR_EXECUTION_COMMAND.
+- **Status:** IN_PROGRESS — consumed by Code Full prompt 1/10; source implementation is already present on live main and exact-SHA validation failures are being repaired within the approved path scope.
 - **Owner authorization:** Owner request in JE Diskusi on 2026-12-08: make the mitigation on the Firmware side so it can be implemented in Eksekusi Code Full. Route under the existing JE three-lane policy. This task is limited to Firmware source, Firmware source-contract tests and read-only source-validation coverage.
 - **Linked problem:** `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` — READY_FOR_REPAIR. Owner reports ghost touch temporally associated with Peltier soft-start; the electrical coupling/root cause remains unverified.
 - **Deferred separate App work:** `JE-APP-HOME-ICON-QUALITY-001` is SUPERSEDED for current execution only; its linked problem record `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` is DEFERRED. Do not implement App/icon paths in this Firmware package.
