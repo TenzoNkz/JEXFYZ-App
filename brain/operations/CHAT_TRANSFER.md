@@ -17,7 +17,7 @@
 
 ### CODE_WORK_PACKAGE — JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001 — Test the live Build App status-row contract
 
-- Status: IN_PROGRESS
+- Status: BLOCKED
 - Owner authorization: OWNER-DECIDED — on 2026-12-07 the owner explicitly transferred the remaining JE Debug status-row remediation from Parent Eksekusi to the dedicated Child Eksekusi Code Full lane. This successor package does not reopen, amend or retry Build App task 003.
 - Objective: Add a regression test that reads the actual canonical `brain/operations/00_WORK_STATUS.md`, runs its BUILD_APP_TASK row through the Debug workflow's real Bash parser, and verifies that the resulting task identity and state match the active Build App packet in `brain/operations/CHAT_TRANSFER.md`. This catches future status-row formatting drift before an owner trigger is consumed.
 - Confirmed failure and correction:
@@ -54,6 +54,11 @@
   - Stop if the current status row and active Build App packet are genuinely inconsistent, if the regression requires touching a second implementation path, or if any change would weaken a protected validation/security/release/safety gate.
   - Stop on a failed/non-terminal exact-SHA validation and preserve the exact evidence; do not expand the allowlist.
 - Rollback/containment: Preserve all history and CI evidence. If the regression test itself introduces an issue, revert only its test-path change in a new commit after documenting the failure; never force-push or rewrite history.
+- Implementation commit: test-only implementation committed as `6be9fe91740f928c31bcfbe2e5fbe38e990222f2`; test blob `6a4fd5e0166e307136b1c845d210a44905ead2df`. From execution-start SHA `40466cdb9acee68993ed53e9b0c095dd7b31616d`, the only implementation path changed is `tests/repository/test_je_app_workflow_contract.py`; final implementation tree `60311f4a2577f86b79ed3410c2edc0a643a8a368`, 349 entries, `truncated=false`.
+- Repository Documentation Validation: CI-VERIFIED SUCCESS — run `47776747807` / job `146485721618`, exact SHA `6be9fe91740f928c31bcfbe2e5fbe38e990222f2`; Python 3.12.3; 75/75 repository tests passed, including both new regression tests; Markdown checker scanned 142 tracked files with no broken local links or heading fragments.
+- Flutter Source Validation: NOT TRIGGERED — `.github/workflows/jexfyz-app-validation.yml` only runs on pushes matching App paths or its two workflow paths; `tests/repository/**` is excluded, and the workflow has no `workflow_dispatch` event. Adding a trigger/path filter is outside this package and was not performed.
+- Non-publishing Debug Build workflow: SKIPPED by its ordinary-push guard — run `47776747763` / job `146485722906`; no Android build, APK or artifact. No Build App issue/dispatch or Release was started.
+- Disposition: BLOCKED — the test-only source implementation and Documentation Validation succeeded, but the required exact-SHA Flutter Source Validation cannot be scheduled under the current one-path implementation scope. A separately authorized validation-trigger scope is required before this CODE_WORK_PACKAGE can close.
 - Follow-on routing: After this Code Full package closes with both exact-SHA validations SUCCESS, Diskusi will prepare a separate fresh Build App successor task with its own trigger. Task 003 and issue #54 remain blocked/consumed.
 
 ### Superseded pre-DEC-BRAIN-023 handoff — historical only
