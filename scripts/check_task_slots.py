@@ -141,6 +141,8 @@ def app_repair_domain_v2_classify(path: str, operation: str = "MODIFY") -> str |
         return None
     if any(path.startswith(root) for root in APP_REPAIR_DOMAIN_V2_PROTECTED_ROOTS):
         return None
+    if any(token in name for token in ("ota", "p1", "firmware", "firebase", "security", "identity", "signing")):
+        return None
     if (
         name.startswith(".env")
         or name in {"key.properties", "google-services.json", ".firebaserc"}
