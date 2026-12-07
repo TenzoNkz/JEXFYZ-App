@@ -1,32 +1,32 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-07 18:45 Asia/Jakarta
+Last updated: 2026-12-07 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | IN_PROGRESS — dedicated Eksekusi Code Full continuation started at prompt 1/10; live main/tree re-fetched and the sole READY package `JE-APP-FULL-REBUILD-001` verified. |
-| Work status | IN_PROGRESS — P1 GATT generation fence implemented and Flutter Source Validation passed (368/368); remaining work: duplicate Build App template field, full 80-path audit/traceability, and same-final-SHA Documentation + Source Validation. |
-| Workspace | JE Child EKSEKUSI_CODE — sole active `CODE_WORK_PACKAGE` executor; no Build App task is active. |
+| Session status | COMPLETED — Eksekusi Code Full prompt 1/10; exact-SHA acceptance verified and linked Build App handoff prepared. |
+| Work status | COMPLETED — JE-APP-FULL-REBUILD-001 implemented/audited; Documentation and Flutter Source Validation both terminal SUCCESS on exact SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`. |
+| Workspace | JE Child EKSEKUSI_CODE — closed; successor JE Child EKSEKUSI_APP consumes the linked `BUILD_APP_TASK`. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Conversation prompt budget | 1/10 — this dedicated Code Full conversation; independent from Diskusi, Build App and Parent counters. |
 | Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): future JE App work returns to JE Diskusi → Eksekusi Code Full → Eksekusi Build App. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
-| Build App source baseline (internal provenance) | NONE — the new Build App task is created only after Code Full records terminal exact-SHA Documentation and Flutter Source Validation SUCCESS. It will trigger the existing signed GitHub Release pipeline, not require a separate Debug APK. |
+| Build App source baseline (internal provenance) | READY — source SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`, tree `3e9f6b5be563a7ac84d0b9a3ca4a64c3b181c381`; Build App must resolve `EXPECTED_SOURCE_SHA` from live `main` after the two authorized execution-record metadata commits. |
 | Parent reset | SUPERSEDED for future JE work by DEC-BRAIN-024. Previous Parent package BRAIN-JE-FULL-APP-REBUILD-001 is superseded by the Child three-lane route; its audit findings remain retained. |
-| Source Validation | SUCCESS — [run `47807576656`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47807576656), job `146589373668`, exact SHA `febcf5cd666c939ac70c922218ae285eab399d43`; locked Pub PASS, formatter PASS (63 Dart files / 0 changed), analyzer PASS, Flutter tests 368/368 PASS, summary/job SUCCESS. Code Full closeout remains pending. |
-| Documentation Validation — latest verified run | SUCCESS — [run `47812706913`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47812706913), job `146606961894`, exact SHA `9e9f0acc0f4433997d17f780fab5da418f59c8f0`. This passed before the current status/checkpoint-only correction; re-check the new docs run after this commit. |
+| Source Validation | SUCCESS — [run `47817136014`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47817136014), job `146622060767`, exact SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`; Flutter 3.47.2 / Dart 3.13.2; locked deps PASS; formatter 63 files / 0 changed; analyzer 158 info / 0 warnings / 0 errors; Flutter tests 368/368 PASS; job SUCCESS. |
+| Documentation Validation — latest verified run | SUCCESS — [run `47817135968`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47817135968), job `146622057196`, exact SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`; 104/104 repository tests PASS; 143 tracked Markdown files, no broken local links/fragments. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — parser-fix exact SHA | SUCCESS — [run `47677941977`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677941977), job `146171998140`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; checker tests and Markdown references passed. |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — JE-APP-FULL-REBUILD-001; 80 exact MODIFY paths covering all App Dart/tests, named Android native/build files, validation/Release workflows, task-slot checker/tests, task template and audit/procedure evidence; exact-SHA docs/source validation closeout. |
-| BUILD_APP_TASK | NONE — historical task JE-DEBUG-APK-LATEST-003 remains terminal BLOCKED (run 47701429020 / job 146246137307 failed preflight step 3; zero artifacts; issue #54 consumed). The linked release task JE-APP-REPAIR-TO-RELEASE-001 is created only after Code Full closeout. Do not reuse tasks 001/002/003 or issues #52/#53/#54. |
+| CODE_WORK_PACKAGE | COMPLETED — `JE-APP-FULL-REBUILD-001`; 80-path audit/traceability and in-scope pipeline/task hardening complete; exact-SHA Docs + Source gates passed. |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-APP-REPAIR-TO-RELEASE-001`; signed GitHub Release, continuous evidence-backed repair; no issue trigger has been created. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual and native OEM evidence remain VISUAL NOT VERIFIED; BLE/App identity authorization and OTA security remain distinct unresolved blockers. No Firmware/device/physical operation. |
-| External operation | NONE — no Build App issue, signed workflow, signing, Release, APK, artifact, Firmware, device or physical operation was triggered in Diskusi. Existing GitHub Release/tag jexfyz-latest remains unchanged. |
-| Current request | Owner confirmed the simple three-lane process. DEC-BRAIN-024 and JE policy/starters/templates/memory/build procedure updated. Active Code Full package includes `scripts/check_task_slots.py` and `tests/repository/test_check_task_slots.py` so UNBOUNDED repair is accepted only for the signed-release DEC-BRAIN-024 mode; normal finite and run-only contracts remain preserved. |
-| Interaction phase | ACTIVE — source audit and bounded implementation in progress on the current live `main`; no Build App task or trigger. |
-| Last verified checkpoint | Current live `main` HEAD `29aa434a2af56c72087577dfcabd5e78822025d0`, tree `eded60fd5c854339f7f661cbbc39908021b82c35` (350 entries, `truncated=false`). Historical Flutter Source Validation run `47807576656` / job `146589373668` SUCCESS on `febcf5cd666c939ac70c922218ae285eab399d43`, 368/368; historical Documentation Validation run `47812706913` / job `146606961894` SUCCESS on `9e9f0acc0f4433997d17f780fab5da418f59c8f0`. Both same-final-SHA validations remain required for this package. |
+| External operation | NONE — Build App issue/trigger, production signing, APK, Release, Firmware, device or physical operation not performed by Code Full. Debug push workflow run `47817136038` was SKIPPED; no APK artifact. |
+| Current request | DEC-BRAIN-024 three-lane process fulfilled for Code Full: 80-path audit, workflow/test hardening, exact-SHA validation and Build App successor packet. OTA/P1/BLE/Firmware protected boundaries remain unchanged. |
+| Interaction phase | CLOSED — Code Full source/audit/CI acceptance complete; Build App handoff is ready. |
+| Last verified checkpoint | Validated source SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`, recursive tree `3e9f6b5be563a7ac84d0b9a3ca4a64c3b181c381` (350 entries, `truncated=false`); Docs run `47817135968` / job `146622057196` and Source run `47817136014` / job `146622060767` are both SUCCESS on this identical SHA. Only the two permitted execution-record files may descend from this SHA. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | In a new dedicated Code Full chat, fix the duplicate `REPAIR_CYCLES_USED` template field with a repository regression test, finish 80-path dispositions, then obtain Documentation and Flutter Source Validation SUCCESS on the same exact final SHA. Only then create the linked Build App task. |
+| Next action | Dedicated Child Eksekusi Build App! reads `JE-APP-REPAIR-TO-RELEASE-001`, verifies live `main` and exact-SHA provenance, then uses a fresh owner-authored issue trigger. Do not reuse issues #52/#53/#54. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
