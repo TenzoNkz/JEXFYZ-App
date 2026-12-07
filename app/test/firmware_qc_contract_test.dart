@@ -13,7 +13,7 @@ import 'package:jexfyz_cooler/floating_monitor.dart';
 import 'package:jexfyz_cooler/main.dart';
 import 'package:jexfyz_cooler/led_controls.dart' show normalizeLedColor;
 
-const _firmwareSourcePath = '../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino';
+const _firmwareSourcePath = '../firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino';
 
 void main() {
   test('Peltier re-arm target is hotLimit minus one degree', () {
@@ -32,7 +32,7 @@ void main() {
     'Active firmware keeps one calibrated NTC read and cooperative timing',
     () {
       final source = File(_firmwareSourcePath).readAsStringSync();
-      expect(source, contains('FW_VERSION[] = "V7.2"'));
+      expect(source, contains('FW_VERSION[] = "V7.3"'));
       expect(
         RegExp(r'analogReadMilliVolts\(PIN_NTC\)').allMatches(source).length,
         1,
@@ -48,12 +48,12 @@ void main() {
     },
   );
 
-  test('V7.2 is detected as an OTA target from V7.1', () {
-    expect(isDifferentFirmwareVersion('V7.2', 'V7.1'), isTrue);
-    expect(isDifferentFirmwareVersion('V7.2', 'V7.2'), isFalse);
+  test('V7.3 is detected as an OTA target from V7.2', () {
+    expect(isDifferentFirmwareVersion('V7.3', 'V7.2'), isTrue);
+    expect(isDifferentFirmwareVersion('V7.3', 'V7.3'), isFalse);
 
     final source = File(_firmwareSourcePath).readAsStringSync();
-    expect(source, contains('FW_VERSION[] = "V7.2"'));
+    expect(source, contains('FW_VERSION[] = "V7.3"'));
     final versionCheck = source.indexOf(
       'if (cloudVersion.equalsIgnoreCase(FW_VERSION))',
     );
@@ -80,9 +80,9 @@ void main() {
     },
   );
 
-  test('V7.2 Adaptive Fan PWM uses 2°C target bands and timed 10-point ramp steps', () {
+  test('V7.3 Adaptive Fan PWM uses 2°C target bands and timed 10-point ramp steps', () {
     final source = File(_firmwareSourcePath).readAsStringSync();
-    expect(source, contains('FW_VERSION[] = "V7.2"'));
+    expect(source, contains('FW_VERSION[] = "V7.3"'));
 
     final helperStart = source.indexOf(
       'static uint8_t adaptiveFanTargetPwm(float temperatureC) {',
@@ -286,7 +286,21 @@ void main() {
     expect(source, contains('VOLTAGE_DEADTIME_MS           = 200'));
     expect(source, contains('VOLTAGE_GUARD_MS             = 1000'));
     expect(source, contains('PELTIER_VOLTAGE_SETTLE_MS = VOLTAGE_GUARD_MS'));
-    expect(source, contains('PELTIER_SOFT_START_MS = 5000'));
+    expect(source, contains('PELTIER_SOFT_START_MS = 12000UL'));
+    expect(
+      source,
+      contains('PELTIER_SOFT_START_STEP_INTERVAL_MS =\n    PELTIER_SOFT_START_MS / 255UL;'),
+    );
+    expect(
+      source,
+      contains('static bool peltierSoftStartStepDue(uint32_t nowMs, uint32_t lastStepMs)'),
+    );
+    expect(
+      source,
+      contains('static uint8_t nextPeltierSoftStartDuty(uint8_t currentDuty)'),
+    );
+    expect(source, isNot(contains('peltierSoftStartAtMs')));
+    expect(source, isNot(contains('(elapsed * 255UL) / PELTIER_SOFT_START_MS')));
     expect(source, contains('bool peltierVoltagePauseActive = false;'));
     expect(source, contains('bool peltierVoltageResumeSoftStart = false;'));
     expect(source, contains('static void pausePeltierForVoltageTransition()'));
@@ -337,6 +351,7 @@ void main() {
     expect(pauseHelper, contains('peltierVoltageResumeSoftStart = false;'));
     expect(pauseHelper, contains('peltierVoltagePauseActive = true;'));
     expect(pauseHelper, contains('lastPeltierDuty = 0;'));
+    expect(pauseHelper, contains('peltierSoftStartLastStepMs = 0;'));
     expect(clearRamp, greaterThan(captureRamp));
 
     final stopStart = source.indexOf('static void stopPeltierOutput()');
@@ -347,14 +362,33 @@ void main() {
     expect(stopStart, greaterThanOrEqualTo(0));
     expect(beginStart, greaterThan(stopStart));
     final stopHelper = source.substring(stopStart, beginStart);
+    final beginHelper = source.substring(
+      beginStart,
+      source.indexOf('static void pausePeltierForVoltageTransition()', beginStart),
+    );
+    expect(beginHelper, contains('peltierSoftStartLastStepMs = millis();'));
     expect(stopHelper, contains('peltierVoltagePauseActive = false;'));
     expect(stopHelper, contains('peltierVoltageResumeSoftStart = false;'));
+    expect(stopHelper, contains('peltierSoftStartLastStepMs = 0;'));
 
     final processEnd = source.indexOf(
       'static bool hotsideProtectionActiveNow()',
       processStart,
     );
     final process = source.substring(processStart, processEnd);
+    final stepDue = process.indexOf(
+      'peltierSoftStartStepDue(nowMs, peltierSoftStartLastStepMs)',
+    );
+    final nextDuty = process.indexOf(
+      'nextPeltierSoftStartDuty(lastPeltierDuty)',
+    );
+    final dutyWrite = process.indexOf('ledcWrite(PIN_PELTIER, nextDuty)', nextDuty);
+    final stepClockUpdate = process.indexOf('peltierSoftStartLastStepMs = nowMs;', dutyWrite);
+    expect(stepDue, greaterThanOrEqualTo(0));
+    expect(nextDuty, greaterThan(stepDue));
+    expect(dutyWrite, greaterThan(nextDuty));
+    expect(stepClockUpdate, greaterThan(dutyWrite));
+
     final transitionGate = process.indexOf('if (voltageTransition)');
     final rampOnlyPauseGate = process.indexOf(
       'if (peltierVoltagePauseActive && lastPeltierDuty != 0)',
@@ -764,10 +798,10 @@ void main() {
   );
 
   test(
-    'V7.2 persistent Lock Voltage is a central fail-closed 5V interlock',
+    'V7.3 persistent Lock Voltage is a central fail-closed 5V interlock',
     () {
       final source = File(_firmwareSourcePath).readAsStringSync();
-      expect(source, contains('FW_VERSION[] = "V7.2"'));
+      expect(source, contains('FW_VERSION[] = "V7.3"'));
       expect(source, contains('prefs.getBool("vLock5V", false)'));
       expect(source, contains('prefs.putBool("vLock5V", desired)'));
       expect(source, contains('voltageLockSaved = false;'));
@@ -859,7 +893,7 @@ void main() {
   );
 
   test(
-    'V7.2 red rejection flash outranks Adaptive indicator but yields to safety',
+    'V7.3 red rejection flash outranks Adaptive indicator but yields to safety',
     () {
       final source = File(_firmwareSourcePath).readAsStringSync();
       final start = source.indexOf('static void processLeds() {');
@@ -883,7 +917,7 @@ void main() {
     },
   );
 
-  test('V7.2 Lock changes runtime before ON persistence and unlocks only after OFF persistence', () {
+  test('V7.3 Lock changes runtime before ON persistence and unlocks only after OFF persistence', () {
     final source = File(_firmwareSourcePath).readAsStringSync();
     final start = source.indexOf(
       'static bool setVoltageLock(bool desired, String& reason) {',

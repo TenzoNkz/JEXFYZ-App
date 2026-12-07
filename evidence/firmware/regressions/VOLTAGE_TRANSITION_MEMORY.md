@@ -4,10 +4,18 @@ Last reconciled: 2026-10-23 (Asia/Jakarta). This is the current rail/transition 
 
 ## Current source and evidence
 
-- Active Firmware source: firmware/JEXFYZ-V7.2.ino, FW_VERSION="V7.2", blob 842e2a3952739001b232a3d9e327c592ff9a6b5a.
-- The V7.1 owner-reported compile/Online OTA is historical; it does not validate V7.2. The existing voltage-transition/Peltier soft-start contract below remains required.
+- Active Firmware source: firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino, FW_VERSION="V7.3", blob f90d81bfe7584f37b3ee25499a1bfb37f4c0f630.
+- V7.1 owner-reported compile/Online OTA and V7.2 source are historical; neither validates V7.3. The existing voltage-transition/Peltier soft-start contract below remains required.
 - V7.2 adds a persistent V5 lock. Lock ON retargets an in-flight transition to V5 without resetting voltageTransitionAt, rechecks the lock before selector assertion and keeps the loop enforcing a V5 endpoint. The lock command does not manipulate selector GPIO directly.
-- V7.2 source was not compiled, and no BIN/Firebase/OTA/flash/device operation or physical power/rail test was performed.
+- V7.3 source has not been compiled; no V7.3 BIN/source identity, Firebase/OTA/flash/device operation or physical power/rail test is established.
+
+## V7.3 soft-start duty-slew mitigation — 2026-12-08
+
+- OWNER-REPORTED: the phone may register ghost touch during Peltier soft-start; the owner also reports substantial VBUS ripple. No scope trace, measured VBUS/current data or controlled touch reproduction is present. Coupling mechanism remains UNVERIFIED.
+- SOURCE-INSPECTED: V7.3 keeps GPIO5 Peltier PWM at 20 kHz / 8-bit and changes OFF→ON to a nominal 12,000 ms duty envelope, adding at most one count per 47 ms. A due call schedules the next interval from its actual execution time; loop stalls cannot produce catch-up jumps. Uninterrupted 255-count progression is 11,985 ms.
+- This bounds average commanded-duty slew only. It does not reduce switching frequency, ON-pulse peak current or switching-edge amplitude, and does not provide measured current/VBUS feedback. It is not proof that ghost touch, ripple or EMI is eliminated.
+- For a selector handoff during an active ramp, retain the 0% pause, existing 200 ms deadtime and 1,000 ms guard, then restart a fresh duty ramp. A completed ramp remains at full duty; OFF/NTC/Hotside/OTA overrides cancel saved resume state.
+- A deterministic host C++ test extracts and compiles the actual pure helpers. Flutter tests remain source contracts. Neither path compiles the full Arduino sketch or verifies the physical PWM waveform.
 
 ## Two separate restart reports
 
@@ -20,7 +28,7 @@ Capture Serial or BLE diagnostics BOOT: RESET_REASON=... if a future authorized 
 
 - If Peltier is logically OFF, changing the voltage must not enable it.
 - If Peltier is ON and peltierSoftStarting is true when a normal Manual Volt or Adaptive voltage transition is accepted, save the interrupted-ramp state and force GPIO5 PWM to 0% before selector outputs change.
-- Preserve 200 ms break-before-make and the existing 1,000 ms voltage settle/guard. After the guard, only a captured interrupted ramp starts a fresh full 5,000 ms ramp from 0%.
+- Preserve 200 ms break-before-make and the existing 1,000 ms voltage settle/guard. After the guard, only a captured interrupted ramp starts from 0% using a nominal 12,000 ms / 47 ms per-count profile with no catch-up after a delayed loop.
 - If the soft-start has already completed and PWM is at 100%, do not force 0% or re-ramp. Maintain full PWM continuously through the rail transition unless OFF/safety/OTA requires shutdown.
 - Fan stays ON/100% during the handoff.
 - Explicit Peltier-OFF, Hotside/NTC safety and OTA safe-output cancel all pending pause/resume state. A saved ramp must never restart after an overriding shutdown. An explicit Peltier-OFF during Adaptive-stop also clears adaptiveStopRestorePeltier.
@@ -34,18 +42,18 @@ For a future authorized transition change, inspect the live source and tests and
 - no PWM write or pause state when peltierSoftStarting is false;
 - active ramp's resume flag is saved before clearing ramp state and forcing PWM 0%;
 - during voltageTransition, 0% is forced only when peltierVoltagePauseActive;
-- after settle, a new five-second ramp starts only for the captured interrupted ramp;
+- after settle, a fresh nominal 12-second duty-step ramp starts only for the captured interrupted ramp;
 - completed ramp remains at full duty;
 - stopPeltierOutput clears pause/resume state;
 - reset-reason reporting includes BOOT: RESET_REASON=... and the source-defined RESET_REASON telemetry.
 
 ## Separate safety contract
 
-This file concerns rail transitions. Hotside/NTC thermal safety and OTA override the saved ramp state and always retain priority. The rapid Hotside-rise/rate-of-rise shutdown plus manual re-arm request is a separate feature and remains NOT IMPLEMENTED in V7.2; see FIRMWARE_NOTES.md. Do not combine unrelated requirements into a voltage-transition refactor.
+This file concerns rail transitions. Hotside/NTC thermal safety and OTA override the saved ramp state and always retain priority. The rapid Hotside-rise/rate-of-rise shutdown plus manual re-arm request is a separate feature and remains NOT IMPLEMENTED in V7.3; see FIRMWARE_NOTES.md. Do not combine unrelated requirements into a voltage-transition refactor.
 
 ## Hardware validation plan — not performed by source review
 
-1. During an active soft-start, change rail and observe 0% → 200 ms selector deadtime → 1 s guard → new 5 s ramp.
+1. During an active soft-start, change rail and observe 0% → 200 ms selector deadtime → 1 s guard → fresh nominal 12 s duty-step ramp (one count per 47 ms, no catch-up).
 2. After full duty has been reached, change rail and verify continuous full PWM without forced pause/re-ramp.
 3. Repeat Adaptive entry/exit during active and completed ramps.
 4. Confirm Fan stays on/100% through transition.

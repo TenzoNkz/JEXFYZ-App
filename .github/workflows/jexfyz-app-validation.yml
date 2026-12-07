@@ -22,6 +22,7 @@ on:
       - "app/lib/**"
       - "app/test/**"
       - "app/assets/**"
+      - "firmware/**"
 
 permissions:
   contents: read

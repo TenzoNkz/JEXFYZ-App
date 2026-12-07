@@ -1,5 +1,5 @@
 /*
- * JE X FYZ / JE Cooler — Firmware V7.2 source.
+ * JE X FYZ / JE Cooler — Firmware V7.3 source.
  * Owns the ESP32-C3 control loop, thermal protection, BLE/P1, RGB, and OTA state machines.
  * Safety contract: preserve cooperative millis() timing, safe outputs, radio ownership,
  * voltage/Peltier transitions, and Local/Online OTA recovery semantics.
@@ -74,7 +74,7 @@ enum class VoltageRequestSource : uint8_t;
 enum class AdaptiveProfile : uint8_t;
 
 /**
- * JE X FYZ — V7.1 Firmware
+ * JE X FYZ — V7.3 Firmware
  * ---------------------------------------------------------------------------
  * Target: ESP32-C3 Super Mini / ESP32-C3 Dev Module
  * Framework: Arduino Standard + official Arduino-ESP32 Core 3.3.7
@@ -88,14 +88,16 @@ enum class AdaptiveProfile : uint8_t;
  *
  * Cooling contract:
  * - Fan PWM: 25 kHz, 8-bit, 50–100%.
- * - Peltier PWM: 20 kHz, 8-bit, 5 s soft-start.
- * - Peltier OFF -> ON always starts the 5 s soft-start.
- * - A voltage transition pauses Peltier at 0% only if its 5 s soft-start is still active;
- *   after the existing 1 s guard, that interrupted ramp restarts for a full 5 s.
+ * - Peltier PWM: 20 kHz, 8-bit; nominal 12 s average-duty soft-start.
+ * - Peltier OFF -> ON advances by at most one 8-bit duty count per 47 ms.
+ * - A delayed loop never catches up: the next count is timed from the actual step time,
+ *   so loop stalls extend the ramp instead of causing a multi-count duty jump.
+ * - A voltage transition pauses Peltier at 0% only if its soft-start is still active;
+ *   after the existing 1 s guard, that interrupted ramp restarts from 0% with a fresh clock.
  * - If soft-start already completed, keep Peltier PWM at 100% throughout the selector
  *   transition unless a Peltier-OFF command or safety protection stops it.
  * - Adaptive entry/exit returns the selector to 5 V without a separate Peltier OFF/ON cycle.
- *   The rail-transition helper pauses only an active 5 s soft-start; a completed ramp stays
+ *   The rail-transition helper pauses only an active duty-step ramp; a completed ramp stays
  *   at 100%. An explicit OFF command or existing safety/OTA path can still stop the Peltier.
  *
  * Voltage/safety contract:
@@ -142,7 +144,7 @@ enum class AdaptiveProfile : uint8_t;
  * ---------------------------------------------------------------------------
  */
 
-static constexpr char FW_VERSION[] = "V7.2";
+static constexpr char FW_VERSION[] = "V7.3";
 
 // ============================================================================
 // ========================== HEAP DIAGNOSTIC BUILD ===========================
@@ -331,7 +333,22 @@ static constexpr uint32_t FAN_PWM_FREQ = 25000;
 static constexpr uint8_t FAN_PWM_RESOLUTION = 8;
 static constexpr uint32_t PELTIER_PWM_FREQ = 20000;
 static constexpr uint8_t PELTIER_PWM_RESOLUTION = 8;
-static constexpr uint32_t PELTIER_SOFT_START_MS = 5000;
+// BEGIN HOST-TESTED PELTIER SOFT-START HELPERS
+static constexpr uint32_t PELTIER_SOFT_START_MS = 12000UL;
+static constexpr uint32_t PELTIER_SOFT_START_STEP_INTERVAL_MS =
+    PELTIER_SOFT_START_MS / 255UL;
+
+static bool peltierSoftStartStepDue(uint32_t nowMs, uint32_t lastStepMs) {
+  return static_cast<uint32_t>(nowMs - lastStepMs) >=
+         PELTIER_SOFT_START_STEP_INTERVAL_MS;
+}
+
+static uint8_t nextPeltierSoftStartDuty(uint8_t currentDuty) {
+  return currentDuty < 255U
+             ? static_cast<uint8_t>(currentDuty + 1U)
+             : 255U;
+}
+// END HOST-TESTED PELTIER SOFT-START HELPERS
 // Use the established post-voltage guard as Peltier rail-settle time.
 static constexpr uint32_t PELTIER_VOLTAGE_SETTLE_MS = VOLTAGE_GUARD_MS;
 // Battery zone hysteresis prevents small sensor noise from chattering the target voltage around configured thresholds.
@@ -415,9 +432,9 @@ bool peltierOn = false;
 // Hardware single-tap direction: 5V -> 9V -> 12V -> 9V -> 5V -> ...
 // V7.2 derives Touch rail progression from currentVoltage; no direction flag is retained.
 bool peltierSoftStarting = false;
-uint32_t peltierSoftStartAtMs = 0;
+uint32_t peltierSoftStartLastStepMs = 0;
 bool peltierVoltagePauseActive = false;
-// Snapshot whether the interrupted transition began while the 5 s Peltier ramp was active.
+// Snapshot whether the interrupted transition began during the active 12 s duty-step ramp.
 bool peltierVoltageResumeSoftStart = false;
 uint8_t lastPeltierDuty = 0;
 enum class AdaptiveProfile : uint8_t {
@@ -1040,7 +1057,7 @@ static void stopPeltierOutput() {
   peltierVoltagePauseActive = false;
   peltierVoltageResumeSoftStart = false;
   peltierSoftStarting = false;
-  peltierSoftStartAtMs = 0;
+  peltierSoftStartLastStepMs = 0;
   if (lastPeltierDuty != 0) {
     ledcWrite(PIN_PELTIER, 0);
     lastPeltierDuty = 0;
@@ -1051,14 +1068,14 @@ static void stopPeltierOutput() {
 static void beginPeltierSoftStart() {
   peltierVoltagePauseActive = false;
   peltierSoftStarting = true;
-  peltierSoftStartAtMs = millis();
+  peltierSoftStartLastStepMs = millis();
   if (lastPeltierDuty != 0) {
     ledcWrite(PIN_PELTIER, 0);
     lastPeltierDuty = 0;
   }
 }
 
-// Pause Peltier only when a voltage change interrupts the 5 s ramp.
+// Pause Peltier only when a voltage change interrupts the active duty-step ramp.
 // If the ramp already completed, keep GPIO5 at 100% throughout the rail change.
 static void pausePeltierForVoltageTransition() {
   if (!peltierOn) return;
@@ -1072,14 +1089,14 @@ static void pausePeltierForVoltageTransition() {
   peltierVoltageResumeSoftStart = true;
   peltierVoltagePauseActive = true;
   peltierSoftStarting = false;
-  peltierSoftStartAtMs = 0;
+  peltierSoftStartLastStepMs = 0;
   if (runtimeFeaturesReady) {
     ledcWrite(PIN_PELTIER, 0);
   }
   lastPeltierDuty = 0;
 }
 
-// Advance the Peltier 5 s ramp cooperatively; no blocking wait is allowed here.
+// Advance one Peltier duty count when its cooperative step interval is due.
 static void processPeltierSoftStart() {
   if (!peltierOn) {
     stopPeltierOutput();
@@ -1120,20 +1137,20 @@ static void processPeltierSoftStart() {
     return;
   }
 
-  const uint32_t elapsed = millis() - peltierSoftStartAtMs;
-  if (elapsed >= PELTIER_SOFT_START_MS) {
-    peltierSoftStarting = false;
-    if (lastPeltierDuty != 255) {
-      ledcWrite(PIN_PELTIER, 255);
-      lastPeltierDuty = 255;
-    }
-    return;
-  }
+  const uint32_t nowMs = millis();
+  if (!peltierSoftStartStepDue(nowMs, peltierSoftStartLastStepMs)) return;
 
-  const uint8_t duty = static_cast<uint8_t>((elapsed * 255UL) / PELTIER_SOFT_START_MS);
-  if (duty != lastPeltierDuty) {
-    ledcWrite(PIN_PELTIER, duty);
-    lastPeltierDuty = duty;
+  // A due loop executes exactly one count and schedules from this actual time.
+  // Missed intervals are never replayed, even after a long loop stall.
+  const uint8_t nextDuty = nextPeltierSoftStartDuty(lastPeltierDuty);
+  if (nextDuty != lastPeltierDuty) {
+    ledcWrite(PIN_PELTIER, nextDuty);
+    lastPeltierDuty = nextDuty;
+  }
+  peltierSoftStartLastStepMs = nowMs;
+
+  if (lastPeltierDuty == 255U) {
+    peltierSoftStarting = false;
   }
 }
 
@@ -2116,7 +2133,7 @@ static void completeVoltageTransition() {
     fanPwm = 100;
   }
 
-  // A true OFF -> ON starts a 5 s ramp. Voltage transitions preserve the logical
+  // A true OFF -> ON starts the nominal 12 s duty-step ramp. Voltage transitions preserve the logical
   // ON request; only an interrupted ramp pauses physical PWM and restarts after settling.
   applyCoolingOutputs(previousFanOn, previousPeltierOn, previousFanPwm);
   startVoltageIndicator();
@@ -2196,7 +2213,7 @@ static void forceSafeFiveVolt() {
   peltierOn = false;
   peltierVoltagePauseActive = false;
   peltierSoftStarting = false;
-  peltierSoftStartAtMs = 0;
+  peltierSoftStartLastStepMs = 0;
   adaptiveOn = false;
   adaptiveCeiling = Voltage::V12;
   fanPwm = 100;
@@ -5115,7 +5132,7 @@ static void executeTouchLong() {
   }
 
   // Hardware touch ON has no fan-speed control: always run the fan at 100%.
-  // Peltier OFF -> ON still enters the existing 5-second soft-start ramp.
+  // Peltier OFF -> ON still enters the nominal 12-second duty-step soft-start.
   if (desired) fanPwm = 100;
 
   fanOn = desired;
@@ -5445,7 +5462,7 @@ static void initializeRuntimeFeatures() {
   peltierOn = false;
   peltierVoltagePauseActive = false;
   peltierSoftStarting = false;
-  peltierSoftStartAtMs = 0;
+  peltierSoftStartLastStepMs = 0;
   lastPeltierDuty = 0;
   adaptiveOn = false;
   adaptiveCeiling = Voltage::V12;
@@ -5558,7 +5575,7 @@ void loop() {
     peltierOn = false;
     peltierVoltagePauseActive = false;
     peltierSoftStarting = false;
-    peltierSoftStartAtMs = 0;
+    peltierSoftStartLastStepMs = 0;
     if (runtimeFeaturesReady) {
       ledcWrite(PIN_FAN, 0);
       if (lastPeltierDuty != 0) {

@@ -4,11 +4,21 @@ Durable hardware/user requirements live here. The source-level architecture and 
 
 ## Production baseline and evidence
 
+### Active source — Firmware V7.3 Peltier soft-start duty slew — 2026-12-08
+
+- Active sketch: `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`; embedded `FW_VERSION="V7.3"`; source blob `f90d81bfe7584f37b3ee25499a1bfb37f4c0f630`.
+- The owner reports phone ghost touch during Peltier soft-start and substantial VBUS ripple (OWNER-REPORTED). No scope waveform, measured VBUS/current data or controlled touch reproduction is present. Electrical coupling remains a hypothesis, not a verified root cause.
+- Peltier PWM remains 20 kHz / 8-bit. A fresh OFF→ON request starts at duty 0 and increases by no more than one 8-bit duty count per 47 ms. Integer interval: 12,000 / 255 = 47 ms; uninterrupted progression takes 11,985 ms (nominally 12 s). A delayed loop may apply one count only and schedules the next interval from its actual execution time; stalls therefore extend the ramp instead of causing catch-up jumps.
+- Existing OFF, NTC/Hotside, OTA, Fan and selector behavior is retained. An interrupted active ramp pauses at 0%, then restarts from 0% after the existing 200 ms selector deadtime and 1,000 ms settle guard. A completed ramp stays at 100% throughout selector handoff.
+- This is average commanded-duty slew mitigation only. It is not closed-loop/current limiting, does not reduce 20 kHz switching-edge amplitude or ON-pulse peak current, and cannot establish or guarantee elimination of ghost touch, ripple or EMI.
+- Source Validation, host-side C++ helper tests and Flutter source contracts do not compile or execute the full Arduino sketch. Arduino-ESP32 Core 3.3.7 compilation, BIN/source identity, OTA, flashing and physical electrical/thermal/touch tests remain NOT RUN pending owner validation.
+
+
 ### Latest owner field report — 2026-11-13 (USER-REPORTED)
 
 - The owner reports that Firmware V7.2 has now been updated on the cooler and the latest App (Build #159) has been installed; the system has been safe in the owner's use so far.
 - This supersedes the earlier V7.1 field report as the latest owner-reported state. It does **not** independently prove Arduino-ESP32 Core 3.3.7 compilation, exact source-to-BIN identity, the update path, NVS power-cycle behavior, BLE security, selector/rail/NTC behavior, or thermal/electrical performance.
-- Current source remains `firmware/JEXFYZ-V7.2.ino` with `FW_VERSION="V7.2"`. No Firmware source, BIN, Firebase, OTA, flashing or device operation was changed or performed in this App-repository audit.
+- At the date of this owner report, active source was `firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino` with `FW_VERSION="V7.2"`. Later V7.3 source and its evidence boundaries are recorded above; this historical report does not establish V7.3 BIN or installed-device identity.
 - BLE App-only identity authorization remains BLOCKED / NOT IMPLEMENTED. Successful owner use does not establish cryptographic official-App-only command authorization.
 
 
@@ -50,7 +60,7 @@ Durable hardware/user requirements live here. The source-level architecture and 
 - Invalid NTC state forces Peltier OFF, Fan 100%, Adaptive OFF and requests the safe 5 V rail.
 - Absolute Hotside limit is configurable 40–50 °C (default 45 °C); manual re-arm requires the source-defined stable-below-limit interval.
 - Voltage Lock becomes active in runtime before ON persistence; NVS write/readback failure does not silently remove the runtime lock. Unlock is fail-closed until OFF is saved.
-- Selector transition retains 200 ms break-before-make, 1,000 ms voltage guard and active-only 5-second Peltier soft-start pause/resume. Explicit OFF/safety/OTA cancel deferred resume.
+- Selector transition retains 200 ms break-before-make, 1,000 ms voltage guard and active-only nominal 12-second Peltier duty-step ramp pause/resume (maximum +1 count per 47 ms). Explicit OFF/safety/OTA cancel deferred resume.
 - Normal scheduler is cooperative and uses `millis()`; no executable `delay()` or timing `while()` loop was found in the reviewed sketch.
 - Online OTA checks URL scope, redirects, HTTP status, size, stream progress, image magic and Update finalization; radio ownership is explicitly handed from BLE to Wi-Fi and back.
 
@@ -80,7 +90,7 @@ Durable hardware/user requirements live here. The source-level architecture and 
 
 ## Output and timing invariants
 
-- Peltier PWM: 20 kHz, 8-bit; normal OFF→ON ramp is 5 seconds.
+- Peltier PWM: 20 kHz, 8-bit; normal OFF→ON duty ramp is nominally 12 seconds (maximum +1 duty count per 47 ms, without loop-stall catch-up).
 - Fan PWM: 25 kHz, 8-bit; Manual Fan target 50–100%; cooling/safety may force 100%.
 - Selector break-before-make: 200 ms. Shared voltage settle/guard: 1 second.
 - Adaptive upward voltage steps use a 5-second non-blocking dwell after each completed increase. Downward steps are immediate unless the active safety transition says otherwise.
@@ -97,7 +107,7 @@ Durable hardware/user requirements live here. The source-level architecture and 
 - HOTSIDE is the Adaptive startup default. HOTSIDE_BATTERY is runtime selectable, not persisted. If phone Battery data is stale/missing, control falls back to HOTSIDE without rewriting the selected profile.
 - Adaptive Fan targets at 12 V use floored whole-degree temperature categories relative to the configured limit: delta ≤2°C→100%; 3–4°C→90%; 5–6°C→80%; 7–8°C→70%; 9–10°C→60%; ≥11°C→50%. At 40°C: 40/39/38→100%, 37/36→90%, 35/34→80%, 33/32→70%, 31/30→60%, ≤29→50%. Bands move with the configured limit.
 - PWM moves in 10-point increments: up every 1 second and down every 10 seconds. Direction changes start a fresh clock. Adaptive 5 V/9 V remain at Fan 100%. Raw-decimal safety is independent of these target bands.
-- RAPID HOTSIDE RISE / RATE-OF-RISE SHUTDOWN + MANUAL RE-ARM is a USER REQUIREMENT, still NOT IMPLEMENTED in V7.2. Do not imply Adaptive Fan target bands or the ordinary absolute-temperature limit satisfy it. Any future implementation must be separately scoped, version-bumped and safety-tested.
+- RAPID HOTSIDE RISE / RATE-OF-RISE SHUTDOWN + MANUAL RE-ARM is a USER REQUIREMENT, still NOT IMPLEMENTED in V7.3. Do not imply Adaptive Fan target bands or the ordinary absolute-temperature limit satisfy it. Any future implementation must be separately scoped, version-bumped and safety-tested.
 
 ## Touch, LEDs and durable indicator decisions
 

@@ -1,13 +1,13 @@
 # JE X FYZ — Firmware Technical Reference
 
-Last reconciled: 2026-11-29 (Asia/Jakarta). Source identity and behavior are rechecked against live main before every task. This is the current technical reference; previous-version algorithms belong in CHANGELOG.md.
+Last reconciled: 2026-12-08 (Asia/Jakarta). Source identity and behavior are rechecked against live main before every task. This is the current technical reference; previous-version algorithms belong in CHANGELOG.md.
 
 ## Current source and evidence
 
-- Active source: firmware/JEXFYZ-V7.2.ino.
-- Embedded version: FW_VERSION="V7.2".
-- Current source blob: 842e2a3952739001b232a3d9e327c592ff9a6b5a.
-- The owner reported on 2026-11-13 that Firmware V7.2 has been updated and the latest App Build #159 installed safely (USER-REPORTED). Exact installed BIN-to-source identity, independent compile logs, NVS/rail/Touch/LED verification and thermal/electrical behavior remain UNVERIFIED.
+- Active source: firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino.
+- Embedded version: FW_VERSION="V7.3".
+- Current source blob: f90d81bfe7584f37b3ee25499a1bfb37f4c0f630.
+- Historical owner report on 2026-11-13: Firmware V7.2 and App Build #159 were reported installed safely (USER-REPORTED). It does not establish V7.3 installation, exact BIN-to-source identity, independent compile logs, NVS/rail/Touch/LED verification or thermal/electrical behavior.
 - Target toolchain: ESP32-C3 Super Mini / ESP32-C3 Dev Module; Arduino-ESP32 Core 3.3.7.
 - Build #124 is Android App release evidence only, not a Firmware compile.
 
@@ -30,7 +30,7 @@ Last reconciled: 2026-11-29 (Asia/Jakarta). Source identity and behavior are rec
 | TTP223 Touch input | GPIO1 |
 | 12 V selector | GPIO3 |
 | 9 V selector | GPIO4 |
-| Peltier MOSFET PWM | GPIO5; 20 kHz, 8-bit; ordinary OFF→ON ramp 5 s |
+| Peltier MOSFET PWM | GPIO5; 20 kHz, 8-bit; nominal 12 s OFF→ON ramp, max +1 duty count / 47 ms |
 | Fan MOSFET PWM | GPIO6; 25 kHz, 8-bit; Manual target 50–100% |
 | WS2812 LED | GPIO7 |
 | Selector deadtime | 200 ms break-before-make |
@@ -44,7 +44,7 @@ Electrical assumptions: 3.3 V reference; 10 kΩ fixed divider and 10 kΩ nominal
 See VOLTAGE_TRANSITION_MEMORY.md for the two separate reset incidents and full static acceptance checklist.
 
 - A Peltier already OFF remains OFF through a rail change.
-- An active five-second soft-start is captured and paused at 0% before selector switching; keep the 200 ms break-before-make and one-second guard, then restart only the saved interrupted ramp.
+- An active nominal 12-second duty-step soft-start is captured and paused at 0% before selector switching; keep the 200 ms break-before-make and one-second guard, then restart only the saved interrupted ramp from 0%. It adds at most one count per 47 ms; missed intervals are not replayed after a delayed loop.
 - A completed ramp stays at 100% continuously through rail transitions; do not add an unnecessary pause or soft-start.
 - Fan stays ON/100% during handoff.
 - Explicit OFF, Hotside/NTC safety and OTA safe-output cancel deferred resumes. Adaptive entry/exit uses the safe-5V handoff without a redundant Peltier OFF/ON cycle.
@@ -58,7 +58,7 @@ See VOLTAGE_TRANSITION_MEMORY.md for the two separate reset incidents and full s
 - Adaptive Fan target uses floor(hotsideC) and delta = hotLimit − temperatureCategoryC. Delta ≤2°C→100%, 3–4→90%, 5–6→80%, 7–8→70%, 9–10→60%, ≥11→50%. At limit 40°C: 40/39/38→100%, 37/36→90%, 35/34→80%, 33/32→70%, 31/30→60%, ≤29→50%.
 - Fan target ramps in 10-point steps: +10 points per second; −10 points per ten seconds. Direction changes start a fresh clock. Adaptive at 5 V/9 V remains Fan 100%.
 - Raw-decimal safety is separate: at/above the configured limit, Fan 100% immediately and the existing safety supervisor shuts Peltier OFF.
-- Rapid Hotside-rise/rate-of-rise shutdown with manual re-arm is NOT IMPLEMENTED in V7.2.
+- Rapid Hotside-rise/rate-of-rise shutdown with manual re-arm is NOT IMPLEMENTED in V7.3.
 
 ## Touch, LEDs and persisted data
 
@@ -87,5 +87,5 @@ Static source contracts can verify strings, constants and code ordering. They do
 - Touch single tap advances from actual currentVoltage as V5→V9→V12→V5. The old direction flag is removed.
 - VOLTAGE_LOCK:ON|OFF is additive P1 using existing UUID/framing. VOLTAGE_LOCK and VOLTAGE_LOCK_SAVED are state telemetry. ACK/persistence does not replace actual VOLTAGE transition telemetry.
 - Denial feedback is a nonblocking two-pulse red LED state machine; OTA/Hotside/NTC safety overrides it.
-- This source description is not Arduino compile, BIN, NVS power-cycle, physical LED, rail/thermal or BLE validation. The active sketch header now says `V7.2 Firmware`, consistent with `FW_VERSION="V7.2"`; the earlier source-comment mismatch was corrected in a later comment-only source update. The live source blob is recorded above; no Firmware compile is implied.
+- This section records Lock Voltage and Touch behavior introduced in V7.2 and retained by active V7.3 source. The current source identity is listed above. Neither the earlier V7.2 report nor source-contract CI is an Arduino compile, BIN, NVS power-cycle, physical LED, rail/thermal or BLE validation.
 - Build #151 / run `43080954412` passed the hosted Flutter suite 171/171, including V7.2 source-contract tests against the same Firmware blob SHA. These Dart tests do not compile or run the Arduino sketch.
