@@ -122,7 +122,7 @@ jobs:
             fi
             slot_value="$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' <<< "${BASH_REMATCH[1]}")"
             printf -v markdown_tick '\x60'
-            if [ "\${#markdown_tick}" -ne 1 ] || [[ "$markdown_tick" != $'\x60' ]]; then
+            if [ "${#markdown_tick}" -ne 1 ] || [[ "$markdown_tick" != $'\x60' ]]; then
               echo "Internal parser error: markdown_tick must be exactly one ASCII backtick byte." >&2
               return 1
             fi
@@ -210,7 +210,7 @@ jobs:
           app_repair_domain_v2_classify() {
             local operation="$1"
             local path="$2"
-            local name="\${path##*/}"
+            local name="${path##*/}"
 
             case "$operation" in
               ADD|MODIFY) ;;
