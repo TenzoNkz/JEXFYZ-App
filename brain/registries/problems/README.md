@@ -8,7 +8,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
-| JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | BLOCKED | Latest task 003 owner trigger (#54) failed preflight step 3 on status-row formatting; the consumed trigger and zero-repair/no-retry task contract prohibit another attempt. Earlier task 001/002 incidents remain documented. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
+| JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | READY_FOR_REPAIR | Task 003 remains blocked/consumed; owner-approved Code Full successor `JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001` will harden status-row parsing. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
 
 
 ## Resolved problems
