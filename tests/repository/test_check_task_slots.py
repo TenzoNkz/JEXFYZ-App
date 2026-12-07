@@ -512,5 +512,15 @@ class TaskSlotContractTests(unittest.TestCase):
                 self.assertIsNone(app_repair_domain_v2_classify(path, operation))
 
 
+    def test_live_repository_task_slots_match_the_active_packet_and_scope_contract(self):
+        root = Path(__file__).resolve().parents[2]
+        errors = validate(
+            (root / "brain" / "operations" / "00_WORK_STATUS.md").read_text(encoding="utf-8"),
+            (root / "brain" / "operations" / "CHAT_TRANSFER.md").read_text(encoding="utf-8"),
+            (root / "brain" / "operations" / "CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8"),
+        )
+        self.assertEqual([], errors)
+
+
 if __name__ == "__main__":
     unittest.main()
