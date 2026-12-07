@@ -463,7 +463,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def test_protected_release_contract_marker_loop_does_not_clobber_task_marker(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        start = workflow.find("          verify_protected_release_contract() {")
+        start = workflow.find("verify_protected_release_contract() {")
         self.assertGreaterEqual(start, 0, "Signed workflow must define the protected Release contract verifier.")
         end = workflow.find("\n          }\n", start)
         self.assertGreater(end, start, "Protected Release contract verifier must have a function boundary.")
