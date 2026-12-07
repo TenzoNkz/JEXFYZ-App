@@ -91,6 +91,22 @@ def _scope_errors(scope: str) -> list[str]:
     return errors
 
 
+def _status_slot_identity(value: str) -> tuple[str, str | None]:
+    if value == "NONE" or value.startswith("NONE —"):
+        return ("NONE", None)
+    match = re.fullmatch(
+        r"(DRAFT|BLOCKED|READY_FOR_BUILD_COMMAND|IN_PROGRESS|COMPLETED|SUPERSEDED)"
+        r"\s+—\s+\x60([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)\x60(?:\s*;\s*[^|]+)?",
+        value,
+    )
+    if not match:
+        raise ValueError(
+            "BUILD_APP_TASK status row must contain an allowed state, one backticked task ID "
+            "and an optional semicolon suffix."
+        )
+    return (match.group(1), match.group(2))
+
+
 def validate(status: str, checkpoint: str, starters: str) -> list[str]:
     errors: list[str] = []
     try:
@@ -112,11 +128,15 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         errors.extend(_none_placeholder(active, "BUILD_APP_TASK"))
         return errors
 
-    task_match = re.search(r"([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)", build_slot)
-    if not task_match:
-        errors.append("BUILD_APP_TASK must name exactly one current task ID or be NONE.")
+    try:
+        slot_state, task_id = _status_slot_identity(build_slot)
+    except ValueError as exc:
+        errors.append(str(exc))
         return errors
-    task_id = task_match.group(1)
+    if slot_state == "NONE" or task_id is None:
+        errors.append("BUILD_APP_TASK: non-NONE status row must identify one active task.")
+        return errors
+
     headings = re.findall(
         rf"^###\s*BUILD_APP_TASK\s*[—-]\s*{re.escape(task_id)}\b[^\n]*$",
         active,
@@ -150,9 +170,14 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         if not _field(packet, label):
             errors.append(f"BUILD_APP_TASK: missing {label}")
 
-    state = _field(packet, "Status:").split()[0].strip("`")
+    state = _field(packet, "Status:").split()[0].strip(chr(96))
     if state not in STATUS_VALUES:
         errors.append(f"BUILD_APP_TASK: unsupported task state {state!r}.")
+    if state != slot_state:
+        errors.append(
+            f"BUILD_APP_TASK: status row state {slot_state!r} does not match packet state {state!r}."
+        )
+
     source_sha = _field(packet, "Exact source SHA:")
     tree_sha = _field(packet, "Exact recursive source tree SHA:")
     repair_base = _field(packet, "REPAIR_BASE_SHA:")
@@ -175,43 +200,96 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
     retry = _field(packet, "REPAIR_RETRY_ENABLED:").upper()
     marker = _field(packet, "REPAIR_COMMIT_MARKER:")
     failure = _field(packet, "Failing step record:")
-    try:
-        cycles = int(_field(packet, "MAX_REPAIR_CYCLES:"))
-    except ValueError:
-        cycles = -1
-        errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be an integer.")
+    build_mode = _field(packet, "Build mode:")
+    repair_mode = _field(packet, "Repair mode:")
+    owner_authorization = _field(packet, "Owner authorization:")
+    cycles_raw = _field(packet, "MAX_REPAIR_CYCLES:")
+    cycles_used_raw = _field(packet, "REPAIR_CYCLES_USED:")
+
+    continuous_mode = (
+        build_mode == "SIGNED_GITHUB_RELEASE"
+        and repair_mode == "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER"
+        and "DEC-BRAIN-024" in owner_authorization
+    )
+    cycles_used = 0
+    if cycles_raw == "UNBOUNDED":
+        if not continuous_mode:
+            errors.append(
+                "BUILD_APP_TASK: UNBOUNDED repair requires SIGNED_GITHUB_RELEASE, "
+                "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER and DEC-BRAIN-024."
+            )
+        if not cycles_used_raw:
+            errors.append("BUILD_APP_TASK: continuous repair requires REPAIR_CYCLES_USED.")
+        else:
+            try:
+                cycles_used = int(cycles_used_raw)
+                if cycles_used < 0:
+                    raise ValueError
+            except ValueError:
+                cycles_used = -1
+                errors.append("BUILD_APP_TASK: REPAIR_CYCLES_USED must be a non-negative integer.")
+        if scope.upper() == "NONE":
+            errors.append("BUILD_APP_TASK: continuous signed Release repair requires a non-empty WRITE_SCOPE.")
+        if not SHA_RE.fullmatch(repair_base):
+            errors.append("BUILD_APP_TASK: continuous repair requires a valid REPAIR_BASE_SHA.")
+    else:
+        if continuous_mode:
+            errors.append("BUILD_APP_TASK: DEC-BRAIN-024 continuous signed Release repair requires MAX_REPAIR_CYCLES=UNBOUNDED.")
+        try:
+            cycles = int(cycles_raw)
+        except ValueError:
+            cycles = -1
+            errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be an integer or an authorized UNBOUNDED value.")
+        if cycles_used_raw:
+            try:
+                cycles_used = int(cycles_used_raw)
+                if cycles_used < 0:
+                    raise ValueError
+            except ValueError:
+                cycles_used = -1
+                errors.append("BUILD_APP_TASK: REPAIR_CYCLES_USED must be a non-negative integer.")
 
     if scope.upper() == "NONE":
         if objective.upper() != "NONE":
             errors.append("BUILD_APP_TASK: WRITE_SCOPE=NONE requires WRITE_OBJECTIVE=NONE.")
-        if cycles != 0:
+        if cycles_raw != "0":
             errors.append("BUILD_APP_TASK: WRITE_SCOPE=NONE requires MAX_REPAIR_CYCLES=0.")
         if retry != "NO" or marker.upper() != "NONE":
             errors.append("BUILD_APP_TASK: run-only task requires REPAIR_RETRY_ENABLED=NO and REPAIR_COMMIT_MARKER=NONE.")
         if repair_base and source_sha and repair_base != source_sha:
             errors.append("BUILD_APP_TASK: run-only task requires REPAIR_BASE_SHA equal to Exact source SHA.")
+        if cycles_used_raw and cycles_used != 0:
+            errors.append("BUILD_APP_TASK: run-only task requires REPAIR_CYCLES_USED=0.")
     else:
         if objective.upper() == "NONE":
             errors.append("BUILD_APP_TASK: non-empty WRITE_SCOPE requires a specific WRITE_OBJECTIVE.")
         errors.extend(_scope_errors(scope))
-        if cycles < 1 or cycles > 3:
-            errors.append("BUILD_APP_TASK: scoped repairs require MAX_REPAIR_CYCLES between 1 and 3.")
+        if cycles_raw != "UNBOUNDED":
+            if cycles < 1 or cycles > 3:
+                errors.append("BUILD_APP_TASK: scoped finite repairs require MAX_REPAIR_CYCLES between 1 and 3.")
         if not marker or marker.upper() == "NONE":
             errors.append("BUILD_APP_TASK: scoped repairs require a task-specific REPAIR_COMMIT_MARKER.")
         elif not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{7,63}", marker):
             errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must be a unique uppercase task marker.")
         elif task_id not in marker:
             errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must contain the exact active task ID.")
+
     if retry not in {"YES", "NO"}:
         errors.append("BUILD_APP_TASK: REPAIR_RETRY_ENABLED must be YES or NO.")
     if retry == "YES" and (state != "IN_PROGRESS" or not failure or failure.upper() == "NONE"):
         errors.append("BUILD_APP_TASK: retries require IN_PROGRESS and an actual failing-step record.")
     if retry == "NO" and failure.upper() != "NONE":
         errors.append("BUILD_APP_TASK: failing-step evidence must be NONE while retry is disabled.")
+    if cycles_raw == "UNBOUNDED" and state == "READY_FOR_BUILD_COMMAND":
+        if retry != "NO" or failure.upper() != "NONE" or cycles_used != 0:
+            errors.append("BUILD_APP_TASK: initial signed Release task requires retry NO, failure NONE and REPAIR_CYCLES_USED=0.")
+        if source_sha and repair_base != source_sha:
+            errors.append("BUILD_APP_TASK: initial signed Release task requires REPAIR_BASE_SHA equal to Exact source SHA.")
+    if cycles_raw == "UNBOUNDED" and state == "IN_PROGRESS" and retry == "YES" and cycles_used < 1:
+        errors.append("BUILD_APP_TASK: repair continuation requires REPAIR_CYCLES_USED greater than zero.")
     if "REPAIR_ALLOWLIST:" in packet:
         errors.append("BUILD_APP_TASK: legacy REPAIR_ALLOWLIST is retired; use exact WRITE_SCOPE.")
     return errors
-
 
 def main() -> int:
     missing = [path for path in (STATUS, CHECKPOINT, STARTERS) if not path.is_file()]
