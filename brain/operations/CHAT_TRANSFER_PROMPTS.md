@@ -90,7 +90,7 @@ READ:
 - `brain/operations/CHAT_TRANSFER.md` — active BUILD_APP_TASK and linked Code Full closeout
 - `brain/operations/CHAT_TRANSFER_PROMPTS.md`
 - `brain/memory/MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md`
-- `docs/validation/APP_BUILD_NOTES.md` and the existing guarded `.github/workflows/jexfyz-app-build-trigger.yml`
+- `docs/validation/APP_BUILD_NOTES.md`, `docs/templates/BUILD_APP_TASK_TEMPLATE.md`, `scripts/check_task_slots.py`, the linked task/problem record and the existing guarded `.github/workflows/jexfyz-app-build-trigger.yml`
 - Relevant App source/native build files, problem records and full task evidence
 
 CONTINUE:
@@ -101,6 +101,7 @@ CONTINUE:
 - Inspect every actual failing run/job/step. For an App source/test/native-build failure, repair the root cause inside the active task's App repair envelope; add/update a regression test where appropriate; inspect the complete diff and preserve every existing test and security/release gate.
 - After each repair commit, wait for GitHub Actions Source Validation to reach terminal SUCCESS on that exact new SHA. Update the Build App task's current SHA/tree and run/job provenance, then create a new owner-authored issue trigger with the same active task ID and the new expected SHA. Never reuse the consumed issue event or repeat an unchanged failing run.
 - Continue evidence-led repair/validation/build attempts until the existing GitHub Release/tag `jexfyz-latest` is published and the downloaded APK plus matching source archive have verified identity, count, size, SHA-256 and byte-for-byte integrity, or a genuine external/owner/dependency/credential/permission/security/safety blocker remains. There is no arbitrary three-cycle cap for this JE owner-authorized flow; blind/no-change retries are forbidden.
+- For this DEC-BRAIN-024 signed-release task, the task-slot checker must accept `MAX_REPAIR_CYCLES=UNBOUNDED` only with `Build mode=SIGNED_GITHUB_RELEASE`, `Repair mode=CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER`, owner authorization `DEC-BRAIN-024`, an exact App-path `WRITE_SCOPE`, `REPAIR_BASE_SHA`, task-specific `REPAIR_COMMIT_MARKER`, monotonic `REPAIR_CYCLES_USED`, exact source-validation SHA/run/job and task/status row parity. Historical finite 1–3-cycle tasks and run-only `WRITE_SCOPE=NONE` remain unchanged. Every repair attempt must verify the complete `REPAIR_BASE_SHA..HEAD` diff stays within WRITE_SCOPE before signing.
 - Repair scope excludes dependencies/lockfiles, new packages/toolchain upgrades, app identity, production secrets/signing/certificates, permission escalation, production Firebase/backend, release workflow self-modification, Firmware, BLE/P1 protocol/security, protected OTA, device/serial/GPIO, flashing and physical work. Route a release-workflow defect to Diskusi and Code Full for a separate correction package.
 - The owner has authorized automatic publication only to the existing GitHub Release/tag `jexfyz-latest` after all gates pass. Do not publish AABs, Play Store, Firebase App Distribution or another channel. Do not disclose or change signing secrets/certificates.
 - A successful GitHub Release does not prove whole-App visual/OEM, BLE/cooler, OTA or physical acceptance. Record those independent outcomes truthfully.
