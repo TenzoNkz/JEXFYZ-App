@@ -1,14 +1,14 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** The signed-release task `JE-APP-REPAIR-TO-RELEASE-001` is COMPLETED: owner issue #61 and workflow run `47885089634` succeeded through publish and re-downloaded asset verification. The current owner request is the separate App icon-quality task `JE-APP-HOME-ICON-QUALITY-001`, READY_FOR_EXECUTION_COMMAND, linked to problem `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001`. The compact Voltage-bolt overdraw explanation remains a hypothesis pending golden/widget reproduction.
+> **Current disposition:** The signed-release task `JE-APP-REPAIR-TO-RELEASE-001` is COMPLETED: owner issue #61 and workflow run `47885089634` succeeded through publish and re-downloaded asset verification; the active `BUILD_APP_TASK` slot is now `NONE`, with the completed packet retained as history. The current owner request is `JE-APP-HOME-ICON-QUALITY-001`, READY_FOR_EXECUTION_COMMAND, linked to `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001`. The compact Voltage-bolt overdraw explanation remains a hypothesis. Supporting CI issue `JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001` records the Documentation Validation live-slot test failure; its test-only fix is included in the current Code Work Package.
 
 ## Current checkpoint
 
 | Topic | Current record |
 |---|---|
 | Owner decision | DEC-BRAIN-024 plus owner clarification (2026-12-07): after Code Full handoff, Build App receives Code Full-equivalent self-repair across the fixed App-delivery domain `APP_REPAIR_DOMAIN_V2`, including its own build/validation workflow, tests, Android config and evidenced dependency/toolchain causes. Exact-SHA validation, fresh owner issue, release/security guards and protected exclusions remain mandatory. |
-| Active Code task | `JE-APP-HOME-ICON-QUALITY-001` — READY_FOR_EXECUTION_COMMAND. Refine the compact Voltage bolt and audit all Home status/action glyphs for verified rendering or motion issues. Exact App source/test/golden paths and acceptance criteria are in `brain/operations/CHAT_TRANSFER.md`; Code Full runs Source + Docs Validation only and must not trigger/build/sign/publish. |
-| Build App task | `JE-APP-REPAIR-TO-RELEASE-001` — COMPLETED. Owner issue #61 / signed workflow run `47885089634`; preflight/build/publish jobs `146859907094`, `146860137112`, `146866947071` all SUCCESS. Existing `jexfyz-latest` and downloaded APK/source ZIP were verified. Do not reuse issues #55–#61. A new Build App task for the icon work may be linked only after Code Full's exact-SHA Source + Docs closeout. |
+| Active Code task | `JE-APP-HOME-ICON-QUALITY-001` — READY_FOR_EXECUTION_COMMAND. Refine the compact Voltage bolt and audit all Home status/action glyphs for verified rendering or motion issues. Also update `tests/repository/test_je_app_workflow_contract.py` so the signed Release parser live-state test accepts the canonical NONE slot after the previous task completes; retain valid READY/IN_PROGRESS parser fixture tests. Exact source/test/golden paths and acceptance criteria are in `brain/operations/CHAT_TRANSFER.md`; Code Full runs Source + Docs Validation only and must not trigger/build/sign/publish. |
+| Build App task | Active slot: `NONE`. Historical task `JE-APP-REPAIR-TO-RELEASE-001` — COMPLETED. Owner issue #61 / signed workflow run `47885089634`; preflight/build/publish jobs `146859907094`, `146860137112`, `146866947071` all SUCCESS. Existing `jexfyz-latest` and downloaded APK/source ZIP were verified. Do not reuse issues #55–#61. A new Build App task for the icon work may be linked only after Code Full's exact-SHA Source + Docs closeout. |
 | Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
 | Repair policy | For the DEC-BRAIN-024 signed-release task only, Build App will use `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2`: a fixed, independently enforced domain covering App code/tests, Android/native build, evidence-backed dependencies/toolchain, signed Build App + Source Validation workflows, repository scripts/tests, Build App docs and limited task metadata. Each fix needs real failed-step evidence, task marker, monotonic count, full domain-diff validation, exact-SHA Source Validation SUCCESS and a fresh owner-authored issue. Continue to verified Release/assets or genuine protected/external blocker; no blind retries. `WRITE_SCOPE=NONE` and historical task scopes remain unchanged. |
 | New unresolved problem | `JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001` — READY_FOR_REPAIR. Signed Release preflight rejects a valid backticked BUILD_APP_TASK row because `markdown_tick` is over-escaped. Original source-validation/task-SHA provenance problem is RESOLVED_VERIFIED. |
@@ -42,6 +42,15 @@ Start the existing dedicated JE `Eksekusi Code Full!` conversation using the ful
 - The former Parent package `BRAIN-JE-FULL-APP-REBUILD-001` is superseded for future JE execution by DEC-BRAIN-024. Parent Eksekusi remains its own separate counter/chat and is no longer the future JE App implementation/build route.
 - Preserve Parent takeover DEC-BRAIN-023 / BRAIN-JE-LOGOS-CLEAR-001 history and consumed JE issues/tasks as immutable evidence.
 - LOGOS S10 remains read-only and is not part of this JE work order.
+
+
+## Documentation Validation regression — completed Build App slot — 2026-12-08
+
+- Run `47892685701` / job `146886893449` failed three live-state tests after a completed Release task was represented as `COMPLETED` in the active `BUILD_APP_TASK` row.
+- The checker already supports `BUILD_APP_TASK = NONE` with exactly one explicit `### BUILD_APP_TASK — NONE` checkpoint placeholder. Diskusi has set the slot to NONE and retained the finished Release task packet as COMPLETED history.
+- New problem record: `JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001`.
+- The stale `test_live_signed_release_status_row_is_accepted_by_the_signed_workflow_parser` currently parses the live row unconditionally and expects the old task ID. The current Code WP allows MODIFY to `tests/repository/test_je_app_workflow_contract.py` to branch on a canonical NONE slot while its existing fixture tests continue to prove READY/IN_PROGRESS parser acceptance and malformed/NONE trigger rejection.
+- No checker, parser, workflow, security or build gate change is authorized by this correction. The regression remains OPEN until Code Full's exact-SHA Documentation + Source Validation succeeds.
 
 ## Latest Diskusi handover — Home status icon quality — 2026-12-08
 
