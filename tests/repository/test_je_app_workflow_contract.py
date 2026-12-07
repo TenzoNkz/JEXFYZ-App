@@ -431,6 +431,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             '"tests/repository/**"',
             '"scripts/**"',
             '"app/android/**"',
+            '"app/android/gradle/**"',
             '".github/workflows/jexfyz-app-build-trigger.yml"',
             '"app/lib/**"',
             '"app/test/**"',
