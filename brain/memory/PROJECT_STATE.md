@@ -1,28 +1,24 @@
 # JE X FYZ — Current Project State
 
-Last reconciled: 2026-12-07 (Asia/Jakarta).
+Last reconciled: 2026-12-07 (Asia/Jakarta). Authority: JE Master Policy / DEC-BRAIN-024.
 
 ## Current execution
 
-- Current execution authority: OWNER OVERRIDE — 2026-12-07. The owner transferred the remaining JE Debug status-row parser remediation to Child Eksekusi Code Full through READY package `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`. This supersedes prior Parent Eksekusi-only routing for this bounded JE successor only; it does not reopen task 003, transfer LOGOS or authorize Build App, Release or physical operations.
-- JE Stage A is COMPLETED on source SHA `7e465596a302efa6aec4720732558ed425cbd1b5`, tree `3ca00bc4fb382c478dbc3d0faf681ea52a75b391` (348 recursive entries, `truncated=false`). Its scoped implementation changed only `.github/workflows/jexfyz-app-debug-build.yml` and `tests/repository/test_je_app_workflow_contract.py`.
-- Documentation Validation run/job `47700300551 / 146242574406` and Flutter Source Validation `47700300623 / 146242611317` both reached terminal SUCCESS on that exact Stage A SHA. The ordinary-push Debug workflow was SKIPPED as designed; it did not build an APK.
-- Current Child `BUILD_APP_TASK`: `JE-DEBUG-APK-LATEST-003`, IN_PROGRESS with terminal disposition BLOCKED — `PREFLIGHT_STATUS_ROW_FORMAT_MISMATCH`. It is run-only: `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`, `REPAIR_RETRY_ENABLED=NO`, cycles `0/0`.
-- Owner issue [#54](https://github.com/TenzoNkz/JEXFYZ-App/issues/54) was consumed by Debug run [47701429020](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47701429020) / job `146246137307`. Live API evidence confirms completed FAILURE at preflight step 3 because the task-status row lacked the required Markdown backticks around the task ID. All subsequent build/QC/artifact steps were SKIPPED; artifact count was zero. Issue #54 remains OPEN but must not be reopened, edited or reused.
-- Do not retry task 003, repair its metadata under that task, rerun its consumed issue, or create a duplicate trigger. The separate test-only Code Full status-row contract regression package `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is READY. Any later Debug attempt must use a fresh successor Build App task and its own trigger after exact-SHA validations. The previous conditional signed Release authorization does not carry over; Release remains NOT AUTHORIZED.
-- Detailed task packet, trigger evidence and validation gates remain in the active section of [CHAT_TRANSFER.md](../operations/CHAT_TRANSFER.md). The related problem record is [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md).
+- **Active owner-approved workflow:** JE Diskusi! → Eksekusi Code Full! → Eksekusi Build App!, three distinct continuing conversations with independent counters.
+- **Active Code Work Package:** `JE-APP-FULL-REBUILD-001` — READY_FOR_EXECUTION_COMMAND. Full App Dart/test/native audit, evidence-led cleanup, Source Validation path coverage, and exact task/SHA/Source Validation preflight in the signed Build App workflow. Authoritative packet is the active section of `brain/operations/CHAT_TRANSFER.md`.
+- **Build App task:** NONE until Code Full completes and Documentation Validation plus Flutter Source Validation both reach terminal SUCCESS on the same exact final SHA. Then create linked `JE-APP-REPAIR-TO-RELEASE-001` with final SHA/tree and successful run/job provenance.
+- **Normal delivery:** Code Full exact-SHA validation → owner-authored issue trigger for existing signed `.github/workflows/jexfyz-app-build-trigger.yml` → Build App QC/official signing → existing GitHub Release/tag `jexfyz-latest` → download and verify the APK and corresponding source archive. A separate Debug APK is optional, not mandatory.
+- **Build App repair:** evidence-led App code/test/native-build repairs inside the exact active task repair envelope; every repair commit needs exact-SHA Source Validation SUCCESS and a fresh owner-authored trigger. Continue until existing Release and downloaded assets verify or a genuine external/owner/dependency/credential/security/safety blocker remains. No blind retries or reuse of consumed issues.
+- **Active delivery problem:** `JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001` — READY_FOR_REPAIR under the active Code WP. Source Validation omits repository tests and approved Android native/config paths; signed Release issue guard is not yet bound to TASK_ID, EXPECTED_SOURCE_SHA and exact-SHA Source Validation API provenance.
+- **Historical supersession:** test-only Code WP `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY the active full-App Code WP; its source commit and Docs Validation evidence are preserved. Parent package `BRAIN-JE-FULL-APP-REBUILD-001` is superseded for future JE execution by DEC-BRAIN-024.
+- **Historical blocked Build App task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED — run `47701429020` / job `146246137307` failed preflight step 3 on the backtick status-row mismatch; later steps skipped; zero APK/artifacts. Tasks 001/002/003 and issues #52/#53/#54 remain immutable consumed history. Do not rerun or reuse.
+- **Last fully validated App source baseline:** `7e465596a302efa6aec4720732558ed425cbd1b5`; Documentation Validation `47700300551 / 146242574406` and Flutter Source Validation `47700300623 / 146242611317` both SUCCESS on that same SHA; Flutter 3.47.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer 158 informational findings and no warnings/errors; Flutter tests 366/366 PASS. This historic pass is not a new validation of current main after DEC-BRAIN-024 changes.
 
 ## Product and safety disposition
 
-- Product/hardware work remains PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain unverified.
-- Preserve BLE/P1, ESP32-C3, OTA, localization, persisted data, signing/release and physical-safety constraints. Firmware, BLE/P1, OTA, device, serial, GPIO, flashing and physical operations were NOT PERFORMED and are not authorized by the Debug Build incident.
-- No APK, AAB, Debug artifact, signing operation or Release was produced by task 003. Stage A source validation must not be represented as Android build or release evidence.
-
-
-## Owner override — Child Code Full JE parser successor — 2026-12-07
-
-- OWNER-DECIDED: The owner affirmatively revoked Parent Eksekusi-only routing for the remaining JE Debug status-row contract regression and assigned the bounded successor to Child Eksekusi Code Full.
-- READY package: `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; the only implementation path is `tests/repository/test_je_app_workflow_contract.py`; the production workflow/parser remains unchanged. Execution persistence is limited to the active checkpoint and current status fields.
-- Objective: add a test-only regression guard that runs the actual canonical status file through the existing strict Debug workflow Bash parser and verifies that its parsed task ID/state match the active Build App packet.
-- Build App task 003 and issue #54 remain BLOCKED/consumed; no retry, Build App dispatch, APK, artifact or Release. A fresh Build App task will be prepared only after Code Full exact-SHA validations pass.
-- LOGOS S10 remains READ ONLY; Firmware, BLE/P1, OTA, device, serial, GPIO, flashing and physical operations remain NOT PERFORMED / WAITING_OWNER.
+- Preserve JE Cooler identity and app ID/version, existing data/preferences/SQLite schemas, localization, BLE/P1, one session owner, telemetry truth, notification IDs/channels, Floating Monitor contracts and protected firmware behavior.
+- BLE App identity authorization remains NOT IMPLEMENTED: bonded Just Works plus `SYNC_READY` does not establish official App identity. Trusted enrollment/backend and Firmware-pinned challenge/signature controls remain a separate cross-layer security task.
+- OTA remains protected/frozen. Current Online OTA certificate identity, Secure Boot/eFuse and anti-rollback states remain unverified; no OTA or Firmware changes are authorized here.
+- Whole-App Android/OEM/native Floating Monitor visual acceptance remains VISUAL NOT VERIFIED. Real BLE/cooler, electrical/thermal, Firmware and physical/bench validation remain WAITING_OWNER / NOT TESTED.
+- No App dependency/lockfile change, new package/toolchain upgrade, Firebase/backend production, secret/certificate change, Firmware compile/flash, device/serial/GPIO, energized loads or physical operation has occurred in this Diskusi package preparation.
+- LOGOS S10 remains unaffected and read-only. Parent DEC-BRAIN-023 remains historical for its exact former package only; future JE App work uses the three Child lanes.
