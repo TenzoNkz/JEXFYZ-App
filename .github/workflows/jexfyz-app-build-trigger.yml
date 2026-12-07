@@ -210,13 +210,21 @@ jobs:
           app_repair_domain_v2_classify() {
             local operation="$1"
             local path="$2"
-            local name="${path##*/}"
+            local name="\${path##*/}"
+            local name_lower="\${name,,}"
+            local path_lower="\${path,,}"
+            local segment
+            local -a path_segments=()
 
             case "$operation" in
               ADD|MODIFY) ;;
               *) return 1 ;;
             esac
-            [[ -n "$path" && "$path" != /* && "$path" != *..* && "$path" != *\\* && "$path" != *//* ]] || return 1
+            [[ -n "$path" && "$path" != /* && "$path" != */ && "$path" != *\\* ]] || return 1
+            IFS='/' read -r -a path_segments <<< "$path"
+            for segment in "\${path_segments[@]}"; do
+              [[ -n "$segment" && "$segment" != "." && "$segment" != ".." ]] || return 1
+            done
 
             case "$path" in
               brain/operations/CHAT_TRANSFER.md|brain/operations/00_WORK_STATUS.md)
@@ -252,12 +260,12 @@ jobs:
                 ;;
             esac
 
-            case "$name" in
+            case "$name_lower" in
               .env*|key.properties|google-services.json|.firebaserc|*firebase*|*signing*)
                 return 1
                 ;;
             esac
-            case "$path" in
+            case "$path_lower" in
               *.apk|*.aab|*.aar|*.jar|*.so|*.jks|*.keystore|*.p12|*.pfx|*.pem|*.key|*.crt|*.cer|*.png|*.jpg|*.jpeg|*.webp|*.gif|*.ico)
                 return 1
                 ;;
@@ -287,7 +295,6 @@ jobs:
             esac
             return 1
           }
-
           verify_app_repair_domain_v2_contract() {
             local base_sha="$1"
             local base_workflow="$RUNNER_TEMP/app-repair-domain-v2-workflow-base.txt"
