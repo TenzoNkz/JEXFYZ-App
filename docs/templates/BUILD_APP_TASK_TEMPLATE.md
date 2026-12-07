@@ -10,6 +10,7 @@
 - Source Validation run/job/result: <run ID> / <successful job ID> / SUCCESS.
 - Source Validation exact SHA: <must equal the task's Exact source SHA>.
 - Documentation Validation run/job/result: <run ID> / <successful job ID> / SUCCESS.
+- Documentation Validation exact SHA: <40-character original Code Full SHA; must equal REPAIR_BASE_SHA and remains historical during later App-only repairs>.
 - Initial repair base SHA (`REPAIR_BASE_SHA`): <40-character first Code Full validated source SHA; this remains fixed throughout the repair loop>.
 - `WRITE_OBJECTIVE`: `REPAIR_APP_BUILD_OR_QC_FAILURES` — correct evidence-backed App source/test/native-build failures without changing product requirements or weakening gates.
 - `WRITE_SCOPE`: <exact semicolon-separated MODIFY/ADD/DELETE App-owned paths; no wildcards>. It may include approved `app/lib/**`, `app/test/**`, named Kotlin App source paths and individually listed Android build files, but must never include the Release workflow, dependency/lockfile, secrets/certificates, app identity, protected OTA/BLE/Firmware or physical paths.

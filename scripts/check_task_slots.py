@@ -26,6 +26,10 @@ def _field(packet: str, label: str) -> str:
     return match.group(1).strip() if match else ""
 
 
+def _field_count(packet: str, label: str) -> int:
+    return len(re.findall(rf"^-\s*{re.escape(label)}\s*.*$", packet, re.M))
+
+
 def _none_placeholder(active: str, name: str) -> list[str]:
     errors: list[str] = []
     headings = re.findall(rf"^###\s*{re.escape(name)}\s*[—-]\s*NONE\s*$", active, re.M)
@@ -158,6 +162,8 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         "Exact recursive source tree SHA:",
         "Source Validation run/job/result:",
         "Source Validation exact SHA:",
+        "Documentation Validation run/job/result:",
+        "Documentation Validation exact SHA:",
         "REPAIR_BASE_SHA:",
         "WRITE_OBJECTIVE:",
         "WRITE_SCOPE:",
@@ -167,8 +173,16 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         "Failing step record:",
     )
     for label in required:
-        if not _field(packet, label):
+        count = _field_count(packet, label)
+        if count == 0:
             errors.append(f"BUILD_APP_TASK: missing {label}")
+        elif count != 1:
+            errors.append(f"BUILD_APP_TASK: expected exactly one {label}; found {count}.")
+
+    for label in ("Build mode:", "Repair mode:", "Owner authorization:", "REPAIR_CYCLES_USED:"):
+        count = _field_count(packet, label)
+        if count > 1:
+            errors.append(f"BUILD_APP_TASK: expected at most one {label}; found {count}.")
 
     state = _field(packet, "Status:").split()[0].strip(chr(96))
     if state not in STATUS_VALUES:
@@ -190,10 +204,18 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
 
     validation = _field(packet, "Source Validation run/job/result:")
     validation_sha = _field(packet, "Source Validation exact SHA:")
-    if len(re.findall(r"\b\d{8,}\b", validation)) < 2 or "SUCCESS" not in validation:
-        errors.append("BUILD_APP_TASK: Source Validation must record run, job and SUCCESS.")
+    documentation_validation = _field(packet, "Documentation Validation run/job/result:")
+    documentation_validation_sha = _field(packet, "Documentation Validation exact SHA:")
+    if not re.fullmatch(r"\s*\d{8,}\s*/\s*\d{8,}\s*/\s*SUCCESS\s*", validation):
+        errors.append("BUILD_APP_TASK: Source Validation must record exactly one numeric run ID, job ID and SUCCESS result.")
+    if not re.fullmatch(r"\s*\d{8,}\s*/\s*\d{8,}\s*/\s*SUCCESS\s*", documentation_validation):
+        errors.append("BUILD_APP_TASK: Documentation Validation must record exactly one numeric run ID, job ID and SUCCESS result.")
     if source_sha and validation_sha != source_sha:
         errors.append("BUILD_APP_TASK: Source Validation exact SHA must equal Exact source SHA.")
+    if not SHA_RE.fullmatch(documentation_validation_sha):
+        errors.append("BUILD_APP_TASK: Documentation Validation exact SHA must be a 40-character commit SHA.")
+    if repair_base and documentation_validation_sha != repair_base:
+        errors.append("BUILD_APP_TASK: Documentation Validation exact SHA must equal the original REPAIR_BASE_SHA.")
 
     objective = _field(packet, "WRITE_OBJECTIVE:")
     scope = _field(packet, "WRITE_SCOPE:")
@@ -206,11 +228,18 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
     cycles_raw = _field(packet, "MAX_REPAIR_CYCLES:")
     cycles_used_raw = _field(packet, "REPAIR_CYCLES_USED:")
 
+    mode_fields_present = any((build_mode, repair_mode, owner_authorization))
+    mode_fields_complete = all((build_mode, repair_mode, owner_authorization))
+    if mode_fields_present and not mode_fields_complete:
+        errors.append("BUILD_APP_TASK: signed Release mode requires Build mode, Repair mode and Owner authorization together.")
+
     continuous_mode = (
         build_mode == "SIGNED_GITHUB_RELEASE"
         and repair_mode == "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER"
-        and "DEC-BRAIN-024" in owner_authorization
+        and owner_authorization == "DEC-BRAIN-024"
     )
+    if mode_fields_complete and not continuous_mode:
+        errors.append("BUILD_APP_TASK: unsupported signed Release mode or owner authorization.")
     cycles_used = 0
     if cycles_raw == "UNBOUNDED":
         if not continuous_mode:
@@ -232,6 +261,8 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
             errors.append("BUILD_APP_TASK: continuous signed Release repair requires a non-empty WRITE_SCOPE.")
         if not SHA_RE.fullmatch(repair_base):
             errors.append("BUILD_APP_TASK: continuous repair requires a valid REPAIR_BASE_SHA.")
+        if state not in {"READY_FOR_BUILD_COMMAND", "IN_PROGRESS"}:
+            errors.append("BUILD_APP_TASK: continuous signed Release task must be READY_FOR_BUILD_COMMAND or IN_PROGRESS.")
     else:
         if continuous_mode:
             errors.append("BUILD_APP_TASK: DEC-BRAIN-024 continuous signed Release repair requires MAX_REPAIR_CYCLES=UNBOUNDED.")
@@ -248,6 +279,8 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
             except ValueError:
                 cycles_used = -1
                 errors.append("BUILD_APP_TASK: REPAIR_CYCLES_USED must be a non-negative integer.")
+        if cycles >= 0 and cycles_used > cycles:
+            errors.append("BUILD_APP_TASK: REPAIR_CYCLES_USED cannot exceed MAX_REPAIR_CYCLES.")
 
     if scope.upper() == "NONE":
         if objective.upper() != "NONE":
@@ -278,6 +311,8 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         errors.append("BUILD_APP_TASK: REPAIR_RETRY_ENABLED must be YES or NO.")
     if retry == "YES" and (state != "IN_PROGRESS" or not failure or failure.upper() == "NONE"):
         errors.append("BUILD_APP_TASK: retries require IN_PROGRESS and an actual failing-step record.")
+    if retry == "YES" and not re.fullmatch(r"\s*\d{8,}\s*/\s*\d{8,}\s*/\s*\S.+\s*", failure):
+        errors.append("BUILD_APP_TASK: retry evidence must identify a concrete numeric run ID, job ID and failing step.")
     if retry == "NO" and failure.upper() != "NONE":
         errors.append("BUILD_APP_TASK: failing-step evidence must be NONE while retry is disabled.")
     if cycles_raw == "UNBOUNDED" and state == "READY_FOR_BUILD_COMMAND":
@@ -285,8 +320,11 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
             errors.append("BUILD_APP_TASK: initial signed Release task requires retry NO, failure NONE and REPAIR_CYCLES_USED=0.")
         if source_sha and repair_base != source_sha:
             errors.append("BUILD_APP_TASK: initial signed Release task requires REPAIR_BASE_SHA equal to Exact source SHA.")
-    if cycles_raw == "UNBOUNDED" and state == "IN_PROGRESS" and retry == "YES" and cycles_used < 1:
-        errors.append("BUILD_APP_TASK: repair continuation requires REPAIR_CYCLES_USED greater than zero.")
+    if cycles_raw == "UNBOUNDED" and state == "IN_PROGRESS":
+        if retry != "YES":
+            errors.append("BUILD_APP_TASK: continuous repair continuation requires REPAIR_RETRY_ENABLED=YES.")
+        if retry == "YES" and cycles_used < 1:
+            errors.append("BUILD_APP_TASK: repair continuation requires REPAIR_CYCLES_USED greater than zero.")
     if "REPAIR_ALLOWLIST:" in packet:
         errors.append("BUILD_APP_TASK: legacy REPAIR_ALLOWLIST is retired; use exact WRITE_SCOPE.")
     return errors
