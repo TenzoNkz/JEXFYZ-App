@@ -13,11 +13,11 @@ JE's normal App delivery path is now Diskusi → Code Full → Build App → exi
 
 ### Build App self-repair loop
 
-- When the signed Build App workflow fails, Build App must diagnose its actual failed job/step. It may repair App-owned Dart source/tests and approved Android native/build files inside the active task repair envelope.
-- Every repair must preserve all existing tests and release/security gates, add regression coverage when appropriate, and pass Source Validation on its exact newly committed SHA before a new build trigger.
+- When the signed Build App workflow fails, Build App must diagnose the actual failed job/step and may repair any evidence-backed App-delivery defect included in the active task's repair domain.
+- Every repair must preserve all existing tests and release/security gates, add regression coverage when appropriate, and pass Source Validation on its exact newly committed SHA before a fresh build trigger.
 - Update the active Build App task's exact SHA/tree and successful Source Validation run/job, then create one fresh owner-authored issue containing the exact task ID and expected source SHA. Never reuse an issue event already consumed.
 - Continue until the existing GitHub Release and both downloaded assets are verified, or a genuine external/owner/dependency/credential/permission/security/safety blocker remains. No arbitrary three-cycle cap applies; blind or unchanged retries are prohibited.
-- The Build App repair envelope excludes dependency/lockfile changes, package/toolchain upgrades, signing secrets/certificates, app identity, permission escalation, Firebase/backend production, Release workflow self-modification, Firmware, BLE/P1, protected OTA and physical/device work. Workflow-definition defects route to Diskusi and Code Full.
+- Under activated DEC-BRAIN-024 APP_REPAIR_DOMAIN_V2, Build App may self-repair the signed Build App and read-only Source Validation workflow definitions, repository build tooling and contract tests within the fixed classifier, task marker and cycle checks. Preserve all immutable authority, least-privilege permission, production signer, identity, BLE/P1/OTA/Firmware and Release-integrity contracts. If a workflow step is frozen byte-for-byte against the task baseline, a correction to that step must be validated and included in the newly activated baseline before another initial trigger; subsequent repair attempts must preserve that frozen step. Physical/device work and protected product/security surfaces remain excluded.
 
 ### Current signed-release guard contract — APP_REPAIR_DOMAIN_V2 — Code Full implementation
 
