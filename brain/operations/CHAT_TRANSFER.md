@@ -32,13 +32,13 @@
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
 - Repair domain activation state: ACTIVE
 - REPAIR_CYCLES_USED: 0
-- Exact source SHA: 58f135e22219d720262a2438e41083a64515f978
-- Exact recursive source tree SHA: 4fa8361e067a1aebc71fb50ff564570010f88736
-- Source Validation run/job/result: 47880685774 / 146844489947 / SUCCESS
-- Source Validation exact SHA: 58f135e22219d720262a2438e41083a64515f978
-- Documentation Validation run/job/result: 47880685888 / 146844256233 / SUCCESS
-- Documentation Validation exact SHA: 58f135e22219d720262a2438e41083a64515f978
-- REPAIR_BASE_SHA: 58f135e22219d720262a2438e41083a64515f978
+- Exact source SHA: 74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97
+- Exact recursive source tree SHA: 90c386fe18bf1faacc6e282dcd8dd4c170b3a22c
+- Source Validation run/job/result: 47883997632 / 146856036977 / SUCCESS
+- Source Validation exact SHA: 74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97
+- Documentation Validation run/job/result: 47883997402 / 146856011736 / SUCCESS
+- Documentation Validation exact SHA: 74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97
+- REPAIR_BASE_SHA: 74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97
 - WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix concrete evidence-backed App build/QC defects while preserving every existing product, security and signed Release gate.
 - WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
 - MAX_REPAIR_CYCLES: UNBOUNDED
@@ -60,8 +60,8 @@
 - `REPAIR_CYCLES_USED` equals the number of distinct implementation-bearing repair commits in `REPAIR_BASE_SHA..HEAD`. Task/status-only metadata changes and failed attempts without an implementation commit do not increment the counter. Initial Build App dispatch uses READY + retry NO + failing step NONE + cycles 0. Every repair continuation requires a concrete failed Build App run/job/step, evidence-backed change, retry YES, monotonic counter, exact task markers, and terminal exact-SHA Source Validation SUCCESS before a fresh issue.
 - Dependency/toolchain changes require a recorded failing log demonstrating necessity, the smallest viable correction, reproducible locked resolution and full compatibility/security validation. No package changes by default.
 - Preserve official production signer identity and certificate, Java 17 / Flutter 3.47.2 / Gradle 9.3.1, application ID `com.horizontalzzz.jexfyz`, Flutter version `1.0.0+3`, Android version name `Telegram @horizontalzzz`, V1/V2/V3 signatures, source archive parity, existing `jexfyz-latest` Release/tag, exactly two expected assets and downloaded byte/hash verification. Do not weaken gates, reveal secrets, publish an AAB/store artifact or bypass owner/task/source-validation checks.
-- Continue evidence-backed repairs and fresh issue attempts until the existing signed Release and both downloaded assets are verified, or a concrete protected/external/credential/permission/service/owner blocker remains. Do not reuse issues #55/#56/#57/#58/#59 or historical issues #52/#53/#54. No Debug APK stage is required by DEC-BRAIN-024.
-- Build App has fixed the Source Validation API continuations, added safe preflight diagnostics, corrected task-marker variable shadowing, and now corrected source archiving to run git archive from GITHUB_WORKSPACE while preserving app/ paths. The exact-SHA archive integration regression is included in validated baseline 58f135e22219d720262a2438e41083a64515f978. The task remains READY with zero repair commits since this new baseline.
+- Continue evidence-backed repairs and fresh issue attempts until the existing signed Release and both downloaded assets are verified, or a concrete protected/external/credential/permission/service/owner blocker remains. Do not reuse issues #55/#56/#57/#58/#59/#60 or historical issues #52/#53/#54. No Debug APK stage is required by DEC-BRAIN-024.
+- Build App has fixed the Source Validation API continuations, added safe preflight diagnostics, corrected task-marker variable shadowing, corrected source archiving from GITHUB_WORKSPACE, and made all checkout-free publisher/round-trip gh release calls target GITHUB_REPOSITORY explicitly. The source archive and publisher integration regressions are included in validated baseline 74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97. The task remains READY with zero repair commits since this new baseline.
 
 ### BUILD_APP_ATTEMPT_1 — preflight blocked — 2026-12-07
 
@@ -1006,6 +1006,19 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - **Documentation Validation:** SUCCESS — run 47880685888 / job 146844256233, exact same SHA; 122/122 repository tests passed; 145 tracked Markdown files checked with no broken links or heading fragments.
 - **Active task reset:** Exact source SHA/tree, both validation run/job records and REPAIR_BASE_SHA migrated together to 58f135e22219d720262a2438e41083a64515f978; READY_FOR_BUILD_COMMAND, APP_REPAIR_DOMAIN_V2 ACTIVE, cycles 0, retry NO, failing step NONE. The corrected protected source archive step is now frozen against this validated baseline. Issue #59 is consumed.
 - **Next action:** validate metadata-only descendants, then create one new owner-authored issue and re-run signed Release. The next run must confirm source ZIP integrity/parity and then publish exactly the APK and corresponding source ZIP. Never reuse #55–#59 or #52–#54.
+### BUILD_APP_ATTEMPT_6 — GH Release publisher context failure corrected — 2026-12-07
+
+- **Owner trigger:** issue #60, owner-authored by TenzoNkz with EXPECTED_SOURCE_SHA=59194a12b27d3161a63b395f15c6425cef439bb0. The trigger is consumed; never reopen or reuse.
+- **Signed Release run:** 47881518896. Preflight SUCCESS; Build job SUCCESS. APK release build, V1/V2/V3 signature enforcement, APK signature verification, corresponding source archive packaging and signed payload upload all completed successfully.
+- **Publisher failure:** publish job 146852214189 failed at step `Publish APK and corresponding source to GitHub Release` with `fatal: not a git repository`. Publisher intentionally does not checkout and receives APK/ZIP from the artifact service. `gh release` was relying on local Git context to infer repository; round-trip download verification was skipped. Existing Release tag/assets were not changed.
+- **Code correction:** all eight publisher calls (`gh release view`, `upload`, `edit`, `create`, and four asset-count views) now pass `--repo "$GITHUB_REPOSITORY"`. Both `gh release download` commands in `Verify downloaded GitHub Release asset` also pass the explicit repository. No checkout was added; permissions remain `contents: write` only in the publisher job.
+- **Regression test:** `test_publisher_gh_release_commands_always_use_explicit_repository` inspects the actual publisher and verification steps, asserts all eight release publisher calls and both asset downloads name `--repo "$GITHUB_REPOSITORY"`, and asserts publisher has no checkout step.
+- **Test correction history:** the initial test counted only command-leading lines and missed `gh release view` invocations embedded in shell variable assignments. The final test enumerates these embedded calls and checks both publisher and asset-verification steps.
+- **New validated baseline:** 74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97; recursive tree 90c386fe18bf1faacc6e282dcd8dd4c170b3a22c (352 entries, truncated=false). Compared with previous baseline 58f135e22219d720262a2438e41083a64515f978, implementation changes are only MODIFY `.github/workflows/jexfyz-app-build-trigger.yml` and MODIFY `tests/repository/test_je_app_workflow_contract.py`; other descendants are the two permitted same-task status/checkpoint metadata files.
+- **Flutter Source Validation:** SUCCESS — run 47883997632 / job 146856036977, exact SHA 74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97; Flutter 3.47.2 / Dart 3.13.2; locked deps PASS; formatter 63 files / 0 changed; analyzer 158 info / no warnings/errors; Flutter tests 368/368 PASS; all steps SUCCESS.
+- **Documentation Validation:** SUCCESS — run 47883997402 / job 146856011736, exact same SHA; 123/123 repository tests passed; 145 tracked Markdown files checked with no broken links or heading fragments.
+- **Active task reset:** exact source SHA/tree, both validation run/job records and REPAIR_BASE_SHA migrated together to 74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97; READY_FOR_BUILD_COMMAND, APP_REPAIR_DOMAIN_V2 ACTIVE, repair cycles 0, retry NO and failing step NONE. Corrected protected publisher/download steps are now frozen against this validated baseline. Issue #60 remains consumed.
+- **Next action:** verify only permitted metadata descendants, create one fresh owner-authored issue, run signed Release, verify tag points to exact source SHA and exactly two assets exist, download both and check byte hashes. Never reuse issues #55–#60 or #52–#54.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
