@@ -1,8 +1,8 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Current Parent execution handoff — 2026-12-07 — DEC-BRAIN-023 Amendment 1
+## Owner override and Child Code Full successor handoff — 2026-12-07
 
-- Sole executor: existing Parent Eksekusi; Parent package BRAIN-JE-LOGOS-CLEAR-001 Amendment 1 / Phase 2. Parent Diskusi and Child chats do not execute or trigger this package in parallel.
+- OWNER OVERRIDE — 2026-12-07: the owner explicitly confirmed that the remaining JE Debug workflow remediation transfers from Parent Eksekusi to the dedicated Child Eksekusi Code Full lane. This supersedes the prior Parent Eksekusi-only routing for the new JE successor package below. It does not reopen task 003, authorize reuse of issue #54, transfer LOGOS work, or authorize a Build App trigger, Release, signing or physical operation. The completed Parent Stage A remains historical evidence; task 003 remains terminal BLOCKED.
 - JE Stage A is COMPLETED on exact final source SHA 7e465596a302efa6aec4720732558ed425cbd1b5, recursive tree 3ca00bc4fb382c478dbc3d0faf681ea52a75b391 (348 entries; truncated=false). Exact implementation diff from preflight base b6c3452e320ce4b8fb911a8205a162a8d6c9e25e changes only .github/workflows/jexfyz-app-debug-build.yml and tests/repository/test_je_app_workflow_contract.py.
 - Documentation Validation: SUCCESS — run 47700300551 / job 146242574406, exact SHA 7e465596a302efa6aec4720732558ed425cbd1b5.
 - Flutter Source Validation: SUCCESS — run 47700300623 / job 146242611317, exact SHA 7e465596a302efa6aec4720732558ed425cbd1b5; locked Pub, formatter, analyzer and all Flutter tests passed.
@@ -15,16 +15,52 @@
 - LOGOS S10 remains READ ONLY. LOGOS-APP-DEBUG-BUILD-004 remains COMPLETED; run 47372455755 / job 145178660420 SUCCESS; artifact 15860161922 remains unexpired through 2026-12-18T16:12:02Z. No LOGOS rebuild or Release.
 - Firmware, BLE/P1, OTA, device, serial, GPIO, hardware, flashing and physical operations remain excluded / NOT PERFORMED / WAITING_OWNER.
 
+### CODE_WORK_PACKAGE — JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001 — Accept canonical task-row formatting variants
+
+- Status: READY_FOR_EXECUTION_COMMAND
+- Owner authorization: OWNER-DECIDED — the owner affirmatively revoked the prior Parent Eksekusi-only routing for the remaining JE Debug workflow remediation and directed the work to Child Eksekusi Code Full on 2026-12-07. This is a successor task; it does not amend or retry Build App task 003.
+- Objective: Harden the non-publishing Debug Build preflight parser so it safely accepts the exact BUILD_APP_TASK row whether its task identifier is Markdown-backticked or plain text. The current canonical row at the task-003 failure omitted backticks, while the workflow parser requires them. Preserve fail-closed task identity and state validation.
+- Confirmed triggering evidence: Owner issue #54 was consumed by Debug run 47701429020 / job 146246137307. Preflight step 3 failed because the status row lacked Markdown backticks around `JE-DEBUG-APK-LATEST-003`. Steps 4–17 were skipped and artifact count was zero. Task 003 has WRITE_OBJECTIVE=NONE, WRITE_SCOPE=NONE, MAX_REPAIR_CYCLES=0 and REPAIR_RETRY_ENABLED=NO; it remains BLOCKED and must never be retried.
+- Exact implementation WRITE_SCOPE:
+  - MODIFY `.github/workflows/jexfyz-app-debug-build.yml`
+  - MODIFY `tests/repository/test_je_app_workflow_contract.py`
+- Exact execution-persistence WRITE_SCOPE:
+  - MODIFY `brain/operations/CHAT_TRANSFER.md` — active checkpoint region only; do not rewrite historical packets.
+  - MODIFY `brain/operations/00_WORK_STATUS.md` — current status table and current request/next-action fields only; preserve historical records.
+- Dependencies and preconditions: Read the latest workflow parser, its executable Bash regression tests, and the current canonical status-row shape from live main. Reconcile any concurrent in-scope change. Do not require the owner or Diskusi to refresh historical SHA/tree identifiers; resolve the current baseline at execution start.
+- Acceptance criteria:
+  1. The workflow's actual `parse_build_app_task_row` accepts exactly one valid row in either form: a single Markdown-backticked task ID or the same valid task ID as plain text. Both forms may include the existing optional semicolon suffix.
+  2. The parser still requires exactly one BUILD_APP_TASK row, an allowed state (`READY_FOR_BUILD_COMMAND` or `IN_PROGRESS`), one syntactically valid task identifier, and exact equality with any supplied expected task ID.
+  3. Reject missing or duplicate rows, missing/duplicate identifiers, prefix-colliding or mismatched IDs, malformed delimiters, one-sided/unbalanced backticks, unsupported states, and malformed suffixes. Do not accept ambiguous input.
+  4. Extend `NonPublishingDebugWorkflowContractTests` by executing the workflow's actual Bash parser. Include regression coverage for the exact un-backticked task-row shape that caused run 47701429020 to fail, the backticked canonical form, and malformed/ambiguous negative cases. Keep all existing parser and packet-extractor tests.
+  5. Preserve all existing owner/title/marker, main-branch, exact task/source/tree, Source Validation API provenance, repair ancestry/scope/cycle, read-only permissions, pinned actions, Flutter, APK metadata/certificate, and one-artifact SHA-256/byte-round-trip gates. No permission increase or gate weakening.
+  6. The complete implementation diff from the live execution-start SHA contains exactly the two implementation paths above. Execution-state persistence is limited to the two metadata paths above.
+  7. Documentation Validation and Flutter Source Validation both reach terminal SUCCESS on the exact final Code Full SHA. Record actual run/job IDs and final tree/read-back evidence; do not infer a pass from an in-progress run.
+- Required verification:
+  - Run the focused repository regression tests, then the full repository Documentation Validation and Flutter Source Validation workflows on the exact final SHA.
+  - Re-fetch live main, inspect the full base-to-final diff, confirm the exact implementation path set and complete recursive tree (`truncated=false`), and read back every changed path.
+  - Do not run a Debug APK build, create an artifact, open or dispatch a Build App trigger, or start Release from Code Full.
+- Exclusions and invariants:
+  - Do not rerun, repair, reopen, edit, or reuse issue #54; do not retry task 003. Do not touch issues #52 or #53.
+  - No App feature/Dart source, App-owned feature tests, Firmware source/tests, dependencies/lockfiles, Gradle wrapper/toolchain, Release workflow, signing secrets/certificates, permission changes, BLE/P1, persisted-data, localization, Firebase, OTA, device/serial/GPIO, flashing or physical operations.
+  - Preserve owner-only Build App initiation. Ordinary pushes and Code Full completion must not automatically build/package an APK.
+  - The separate signed Release is NOT authorized by this successor package. Any later Release requires fresh explicit owner authorization bound to a successful successor task and verified artifact.
+- Stop conditions:
+  - Stop if a necessary change exceeds the exact two-path implementation allowlist, if the live status/task contract materially changes, or if satisfying the tests requires weakening any owner/task/source/validation/security/release/safety gate.
+  - Stop if an exact-SHA validation fails or is not terminal; preserve the real failure and return it to Diskusi without expanding scope.
+- Rollback/containment: Preserve all history and run evidence. If the parser change is defective, revert only the in-scope workflow/test changes in a new commit after recording the failure; never force-push or rewrite history.
+- Follow-on routing: After this Code Full package closes with both exact-SHA validations SUCCESS, Diskusi will prepare a separate fresh Build App successor task using the validated final SHA. Task 003 remains BLOCKED; no issue or workflow trigger is created by this package.
+
 ### Superseded pre-DEC-BRAIN-023 handoff — historical only
 
 - The following older state described a Parent Diskusi-led DEC-BRAIN-022 handoff for task 001. It is retained only as historical context and is superseded by the live DEC-BRAIN-023 authority and Amendment 1 package.
 - Historical Code Full task `JE-DEBUG-PACKET-HEADING-EXTRACTOR-001` completed the task-heading parser correction. Documentation Validation run `47677941977` / job `146171998140` and Flutter Source Validation run `47677942097` / job `146171998396` succeeded on exact SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`.
 - Historical Build App task `JE-DEBUG-APK-LATEST-001` and issue #52 are consumed; issue #52 must not be reopened, edited or reused. The old trigger failure and its preflight evidence remain below as history.
-- The old statement that Parent Diskusi was the sole executor is superseded. Under DEC-BRAIN-023, the existing Parent Eksekusi conversation is the only executor for `BRAIN-JE-LOGOS-CLEAR-001`; Parent Diskusi prepares and persists handoff only. Child conversations must not concurrently change or trigger the named takeover.
+- Historical routing for the named Parent package remains as recorded below, but the owner's 2026-12-07 override assigns only the new JE parser successor package above to Child Eksekusi Code Full. Do not use Parent DEC-BRAIN-023 to block or duplicate this exact successor task.
 
 ### Current DEC-BRAIN-023 Amendment 1 routing
 
-- Parent package: BRAIN-JE-LOGOS-CLEAR-001 Amendment 1 / Phase 2. Stage A is COMPLETED; exact implementation diff remains the two package-authorized workflow/test paths only.
+- Parent package BRAIN-JE-LOGOS-CLEAR-001 Amendment 1 / Phase 2 is retained as PARTIAL / BLOCKED history: Stage A is COMPLETED and JE task 003 is terminal BLOCKED. The owner's new Child successor authorization above is separate; it neither revives task 003 nor transfers LOGOS or Release scope.
 - JE-DEBUG-GRADLE-BOOTSTRAP-ALIGNMENT-001 is COMPLETED. Final SHA/tree: 7e465596a302efa6aec4720732558ed425cbd1b5 / 3ca00bc4fb382c478dbc3d0faf681ea52a75b391. Documentation run/job 47700300551 / 146242574406 and Flutter Source Validation run/job 47700300623 / 146242611317 are both SUCCESS on the same exact SHA.
 - Debug workflow provisions Gradle 9.3.1 using the immutable Release-workflow action pin and creates only a temporary executable gradlew shell shim when no executable launcher exists. It no longer requires tracked gradlew.bat, gradle-wrapper.jar or wrapper properties. Java 17, Flutter 3.47.2, owner/task/source/repair validation and APK/artifact controls are preserved.
 - JE-DEBUG-APK-LATEST-002 remains BLOCKED with 3/3 cycles exhausted and retry NO. Run 47683021824 / job 146188191395 failed step 4 for absent wrapper files. Do not retry it, restore files into Git, reuse/reopen issues #52/#53 or change its historical packet.
@@ -615,7 +651,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - All three JE role starters in `brain/operations/CHAT_TRANSFER_PROMPTS.md` were normalized to the common Parent/Child contract. Each starts with the exact bare command, has the same repository/branch/counter/READ/CONTINUE structure, reloads live `main` and active task state, preserves independent counters and includes cold-start recovery guidance.
 - Starter commit `d2812f650c242c1915ab3a02d3ccdc62bc05c4e0` passed Documentation Validation run `47693629450`; this active checkpoint correction was committed in `f3251ea2f7e758ba522ec292beaf4477241b8165` and passed Documentation Validation run `47693685173`.
 - Ordinary-push Debug run `47693685199` was SKIPPED by the workflow's no-build guard, as expected. No Build App issue, dispatch, APK, artifact or Release was created by this transfer update.
-- Current Parent DEC-BRAIN-023 routing remains authoritative: Parent Eksekusi owns the named Amendment 1 Stage A; task 002 remains BLOCKED at 3/3 with retry NO; task 003 remains conditional on Stage A and exact-SHA validations.
+- Historical Parent DEC-BRAIN-023 routing: Stage A remains COMPLETED; task 002 remains BLOCKED at 3/3 with retry NO; task 003 is now terminal BLOCKED. The owner subsequently transferred only the new JE parser successor package to Child Eksekusi Code Full.
 
 <!-- ACTIVE_CHECKPOINT_END -->
 
