@@ -6,9 +6,9 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 ## Active and unresolved problems
 
-| JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 | FIRMWARE / HARDWARE-SAFETY | READY_FOR_REPAIR | Owner reports phone ghost touch during Peltier soft-start; current 5s duty ramp has no current/VBUS feedback. Firmware-only slew mitigation planned. | [Open record](records/JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001.md) |
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
+| JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 | FIRMWARE / HARDWARE-SAFETY | READY_FOR_REPAIR | Owner reports phone ghost touch during Peltier soft-start; current 5s duty ramp has no current/VBUS feedback. Firmware-only slew mitigation planned. | [Open record](records/JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001.md) |
 | JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001 | CI / Build App Release | READY_FOR_REPAIR | Signed Release preflight rejects valid backticked BUILD_APP_TASK row because markdown_tick is over-escaped. | [Open record](records/JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001.md) |
 | JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001 | Process / CI / Build App Release | READY_FOR_REPAIR | Build App's existing repair authorization cannot self-repair the guarded workflow/tooling despite the owner-requested end-to-end recovery role. | [Open record](records/JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001.md) |
 | JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | READY_FOR_REPAIR | Task 003 remains blocked/consumed; owner-approved Code Full successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` adds a regression guard for the real status-row/checkpoint contract. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
