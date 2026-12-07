@@ -1061,7 +1061,7 @@ jobs:
           mkdir -p "$SOURCE_ROOT" "$(dirname "$SOURCE_ARCHIVE")"
 
           # App source, build configuration, assets, locks and tests from exact checked-out commit.
-          git archive --format=tar "$SOURCE_SHA" \
+          git -C "$GITHUB_WORKSPACE" archive --format=tar "$SOURCE_SHA" \
             app/lib app/assets app/android app/test app/pubspec.yaml app/pubspec.lock app/analysis_options.yaml app/README.md \
             | tar -xf - -C "$SOURCE_ROOT"
           # The release workflow generates this launcher because wrapper binaries are intentionally not tracked.
