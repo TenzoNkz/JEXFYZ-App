@@ -18,6 +18,12 @@
 | Product blockers | BLE App identity authorization is NOT IMPLEMENTED; OTA certificate verification/Secure Boot/eFuse/anti-rollback remain unresolved/unverified. Whole-App/OEM/native overlay visual evidence remains VISUAL NOT VERIFIED. Actual BLE/cooler, Firmware and physical bench remain WAITING_OWNER. |
 | Exclusions | No dependencies/lockfile, app identity, approved assets/binaries, Firebase config/secrets, signing material, BLE/P1 security/protocol, OTA, Firmware, physical, Play Store/Firebase/AAB or workflow permission escalation changes. Existing signer and release path are preserved. |
 
+## Latest Diskusi revalidation — 2026-12-07
+
+- The active Code Full package was rechecked against live `main`: recursive tree is complete (`truncated=false`, 350 entries), all 80 unique implementation paths in the task exist, and the package remains `READY_FOR_EXECUTION_COMMAND`.
+- Active delivery problem `JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001` remains `READY_FOR_REPAIR` under that package. The separate Debug-only status-row problem remains outside this signed Release handoff and is not declared resolved.
+- No new package or Build App task is required. Continue with `JE-APP-FULL-REBUILD-001` in the existing Code Full conversation; create the linked Build App task only after both exact-SHA validations succeed.
+
 ## Immediate next action
 
 Start the existing dedicated JE `Eksekusi Code Full!` conversation using the complete starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Consume only READY task `JE-APP-FULL-REBUILD-001`. Code Full owns implementation and exact-SHA source validation. Do not trigger Build App from Diskusi or Code Full. After exact-SHA closeout, create the linked Build App task and hand it to the existing `Eksekusi Build App!` conversation.
