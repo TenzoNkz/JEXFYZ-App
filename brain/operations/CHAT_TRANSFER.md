@@ -15,41 +15,45 @@
 - LOGOS S10 remains READ ONLY. LOGOS-APP-DEBUG-BUILD-004 remains COMPLETED; run 47372455755 / job 145178660420 SUCCESS; artifact 15860161922 remains unexpired through 2026-12-18T16:12:02Z. No LOGOS rebuild or Release.
 - Firmware, BLE/P1, OTA, device, serial, GPIO, hardware, flashing and physical operations remain excluded / NOT PERFORMED / WAITING_OWNER.
 
-### CODE_WORK_PACKAGE — JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001 — Accept canonical task-row formatting variants
+### CODE_WORK_PACKAGE — JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001 — Test the live Build App status-row contract
 
 - Status: READY_FOR_EXECUTION_COMMAND
-- Owner authorization: OWNER-DECIDED — the owner affirmatively revoked the prior Parent Eksekusi-only routing for the remaining JE Debug workflow remediation and directed the work to Child Eksekusi Code Full on 2026-12-07. This is a successor task; it does not amend or retry Build App task 003.
-- Objective: Harden the non-publishing Debug Build preflight parser so it safely accepts the exact BUILD_APP_TASK row whether its task identifier is Markdown-backticked or plain text. The current canonical row at the task-003 failure omitted backticks, while the workflow parser requires them. Preserve fail-closed task identity and state validation.
-- Confirmed triggering evidence: Owner issue #54 was consumed by Debug run 47701429020 / job 146246137307. Preflight step 3 failed because the status row lacked Markdown backticks around `JE-DEBUG-APK-LATEST-003`. Steps 4–17 were skipped and artifact count was zero. Task 003 has WRITE_OBJECTIVE=NONE, WRITE_SCOPE=NONE, MAX_REPAIR_CYCLES=0 and REPAIR_RETRY_ENABLED=NO; it remains BLOCKED and must never be retried.
+- Owner authorization: OWNER-DECIDED — on 2026-12-07 the owner explicitly transferred the remaining JE Debug status-row remediation from Parent Eksekusi to the dedicated Child Eksekusi Code Full lane. This successor package does not reopen, amend or retry Build App task 003.
+- Objective: Add a regression test that reads the actual canonical `brain/operations/00_WORK_STATUS.md`, runs its BUILD_APP_TASK row through the Debug workflow's real Bash parser, and verifies that the resulting task identity and state match the active Build App packet in `brain/operations/CHAT_TRANSFER.md`. This catches future status-row formatting drift before an owner trigger is consumed.
+- Confirmed failure and correction:
+  - At the failed Debug run head SHA `53c6efb3313460d0e0b6e716c444153eab8c1150`, the status file blob was `ac4e3e59151ccfd3da74581ed9cf191f7a061444`; its BUILD_APP_TASK row contained a plain task ID without Markdown backticks. The existing strict parser rejected it at step 3 in run 47701429020 / job 146246137307.
+  - At the later main SHA `f01639fddf2cc4a644e741f898540a1526ba2faa`, the status file blob was `686ffb6fb84f7c95b26ed1d01f443cdf259c4c97`; the current row had the required backticks. The canonical metadata has therefore already been corrected.
+  - The parser's strict Markdown contract is intentional. Do not weaken it to accept malformed status rows; add a repository regression guard instead.
 - Exact implementation WRITE_SCOPE:
-  - MODIFY `.github/workflows/jexfyz-app-debug-build.yml`
   - MODIFY `tests/repository/test_je_app_workflow_contract.py`
 - Exact execution-persistence WRITE_SCOPE:
-  - MODIFY `brain/operations/CHAT_TRANSFER.md` — active checkpoint region only; do not rewrite historical packets.
+  - MODIFY `brain/operations/CHAT_TRANSFER.md` — active checkpoint region only; preserve historical packets and evidence.
   - MODIFY `brain/operations/00_WORK_STATUS.md` — current status table and current request/next-action fields only; preserve historical records.
-- Dependencies and preconditions: Read the latest workflow parser, its executable Bash regression tests, and the current canonical status-row shape from live main. Reconcile any concurrent in-scope change. Do not require the owner or Diskusi to refresh historical SHA/tree identifiers; resolve the current baseline at execution start.
+- Dependencies and preconditions: Read the live Debug workflow parser and the current canonical status/checkpoint files. Reconcile concurrent changes. Resolve the execution-start SHA and current blobs directly from live main; unrelated metadata commits do not require package reissue.
 - Acceptance criteria:
-  1. The workflow's actual `parse_build_app_task_row` accepts exactly one valid row in either form: a single Markdown-backticked task ID or the same valid task ID as plain text. Both forms may include the existing optional semicolon suffix.
-  2. The parser still requires exactly one BUILD_APP_TASK row, an allowed state (`READY_FOR_BUILD_COMMAND` or `IN_PROGRESS`), one syntactically valid task identifier, and exact equality with any supplied expected task ID.
-  3. Reject missing or duplicate rows, missing/duplicate identifiers, prefix-colliding or mismatched IDs, malformed delimiters, one-sided/unbalanced backticks, unsupported states, and malformed suffixes. Do not accept ambiguous input.
-  4. Extend `NonPublishingDebugWorkflowContractTests` by executing the workflow's actual Bash parser. Include regression coverage for the exact un-backticked task-row shape that caused run 47701429020 to fail, the backticked canonical form, and malformed/ambiguous negative cases. Keep all existing parser and packet-extractor tests.
-  5. Preserve all existing owner/title/marker, main-branch, exact task/source/tree, Source Validation API provenance, repair ancestry/scope/cycle, read-only permissions, pinned actions, Flutter, APK metadata/certificate, and one-artifact SHA-256/byte-round-trip gates. No permission increase or gate weakening.
-  6. The complete implementation diff from the live execution-start SHA contains exactly the two implementation paths above. Execution-state persistence is limited to the two metadata paths above.
-  7. Documentation Validation and Flutter Source Validation both reach terminal SUCCESS on the exact final Code Full SHA. Record actual run/job IDs and final tree/read-back evidence; do not infer a pass from an in-progress run.
+  1. Add a test that reads the full live `brain/operations/00_WORK_STATUS.md` and executes the exact `parse_build_app_task_row` Bash function extracted from `.github/workflows/jexfyz-app-debug-build.yml`.
+  2. Assert the parser returns exactly one valid allowed state and one syntactically valid task ID from the current canonical row. Do not hard-code task 003; the test must continue to work when a fresh successor Build App task replaces it.
+  3. Use the parsed task ID to execute the workflow's actual `extract_build_app_task_packet` function against the canonical `brain/operations/CHAT_TRANSFER.md`; require exactly one matching packet and require its `Status` field to equal the parsed status-row state.
+  4. The regression test must fail against the known malformed task-003 status row from failing SHA `53c6efb3313460d0e0b6e716c444153eab8c1150` and pass against the corrected current main row. Keep the existing positive/negative parser and packet-extractor tests.
+  5. Do not modify the production workflow/parser. Do not loosen backtick, row-count, task-ID, state, suffix or exact-match validation.
+  6. The complete implementation diff from the live execution-start SHA contains exactly the single test path above. Execution-state persistence is limited to the two metadata paths above.
+  7. Documentation Validation and Flutter Source Validation both reach terminal SUCCESS on the exact final Code Full SHA. Record real run/job IDs, test outcomes, final tree completeness and read-back evidence.
 - Required verification:
-  - Run the focused repository regression tests, then the full repository Documentation Validation and Flutter Source Validation workflows on the exact final SHA.
-  - Re-fetch live main, inspect the full base-to-final diff, confirm the exact implementation path set and complete recursive tree (`truncated=false`), and read back every changed path.
-  - Do not run a Debug APK build, create an artifact, open or dispatch a Build App trigger, or start Release from Code Full.
+  - Run the focused repository contract tests and full repository Documentation Validation on the exact final SHA.
+  - Run Flutter Source Validation on the same exact final SHA; record actual locked Pub, formatter, analyzer and Flutter test outcomes.
+  - Re-fetch main, inspect the complete diff and recursive tree (`truncated=false`), verify only the exact implementation path changed, and read back every changed path.
+  - Do not trigger Build App, create an APK/artifact, or start Release from Code Full.
 - Exclusions and invariants:
-  - Do not rerun, repair, reopen, edit, or reuse issue #54; do not retry task 003. Do not touch issues #52 or #53.
-  - No App feature/Dart source, App-owned feature tests, Firmware source/tests, dependencies/lockfiles, Gradle wrapper/toolchain, Release workflow, signing secrets/certificates, permission changes, BLE/P1, persisted-data, localization, Firebase, OTA, device/serial/GPIO, flashing or physical operations.
+  - Task 003 remains terminal BLOCKED under `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`, retry NO. Do not rerun it or attempt metadata repair under its task contract.
+  - Issue #54 remains consumed; do not reopen, edit, reuse, or duplicate it. Issues #52/#53 remain immutable consumed history.
+  - No App feature/Dart source, Firmware source/tests, dependencies/lockfiles, Gradle wrapper/toolchain, production Release workflow, signing secrets/certificates, permission changes, BLE/P1, localization/persisted-data, Firebase, OTA, device/serial/GPIO, flashing or physical operations.
   - Preserve owner-only Build App initiation. Ordinary pushes and Code Full completion must not automatically build/package an APK.
-  - The separate signed Release is NOT authorized by this successor package. Any later Release requires fresh explicit owner authorization bound to a successful successor task and verified artifact.
+  - The previous conditional Release authorization does not carry over to a fresh successor task. Any Release requires a new explicit owner authorization bound to a successful task and verified artifact.
 - Stop conditions:
-  - Stop if a necessary change exceeds the exact two-path implementation allowlist, if the live status/task contract materially changes, or if satisfying the tests requires weakening any owner/task/source/validation/security/release/safety gate.
-  - Stop if an exact-SHA validation fails or is not terminal; preserve the real failure and return it to Diskusi without expanding scope.
-- Rollback/containment: Preserve all history and run evidence. If the parser change is defective, revert only the in-scope workflow/test changes in a new commit after recording the failure; never force-push or rewrite history.
-- Follow-on routing: After this Code Full package closes with both exact-SHA validations SUCCESS, Diskusi will prepare a separate fresh Build App successor task using the validated final SHA. Task 003 remains BLOCKED; no issue or workflow trigger is created by this package.
+  - Stop if the current status row and active Build App packet are genuinely inconsistent, if the regression requires touching a second implementation path, or if any change would weaken a protected validation/security/release/safety gate.
+  - Stop on a failed/non-terminal exact-SHA validation and preserve the exact evidence; do not expand the allowlist.
+- Rollback/containment: Preserve all history and CI evidence. If the regression test itself introduces an issue, revert only its test-path change in a new commit after documenting the failure; never force-push or rewrite history.
+- Follow-on routing: After this Code Full package closes with both exact-SHA validations SUCCESS, Diskusi will prepare a separate fresh Build App successor task with its own trigger. Task 003 and issue #54 remain blocked/consumed.
 
 ### Superseded pre-DEC-BRAIN-023 handoff — historical only
 
