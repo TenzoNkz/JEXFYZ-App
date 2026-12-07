@@ -321,7 +321,7 @@ class TaskSlotContractTests(unittest.TestCase):
     def test_dec_brain_024_signed_release_accepts_explicit_unbounded_repair(self):
         errors = validate(
             status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
-            continuous_packet(),
+            continuous_packet(write_scope=APP_REPAIR_DOMAIN_V2_TOKEN),
             STARTERS,
         )
         self.assertEqual(errors, [])
