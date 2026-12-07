@@ -324,6 +324,104 @@ jobs:
             cmp -s "$base_workflow" "$current_workflow"
             cmp -s "$base_checker" "$current_checker"
           }
+          extract_protected_yaml_step() {
+            local file="$1"
+            local step_name="$2"
+            awk -v target="      - name: $step_name" '
+              $0 == target { found = 1 }
+              found && $0 ~ /^      - name: / && $0 != target { exit }
+              found { print }
+              END { if (!found) exit 2 }
+            ' "$file"
+          }
+
+          verify_protected_release_contract() {
+            local base_sha="$1"
+            local base_workflow="$RUNNER_TEMP/app-release-protected-workflow-base.yml"
+            local base_gradle="$RUNNER_TEMP/app-release-protected-gradle-base"
+            local current_gradle="$RUNNER_TEMP/app-release-protected-gradle-current"
+            local base_version="$RUNNER_TEMP/app-release-protected-version-base"
+            local current_version="$RUNNER_TEMP/app-release-protected-version-current"
+            local base_pins="$RUNNER_TEMP/app-release-protected-pins-base"
+            local current_pins="$RUNNER_TEMP/app-release-protected-pins-current"
+            local base_permissions="$RUNNER_TEMP/app-release-protected-permissions-base"
+            local current_permissions="$RUNNER_TEMP/app-release-protected-permissions-current"
+            local base_step="$RUNNER_TEMP/app-release-protected-step-base"
+            local current_step="$RUNNER_TEMP/app-release-protected-step-current"
+            local step_name
+
+            git show "$base_sha:.github/workflows/jexfyz-app-build-trigger.yml" > "$base_workflow"
+
+            for marker in \
+              APP_RELEASE_AUTHORITY_V1 \
+              APP_RELEASE_PREFLIGHT_AUTHORITY_V1 \
+              APP_RELEASE_BUILD_AUTHORITY_V1 \
+              APP_RELEASE_PUBLISH_AUTHORITY_V1; do
+              start_marker="$RUNNER_TEMP/$marker-start"
+              current_marker="$RUNNER_TEMP/$marker-current"
+              if [ "$marker" = "APP_RELEASE_AUTHORITY_V1" ]; then
+                sed -n "/^# \${marker}_START$/,/^# \${marker}_END$/p" "$base_workflow" > "$start_marker"
+                sed -n "/^# \${marker}_START$/,/^# \${marker}_END$/p" .github/workflows/jexfyz-app-build-trigger.yml > "$current_marker"
+              else
+                sed -n "/^    # \${marker}_START$/,/^    # \${marker}_END$/p" "$base_workflow" > "$start_marker"
+                sed -n "/^    # \${marker}_START$/,/^    # \${marker}_END$/p" .github/workflows/jexfyz-app-build-trigger.yml > "$current_marker"
+              fi
+              test -s "$start_marker" && test -s "$current_marker"
+              cmp -s "$start_marker" "$current_marker"
+            done
+
+            while IFS= read -r step_name; do
+              [ -n "$step_name" ] || continue
+              extract_protected_yaml_step "$base_workflow" "$step_name" > "$base_step"
+              extract_protected_yaml_step ".github/workflows/jexfyz-app-build-trigger.yml" "$step_name" > "$current_step"
+              test -s "$base_step" && test -s "$current_step"
+              cmp -s "$base_step" "$current_step"
+            done <<'PROTECTED_STEPS'
+Verify owner trigger, task state and exact-SHA Source Validation
+Reconfirm validated source is still current main
+Reconfirm current main before production signing
+JE X FYZ security and architecture audit
+Analyze Dart code
+Run Flutter tests
+Run Android unit-test gate
+Prepare production release signing
+Enforce V1/V2/V3 APK signing
+Verify APK signature
+Package corresponding source archive
+Expose release metadata
+Upload signed release payload for publisher
+Download signed release payload
+Verify signed release payload is complete
+Reconfirm current main before Release publication
+Publish APK and corresponding source to GitHub Release
+Verify downloaded GitHub Release asset
+PROTECTED_STEPS
+
+            git show "$base_sha:.github/workflows/jexfyz-app-build-trigger.yml" \
+              | grep -E '^[[:space:]]*uses:[[:space:]]' > "$base_pins"
+            grep -E '^[[:space:]]*uses:[[:space:]]' \
+              .github/workflows/jexfyz-app-build-trigger.yml > "$current_pins"
+            cmp -s "$base_pins" "$current_pins"
+
+            git show "$base_sha:.github/workflows/jexfyz-app-build-trigger.yml" \
+              | grep -E '^[[:space:]]*(permissions:([[:space:]]*\{\})?|actions:[[:space:]]+(read|write)|contents:[[:space:]]+(read|write))$' \
+              > "$base_permissions"
+            grep -E '^[[:space:]]*(permissions:([[:space:]]*\{\})?|actions:[[:space:]]+(read|write)|contents:[[:space:]]+(read|write))$' \
+              .github/workflows/jexfyz-app-build-trigger.yml > "$current_permissions"
+            cmp -s "$base_permissions" "$current_permissions"
+
+            git show "$base_sha:app/android/app/build.gradle" \
+              | grep -E '^[[:space:]]*(namespace|applicationId|versionCode|versionName)[[:space:]]' > "$base_gradle"
+            grep -E '^[[:space:]]*(namespace|applicationId|versionCode|versionName)[[:space:]]' \
+              app/android/app/build.gradle > "$current_gradle"
+            cmp -s "$base_gradle" "$current_gradle"
+
+            git show "$base_sha:app/pubspec.yaml" \
+              | grep -E '^version:[[:space:]]' > "$base_version"
+            grep -E '^version:[[:space:]]' app/pubspec.yaml > "$current_version"
+            cmp -s "$base_version" "$current_version"
+          }
+
           # APP_REPAIR_DOMAIN_V2_CONTRACT_END
 
           source_descendant_diff="$RUNNER_TEMP/je-source-descendant-diff.txt"
@@ -352,6 +450,7 @@ jobs:
           git cat-file -e "$repair_base^{commit}"
           git merge-base --is-ancestor "$repair_base" "$expected_sha"
           verify_app_repair_domain_v2_contract "$repair_base"
+          verify_protected_release_contract "$repair_base"
           test "$validation_sha" = "$source_sha"
           test "$documentation_validation_sha" = "$repair_base"
           [[ "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
