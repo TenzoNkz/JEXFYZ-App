@@ -1,13 +1,13 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-07 (Asia/Jakarta)
+Last updated: 2026-12-07 21:43 Asia/Jakarta
 
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | READY_FOR_EXECUTION_COMMAND — expanded Code Full package is READY to repair the signed preflight and implement `APP_REPAIR_DOMAIN_V2`; Build App remains paused until same-SHA validations pass and the existing task is migrated. |
-| Work status | CODE_WORK_PACKAGE READY_FOR_EXECUTION_COMMAND — JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001; fix actual Bash parser and implement/test fixed Build App autonomous repair domain in checker + signed workflow. |
-| Workspace | JE Child DISKUSI — owner request to grant Build App end-to-end self-repair rights recorded; next executor is Eksekusi Code Full! for checker/workflow enforcement. |
+| Session status | IN_PROGRESS — Eksekusi Code Full prompt 2/10; consume `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`. |
+| Work status | IN_PROGRESS — repair signed Release backtick parser and implement fixed `APP_REPAIR_DOMAIN_V2` contract in checker + workflow; issue #55 remains consumed history. |
+| Workspace | JE Child EKSEKUSI_CODE — sole active executor for the expanded nine-path CODE_WORK_PACKAGE. |
 | Diskusi prompt budget | 3/10 — this dedicated JE Child Diskusi conversation; only owner messages count, and assistant/tool activity does not. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Code Full prompt budget | 1/10 — this is the dedicated Code Full conversation counter; independent from Diskusi, Build App and Parent. |
@@ -18,16 +18,16 @@ Last updated: 2026-12-07 (Asia/Jakarta)
 | Documentation Validation — exact-SHA and task-packet evidence | Source SHA SUCCESS — [run `47817135968`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47817135968), job `146622057196`, exact SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`; 104/104 repository tests, 143 tracked Markdown files clean. The committed Build App packet/status readback also passed on metadata descendant `2d3af33de8b8afaaf8592bb90fe8c3f110aaa088` — run `47818327964` / job `146626083897` SUCCESS. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — parser-fix exact SHA | SUCCESS — [run `47677941977`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677941977), job `146171998140`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; checker tests and Markdown references passed. |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001; MODIFY only the nine paths in the active packet to fix parser + implement `APP_REPAIR_DOMAIN_V2`. |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-APP-REPAIR-TO-RELEASE-001`; PAUSED after consumed issue #55/run 47823795149. Old App-only scope remains until Code Full validates V2 and migrates this same task; no trigger yet. |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`; nine exact MODIFY paths; fix parser and enforce versioned V2 domain. |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-APP-REPAIR-TO-RELEASE-001`; PAUSED after consumed issue #55/run 47823795149; old exact App-only WRITE_SCOPE stays effective pending V2 validation/migration. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual and native OEM evidence remain VISUAL NOT VERIFIED; BLE/App identity authorization and OTA security remain distinct unresolved blockers. No Firmware/device/physical operation. |
-| External operation | NONE in this Diskusi recovery. Issue #55/run #179 are prior consumed history; no new trigger, signing, build, APK, artifact or Release action is performed here. |
+| External operation | Prior owner issue #55 was consumed by signed run `47823795149` / job `146644760930`, preflight step 3 FAILED; build/publish skipped, zero APK/artifacts. No new trigger from Code Full. |
 | Current request | Owner requested Code Full-equivalent Build App self-repair. New problem `JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001` and parser problem `JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001`; active Code WP now implements `APP_REPAIR_DOMAIN_V2` and the Bash parser regression. Policy/docs are updated; checker/workflow enforcement is still pending. |
-| Interaction phase | READY_FOR_EXECUTION_COMMAND — waiting for the dedicated Child Eksekusi Code Full! conversation to consume the expanded nine-path package. Build App's wider access is policy-defined but not yet enforced by CI; Build App remains paused. |
-| Last verified checkpoint | Previous run 47823795149 / job 146644760930 / step 3 rejected a valid task row; Build and publish skipped. Parser root cause confirmed. The expanded WP contains nine exact MODIFY paths; new checker/workflow domain still requires Code Full implementation and same-SHA CI verification. |
+| Interaction phase | IN_PROGRESS — parser root cause confirmed; implement tests, fixed path domain and immutable workflow/checker contract. |
+| Last verified checkpoint | Live main HEAD `f5e074350b687741e914882a80b3d77476164337`; active nine-path package and latest target blobs re-read. Issue #55 failure logs confirm `markdown_tick` contained literal `\\140` rather than ASCII backtick. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Paste the complete Eksekusi Code Full! starter from `brain/operations/CHAT_TRANSFER_PROMPTS.md` into the existing dedicated conversation. Consume only expanded JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001; implement parser + checker/workflow V2, achieve same-SHA Documentation and Source Validation SUCCESS, then migrate the existing Build App task to `APP_REPAIR_DOMAIN_V2`. Do not reuse issue #55 or #52/#53/#54. |
+| Next action | Implement runtime Bash parser fix and behavioral extraction tests; add matching Python/Bash APP_REPAIR_DOMAIN_V2 allow/deny logic, freeze domain classifier from REPAIR_BASE_SHA, validate all same-SHA Documentation + Source gates, then migrate the existing Build App task. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
