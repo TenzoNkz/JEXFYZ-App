@@ -6,8 +6,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 ## Active and unresolved problems
 
-| JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001 | CI-WORKFLOW / PROCESS / TEST | READY_FOR_REPAIR | Completed signed-release task was left in active Build App slot; live docs tests expect READY/IN_PROGRESS or NONE. | [Open record](records/JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001.md) |
-| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | READY_FOR_REPAIR | Home Voltage bolt appears soft/doubled at compact size; audit and refine all Home status/action icons and motion. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
+| JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 | FIRMWARE / HARDWARE-SAFETY | READY_FOR_REPAIR | Owner reports phone ghost touch during Peltier soft-start; current 5s duty ramp has no current/VBUS feedback. Firmware-only slew mitigation planned. | [Open record](records/JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001.md) |
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
 | JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001 | CI / Build App Release | READY_FOR_REPAIR | Signed Release preflight rejects valid backticked BUILD_APP_TASK row because markdown_tick is over-escaped. | [Open record](records/JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001.md) |
@@ -15,10 +14,17 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 | JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | READY_FOR_REPAIR | Task 003 remains blocked/consumed; owner-approved Code Full successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` adds a regression guard for the real status-row/checkpoint contract. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
 
 
+## Deferred problems
+
+| Problem ID | Category | Status | Short summary | Canonical record |
+|---|---|---|---|---|
+| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | DEFERRED | Home Voltage icon defect retained for later App polish; owner has prioritized Firmware Peltier soft-start mitigation. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
+
 ## Resolved problems
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
+| JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001 | CI-WORKFLOW / PROCESS / TEST | RESOLVED_VERIFIED | Completed Build App Release removed from active slot; canonical NONE placeholder and live workflow test verified by Docs + Source CI on exact SHA d9ce9d7. | [Open record](records/JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001.md) |
 | JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001 | CI / Release integrity | RESOLVED_VERIFIED | Original Source Validation coverage and signed task/SHA/Source Validation provenance gaps were verified fixed by Code Full; a separate Bash task-row parser defect is tracked independently. | [Open record](records/JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001.md) |
 | JE-PROBLEM-DEBUG-GRADLE-BOOTSTRAP-MISMATCH-001 | CI-WORKFLOW / BUILD | RESOLVED_VERIFIED | Debug workflow incorrectly required committed Gradle wrapper binaries instead of using the established Gradle 9.3.1 runtime launcher pattern. | [Open record](records/JE-PROBLEM-DEBUG-GRADLE-BOOTSTRAP-MISMATCH-001.md) |
 | JE-PROBLEM-CODEFULL-BASELINE-GATE-001 | PROCESS / EXECUTION | RESOLVED_VERIFIED | Code Full no longer requires Base SHA/Tree SHA reissue after unrelated documentation/status changes. | [Open record](records/JE-PROBLEM-CODEFULL-BASELINE-GATE-001.md) |
