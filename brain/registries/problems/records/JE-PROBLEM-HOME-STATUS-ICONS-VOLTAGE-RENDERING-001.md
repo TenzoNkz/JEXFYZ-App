@@ -1,6 +1,6 @@
 # JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 — Home status icon clarity and motion quality
 
-- Status: READY_FOR_REPAIR.
+- Status: DEFERRED.
 - Category: UI-UX / APP.
 - First reported: 2026-12-08 (Asia/Jakarta).
 - Last updated: 2026-12-08 (Asia/Jakarta).
@@ -68,12 +68,13 @@ The owner reports that the latest JE X FYZ App installed successfully, but the H
 ## Occurrence and handoff history
 
 - 2026-12-08: Owner supplied a screenshot showing a soft/over-highlighted Voltage bolt and requested an audit of all Home icons. Diskusi inspected the live painter and Home call site. The layered-paint explanation remains a hypothesis pending a reproducible visual test.
+- 2026-12-08: Owner redirected immediate execution to Firmware-side Peltier soft-start EMI mitigation. App icon task is DEFERRED; no App implementation was started.
 
 ## Resume without the original chat
 
 - Search terms / recognizable symptom: Voltage bolt looks blurred/doubled at compact Home size; Home status icons not smooth.
-- Current exact problem status: READY_FOR_REPAIR under JE-APP-HOME-ICON-QUALITY-001.
+- Current exact problem status: DEFERRED. Preserve the screenshot diagnosis and resume as a separate App Code Work Package after the Firmware task is closed or the owner reprioritizes it.
 - Files and evidence to re-fetch: app/lib/jex_animated_icon.dart; app/lib/jex_animated_glyph.dart; app/lib/dashboard_home_tab.dart; app/test/widget_test.dart; the new icon-specific golden/widget tests.
 - Task packet to consume: brain/operations/CHAT_TRANSFER.md — JE-APP-HOME-ICON-QUALITY-001.
-- One precise next action: Code Full audits all Home glyphs, implements the minimum verified painter corrections, creates dark/light visual goldens and runs terminal exact-SHA Documentation + Flutter Source Validation.
+- One precise next action: Leave unchanged while Firmware task `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` is active; later restore as a distinct App Code Work Package and verify with dark/light icon goldens.
 - Owner input required: NONE for the scoped implementation.
