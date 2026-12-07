@@ -232,9 +232,9 @@ void main() {
     final build = workflow.substring(buildStart, publisherStart);
     final publisher = workflow.substring(publisherStart);
     expect(preflight, contains('actions: read'));
-    expect(preflight, contains(r'GH_TOKEN: \${{ github.token }}'));
-    expect(build, contains(r'GH_TOKEN: \${{ github.token }}'));
-    expect(publisher, contains(r'GH_TOKEN: \${{ github.token }}'));
+    expect(preflight, contains(r'GH_TOKEN: ${{ github.token }}'));
+    expect(build, contains(r'GH_TOKEN: ${{ github.token }}'));
+    expect(publisher, contains(r'GH_TOKEN: ${{ github.token }}'));
     expect(preflight, isNot(contains('contents: write')));
     expect(build, isNot(contains('contents: write')));
     expect(publisher, contains('contents: write'));
@@ -250,7 +250,7 @@ void main() {
       'Publish APK and corresponding source to GitHub Release',
       'Verify downloaded GitHub Release asset',
     ]) {
-      expect(_namedStep(workflow, stepName), contains(r'GH_TOKEN: \${{ github.token }}'));
+      expect(_namedStep(workflow, stepName), contains(r'GH_TOKEN: ${{ github.token }}'));
     }
   });
 
