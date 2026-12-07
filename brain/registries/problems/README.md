@@ -8,6 +8,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
+| JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001 | CI / Release integrity | READY_FOR_REPAIR | Source Validation omits repository-test/native Android paths and the signed Release trigger is not bound to task ID plus exact-SHA Source Validation provenance. | [Open record](records/JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001.md) |
 | JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | READY_FOR_REPAIR | Task 003 remains blocked/consumed; owner-approved Code Full successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` adds a regression guard for the real status-row/checkpoint contract. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
 
 
