@@ -1,6 +1,6 @@
 # JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 — Debug Build preflight rejects the valid BUILD_APP_TASK row
 
-- Status: BLOCKED — the latest owner-triggered task 003 failed the Debug Build preflight status-row guard at step 3. Its trigger is consumed and its zero-repair / no-retry contract prohibits another attempt.
+- Status: READY_FOR_REPAIR — task 003 itself remains terminal BLOCKED, but the owner has approved a distinct successor Code Full package to harden the Debug Build status-row parser. Issue #54 remains consumed and must not be reused.
 - Category: CI-WORKFLOW / BUILD.
 - First reported: 2026-12-04 (Asia/Jakarta).
 - Last updated: 2026-12-07 (Asia/Jakarta).
@@ -145,3 +145,13 @@ Evidence links:
 - Existing signed Release remains NOT ELIGIBLE. No APK, AAB, artifact, signing, Release, Firmware, BLE/P1, OTA, device, GPIO, flashing or physical operation occurred.
 - Routing: Parent Eksekusi is the sole executor for Parent package `BRAIN-JE-LOGOS-CLEAR-001` Amendment 1 / Phase 2. This Diskusi record does not authorize a Child implementation task or a new Build App trigger. Any later Debug attempt requires a separate owner-approved package and fresh task.
 - Current disposition: BLOCKED — task 003 is terminal under its zero-repair/no-retry contract. Preserve all earlier occurrences as historical evidence.
+
+
+## Update — owner-authorized Child Code Full successor — 2026-12-07
+
+- Owner decision: The owner explicitly affirmed that the prior Parent Eksekusi-only routing is superseded for the remaining JE Debug parser remediation and transferred this bounded successor to the dedicated Child `Eksekusi Code Full!` lane.
+- Current successor package: `JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001`, READY_FOR_EXECUTION_COMMAND; exact implementation scope is limited to `.github/workflows/jexfyz-app-debug-build.yml` and `tests/repository/test_je_app_workflow_contract.py`. The active package and acceptance criteria are in `brain/operations/CHAT_TRANSFER.md`.
+- Root-cause scope: the Debug workflow parser requires Markdown backticks around the task ID, while the task-003 canonical status row did not contain them. The new package will add safe support for both plain and backticked task identifiers while preserving unique-row, exact-ID, state and fail-closed validation.
+- Task 003 remains BLOCKED / WRITE_SCOPE=NONE / MAX_REPAIR_CYCLES=0 / retry NO. Issue #54 is still consumed by run 47701429020 / job 146246137307. No retry, metadata repair within task 003, duplicate issue, APK build, artifact, Release or physical operation is authorized.
+- Follow-on: after the Code Full package passes exact-SHA Documentation and Flutter Source Validation, Diskusi will prepare a separate fresh Build App successor task. It will require its own trigger. The previous conditional Release authorization does not carry over.
+- Current disposition: READY_FOR_REPAIR. Do not mark RESOLVED_VERIFIED until the successor task completes and its stated CI acceptance passes; this package does not prove an APK was built.
