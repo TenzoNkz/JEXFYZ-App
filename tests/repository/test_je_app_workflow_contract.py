@@ -61,6 +61,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertIn("trap 'failure_code=$?;", preflight)
         self.assertIn("PRE-FLIGHT FAILURE exit=%s line=%s command=%q", preflight)
         self.assertIn('"$LINENO" "$BASH_COMMAND"', preflight)
+        self.assertIn("BUILD_APP_MARKER_DIAGNOSTIC length=%s value=%q task=%q", preflight)
         for required in (
             "github.event.issue.user.login == github.repository_owner",
             "TASK_ID=",
