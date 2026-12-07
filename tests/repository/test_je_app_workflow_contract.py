@@ -415,6 +415,21 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertIn('grep -Fxq "$marker" <<< "$commit_message"', preflight)
         self.assertIn('grep -Fxq "JE-BUILD-APP-REPAIR: $task_id" <<< "$commit_message"', preflight)
 
+    def test_protected_release_step_manifest_heredoc_stays_inside_run_block(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        marker = "            done <<'PROTECTED_STEPS'\n"
+        self.assertEqual(1, content.count(marker))
+        body = content.split(marker, 1)[1]
+        end_marker = "\n          PROTECTED_STEPS\n"
+        self.assertEqual(1, body.count(end_marker))
+        body = body.split(end_marker, 1)[0]
+        self.assertTrue(body.splitlines())
+        for line in body.splitlines():
+            self.assertTrue(
+                line.startswith("          "),
+                "YAML run-block heredoc content must retain ten spaces of YAML indentation: " + repr(line),
+            )
+
     def test_signed_release_preflight_verifies_documentation_validation_run_and_job(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
