@@ -210,9 +210,9 @@ jobs:
           app_repair_domain_v2_classify() {
             local operation="$1"
             local path="$2"
-            local name="\${path##*/}"
-            local name_lower="\${name,,}"
-            local path_lower="\${path,,}"
+            local name="${path##*/}"
+            local name_lower="${name,,}"
+            local path_lower="${path,,}"
             local segment
             local -a path_segments=()
 
@@ -222,7 +222,7 @@ jobs:
             esac
             [[ -n "$path" && "$path" != /* && "$path" != */ && "$path" != *\\* ]] || return 1
             IFS='/' read -r -a path_segments <<< "$path"
-            for segment in "\${path_segments[@]}"; do
+            for segment in "${path_segments[@]}"; do
               [[ -n "$segment" && "$segment" != "." && "$segment" != ".." ]] || return 1
             done
 
@@ -418,11 +418,11 @@ jobs:
             scope_entries=()
             if [ "$write_scope" != "APP_REPAIR_DOMAIN_V2" ]; then
               IFS=';' read -r -a scope_entries <<< "$write_scope"
-              test "\${#scope_entries[@]}" -gt 0
-              for entry in "\${scope_entries[@]}"; do
+              test "${#scope_entries[@]}" -gt 0
+              for entry in "${scope_entries[@]}"; do
                 entry="$(xargs <<< "$entry")"
                 [[ "$entry" =~ ^(MODIFY|ADD|DELETE)[[:space:]]+[A-Za-z0-9_./-]+$ ]]
-                path="\${entry#* }"
+                path="${entry#* }"
                 [[ "$path" != /* ]]
                 [[ "$path" != *..* ]]
                 case "$path" in
@@ -445,7 +445,7 @@ jobs:
                 domain_class="$(app_repair_domain_v2_classify "$operation" "$path")" || domain_class=""
                 case "$domain_class" in implementation|metadata) matched=1 ;; esac
               else
-                for allowed in "\${scope_entries[@]}"; do
+                for allowed in "${scope_entries[@]}"; do
                   allowed="$(xargs <<< "$allowed")"
                   if [ "$allowed" = "$operation $path" ]; then matched=1; break; fi
                 done
@@ -476,7 +476,7 @@ jobs:
                       ;;
                   esac
                 else
-                  for allowed in "\${scope_entries[@]}"; do
+                  for allowed in "${scope_entries[@]}"; do
                     allowed="$(xargs <<< "$allowed")"
                     if [ "$allowed" = "$operation $changed_path" ]; then
                       matched=1
