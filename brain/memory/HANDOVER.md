@@ -1,29 +1,29 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** OWNER OVERRIDE — 2026-12-07. The owner transferred the remaining JE Debug status-row contract regression to the separate Child Eksekusi Code Full lane under READY package `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`. Parent Stage A remains COMPLETED history. Child Build App task `JE-DEBUG-APK-LATEST-003` remains BLOCKED at preflight step 3; issue #54 is consumed and its zero-repair/no-retry contract is terminal.
+> **Current disposition:** DEC-BRAIN-024 adopted. Future JE App work uses the simple three-lane workflow: Diskusi → Code Full → Build App/Release. The sole active source task is `JE-APP-FULL-REBUILD-001`; no Build App task or trigger is active yet.
 
 ## Current checkpoint
 
 | Topic | Current record |
 |---|---|
-| Owner override | `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is READY for Child Code Full. This narrow JE successor supersedes the prior Parent routing only for a test-only status-row/checkpoint contract regression; it does not affect LOGOS. |
-| Stage A source | COMPLETED — SHA `7e465596a302efa6aec4720732558ed425cbd1b5`, tree `3ca00bc4fb382c478dbc3d0faf681ea52a75b391` (348 entries; `truncated=false`). |
-| Documentation Validation | SUCCESS — run/job `47700300551 / 146242574406` on exact Stage A SHA. |
-| Flutter Source Validation | SUCCESS — run/job `47700300623 / 146242611317` on exact Stage A SHA. |
-| Child Build App task | `JE-DEBUG-APK-LATEST-003` — IN_PROGRESS / BLOCKED: `PREFLIGHT_STATUS_ROW_FORMAT_MISMATCH`; `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, retry NO, cycles 0/0. |
-| Consumed trigger | Owner issue [#54](https://github.com/TenzoNkz/JEXFYZ-App/issues/54), OPEN but consumed; Debug run [47701429020](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47701429020) / job `146246137307`, failure at step 3. Do not reuse it. |
-| Debug result | Steps 4–17 were SKIPPED; zero APK/artifacts. No build, QC, upload/download or round-trip validation completed. |
-| Problem memory | [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) — READY_FOR_REPAIR; task 003 remains BLOCKED; the new test-only Code Full regression package is READY. |
-| Product hold | PAUSED — WAITING_FOR_HARDWARE. BLE/P1, OTA, Firmware, device, physical and whole-App visual acceptance remain out of scope or unverified. |
+| Owner decision | DEC-BRAIN-024 — Diskusi saves a complete CODE_WORK_PACKAGE; Code Full implements App code/tests and runs Source Validation until exact-SHA clean; Build App repairs observed App/build failures, revalidates each repair SHA and completes the existing signed GitHub Release after all gates pass. |
+| Active Code task | `JE-APP-FULL-REBUILD-001` — READY_FOR_EXECUTION_COMMAND. Full App Dart/test/native audit and evidence-led fixes; Source Validation paths for repository tests and Android; signed Release issue/task/SHA/Source Validation API hardening; exact-SHA Docs/Source validation. |
+| Build App task | NONE. Linked `JE-APP-REPAIR-TO-RELEASE-001` is created only after Code Full closes with Documentation Validation and Flutter Source Validation terminal SUCCESS on one identical exact SHA. |
+| Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
+| Repair policy | Build App may repair exact App source/test/native build paths allowed in its task, based on real failed-step evidence. Every repair needs new exact-SHA Source Validation SUCCESS and a fresh owner-authored issue. Continue until verified Release or genuine blocker; no blind retries/no-change repeats. |
+| New unresolved problem | `JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001` — READY_FOR_REPAIR. Current Source Validation omits `tests/repository/**` and `app/android/**`; signed Release trigger lacks task ID, expected source SHA and exact-SHA Source Validation API proof. Active Code WP resolves it. |
+| Prior Code successor | `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is superseded by `JE-APP-FULL-REBUILD-001`; commit `6be9fe91740f928c31bcfbe2e5fbe38e990222f2` and Documentation Validation `47776747807 / 146485721618` remain immutable evidence. |
+| Prior Build task | `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED. Run `47701429020` / job `146246137307` failed step 3 due malformed status row; steps 4–17 skipped, zero artifacts. Issue #54 is consumed; issues #52/#53 also consumed. Never retry/reuse. |
+| Source baseline evidence | Last validated App baseline `7e465596a302efa6aec4720732558ed425cbd1b5`; Docs run/job `47700300551 / 146242574406`, Source run/job `47700300623 / 146242611317`, both SUCCESS on that exact SHA; Flutter 3.47.2; locked Pub PASS; formatter 63/0 changed; analyzer 158 info, zero warnings/errors; Flutter tests 366/366 PASS. This is historical validation only, not a validation of new Code WP changes. |
+| Product blockers | BLE App identity authorization is NOT IMPLEMENTED; OTA certificate verification/Secure Boot/eFuse/anti-rollback remain unresolved/unverified. Whole-App/OEM/native overlay visual evidence remains VISUAL NOT VERIFIED. Actual BLE/cooler, Firmware and physical bench remain WAITING_OWNER. |
+| Exclusions | No dependencies/lockfile, app identity, approved assets/binaries, Firebase config/secrets, signing material, BLE/P1 security/protocol, OTA, Firmware, physical, Play Store/Firebase/AAB or workflow permission escalation changes. Existing signer and release path are preserved. |
 
 ## Immediate next action
 
-Task 003 remains terminal BLOCKED. Do not rerun it, edit/reuse issue #54, or create a duplicate trigger. Start the separate Child Code Full conversation with the canonical starter and consume only READY package `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`. Its sole implementation path is `tests/repository/test_je_app_workflow_contract.py`; the production workflow/parser must remain unchanged. After exact-SHA Documentation and Flutter Source Validation pass, Diskusi will prepare a fresh Build App successor task with its own trigger. No Release authorization transfers to that successor.
+Start the existing dedicated JE `Eksekusi Code Full!` conversation using the complete starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Consume only READY task `JE-APP-FULL-REBUILD-001`. Code Full owns implementation and exact-SHA source validation. Do not trigger Build App from Diskusi or Code Full. After exact-SHA closeout, create the linked Build App task and hand it to the existing `Eksekusi Build App!` conversation.
 
-## Protected boundaries
+## Historical records
 
-- Keep Code Full source validation separate from Child Build App APK execution.
-- Keep the production signed Release workflow, tag and secrets unchanged; Release remains ineligible until a separate future Debug task passes all gates and the owner separately authorizes Release.
-- Preserve App identity, BLE/P1, ESP32-C3 Firmware, OTA, localization, persisted data, security and product requirements.
-- No Firmware compile/flash, BLE/P1, OTA, serial/GPIO, device, signing, release publication or physical work is authorized or claimed.
-
+- The former Parent package `BRAIN-JE-FULL-APP-REBUILD-001` is superseded for future JE execution by DEC-BRAIN-024. Parent Eksekusi remains its own separate counter/chat and is no longer the future JE App implementation/build route.
+- Preserve Parent takeover DEC-BRAIN-023 / BRAIN-JE-LOGOS-CLEAR-001 history and consumed JE issues/tasks as immutable evidence.
+- LOGOS S10 remains read-only and is not part of this JE work order.
