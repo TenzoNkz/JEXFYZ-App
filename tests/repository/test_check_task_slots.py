@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from check_task_slots import validate
+from check_task_slots import APP_REPAIR_DOMAIN_V2_TOKEN, app_repair_domain_v2_classify, validate
 
 SHA = "a" * 40
 TREE = "b" * 40
@@ -395,6 +395,121 @@ class TaskSlotContractTests(unittest.TestCase):
             "failed attempts without an implementation repair commit are excluded",
         ):
             self.assertIn(required, declaration)
+
+
+    def test_dec_brain_024_signed_release_accepts_app_repair_domain_v2(self):
+        packet = continuous_packet(write_scope=APP_REPAIR_DOMAIN_V2_TOKEN)
+        errors = validate(status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"), packet, STARTERS)
+        self.assertEqual(errors, [])
+
+    def test_app_repair_domain_v2_is_rejected_for_debug_finite_and_run_only_tasks(self):
+        debug_packet = build_packet(write_scope=APP_REPAIR_DOMAIN_V2_TOKEN)
+        debug_errors = validate(
+            status(build="DRAFT — JE-APP-DEBUG-BUILD-001"),
+            debug_packet,
+            STARTERS,
+        )
+        self.assertTrue(
+            any("APP_REPAIR_DOMAIN_V2 is permitted only" in error for error in debug_errors),
+            debug_errors,
+        )
+
+        run_only_packet = build_packet(
+            task_id=TASK_ID,
+            write_objective="NONE",
+            write_scope=APP_REPAIR_DOMAIN_V2_TOKEN,
+            cycles="0",
+            retry="NO",
+            failing_step="NONE",
+            state="READY_FOR_BUILD_COMMAND",
+            marker=f"{TASK_ID}-REPAIR",
+        )
+        run_only_errors = validate(
+            status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
+            run_only_packet,
+            STARTERS,
+        )
+        self.assertTrue(
+            any("APP_REPAIR_DOMAIN_V2 is permitted only" in error for error in run_only_errors),
+            run_only_errors,
+        )
+
+        finite_signed_packet = build_packet(
+            task_id=TASK_ID,
+            write_objective="Repair observed App build failures only.",
+            write_scope=APP_REPAIR_DOMAIN_V2_TOKEN,
+            cycles="3",
+            retry="NO",
+            failing_step="NONE",
+            state="READY_FOR_BUILD_COMMAND",
+            marker=f"{TASK_ID}-REPAIR",
+            build_mode="SIGNED_GITHUB_RELEASE",
+            repair_mode="CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER",
+            owner_authorization="DEC-BRAIN-024",
+            cycles_used="0",
+        )
+        finite_errors = validate(
+            status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
+            finite_signed_packet,
+            STARTERS,
+        )
+        self.assertTrue(
+            any("APP_REPAIR_DOMAIN_V2 is permitted only" in error for error in finite_errors)
+            or any("MAX_REPAIR_CYCLES=UNBOUNDED" in error for error in finite_errors),
+            finite_errors,
+        )
+
+    def test_app_repair_domain_v2_has_fixed_allowed_implementation_and_metadata_classes(self):
+        allowed = {
+            "app/lib/connection_sheet.dart": ("MODIFY", "implementation"),
+            "app/test/app_bootstrap_test.dart": ("ADD", "implementation"),
+            "app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt": ("MODIFY", "implementation"),
+            "app/android/app/src/test/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorServiceTest.kt": ("ADD", "implementation"),
+            "app/android/app/build.gradle": ("MODIFY", "implementation"),
+            "app/android/gradle/wrapper/gradle-wrapper.properties": ("MODIFY", "implementation"),
+            "app/pubspec.yaml": ("MODIFY", "implementation"),
+            "app/pubspec.lock": ("MODIFY", "implementation"),
+            ".github/workflows/jexfyz-app-build-trigger.yml": ("MODIFY", "implementation"),
+            ".github/workflows/jexfyz-app-validation.yml": ("MODIFY", "implementation"),
+            "scripts/check_task_slots.py": ("MODIFY", "implementation"),
+            "tests/repository/test_je_app_workflow_contract.py": ("MODIFY", "implementation"),
+            "docs/templates/BUILD_APP_TASK_TEMPLATE.md": ("MODIFY", "implementation"),
+            "docs/validation/APP_BUILD_NOTES.md": ("MODIFY", "implementation"),
+            "brain/operations/CHAT_TRANSFER.md": ("MODIFY", "metadata"),
+            "brain/operations/00_WORK_STATUS.md": ("MODIFY", "metadata"),
+        }
+        for path, (operation, expected_class) in allowed.items():
+            with self.subTest(path=path, operation=operation):
+                self.assertEqual(expected_class, app_repair_domain_v2_classify(path, operation))
+
+    def test_app_repair_domain_v2_rejects_protected_and_unrelated_paths_or_operations(self):
+        rejected = (
+            ("MODIFY", "README.md"),
+            ("MODIFY", "docs/safety/OTA_PROTECTION.md"),
+            ("MODIFY", "firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino"),
+            ("MODIFY", "hardware/pinout/README.md"),
+            ("MODIFY", "app/assets/jexfyzcooler.png"),
+            ("MODIFY", "app/android/app/src/main/AndroidManifest.xml"),
+            ("MODIFY", "app/android/app/google-services.json"),
+            ("MODIFY", "app/lib/main.dart"),
+            ("MODIFY", "app/lib/app_security.dart"),
+            ("MODIFY", "app/lib/p1_command_contract.dart"),
+            ("MODIFY", "app/test/p1_command_contract_test.dart"),
+            ("MODIFY", "app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt"),
+            ("MODIFY", ".github/workflows/jexfyz-app-debug-build.yml"),
+            ("MODIFY", ".github/workflows/unrelated.yml"),
+            ("MODIFY", "app/android/app/src/main/res/drawable/icon.png"),
+            ("MODIFY", "app/android/app/signing/release.jks"),
+            ("MODIFY", ".env.production"),
+            ("MODIFY", "secrets/release.pem"),
+            ("DELETE", "app/lib/connection_sheet.dart"),
+            ("DELETE", "brain/operations/CHAT_TRANSFER.md"),
+            ("MODIFY", "../outside.dart"),
+            ("MODIFY", "app/lib/../firmware/main.ino"),
+        )
+        for operation, path in rejected:
+            with self.subTest(operation=operation, path=path):
+                self.assertIsNone(app_repair_domain_v2_classify(path, operation))
 
 
 if __name__ == "__main__":
