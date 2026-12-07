@@ -7,9 +7,9 @@ Last updated: 2026-12-07 (Asia/Jakarta)
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
 | Session status | READY_FOR_EXECUTION_COMMAND — JE-APP-FULL-REBUILD-001 is the active Code Full package under DEC-BRAIN-024. Exact scope expanded to include task-slot checker, its regression tests and Build App task template for continuous signed-release repair; previous test-only Code WP is superseded. |
 | Work status | CODE_WORK_PACKAGE READY_FOR_EXECUTION_COMMAND — full App source/test/native audit and evidence-led cleanup; Source Validation trigger paths for repository tests, scripts and Android; guarded task/SHA/Source Validation preflight for signed Build App; DEC-BRAIN-024 continuous-repair task schema and checker. |
-| Workspace | DISKUSI — global Parent Diskusi maintains JE discussion-owned policy, starter, task and status records; the dedicated JE Child Code Full chat is the next executor. |
+| Workspace | JE Child DISKUSI — this dedicated conversation owns requirements, decisions, task packets and durable handoff; Eksekusi Code Full! is the next executor. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | UNVERIFIED for the Child Diskusi chat. This Parent Diskusi response does not increment or infer any Child counter. Code Full/Build App/Parent counters remain independent. |
+| Conversation prompt budget | 1/10 — supplied by the owner for this dedicated Child Diskusi conversation. Only owner messages count; Code Full, Build App and Parent counters remain independent. |
 | Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): future JE App work returns to JE Diskusi → Eksekusi Code Full → Eksekusi Build App. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
 | Build App source baseline (internal provenance) | NONE — the new Build App task is created only after Code Full records terminal exact-SHA Documentation and Flutter Source Validation SUCCESS. It will trigger the existing signed GitHub Release pipeline, not require a separate Debug APK. |
 | Parent reset | SUPERSEDED for future JE work by DEC-BRAIN-024. Previous Parent package BRAIN-JE-FULL-APP-REBUILD-001 is superseded by the Child three-lane route; its audit findings remain retained. |
