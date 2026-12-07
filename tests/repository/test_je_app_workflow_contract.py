@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import unittest
 import re
 import subprocess
@@ -628,6 +629,87 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertNotIn("flutter build apk", content)
         self.assertNotIn("gh release", content)
 
+    def test_source_archive_git_paths_are_resolved_from_repository_root(self):
+        workflow_lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
+        start = next(
+            (
+                index
+                for index, line in enumerate(workflow_lines)
+                if line.strip().startswith('git -C "$GITHUB_WORKSPACE" archive --format=tar "$SOURCE_SHA"')
+            ),
+            None,
+        )
+        self.assertIsNotNone(start, "Source archive must resolve tracked paths from the repository root.")
+        end = next(
+            (
+                index
+                for index in range(start, len(workflow_lines))
+                if '| tar -xf - -C "$SOURCE_ROOT"' in workflow_lines[index]
+            ),
+            None,
+        )
+        self.assertIsNotNone(end, "Source archive tar pipeline must extract the selected tracked paths.")
+        archive_command = "\n".join(
+            line[10:] if line.startswith("          ") else line
+            for line in workflow_lines[start : end + 1]
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            temporary_root = Path(directory)
+            repository_root = temporary_root / "repository"
+            app_root = repository_root / "app"
+            app_root.mkdir(parents=True)
+            fixture_paths = (
+                "lib/floating_monitor.dart",
+                "assets/source_archive_marker.txt",
+                "android/app/build.gradle",
+                "test/source_archive_contract_test.dart",
+                "pubspec.yaml",
+                "pubspec.lock",
+                "analysis_options.yaml",
+                "README.md",
+            )
+            for relative_path in fixture_paths:
+                path = app_root / relative_path
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("source archive fixture\\n", encoding="utf-8")
+
+            subprocess.run(["git", "init", "-q"], cwd=repository_root, check=True)
+            subprocess.run(["git", "config", "user.name", "Archive Contract Test"], cwd=repository_root, check=True)
+            subprocess.run(["git", "config", "user.email", "archive-contract@example.invalid"], cwd=repository_root, check=True)
+            subprocess.run(["git", "add", "."], cwd=repository_root, check=True)
+            subprocess.run(["git", "commit", "-qm", "source archive fixture"], cwd=repository_root, check=True)
+            source_sha = subprocess.run(
+                ["git", "rev-parse", "HEAD"],
+                cwd=repository_root,
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+            destination = temporary_root / "archive-root"
+            destination.mkdir()
+            environment = os.environ.copy()
+            environment.update(
+                {
+                    "GITHUB_WORKSPACE": str(repository_root),
+                    "SOURCE_SHA": source_sha,
+                    "SOURCE_ROOT": str(destination),
+                }
+            )
+            result = subprocess.run(
+                ["bash", "-c", archive_command],
+                cwd=app_root,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(0, result.returncode, result.stderr + result.stdout)
+            for relative_path in fixture_paths:
+                self.assertTrue(
+                    (destination / "app" / relative_path).is_file(),
+                    "Corresponding source archive is missing app/" + relative_path,
+                )
+            self.assertFalse((destination / "lib").exists())
     def test_signed_release_integrity_gates_remain_present_after_job_split(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         for required in (
@@ -642,6 +724,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             "Verify downloaded GitHub Release asset",
             "JEXFYZ-release.apk",
             "JEXFYZ-corresponding-source.zip",
+            'git -C "$GITHUB_WORKSPACE" archive --format=tar "$SOURCE_SHA"',
             'RELEASE_TAG="jexfyz-latest"',
             "test \"$TAG_TARGET_SHA\" = \"$SOURCE_SHA\"",
             'test "$LOCAL_SHA" = "$DOWNLOADED_SHA"',
