@@ -7,7 +7,7 @@
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
 - **Current BUILD_APP_TASK slot:** NONE — `JE-APP-REPAIR-TO-RELEASE-001` is COMPLETED and retained in its historical packet below. Owner issue #61 / signed run `47885089634` verified the existing Release and both downloaded assets. The current Firmware-only work does not require a Build App task; a future App Release task must be linked only if the owner requests an App change and its Code Full closeout is validated. Never reuse issues #55–#61.
-- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; introduce a bounded, non-blocking Firmware Peltier average-duty slew profile to reduce abrupt VBUS/load transients correlated with phone ghost touch. The previously prepared App icon package is deferred, not cancelled; preserve its screenshot/problem record for later.
+- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; the V7.3 source and host helper are present. Source/Docs validation has exposed two stale V7.2 references in unlisted test/map paths; scope amendment is required before those paths can be changed. The previously prepared App icon package is deferred, not cancelled; preserve its screenshot/problem record for later.
 
 
 ### CODE FULL exact-SHA closeout — 2026-12-07
