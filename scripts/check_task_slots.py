@@ -466,6 +466,12 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
             )
         if objective.upper() == "NONE":
             errors.append("BUILD_APP_TASK: APP_REPAIR_DOMAIN_V2 requires a specific WRITE_OBJECTIVE.")
+        if not marker or marker.upper() == "NONE":
+            errors.append("BUILD_APP_TASK: APP_REPAIR_DOMAIN_V2 requires a task-specific REPAIR_COMMIT_MARKER.")
+        elif not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{7,63}", marker):
+            errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must be a unique uppercase task marker.")
+        elif task_id not in marker:
+            errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must contain the exact active task ID.")
     else:
         if continuous_mode:
             errors.append("BUILD_APP_TASK: DEC-BRAIN-024 continuous signed Release repair requires WRITE_SCOPE=APP_REPAIR_DOMAIN_V2.")
