@@ -32,13 +32,13 @@
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
 - Repair domain activation state: ACTIVE
 - REPAIR_CYCLES_USED: 0
-- Exact source SHA: c146b79277327ed247f1efb8c1f83018103fe5e4
-- Exact recursive source tree SHA: 1c2b250dff4a90f343ed2b3e5f3f7d6abb44ef65
-- Source Validation run/job/result: 47875330561 / 146825582060 / SUCCESS
-- Source Validation exact SHA: c146b79277327ed247f1efb8c1f83018103fe5e4
-- Documentation Validation run/job/result: 47875330801 / 146825363535 / SUCCESS
-- Documentation Validation exact SHA: c146b79277327ed247f1efb8c1f83018103fe5e4
-- REPAIR_BASE_SHA: c146b79277327ed247f1efb8c1f83018103fe5e4
+- Exact source SHA: d2ac225ed2ff8ed238665065bc43ccc0bdfe1013
+- Exact recursive source tree SHA: f5a1d73c85b99de13863c4b9fbabbce2a1002e9b
+- Source Validation run/job/result: 47877453037 / 146833077916 / SUCCESS
+- Source Validation exact SHA: d2ac225ed2ff8ed238665065bc43ccc0bdfe1013
+- Documentation Validation run/job/result: 47877452863 / 146832873077 / SUCCESS
+- Documentation Validation exact SHA: d2ac225ed2ff8ed238665065bc43ccc0bdfe1013
+- REPAIR_BASE_SHA: d2ac225ed2ff8ed238665065bc43ccc0bdfe1013
 - WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix concrete evidence-backed App build/QC defects while preserving every existing product, security and signed Release gate.
 - WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
 - MAX_REPAIR_CYCLES: UNBOUNDED
@@ -48,7 +48,7 @@
 - Task/status invariant: the `BUILD_APP_TASK` status row must identify this exact task ID with `READY_FOR_BUILD_COMMAND`; the packet, status row and fresh owner issue must remain in parity.
 - Trigger workflow: `.github/workflows/jexfyz-app-build-trigger.yml`; create one fresh owner-authored issue only after reading the live `main` HEAD. `EXPECTED_SOURCE_SHA` must equal that live HEAD. The signed preflight verifies the recursive tree, active task, exact task/source identity, exact-SHA Source Validation and Documentation Validation, V2 scope, both frozen domain definitions and immutable protected Release contracts.
 - Trigger title: `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`.
-- Fresh issue body (one new owner-authored issue for this attempt; do not reuse issues #55, #56 or #57):
+- Fresh issue body (one new owner-authored issue for this attempt; do not reuse issues #55, #56, #57 or #58):
   ~~~text
   JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1
   TASK_ID=JE-APP-REPAIR-TO-RELEASE-001
@@ -60,8 +60,8 @@
 - `REPAIR_CYCLES_USED` equals the number of distinct implementation-bearing repair commits in `REPAIR_BASE_SHA..HEAD`. Task/status-only metadata changes and failed attempts without an implementation commit do not increment the counter. Initial Build App dispatch uses READY + retry NO + failing step NONE + cycles 0. Every repair continuation requires a concrete failed Build App run/job/step, evidence-backed change, retry YES, monotonic counter, exact task markers, and terminal exact-SHA Source Validation SUCCESS before a fresh issue.
 - Dependency/toolchain changes require a recorded failing log demonstrating necessity, the smallest viable correction, reproducible locked resolution and full compatibility/security validation. No package changes by default.
 - Preserve official production signer identity and certificate, Java 17 / Flutter 3.47.2 / Gradle 9.3.1, application ID `com.horizontalzzz.jexfyz`, Flutter version `1.0.0+3`, Android version name `Telegram @horizontalzzz`, V1/V2/V3 signatures, source archive parity, existing `jexfyz-latest` Release/tag, exactly two expected assets and downloaded byte/hash verification. Do not weaken gates, reveal secrets, publish an AAB/store artifact or bypass owner/task/source-validation checks.
-- Continue evidence-backed repairs and fresh issue attempts until the existing signed Release and both downloaded assets are verified, or a concrete protected/external/credential/permission/service/owner blocker remains. Do not reuse issues #55/#56/#57 or historical issues #52/#53/#54. No Debug APK stage is required by DEC-BRAIN-024.
-- Build App has repaired both the Source Validation API continuations and preflight diagnostics under APP_REPAIR_DOMAIN_V2. The current ERR trap and regression assertions are included in the newly validated baseline c146b79277327ed247f1efb8c1f83018103fe5e4. The task remains READY with zero repair commits since this new baseline.
+- Continue evidence-backed repairs and fresh issue attempts until the existing signed Release and both downloaded assets are verified, or a concrete protected/external/credential/permission/service/owner blocker remains. Do not reuse issues #55/#56/#57/#58 or historical issues #52/#53/#54. No Debug APK stage is required by DEC-BRAIN-024.
+- Build App has fixed the Source Validation API continuations, added safe preflight diagnostics and corrected the task-marker variable shadowing inside verify_protected_release_contract(). The local-scope fix plus regression test are included in validated baseline d2ac225ed2ff8ed238665065bc43ccc0bdfe1013. The task remains READY with zero repair commits since this new baseline.
 
 ### BUILD_APP_ATTEMPT_1 — preflight blocked — 2026-12-07
 
@@ -982,6 +982,18 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - **Documentation Validation:** SUCCESS — run 47875330801 / job 146825363535, exact same SHA; 120/120 repository tests passed; 145 tracked Markdown files checked without broken links or heading fragments.
 - **Active task:** exact source SHA/tree, Source Validation, Documentation Validation and REPAIR_BASE_SHA are migrated together to c146b79277327ed247f1efb8c1f83018103fe5e4; READY_FOR_BUILD_COMMAND, V2 ACTIVE, repair cycles 0, retry NO and failing-step record NONE. Issue #57 made no implementation repair commit.
 - **Next action:** fresh owner-authored issue on current main with this exact validated source as ancestor and only metadata descendants. Use the ERR trap to capture the exact remaining failure. Preserve all release gates. Never reuse #55/#56/#57 or #52/#53/#54.
+### BUILD_APP_ATTEMPT_4 — marker variable scope defect fixed — 2026-12-07
+
+- **Owner trigger:** issue #58 used EXPECTED_SOURCE_SHA=6a77b601ab633062f61de58c308c1833d8b3bde7. The issue is consumed; do not reopen or reuse.
+- **Workflow evidence:** signed Release run 47876673033 / preflight job 146830070649 failed at step 3. The newly added ERR trap showed line 562 failed at `[[ "$marker" =~ ^[A-Z0-9][A-Z0-9-]{7,63}$ ]]`. Build job 146830294756 and publish job 146830294239 were SKIPPED. No APK, signing, source archive or Release update occurred.
+- **Confirmed root cause:** `verify_protected_release_contract()` iterated `for marker in APP_RELEASE_AUTHORITY_V1 ... APP_RELEASE_PUBLISH_AUTHORITY_V1` without declaring `marker` local. Bash therefore overwrote the task-level `marker` variable previously loaded from `REPAIR_COMMIT_MARKER`. After the function returned, the task-level regex received `APP_RELEASE_PUBLISH_AUTHORITY_V1` (containing underscores), not `JE-APP-REPAIR-TO-RELEASE-001-REPAIR`, and correctly rejected it.
+- **Code correction:** declare `local step_name marker` inside `verify_protected_release_contract()`. The immutable protected authority markers and comparisons are unchanged; only shell variable scope is fixed. Added regression test `test_protected_release_contract_marker_loop_does_not_clobber_task_marker` to assert the authority loop marker is local to that function.
+- **Test refinement:** initial test used an indentation-sensitive function search and failed. Replaced it with an indentation-agnostic function-name lookup; the final Documentation Validation run includes the corrected test and passes.
+- **New validated baseline:** d2ac225ed2ff8ed238665065bc43ccc0bdfe1013, recursive tree f5a1d73c85b99de13863c4b9fbabbce2a1002e9b (352 entries, truncated=false). Compared with prior baseline c146b79277327ed247f1efb8c1f83018103fe5e4, implementation changes are limited to MODIFY `.github/workflows/jexfyz-app-build-trigger.yml` and MODIFY `tests/repository/test_je_app_workflow_contract.py`; task/status files are the only metadata changes.
+- **Flutter Source Validation:** SUCCESS — run 47877453037 / job 146833077916, exact SHA d2ac225ed2ff8ed238665065bc43ccc0bdfe1013; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer 158 info / zero warnings/errors; Flutter tests 368/368 PASS; every step SUCCESS.
+- **Documentation Validation:** SUCCESS — run 47877452863 / job 146832873077, exact same SHA; 121/121 repository tests pass; 145 tracked Markdown files clean.
+- **Active task reset:** exact source SHA/tree, both validation run/job IDs and REPAIR_BASE_SHA migrated together to d2ac225e...; READY_FOR_BUILD_COMMAND, V2 ACTIVE, repair cycles 0, retry NO and failing step NONE. Issue #58 created no implementation repair commit relative to the new baseline.
+- **Next action:** verify current main has only allowed status/checkpoint descendants, then create a new owner issue # event and re-run signed Release. Preserve all gates. Never reuse #55/#56/#57/#58 or historical #52/#53/#54.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
