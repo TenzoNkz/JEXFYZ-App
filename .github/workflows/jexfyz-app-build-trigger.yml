@@ -392,27 +392,27 @@ jobs:
               test -s "$base_step" && test -s "$current_step"
               cmp -s "$base_step" "$current_step"
             done <<'PROTECTED_STEPS'
-Verify owner trigger, task state and exact-SHA Source Validation
-Reconfirm validated source is still current main
-Reconfirm current main before production signing
-JE X FYZ security and architecture audit
-Analyze Dart code
-Run Flutter tests
-Run Android unit-test gate
-Prepare production release signing
-Build latest release APK
-Enforce V1/V2/V3 APK signing
-Prepare release APK filename
-Verify APK signature
-Package corresponding source archive
-Expose release metadata
-Upload signed release payload for publisher
-Download signed release payload
-Verify signed release payload is complete
-Reconfirm current main before Release publication
-Publish APK and corresponding source to GitHub Release
-Verify downloaded GitHub Release asset
-PROTECTED_STEPS
+          Verify owner trigger, task state and exact-SHA Source Validation
+          Reconfirm validated source is still current main
+          Reconfirm current main before production signing
+          JE X FYZ security and architecture audit
+          Analyze Dart code
+          Run Flutter tests
+          Run Android unit-test gate
+          Prepare production release signing
+          Build latest release APK
+          Enforce V1/V2/V3 APK signing
+          Prepare release APK filename
+          Verify APK signature
+          Package corresponding source archive
+          Expose release metadata
+          Upload signed release payload for publisher
+          Download signed release payload
+          Verify signed release payload is complete
+          Reconfirm current main before Release publication
+          Publish APK and corresponding source to GitHub Release
+          Verify downloaded GitHub Release asset
+          PROTECTED_STEPS
 
             git show "$base_sha:.github/workflows/jexfyz-app-build-trigger.yml" \
               | grep -E '^[[:space:]]*uses:[[:space:]]' > "$base_pins"
