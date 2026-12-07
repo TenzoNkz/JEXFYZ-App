@@ -7,6 +7,67 @@ import 'support/source_contract_helpers.dart';
 
 void main() {
   group('P1CommandContract', () {
+    test('write-session fence invalidates queued tokens after disconnect and reconnect', () {
+      final fence = P1WriteSessionFence();
+      final firstSession = fence.beginSession();
+
+      expect(fence.isCurrent(firstSession), isTrue);
+      expect(fence.isCurrent(firstSession + 1), isFalse);
+
+      fence.invalidate();
+      expect(fence.isCurrent(firstSession), isFalse);
+
+      final secondSession = fence.beginSession();
+      expect(secondSession, greaterThan(firstSession));
+      expect(fence.isCurrent(secondSession), isTrue);
+      expect(fence.isCurrent(firstSession), isFalse);
+
+      fence.invalidate();
+      expect(fence.isCurrent(secondSession), isFalse);
+    });
+
+    test('Dashboard fences delayed commands and heartbeat callbacks at GATT boundaries', () {
+      final source = File('lib/main.dart').readAsStringSync();
+      final connectStart = source.indexOf('Future<void> _connect(BluetoothDevice target) async {');
+      final connectEnd = source.indexOf('Future<void> _cancelDisconnectRediscovery()', connectStart);
+      final disconnectStart = source.indexOf('void _handleBleDisconnected()');
+      final disconnectEnd = source.indexOf('Future<void> _discoverServices(', disconnectStart);
+      final sendStart = source.indexOf('Future<bool> sendCommand(String command, {bool showError = true})');
+      final sendEnd = source.indexOf('String? _ackItemForCommand', sendStart);
+      final heartbeatStart = source.indexOf('void _queuePhoneBatteryHeartbeat(String command)');
+      final heartbeatEnd = source.indexOf('Future<void> _readBatteryTemperatureOnce', heartbeatStart);
+
+      expect(connectStart, isNonNegative);
+      expect(connectEnd, greaterThan(connectStart));
+      expect(disconnectStart, isNonNegative);
+      expect(disconnectEnd, greaterThan(disconnectStart));
+      expect(sendStart, isNonNegative);
+      expect(sendEnd, greaterThan(sendStart));
+      expect(heartbeatStart, isNonNegative);
+      expect(heartbeatEnd, greaterThan(heartbeatStart));
+
+      final connect = source.substring(connectStart, connectEnd);
+      final disconnect = source.substring(disconnectStart, disconnectEnd);
+      final send = source.substring(sendStart, sendEnd);
+      final heartbeat = source.substring(heartbeatStart, heartbeatEnd);
+
+      expect(connect, contains('_p1WriteSession.beginSession();'));
+      expect(disconnect, contains('_p1WriteSession.invalidate();'));
+      expect(disconnect, contains('_pendingPhoneBatteryCommand = null;'));
+      expect(disconnect, contains('_phoneBatteryHeartbeatQueued = false;'));
+
+      expect(send, contains('final queuedSession = _p1WriteSession.current;'));
+      expect(send, contains('if (!_p1WriteSession.isCurrent(queuedSession))'));
+      expect(
+        send.indexOf('if (!_p1WriteSession.isCurrent(queuedSession))'),
+        lessThan(send.indexOf('P1CommandContract.canSendCommand')),
+      );
+
+      expect(heartbeat, contains('final queuedSession = _p1WriteSession.current;'));
+      expect(heartbeat, contains('if (!_p1WriteSession.isCurrent(queuedSession)) return;'));
+      expect(heartbeat, contains('if (_p1WriteSession.isCurrent(queuedSession)) {'));
+    });
+
     test('maps every existing command family to its exact ACK item', () {
       const ackItems = <String, String>{
         'SYNC_READY': 'SYNC_READY',

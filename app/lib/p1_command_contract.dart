@@ -3,6 +3,20 @@
 // expected telemetry and GATT write-response policy; it never sends commands or owns session state.
 // Dashboard remains the sole owner of serialized writes, ACK waiters and telemetry confirmation.
 
+// A queued write captures a generation token so it cannot cross a GATT reconnect.
+// This value fence owns no BLE client, characteristic, transport or protocol state.
+class P1WriteSessionFence {
+  int _generation = 0;
+
+  int get current => _generation;
+
+  int beginSession() => ++_generation;
+
+  int invalidate() => ++_generation;
+
+  bool isCurrent(int generation) => generation == _generation;
+}
+
 abstract final class P1CommandContract {
   /// Maps command text to the ACK item emitted by the existing Firmware protocol.
   static String? ackItemForCommand(String command) {

@@ -435,6 +435,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   bool otaRecoveryActive = false;
   bool otaRecoveryScanInProgress = false;
   final P1AckWaiterCoordinator _ackWaiters = P1AckWaiterCoordinator();
+  final P1WriteSessionFence _p1WriteSession = P1WriteSessionFence();
   final Map<String, String> _syncSnapshot = {};
   String _lastCommandAckReason = '';
   String _lastPeltierAckFailureReason = '';
@@ -529,6 +530,9 @@ class _DashboardScreenState extends State<DashboardScreen>
     disconnectRediscoverySub?.cancel();
     disconnectRediscoverySub = null;
     _connectionScanCoordinator.invalidatePassiveAttempts();
+    _p1WriteSession.invalidate();
+    _pendingPhoneBatteryCommand = null;
+    _phoneBatteryHeartbeatQueued = false;
     device?.disconnect();
     _ackWaiters.completeAll('CANCELLED');
     super.dispose();
@@ -1101,8 +1105,16 @@ class _DashboardScreenState extends State<DashboardScreen>
       rethrow;
     }
 
-    // Never let a previous failed/stalled GATT write block the next session.
+    // Invalidate queued writes before a reconnect can publish a new RX characteristic.
+    _p1WriteSession.beginSession();
+    _pendingPhoneBatteryCommand = null;
+    _phoneBatteryHeartbeatQueued = false;
     _writeQueue = Future<void>.value();
+    rx = null;
+    tx = null;
+    _bleReady = false;
+    _bleSessionReady = false;
+    protocolValid = false;
 
     try {
       if (device != null && device!.remoteId != target.remoteId) {
@@ -1112,11 +1124,6 @@ class _DashboardScreenState extends State<DashboardScreen>
     device = target;
     _bleConnecting = true;
     _connectionScanCoordinator.completeConnectionHandoff();
-    rx = null;
-    tx = null;
-    _bleReady = false;
-    _bleSessionReady = false;
-    protocolValid = false;
     _syncReadyAck = false;
     fullSyncReceived = false;
     _lastPeltierAckFailureReason = '';
@@ -1190,6 +1197,10 @@ class _DashboardScreenState extends State<DashboardScreen>
       } catch (e) {
         lastError = e;
         debugPrint('BLE connect/discovery attempt ${attempt + 1}: $e');
+        // Work still queued by the failed attempt cannot run on its retry.
+        _p1WriteSession.invalidate();
+        _pendingPhoneBatteryCommand = null;
+        _phoneBatteryHeartbeatQueued = false;
         await notificationSub?.cancel();
         notificationSub = null;
         _bleReady = false;
@@ -1200,6 +1211,8 @@ class _DashboardScreenState extends State<DashboardScreen>
         } catch (_) {}
         if (attempt == 0) {
           await Future<void>.delayed(const Duration(milliseconds: 700));
+          _p1WriteSession.beginSession();
+          _writeQueue = Future<void>.value();
         }
       }
     }
@@ -1504,6 +1517,9 @@ class _DashboardScreenState extends State<DashboardScreen>
     unawaited(_setBackgroundService(false));
     notificationSub?.cancel();
     notificationSub = null;
+    _p1WriteSession.invalidate();
+    _pendingPhoneBatteryCommand = null;
+    _phoneBatteryHeartbeatQueued = false;
     _bleReady = false;
     _bleSessionReady = false;
     protocolValid = false;
@@ -1806,8 +1822,14 @@ class _DashboardScreenState extends State<DashboardScreen>
   // AI-METHOD: sendCommand — Serialize GATT writes and enforce the pre-session command gate.
   Future<bool> sendCommand(String command, {bool showError = true}) {
     final completer = Completer<bool>();
+    final queuedSession = _p1WriteSession.current;
     _writeQueue = _writeQueue
         .then((_) async {
+          // A delayed command from an old GATT session must never write to a new RX.
+          if (!_p1WriteSession.isCurrent(queuedSession)) {
+            if (!completer.isCompleted) completer.complete(false);
+            return;
+          }
           final linkReady = _bleReady && rx != null;
           if (!P1CommandContract.canSendCommand(
             bleReady: _bleReady,
@@ -2425,17 +2447,19 @@ class _DashboardScreenState extends State<DashboardScreen>
   // AI-METHOD / PHONE-BATTERY-HEARTBEAT-CONTRACT
   // Coalesce 1 Hz values so only the newest heartbeat is retained.
   void _queuePhoneBatteryHeartbeat(String command) {
+    final queuedSession = _p1WriteSession.current;
     _pendingPhoneBatteryCommand = command;
     if (_phoneBatteryHeartbeatQueued) return;
     _phoneBatteryHeartbeatQueued = true;
     _writeQueue = _writeQueue
         .then((_) async {
+          // A queue tail from the prior connection must not target the replacement RX.
+          if (!_p1WriteSession.isCurrent(queuedSession)) return;
           final pending = _pendingPhoneBatteryCommand;
           _pendingPhoneBatteryCommand = null;
           try {
-            // A coalesced 1 Hz heartbeat must not bypass the same P1 session gate
-            // as user commands while a replacement BLE session is handshaking.
             if (pending == null ||
+                !_p1WriteSession.isCurrent(queuedSession) ||
                 !P1CommandContract.canSendCommand(
                   bleReady: _bleReady,
                   hasWriteCharacteristic: rx != null,
@@ -2455,14 +2479,20 @@ class _DashboardScreenState extends State<DashboardScreen>
           } catch (e) {
             debugPrint('BLE heartbeat $pending: $e');
           } finally {
-            _phoneBatteryHeartbeatQueued = false;
-            if (_pendingPhoneBatteryCommand != null && _bleReady) {
-              _queuePhoneBatteryHeartbeat(_pendingPhoneBatteryCommand!);
+            // A stale completion must not clear a newer session's queued flag.
+            if (_p1WriteSession.isCurrent(queuedSession)) {
+              _phoneBatteryHeartbeatQueued = false;
+              final next = _pendingPhoneBatteryCommand;
+              if (next != null && _bleReady) {
+                _queuePhoneBatteryHeartbeat(next);
+              }
             }
           }
         })
         .catchError((_) {
-          _phoneBatteryHeartbeatQueued = false;
+          if (_p1WriteSession.isCurrent(queuedSession)) {
+            _phoneBatteryHeartbeatQueued = false;
+          }
         });
   }
 
