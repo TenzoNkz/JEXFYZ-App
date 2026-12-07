@@ -17,13 +17,14 @@
 
 ### CODE_WORK_PACKAGE — JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001 — Test the live Build App status-row contract
 
-- Status: READY_FOR_EXECUTION_COMMAND
+- Status: IN_PROGRESS
 - Owner authorization: OWNER-DECIDED — on 2026-12-07 the owner explicitly transferred the remaining JE Debug status-row remediation from Parent Eksekusi to the dedicated Child Eksekusi Code Full lane. This successor package does not reopen, amend or retry Build App task 003.
 - Objective: Add a regression test that reads the actual canonical `brain/operations/00_WORK_STATUS.md`, runs its BUILD_APP_TASK row through the Debug workflow's real Bash parser, and verifies that the resulting task identity and state match the active Build App packet in `brain/operations/CHAT_TRANSFER.md`. This catches future status-row formatting drift before an owner trigger is consumed.
 - Confirmed failure and correction:
   - At the failed Debug run head SHA `53c6efb3313460d0e0b6e716c444153eab8c1150`, the status file blob was `ac4e3e59151ccfd3da74581ed9cf191f7a061444`; its BUILD_APP_TASK row contained a plain task ID without Markdown backticks. The existing strict parser rejected it at step 3 in run 47701429020 / job 146246137307.
   - At the later main SHA `f01639fddf2cc4a644e741f898540a1526ba2faa`, the status file blob was `686ffb6fb84f7c95b26ed1d01f443cdf259c4c97`; the current row had the required backticks. The canonical metadata has therefore already been corrected.
   - The parser's strict Markdown contract is intentional. Do not weaken it to accept malformed status rows; add a repository regression guard instead.
+- Execution start: IN_PROGRESS — Child Code Full began on live `main` HEAD `40466cdb9acee68993ed53e9b0c095dd7b31616d` (tree `1895ebe80cea13c9f4a6555a8af3517789d3070f`; 349 entries; `truncated=false`). Current target blob and parser sources were re-fetched before implementation.
 - Exact implementation WRITE_SCOPE:
   - MODIFY `tests/repository/test_je_app_workflow_contract.py`
 - Exact execution-persistence WRITE_SCOPE:

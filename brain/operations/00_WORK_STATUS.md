@@ -5,27 +5,27 @@ Last updated: 2026-12-07 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | READY_FOR_CODE_FULL — owner explicitly superseded the prior Parent Eksekusi-only routing for the bounded JE parser successor; the READY package is in `brain/operations/CHAT_TRANSFER.md`. This is still the Child Diskusi conversation; implementation must occur in the separate Child Code Full conversation. |
-| Work status | CODE_WORK_PACKAGE READY — `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; task 003 remains terminal BLOCKED; current main status row is corrected. |
-| Workspace | DISKUSI — current Child discussion interaction; the owner-authorized JE parser successor is routed to the separate Child Eksekusi Code Full conversation. |
+| Session status | IN_PROGRESS — Child Eksekusi Code Full is executing the owner-approved test-only successor package `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`. |
+| Work status | CODE_WORK_PACKAGE IN_PROGRESS — `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; implementation remains limited to the one authorized repository test path. Task 003 remains terminal BLOCKED. |
+| Workspace | EKSEKUSI_CODE — Child Code Full execution of the owner-approved JE successor package. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 4/10 — NORMAL. This is the independent Child Diskusi counter; Code Full, Build App and Parent counters are separate. |
+| Conversation prompt budget | PROMPT 1/10 — NORMAL. This is the independent Child Code Full counter; Diskusi, Build App and Parent counters are separate. |
 | Parent authority | OWNER OVERRIDE — 2026-12-07: Child Code Full is authorized for the new JE parser successor package only. Parent Stage A remains completed history; task 003 is blocked; LOGOS remains read-only; no Release authorization transferred. |
 | Build App source baseline (internal provenance) | The linked run-only Build App task retains its existing validated source and Source Validation evidence. Code Full must not ask Diskusi or the owner to copy or refresh Git identifiers for this parser-only task. |
 | Parent reset | COMPLETED — historical reset closeout; its NONE/NONE snapshot was superseded by the later owner-approved Build App task and the new Code Full guard-fix task below. |
 | Source Validation | SUCCESS — [run `47677942097`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677942097), job `146171998396`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; exact-SHA job and formatter/analyzer/tests passed. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — parser-fix exact SHA | SUCCESS — [run `47677941977`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677941977), job `146171998140`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; checker tests and Markdown references passed. |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; one implementation path: `tests/repository/test_je_app_workflow_contract.py`. |
+| CODE_WORK_PACKAGE | IN_PROGRESS — `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; one implementation path: `tests/repository/test_je_app_workflow_contract.py`. |
 | BUILD_APP_TASK | IN_PROGRESS — `JE-DEBUG-APK-LATEST-003`; DISPOSITION=BLOCKED — PREFLIGHT_STATUS_ROW_FORMAT_MISMATCH; WRITE_OBJECTIVE=NONE; WRITE_SCOPE=NONE; MAX_REPAIR_CYCLES=0; REPAIR_RETRY_ENABLED=NO; cycles 0/0. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | Owner issue #54 triggered Debug run 47701429020 / job 146246137307; step 3 failed on missing Markdown backticks in BUILD_APP_TASK status row. All build/APK/artifact steps SKIPPED, zero artifacts. Issue #54 consumed; #52/#53 untouched. No signed Release, Firmware, device or physical operation. |
-| Current request | OWNER-APPROVED transfer to Child Code Full for a test-only guard over the real BUILD_APP_TASK status row. Task 003 remains terminal BLOCKED; issue #54 remains consumed. No Build App trigger or Release is authorized by this package. |
-| Interaction phase | READY_FOR_CODE_FULL — owner affirmed the transfer. The current status row is now backticked; the Code Full package tests the real status row and packet using the production Bash parser. |
-| Last verified checkpoint | Stage A SHA 7e465596a302efa6aec4720732558ed425cbd1b5; Docs 47700300551 / 146242574406 SUCCESS; Source 47700300623 / 146242611317 SUCCESS. Task-003 Debug run 47701429020 / job 146246137307 FAILED step 3; artifact count 0. |
+| Current request | Execute the owner-approved test-only guard that runs the real Debug workflow status-row parser and packet extractor against the canonical Build App status/checkpoint. Task 003 remains terminal BLOCKED; issue #54 remains consumed. No Build App trigger or Release is authorized. |
+| Interaction phase | IN_PROGRESS — repository/task inspection complete; implementing the live status-row and checkpoint packet regression in the single authorized test path. |
+| Last verified checkpoint | Execution start: main `40466cdb9acee68993ed53e9b0c095dd7b31616d`; tree `1895ebe80cea13c9f4a6555a8af3517789d3070f`, 349 entries, `truncated=false`. Live test/workflow/status/checkpoint blobs reconciled. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Start the separate Child `Eksekusi Code Full!` conversation using its canonical starter; implement only the READY one-path regression test, run exact-SHA validations, and do not retry task 003 or trigger Build App. |
+| Next action | Add and run the focused live-row regression test; then execute required exact-SHA Documentation Validation and Flutter Source Validation without triggering Build App. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
