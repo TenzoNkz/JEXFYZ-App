@@ -62,6 +62,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          trap 'failure_code=$?; printf "PRE-FLIGHT FAILURE exit=%s line=%s command=%q\n" "$failure_code" "$LINENO" "$BASH_COMMAND" >&2' ERR
           test "$GITHUB_REF" = "refs/heads/main"
           test "$ISSUE_AUTHOR" = "$GITHUB_REPOSITORY_OWNER"
           test "$ISSUE_TITLE" = "JE X FYZ — EKSEKUSI BUILD APP TRIGGER"
