@@ -311,6 +311,99 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             result.stdout.splitlines(),
         )
 
+    def test_source_validation_api_checks_execute_with_single_shell_continuations(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        lines = content.splitlines()
+        start = next(
+            (index for index, line in enumerate(lines) if line.strip().startswith("validation_run_url=")),
+            None,
+        )
+        self.assertIsNotNone(start, "Preflight must build the Source Validation API URL.")
+        end = next(
+            (
+                index
+                for index in range(start + 1, len(lines))
+                if lines[index].strip().startswith('[[ "$documentation_validation"')
+            ),
+            None,
+        )
+        self.assertIsNotNone(end, "Source Validation API checks must finish before Documentation Validation.")
+        api_lines = lines[start:end]
+        continuation_counts = []
+        for line in api_lines:
+            stripped = line.rstrip()
+            if stripped.endswith("\\"):
+                continuation_counts.append(
+                    len(stripped) - len(stripped.rstrip("\\"))
+                )
+        self.assertEqual(16, len(continuation_counts), "Expected every source API curl/jq argument line to continue.")
+        self.assertEqual([1] * 16, continuation_counts, "Every continuation must end in exactly one backslash.")
+
+        with tempfile.TemporaryDirectory() as directory:
+            temp_root = Path(directory)
+            curl_capture = temp_root / "curl-calls.txt"
+            jq_capture = temp_root / "jq-calls.txt"
+            curl_stub = temp_root / "curl"
+            jq_stub = temp_root / "jq"
+            curl_stub.write_text(
+                "#!/bin/sh\n"
+                "printf '%s\\n' CALL \"$@\" >> \"$CURL_CAPTURE\"\n"
+                "printf '{}\\n'\n",
+                encoding="utf-8",
+            )
+            jq_stub.write_text(
+                "#!/bin/sh\n"
+                "printf '%s\\n' CALL >> \"$JQ_CAPTURE\"\n"
+                "cat >/dev/null\n",
+                encoding="utf-8",
+            )
+            curl_stub.chmod(0o755)
+            jq_stub.chmod(0o755)
+
+            shell_source = "\\n".join(
+                line[10:] if line.startswith("          ") else line
+                for line in api_lines
+            )
+            script = "\\n".join(
+                [
+                    "set -euo pipefail",
+                    "GITHUB_API_URL=https://api.github.com",
+                    "GITHUB_REPOSITORY=TenzoNkz/JEXFYZ-App",
+                    "GH_TOKEN=unit-test-token",
+                    "validation_run_id=47868947538",
+                    "validation_job_id=146803000913",
+                    "validation_sha=" + ("a" * 40),
+                    shell_source,
+                ]
+            )
+            result = subprocess.run(
+                ["bash", "-c", script],
+                capture_output=True,
+                text=True,
+                check=False,
+                env={
+                    "PATH": str(temp_root) + ":/usr/bin:/bin",
+                    "CURL_CAPTURE": str(curl_capture),
+                    "JQ_CAPTURE": str(jq_capture),
+                },
+            )
+            self.assertEqual(0, result.returncode, result.stderr + result.stdout)
+
+            curl_calls = curl_capture.read_text(encoding="utf-8").splitlines()
+            jq_calls = jq_capture.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(2, curl_calls.count("CALL"))
+            self.assertEqual(6, curl_calls.count("-H"))
+            self.assertEqual(2, curl_calls.count("Authorization: Bearer unit-test-token"))
+            self.assertIn(
+                "https://api.github.com/repos/TenzoNkz/JEXFYZ-App/actions/runs/47868947538",
+                curl_calls,
+            )
+            self.assertIn(
+                "https://api.github.com/repos/TenzoNkz/JEXFYZ-App/actions/runs/47868947538/jobs?per_page=100",
+                curl_calls,
+            )
+            self.assertEqual(2, jq_calls.count("CALL"))
+
     def test_python_and_signed_workflow_v2_domain_classifiers_have_identical_decisions(self):
         cases = (
             ("MODIFY", "app/lib/connection_sheet.dart"),
