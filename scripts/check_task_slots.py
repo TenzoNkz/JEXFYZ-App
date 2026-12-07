@@ -37,6 +37,140 @@ def _is_app_repair_path(path: str) -> bool:
     return any(path.startswith(root) for root in APP_REPAIR_KOTLIN_ROOTS) and path.endswith(".kt")
 
 
+
+# APP_REPAIR_DOMAIN_V2_CONTRACT_START
+APP_REPAIR_DOMAIN_V2_TOKEN = "APP_REPAIR_DOMAIN_V2"
+APP_REPAIR_DOMAIN_V2_METADATA_PATHS = frozenset(
+    {
+        "brain/operations/CHAT_TRANSFER.md",
+        "brain/operations/00_WORK_STATUS.md",
+    }
+)
+APP_REPAIR_DOMAIN_V2_ALLOWED_EXACT_PATHS = frozenset(
+    {
+        ".github/workflows/jexfyz-app-build-trigger.yml",
+        ".github/workflows/jexfyz-app-validation.yml",
+        "app/android/app/build.gradle",
+        "app/android/build.gradle",
+        "app/android/settings.gradle",
+        "app/android/gradle.properties",
+        "app/android/app/proguard-rules.pro",
+        "app/android/gradle/wrapper/gradle-wrapper.properties",
+        "app/android/gradlew",
+        "app/pubspec.yaml",
+        "app/pubspec.lock",
+        "docs/templates/BUILD_APP_TASK_TEMPLATE.md",
+        "docs/validation/APP_BUILD_NOTES.md",
+    }
+)
+APP_REPAIR_DOMAIN_V2_PROTECTED_EXACT_PATHS = frozenset(
+    {
+        ".github/workflows/jexfyz-app-debug-build.yml",
+        "app/android/app/src/main/AndroidManifest.xml",
+        "app/android/app/google-services.json",
+        "app/android/google-services.json",
+        "app/lib/main.dart",
+        "app/lib/app_security.dart",
+        "app/lib/p1_ack_waiters.dart",
+        "app/lib/p1_command_contract.dart",
+        "app/lib/p1_frame_decoder.dart",
+        "app/lib/p1_telemetry_contract.dart",
+        "app/lib/firebase_options.dart",
+        "app/test/app_security_test.dart",
+        "app/test/firmware_qc_contract_test.dart",
+        "app/test/home_notify_ota_copy_test.dart",
+        "app/test/p1_ack_waiters_test.dart",
+        "app/test/p1_command_contract_test.dart",
+        "app/test/p1_frame_decoder_test.dart",
+        "app/test/p1_telemetry_contract_test.dart",
+        "app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt",
+    }
+)
+APP_REPAIR_DOMAIN_V2_PROTECTED_ROOTS = (
+    "firmware/",
+    "hardware/",
+    "app/assets/",
+    "app/android/app/src/main/res/",
+    "app/android/app/src/androidTest/",
+    "secrets/",
+    "credentials/",
+    "certificates/",
+    "keys/",
+)
+APP_REPAIR_DOMAIN_V2_PROTECTED_SUFFIXES = (
+    ".apk",
+    ".aab",
+    ".aar",
+    ".jar",
+    ".so",
+    ".jks",
+    ".keystore",
+    ".p12",
+    ".pfx",
+    ".pem",
+    ".key",
+    ".crt",
+    ".cer",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".ico",
+)
+
+
+def app_repair_domain_v2_classify(path: str, operation: str = "MODIFY") -> str | None:
+    """Return implementation/metadata for the fixed V2 domain, else None."""
+    if operation not in {"ADD", "MODIFY"}:
+        return None
+    if (
+        not path
+        or path.startswith("/")
+        or "\\" in path
+        or "//" in path
+        or any(part in {"", ".", ".."} for part in path.split("/"))
+    ):
+        return None
+
+    lowered = path.lower()
+    name = path.rsplit("/", 1)[-1].lower()
+    if path in APP_REPAIR_DOMAIN_V2_METADATA_PATHS:
+        return "metadata" if operation == "MODIFY" else None
+    if path in APP_REPAIR_DOMAIN_V2_PROTECTED_EXACT_PATHS:
+        return None
+    if any(path.startswith(root) for root in APP_REPAIR_DOMAIN_V2_PROTECTED_ROOTS):
+        return None
+    if (
+        name.startswith(".env")
+        or name in {"key.properties", "google-services.json", ".firebaserc"}
+        or lowered.endswith(APP_REPAIR_DOMAIN_V2_PROTECTED_SUFFIXES)
+        or (lowered.endswith(".lock") and path != "app/pubspec.lock")
+        or "firebase" in name
+        or "signing" in path.lower()
+    ):
+        return None
+
+    if path in APP_REPAIR_DOMAIN_V2_ALLOWED_EXACT_PATHS:
+        return "implementation"
+    if path.startswith("app/lib/") and path.endswith(".dart"):
+        return "implementation"
+    if path.startswith("app/test/") and path.endswith(".dart"):
+        return "implementation"
+    if path.startswith(("app/android/app/src/main/kotlin/", "app/android/app/src/test/kotlin/")) and path.endswith(".kt"):
+        return "implementation"
+    if path.startswith(("app/android/app/src/main/java/", "app/android/app/src/test/java/")) and path.endswith(".java"):
+        return "implementation"
+    if path.startswith("app/android/") and path.endswith((".gradle", ".gradle.kts", ".properties", ".toml")):
+        return "implementation"
+    if path.startswith("scripts/") and path.endswith((".py", ".sh")):
+        return "implementation"
+    if path.startswith("tests/repository/") and path.endswith(".py"):
+        return "implementation"
+    return None
+# APP_REPAIR_DOMAIN_V2_CONTRACT_END
+
+
 def _slot(status: str, name: str) -> str:
     rows = re.findall(rf"^\|\s*{re.escape(name)}\s*\|\s*(.*?)\s*\|", status, re.M)
     if len(rows) != 1:
@@ -324,7 +458,17 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
             errors.append("BUILD_APP_TASK: run-only task requires REPAIR_BASE_SHA equal to Exact source SHA.")
         if cycles_used_raw and cycles_used != 0:
             errors.append("BUILD_APP_TASK: run-only task requires REPAIR_CYCLES_USED=0.")
+    elif scope == APP_REPAIR_DOMAIN_V2_TOKEN:
+        if not continuous_mode or cycles_raw != "UNBOUNDED":
+            errors.append(
+                "BUILD_APP_TASK: APP_REPAIR_DOMAIN_V2 is permitted only for the DEC-BRAIN-024 "
+                "continuous SIGNED_GITHUB_RELEASE task."
+            )
+        if objective.upper() == "NONE":
+            errors.append("BUILD_APP_TASK: APP_REPAIR_DOMAIN_V2 requires a specific WRITE_OBJECTIVE.")
     else:
+        if continuous_mode:
+            errors.append("BUILD_APP_TASK: DEC-BRAIN-024 continuous signed Release repair requires WRITE_SCOPE=APP_REPAIR_DOMAIN_V2.")
         if objective.upper() == "NONE":
             errors.append("BUILD_APP_TASK: non-empty WRITE_SCOPE requires a specific WRITE_OBJECTIVE.")
         errors.extend(_scope_errors(scope))
