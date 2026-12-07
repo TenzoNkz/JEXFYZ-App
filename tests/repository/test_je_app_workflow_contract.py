@@ -354,6 +354,29 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertIn("# APP_REPAIR_DOMAIN_V2_CONTRACT_START", workflow)
         self.assertIn("# APP_REPAIR_DOMAIN_V2_CONTRACT_END", workflow)
         self.assertIn('verify_app_repair_domain_v2_contract "$repair_base"', preflight)
+        self.assertIn('verify_protected_release_contract "$repair_base"', preflight)
+        self.assertIn("verify_protected_release_contract() {", workflow)
+        self.assertIn("extract_protected_yaml_step() {", workflow)
+        for protected_marker in (
+            "APP_RELEASE_AUTHORITY_V1_START",
+            "APP_RELEASE_PREFLIGHT_AUTHORITY_V1_START",
+            "APP_RELEASE_BUILD_AUTHORITY_V1_START",
+            "APP_RELEASE_PUBLISH_AUTHORITY_V1_START",
+        ):
+            self.assertIn(protected_marker, workflow)
+        for protected_step in (
+            "Verify owner trigger, task state and exact-SHA Source Validation",
+            "Prepare production release signing",
+            "Enforce V1/V2/V3 APK signing",
+            "Verify APK signature",
+            "Package corresponding source archive",
+            "Publish APK and corresponding source to GitHub Release",
+            "Verify downloaded GitHub Release asset",
+        ):
+            self.assertIn(protected_step, workflow)
+        self.assertIn('cmp -s "$base_pins" "$current_pins"', workflow)
+        self.assertIn('cmp -s "$base_gradle" "$current_gradle"', workflow)
+        self.assertIn('cmp -s "$base_version" "$current_version"', workflow)
         self.assertIn('domain_activation_state="$(field "Repair domain activation state")"', preflight)
         self.assertIn('test "$write_scope" = "APP_REPAIR_DOMAIN_V2"', preflight)
         self.assertIn('test "$domain_activation_state" = "ACTIVE"', preflight)
