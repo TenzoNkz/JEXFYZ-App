@@ -1,6 +1,6 @@
 # JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001 — Source Validation coverage and signed Build App provenance gaps
 
-- Status: READY_FOR_REPAIR.
+- Status: RESOLVED_VERIFIED.
 - Category: CI-WORKFLOW / RELEASE-INTEGRITY.
 - First reported/verified: 2026-12-07 (Asia/Jakarta).
 - Reporter/source: OWNER-DIRECTED WORKFLOW REVIEW / SOURCE-INSPECTED.
@@ -54,3 +54,13 @@ The intended simple JE delivery sequence requires Code Full to validate every ap
 - Read this record, `brain/operations/CHAT_TRANSFER.md`, `brain/operations/00_WORK_STATUS.md`, the two named workflows and the repository workflow contract tests.
 - Start the dedicated Child Eksekusi Code Full! conversation and consume only `JE-APP-FULL-REBUILD-001`.
 - Required resolver: Child Eksekusi Code Full!, within the recorded task scope.
+
+## Resolution update — DEC-BRAIN-024 Code Full closeout — 2026-12-07
+
+- The original problem scope (Source Validation path coverage and signed trigger task/SHA/Source Validation API provenance) is now `RESOLVED_VERIFIED` by the active full-App Code Full package.
+- Exact source SHA: `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`.
+- Documentation Validation: SUCCESS — run `47817135968`, job `146622057196`, exact SHA above.
+- Flutter Source Validation: SUCCESS — run `47817136014`, job `146622060767`, exact SHA above; locked dependencies PASS, formatter 63 files / 0 changed, analyzer 158 info / 0 warnings / 0 errors, Flutter tests 368/368 PASS.
+- The completed workflow contract tests cover Source Validation path filters and the signed issue/task/source-SHA/Actions API preflight. This verifies the original recorded omissions, not end-to-end signed Build App execution.
+- Subsequent run `47823795149` exposed a distinct Bash backtick-escape defect in the signed Release task-row parser. Track it separately under `JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001`; do not reopen this resolved record or reuse consumed issue #55.
+- The original evidence and history above are retained. No APK, signing, source archive, Release publication or artifact round-trip is claimed by this resolution update.
