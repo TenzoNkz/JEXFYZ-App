@@ -1,3 +1,16 @@
+## 2026-12-07 — Adopt DEC-BRAIN-024 simple JE three-lane delivery and repair-to-release
+
+- Owner clarified the desired JE workflow: Diskusi discusses and records a complete CODE_WORK_PACKAGE; Eksekusi Code Full implements App source/tests and runs read-only Source Validation until exact-SHA clean; Eksekusi Build App owns signed Build App, evidence-led App repairs, exact-SHA revalidation and release completion.
+- Adopted Parent DEC-BRAIN-024 and added the matching JE decision in `brain/policy/MASTER_POLICY.md`; rewrote the JE Operating Model and the three role starters. Future JE App work no longer routes through Parent Eksekusi.
+- Normal delivery is Code Full exact-SHA Docs/Source Validation → owner-triggered existing signed Build App workflow → existing `jexfyz-latest` GitHub Release after all signing/source-archive/download integrity gates. A separate Debug APK is optional, not a mandatory stage. No Play Store/Firebase/AAB publication.
+- Build App may repair evidence-backed App source/test/native-build failures inside an exact task repair envelope. Each correction must pass Source Validation on its exact new SHA before one fresh owner issue trigger; continue until release success or a genuine blocker, without blind/no-change retries.
+- Added active Code Work Package `JE-APP-FULL-REBUILD-001` covering all current Flutter App Dart modules/tests, named Android App/native build files, Source Validation path coverage, signed Release task/SHA/API provenance guards, workflow regression tests and audit evidence. Build App slot remains NONE until Code Full passes exact-SHA Docs and Source Validation.
+- Added problem record `JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001`: Source Validation currently omits `tests/repository/**` and `app/android/**`; the signed Release issue guard lacks task ID, expected source SHA and exact-SHA Source Validation API proof. Code Full must resolve both before Build App.
+- Previous test-only successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is superseded; its commit and Documentation Validation evidence remain historical. Build task 003 remains terminal BLOCKED after run `47701429020` / job `146246137307` step-3 failure, zero artifacts; issues #52/#53/#54 and tasks 001/002/003 remain consumed and must never be reused.
+- Preserved App identity, dependency lockfile, approved assets, user data, BLE/P1 and OTA safety boundaries. BLE App identity authorization and OTA certificate/secure-boot/anti-rollback risks remain distinct unresolved blockers. No source implementation, Build App trigger, signing, Release, Firmware, device or physical operation was performed by this Diskusi change.
+
+---
+
 ## 2026-12-04 — Permanent per-problem repository memory and Diskusi auto-recall
 
 - Owner decision: every distinct project problem, complaint, defect, regression, unwanted behavior, workflow/build/test failure or safety concern must be saved as its own standalone repository record. A new Diskusi chat must find the matching unresolved record from a short owner request without requiring the original complaint to be repeated.
