@@ -360,11 +360,11 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             curl_stub.chmod(0o755)
             jq_stub.chmod(0o755)
 
-            shell_source = "\\n".join(
+            shell_source = "\n".join(
                 line[10:] if line.startswith("          ") else line
                 for line in api_lines
             )
-            script = "\\n".join(
+            script = "\n".join(
                 [
                     "set -euo pipefail",
                     "GITHUB_API_URL=https://api.github.com",
