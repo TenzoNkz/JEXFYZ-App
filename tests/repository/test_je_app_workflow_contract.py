@@ -58,6 +58,9 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertNotRegex(trigger.group(1), r"(?m)^  (?:push|pull_request|workflow_dispatch|workflow_run):")
         self.assertNotIn("      - reopened", trigger.group(1))
         preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
+        self.assertIn("trap 'failure_code=$?;", preflight)
+        self.assertIn("PRE-FLIGHT FAILURE exit=%s line=%s command=%q", preflight)
+        self.assertIn('"$LINENO" "$BASH_COMMAND"', preflight)
         for required in (
             "github.event.issue.user.login == github.repository_owner",
             "TASK_ID=",
