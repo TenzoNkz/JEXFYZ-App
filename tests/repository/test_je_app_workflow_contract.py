@@ -30,6 +30,101 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertIn("contents: write", content)
 
 
+    def test_signed_release_trigger_requires_a_fresh_owner_issue_with_task_and_sha(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        trigger = re.search(r"(?ms)^on:\n(.*?)^permissions:", content)
+        self.assertIsNotNone(trigger)
+        self.assertRegex(trigger.group(1), r"(?m)^  issues:\n    types:\n      - opened$")
+        self.assertNotRegex(trigger.group(1), r"(?m)^  (?:push|pull_request|workflow_dispatch|workflow_run):")
+        self.assertNotIn("      - reopened", trigger.group(1))
+        preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
+        for required in (
+            "github.event.issue.user.login == github.repository_owner",
+            "TASK_ID=",
+            "EXPECTED_SOURCE_SHA=",
+            "marker_count=",
+            "task_line_count=",
+            "source_line_count=",
+            'test "$expected_sha" = "$current_main_sha"',
+            'python3 scripts/check_task_slots.py',
+            "fetch-depth: 0",
+        ):
+            self.assertIn(required, preflight)
+
+    def test_signed_release_preflight_verifies_exact_sha_source_validation_api(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
+        for required in (
+            "actions: read",
+            "contents: read",
+            "Source Validation run/job",
+            'test "$validation_sha" = "$expected_sha"',
+            "/actions/runs/$validation_run_id",
+            "/jobs?per_page=100",
+            '.path == ".github/workflows/jexfyz-app-validation.yml"',
+            '.head_branch == "main"',
+            '.head_sha == $expected_sha',
+            '.status == "completed"',
+            '.conclusion == "success"',
+            ".event == \"push\"",
+            ".id == $expected_job_id",
+        ):
+            self.assertIn(required, preflight)
+
+    def test_release_workflow_uses_least_privilege_job_permissions(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        jobs = content.split("jobs:\n", 1)[1]
+        preflight = jobs.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
+        build = jobs.split("  build:\n", 1)[1].split("\n  publish:\n", 1)[0]
+        publisher = jobs.split("  publish:\n", 1)[1]
+        self.assertIn("actions: read\n      contents: read", preflight)
+        self.assertIn("permissions:\n      contents: read", build)
+        self.assertNotIn("contents: write", preflight)
+        self.assertNotIn("contents: write", build)
+        self.assertIn("permissions:\n      contents: write", publisher)
+        self.assertEqual(1, len(re.findall(r"(?m)^      contents: write$", content)))
+        self.assertIn("actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02", build)
+        self.assertIn("actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093", publisher)
+
+    def test_source_validation_paths_cover_repository_scripts_android_and_signed_workflow(self):
+        content = VALIDATION_WORKFLOW.read_text(encoding="utf-8")
+        push_paths = re.search(r"(?ms)^  push:\n(.*?)^permissions:", content)
+        self.assertIsNotNone(push_paths)
+        for required in (
+            '"tests/repository/**"',
+            '"scripts/**"',
+            '"app/android/**"',
+            '".github/workflows/jexfyz-app-build-trigger.yml"',
+            '"app/lib/**"',
+            '"app/test/**"',
+        ):
+            self.assertIn(required, push_paths.group(1))
+        self.assertIn("permissions:\n  contents: read", content)
+        self.assertNotIn("flutter build apk", content)
+        self.assertNotIn("gh release", content)
+
+    def test_signed_release_integrity_gates_remain_present_after_job_split(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        for required in (
+            'EXPECTED_SIGNING_CERT_SHA256: "dd6ca6bec4e8f4d594214730426048c06081c2e977dfd8f260606849c2c2e0e0"',
+            "EXPECTED_SIGNING_CERT_DN:",
+            "Prepare production release signing",
+            "Build latest release APK",
+            "Enforce V1/V2/V3 APK signing",
+            "Verify APK signature",
+            "Package corresponding source archive",
+            "Publish APK and corresponding source to GitHub Release",
+            "Verify downloaded GitHub Release asset",
+            "JEXFYZ-release.apk",
+            "JEXFYZ-corresponding-source.zip",
+            'RELEASE_TAG="jexfyz-latest"',
+            "test \"$TAG_TARGET_SHA\" = \"$SOURCE_SHA\"",
+            'test "$LOCAL_SHA" = "$DOWNLOADED_SHA"',
+            'test "$LOCAL_SOURCE_SHA" = "$DOWNLOADED_SOURCE_SHA"',
+        ):
+            self.assertIn(required, content)
+
+
 class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
     def test_debug_workflow_is_owner_guarded_and_exact_task_sha_gated(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
