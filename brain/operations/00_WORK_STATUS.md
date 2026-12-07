@@ -1,33 +1,33 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-07 21:43 Asia/Jakarta
+Last updated: 2026-12-07 Asia/Jakarta
 
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | IN_PROGRESS — Eksekusi Code Full prompt 2/10; consume `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`. |
-| Work status | IN_PROGRESS — repair signed Release backtick parser and implement fixed `APP_REPAIR_DOMAIN_V2` contract in checker + workflow; issue #55 remains consumed history. |
-| Workspace | JE Child EKSEKUSI_CODE — sole active executor for the expanded nine-path CODE_WORK_PACKAGE. |
+| Session status | HANDOFF_READY — Eksekusi Code Full prompt 2/10 complete; existing Build App task is active and validated for handoff. |
+| Work status | COMPLETE — signed Release backtick parser fixed; `APP_REPAIR_DOMAIN_V2` enforced in checker/workflow; exact-SHA Docs and Source Validation passed; Build App task migrated and activated. |
+| Workspace | JE Child EKSEKUSI_CODE — Code Full closeout complete; ready for separate EKSEKUSI_APP lane. |
 | Diskusi prompt budget | 3/10 — this dedicated JE Child Diskusi conversation; only owner messages count, and assistant/tool activity does not. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Code Full prompt budget | 1/10 — this is the dedicated Code Full conversation counter; independent from Diskusi, Build App and Parent. |
+| Code Full prompt budget | 2/10 — this is the dedicated Code Full conversation counter; independent from Diskusi, Build App and Parent. |
 | Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): future JE App work returns to JE Diskusi → Eksekusi Code Full → Eksekusi Build App. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
-| Build App source baseline (internal provenance) | READY — source SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`, tree `3e9f6b5be563a7ac84d0b9a3ca4a64c3b181c381`; Build App must resolve `EXPECTED_SOURCE_SHA` from live `main` after the two authorized execution-record metadata commits. |
+| Build App source baseline (internal provenance) | READY — validated source SHA `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`, tree `ed20011894a513f950734448acf26c0d3d0463f7`; Build App must read live `main` immediately before creating a fresh owner issue because authorized task/status metadata commits are descendants of this source. |
 | Parent reset | SUPERSEDED for future JE work by DEC-BRAIN-024. Previous Parent package BRAIN-JE-FULL-APP-REBUILD-001 is superseded by the Child three-lane route; its audit findings remain retained. |
-| Source Validation | SUCCESS — [run `47817136014`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47817136014), job `146622060767`, exact SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`; Flutter 3.47.2 / Dart 3.13.2; locked deps PASS; formatter 63 files / 0 changed; analyzer 158 info / 0 warnings / 0 errors; Flutter tests 368/368 PASS; job SUCCESS. |
-| Documentation Validation — exact-SHA and task-packet evidence | Source SHA SUCCESS — [run `47817135968`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47817135968), job `146622057196`, exact SHA `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`; 104/104 repository tests, 143 tracked Markdown files clean. The committed Build App packet/status readback also passed on metadata descendant `2d3af33de8b8afaaf8592bb90fe8c3f110aaa088` — run `47818327964` / job `146626083897` SUCCESS. |
+| Source Validation | SUCCESS — [run `47868947538`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47868947538), job `146803000913`, exact SHA `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`; Flutter 3.47.2 / Dart 3.13.2; locked deps PASS; formatter 63 files / 0 changed; analyzer 158 info / 0 warnings / 0 errors; Flutter tests 368/368 PASS; all job steps SUCCESS. |
+| Documentation Validation — exact-SHA and task-packet evidence | SUCCESS — [run `47868947889`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47868947889), job `146802798019`, exact source SHA `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`; 119/119 repository tests and 145 tracked Markdown files clean. The migrated Build App packet/checker readback also passed on metadata descendant [run `47869865874`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47869865874), job `146806116169`, exact SHA `7966f6bc06e8c79873f4e38909b85fb1bc3454f5`. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — parser-fix exact SHA | SUCCESS — [run `47677941977`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677941977), job `146171998140`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; checker tests and Markdown references passed. |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`; nine exact MODIFY paths; fix parser and enforce versioned V2 domain. |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-APP-REPAIR-TO-RELEASE-001`; PAUSED after consumed issue #55/run 47823795149; old exact App-only WRITE_SCOPE stays effective pending V2 validation/migration. |
+| CODE_WORK_PACKAGE | COMPLETED — `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`; nine authorized MODIFY paths; final code SHA `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`; Docs + Source Validation both SUCCESS. |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-APP-REPAIR-TO-RELEASE-001`; `Repair domain activation state=ACTIVE`; `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2`; base/source SHA `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`; cycles 0; retry NO; failing step NONE. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual and native OEM evidence remain VISUAL NOT VERIFIED; BLE/App identity authorization and OTA security remain distinct unresolved blockers. No Firmware/device/physical operation. |
-| External operation | Prior owner issue #55 was consumed by signed run `47823795149` / job `146644760930`, preflight step 3 FAILED; build/publish skipped, zero APK/artifacts. No new trigger from Code Full. |
-| Current request | Owner requested Code Full-equivalent Build App self-repair. New problem `JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001` and parser problem `JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001`; active Code WP now implements `APP_REPAIR_DOMAIN_V2` and the Bash parser regression. Policy/docs are updated; checker/workflow enforcement is still pending. |
-| Interaction phase | IN_PROGRESS — parser root cause confirmed; implement tests, fixed path domain and immutable workflow/checker contract. |
-| Last verified checkpoint | Live main HEAD `f5e074350b687741e914882a80b3d77476164337`; active nine-path package and latest target blobs re-read. Issue #55 failure logs confirm `markdown_tick` contained literal `\\140` rather than ASCII backtick. |
+| External operation | Issue #55 remains consumed history: signed run `47823795149` / preflight failed at step 3 due the prior backtick parser; build/publish skipped, zero APK/artifacts. No fresh issue or signed build was created by Code Full. The signed workflow YAML now parses and its trigger/parser contract tests pass. |
+| Current request | Code Full repair package closed. Existing signed-release task `JE-APP-REPAIR-TO-RELEASE-001` is activated under `APP_REPAIR_DOMAIN_V2`; handed to the separate Build App lane to trigger and execute the signed Release pipeline. |
+| Interaction phase | CODE_FULL_COMPLETE — Build App V2 handoff ready; no APK build/sign/Release performed in this lane. |
+| Last verified checkpoint | Validated source `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`, tree `ed20011894a513f950734448acf26c0d3d0463f7` (352 entries, `truncated=false`); Docs run `47868947889` and Source run `47868947538` both SUCCESS on identical SHA; migrated task metadata readback Docs run `47869865874` SUCCESS. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Implement runtime Bash parser fix and behavioral extraction tests; add matching Python/Bash APP_REPAIR_DOMAIN_V2 allow/deny logic, freeze domain classifier from REPAIR_BASE_SHA, validate all same-SHA Documentation + Source gates, then migrate the existing Build App task. |
+| Next action | Eksekusi Build App reads the current live `main` SHA/tree, creates one fresh owner-authored issue # event for `JE-APP-REPAIR-TO-RELEASE-001` using exact `EXPECTED_SOURCE_SHA`, then runs the signed pipeline and repairs only evidenced failures inside the frozen V2 domain. Never reuse #55/#52/#53/#54. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
