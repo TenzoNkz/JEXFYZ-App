@@ -888,6 +888,40 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 ### BUILD_APP_TASK — NONE
 - Status: `NONE`
 
+
+## Latest owner request — signed Build App preflight recovery — 2026-12-07
+
+- **Owner request:** repair the failed Build App. The matching live failure is signed Release run [47823795149](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47823795149), issue #55, preflight job 146644760930, step 3.
+- **Confirmed diagnosis:** the status-row parser receives a valid `BUILD_APP_TASK` row and `scripts/check_task_slots.py` passes, but the workflow's `printf -v markdown_tick '\\\\140'` creates the literal text `\\140` rather than the ASCII backtick byte `0x60`. This is a release workflow defect, not an App build/compiler failure.
+- **Consumed history:** issue #55 is consumed. Do not reopen, edit or reuse #55; preserve issues #52/#53/#54 and Debug tasks 001/002/003 unchanged.
+- **Build App containment:** existing `JE-APP-REPAIR-TO-RELEASE-001` remains `READY_FOR_BUILD_COMMAND`, with zero repair cycles and retry disabled. Its App-only WRITE_SCOPE remains unchanged. Do not trigger the signed workflow again until Code Full fixes and validates the workflow.
+- **Source-validation delivery finding:** `JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001` is now `RESOLVED_VERIFIED` by the prior Code Full exact-SHA closeout. This new parser defect has its own record: `JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001`.
+
+### CODE_WORK_PACKAGE — JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001 — Fix signed Release task-row backtick parsing
+
+- **Status:** READY_FOR_EXECUTION_COMMAND.
+- **Owner authorization:** explicit owner request on 2026-12-07 to repair the failed Build App; route derived from DEC-BRAIN-024 and the observed failure in issue #55 / run 47823795149.
+- **Objective:** fix only the signed Build App preflight's Markdown-backtick construction so the canonical task-row regex recognizes the active task ID, and add behavioral regression tests that execute the actual Bash parser from the workflow.
+- **Execution baseline:** Code Full resolves the latest live `main`, current file contents and exact target blobs itself. Do not request Base SHA, Tree SHA or blob identifiers from the owner.
+- **Exact implementation WRITE_SCOPE — MODIFY only:**
+  - MODIFY `.github/workflows/jexfyz-app-build-trigger.yml`
+  - MODIFY `tests/repository/test_je_app_workflow_contract.py`
+- **Required implementation:**
+  1. Make the workflow-generated `markdown_tick` equal exactly one ASCII backtick byte (`0x60`) at runtime. Preserve the current task-row grammar: `READY_FOR_BUILD_COMMAND` or `IN_PROGRESS`, exact backticked task ID, optional semicolon suffix, and fail-closed handling.
+  2. Add a test helper that extracts the actual `parse_build_app_task_row()` Bash function from the signed workflow's literal `run: |` block and executes it with temporary status-file fixtures. Do not test a reimplemented parser detached from the workflow.
+  3. Verify valid READY and IN_PROGRESS rows, exact task-ID extraction, optional suffix handling, wrong/prefix-colliding IDs, missing or malformed backticks, invalid states and missing/duplicate task rows. Assert the runtime byte for `markdown_tick` is `0x60`.
+  4. Preserve owner-only issue trigger, unique TASK_ID/EXPECTED_SOURCE_SHA validation, exact current-main check, exact-SHA Source Validation API run/job proof, task/status parity, metadata descendant allowlist, complete repair ancestry/scope proof, least-privilege permissions, pinned actions, signer/certificate checks, source archive, publication and downloaded asset-integrity gates.
+- **Validation and handoff acceptance:**
+  - The new behavioral regression tests pass; existing workflow/task-slot repository tests remain intact.
+  - Documentation Validation reaches terminal SUCCESS.
+  - Flutter Source Validation reaches terminal SUCCESS on the identical exact final SHA, with run/job provenance recorded.
+  - Formatter remains zero changed files; analyzer has zero warnings/errors; all Flutter tests pass. Do not suppress existing informational diagnostics.
+  - The complete implementation diff contains exactly the two MODIFY paths in WRITE_SCOPE. Re-read both final blobs and the complete recursive tree (`truncated=false`).
+  - After both validations pass on one identical SHA, Code Full updates the existing `JE-APP-REPAIR-TO-RELEASE-001` handoff (does not create a second Build App task): set its Exact source SHA/tree, Documentation Validation SHA/run/job, Source Validation SHA/run/job and `REPAIR_BASE_SHA` to the newly validated source baseline; retain `REPAIR_CYCLES_USED=0`, `REPAIR_RETRY_ENABLED=NO`, `Failing step record=NONE`, the exact existing App-only WRITE_SCOPE and `MAX_REPAIR_CYCLES=UNBOUNDED`. Keep issue #55 consumed. Any next attempt must be a fresh owner-authored issue created only in Eksekusi Build App!.
+- **Exclusions:** no App/Firmware implementation source or App-owned tests; no dependency/lockfile or toolchain changes; no new files, deletes, renames or binary changes; no app identity/version, Firebase/backend, secrets, signing/certificate, workflow permission or publication logic changes; no BLE/P1/security, OTA, Firmware, hardware, device, flashing or physical work.
+- **Stop conditions:** stop and report exact evidence if the correction requires changing the task schema, issue trigger, permissions, signer, production release logic or protected product boundary; create a separate Diskusi package for a distinct root cause. Never retry issue #55.
+- **Build App trigger policy:** Diskusi and Code Full do not create issues, dispatch workflows, sign, build APKs or publish Releases.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
