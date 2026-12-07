@@ -622,6 +622,7 @@ jobs:
           fi
 
           test "$write_objective" != "NONE"
+          printf "BUILD_APP_MARKER_DIAGNOSTIC length=%s value=%q task=%q\\n" "${#marker}" "$marker" "$task_id" >&2
           [[ "$marker" =~ ^[A-Z0-9][A-Z0-9-]{7,63}$ ]]
           [[ "$marker" == *"$task_id"* ]]
           current_source_tree_sha="$(git rev-parse "$expected_sha^{tree}")"
