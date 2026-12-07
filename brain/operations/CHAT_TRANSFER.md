@@ -7,7 +7,7 @@
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
 - **Current BUILD_APP_TASK slot:** NONE — `JE-APP-REPAIR-TO-RELEASE-001` is COMPLETED and retained in its historical packet below. Owner issue #61 / signed run `47885089634` verified the existing Release and both downloaded assets. The current Firmware-only work does not require a Build App task; a future App Release task must be linked only if the owner requests an App change and its Code Full closeout is validated. Never reuse issues #55–#61.
-- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — owner-authorized continuation of `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; stale V7.2 tests/inventory and current-source pointers are being repaired within the exact continuation scope below. The previously prepared App icon package is deferred, not cancelled; preserve its screenshot/problem record for later.
+- **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; implementation and exact-SHA Docs/Source validation completed. Linked ghost-touch problem remains FIX_APPLIED_NOT_VERIFIED pending owner hardware evidence. The App icon package remains deferred.
 
 
 ### CODE FULL exact-SHA closeout — 2026-12-07
@@ -1060,10 +1060,10 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 
 ### CODE_WORK_PACKAGE — JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001 — Reduce abrupt Peltier soft-start load slew
 
-- **Status:** IN_PROGRESS — owner-authorized continuation consumed by Code Full prompt 2/10; the prior exact-SHA failures are retained as historical evidence, and the added continuation paths are enumerated below.
+- **Status:** COMPLETED — final Source Validation and Documentation Validation passed on exact SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; failure attempts on earlier SHAs remain historical evidence.
 - **Owner authorization:** Owner request in JE Diskusi on 2026-12-08: make the mitigation on the Firmware side so it can be implemented in Eksekusi Code Full. Route under the existing JE three-lane policy. This task is limited to Firmware source, Firmware source-contract tests and read-only source-validation coverage.
 - **Owner-authorized continuation — 2026-12-08 (Code Full prompt 2/10):** The owner directed Code Full to complete the identified validation and current-reference repairs autonomously, without another scope confirmation. This authorizes only the exact continuation paths listed below; Firmware safety, BLE/P1, OTA, NVS, thermal, PWM, selector, dependency/toolchain, App packaging and physical-operation boundaries remain binding.
-- **Linked problem:** `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` — FIX_APPLIED_NOT_VERIFIED. Source/host/CI acceptance is complete; physical ghost-touch/EMI mitigation remains unverified pending owner A/B and waveform evidence.
+- **Linked problem:** `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` — FIX_APPLIED_NOT_VERIFIED. Source/host/CI acceptance is complete; physical ghost-touch/EMI mitigation remains unverified pending owner ArduinoDroid compile/BIN identity, A/B and waveform evidence.
 - **Deferred separate App work:** `JE-APP-HOME-ICON-QUALITY-001` is SUPERSEDED for current execution only; its linked problem record `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` is DEFERRED. Do not implement App/icon paths in this Firmware package.
 - **Objective:** Replace the present five-second elapsed-time-derived linear duty ramp with a slower, bounded, non-blocking average-duty slew that advances by at most one 8-bit PWM duty count per minimum 47 ms interval. If the cooperative loop is delayed, the ramp must advance only one count when it resumes and must not catch up multiple missed intervals. Preserve all existing cooling, voltage-transition, safety, fan, BLE/P1 and OTA behavior.
 - **Execution baseline:** Code Full reads live `main` and current file contents at execution start. Do not require owner-supplied Base SHA, Tree SHA or blob identifiers. At Diskusi intake the active source was `firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino`, embedded `FW_VERSION="V7.2"`; current Firmware blob was `842e2a3952739001b232a3d9e327c592ff9a6b5a`. Re-fetch current main before implementation.
@@ -1122,6 +1122,16 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Execution start: `main` = `02bf52953bc814a26678163066a771f1b9c5db59`; recursive tree 358 entries, `truncated=false`. Active sketch at intake: `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`, blob `783ea1db1fcc0a2b38c6a1d0b51ab6a57a0d9f3c`.
 - Prior failed evidence remains immutable: Source Validation run `47913565750` / job `146957225752` and Documentation Validation run `47913565628` / job `146957228142` failed on `437371597a3e5a913c3cc6013bf2d5e3c5e83671`; the confirmed causes were the stale Touch-test path and current tracked-file links.
 - Build App remains `NONE`. No App packaging, signing, Release, Arduino compile, BIN, OTA, flashing, serial/GPIO, device or physical operation is authorized or performed by this Firmware-only continuation.
+
+### Code Full final closeout — PROMPT 2/10 — 2026-12-08 — COMPLETED
+
+- **Final implementation source SHA:** `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; recursive tree 358 entries, `truncated=false`. Later commits only record documentation, task state and memory; they do not change the validated source.
+- **Active Firmware:** `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`, `FW_VERSION="V7.3"`, source blob `b891086129888ad79d7c510271dcca1c2c675187`; exactly one active versioned `.ino` remains.
+- **Final Source Validation:** SUCCESS — run `47916004237`, job `146965941333`, exact source SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`. Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer 158 info / 0 warnings / 0 errors; Flutter tests 368/368 PASS.
+- **Final Documentation Validation:** SUCCESS — run `47916003918`, job `146965942489`, exact identical SHA; repository Python tests 124/124 PASS, including the host C++ test of actual extracted Firmware helpers; 149 tracked Markdown files passed link and fragment checks.
+- **Debug Build App:** push run `47916003836` SKIPPED. No Android package/APK, signing, Build App trigger, Release or publication occurred. `BUILD_APP_TASK = NONE`.
+- **Problem disposition:** `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` remains `FIX_APPLIED_NOT_VERIFIED`, not RESOLVED_VERIFIED. V7.3 limits average commanded-duty slew only; it does not measure current/VBUS or guarantee reduced EMI or ghost touch.
+- **Owner-only next action:** compile in ArduinoDroid using Arduino-ESP32 Core 3.3.7 and record matching BIN/source identity. Perform controlled touch A/B and record VBUS/Peltier-current waveforms only when the unit and suitable instrumentation are available. Code Full did not compile, publish, flash, run OTA, or physically operate Firmware.
 
 <!-- ACTIVE_CHECKPOINT_END -->
 
