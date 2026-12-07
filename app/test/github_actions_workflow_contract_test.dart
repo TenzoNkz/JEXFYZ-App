@@ -32,7 +32,7 @@ void main() {
   test('only the manually guarded issue event can enter the release workflow', () {
     expect(
       workflow,
-      contains('  issues:\n    types:\n      - opened\n      - reopened'),
+      contains('  issues:\n    types:\n      - opened'),
     );
     expect(
       workflow,
@@ -75,6 +75,8 @@ void main() {
         'actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880',
         'subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2',
         'gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c',
+        'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02',
+        'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093',
       ]);
       for (final reference in uses) {
         expect(
@@ -89,8 +91,14 @@ void main() {
   test(
     'checkout drops its token and nested Flutter cache action stays disabled',
     () {
-      final checkout = _namedStep(workflow, 'Checkout repository');
-      expect(checkout, contains('persist-credentials: false'));
+      final preflightCheckout = _namedStep(
+        workflow,
+        'Checkout main with complete ancestry',
+      );
+      final buildCheckout = _namedStep(workflow, 'Checkout validated source');
+      expect(preflightCheckout, contains('fetch-depth: 0'));
+      expect(preflightCheckout, contains('persist-credentials: false'));
+      expect(buildCheckout, contains('persist-credentials: false'));
 
       final flutter = _namedStep(workflow, 'Set up Flutter');
       expect(flutter, contains('cache: false'));
@@ -144,7 +152,7 @@ void main() {
     expect(workflow, contains('\n    permissions:\n      contents: write\n'));
     expect(
       RegExp(r'^\s*permissions:', multiLine: true).allMatches(workflow),
-      hasLength(2),
+      hasLength(4),
     );
     expect(
       RegExp(r'^\s*contents:\s*write\s*', multiLine: true).allMatches(workflow),
@@ -212,38 +220,38 @@ void main() {
     },
   );
 
-  test('explicit GH_TOKEN env is only in Release steps; job token permission remains job-wide', () {
-    final buildJobStart = workflow.indexOf('\n  build:\n');
-    expect(buildJobStart, greaterThanOrEqualTo(0));
+  test('Actions API tokens are scoped to the preflight, build checks and publisher jobs', () {
+    final preflightStart = workflow.indexOf('\n  preflight:\n');
+    final buildStart = workflow.indexOf('\n  build:\n');
+    final publisherStart = workflow.indexOf('\n  publish:\n');
+    expect(preflightStart, greaterThanOrEqualTo(0));
+    expect(buildStart, greaterThan(preflightStart));
+    expect(publisherStart, greaterThan(buildStart));
 
-    // GH_TOKEN is explicit environment wiring, not a step-level permission boundary.
-    // Actions can also read `github.token`; `contents: write` applies to this job.
-    final jobPermissionStart = workflow.indexOf(
-      '\n    permissions:\n      contents: write\n',
-      buildJobStart,
-    );
-    final jobStepsStart = workflow.indexOf(
-      '\n    steps:\n',
-      jobPermissionStart,
-    );
-    expect(jobPermissionStart, greaterThan(buildJobStart));
-    expect(jobStepsStart, greaterThan(jobPermissionStart));
-
-    final publish = _namedStep(
-      workflow,
-      'Publish APK and corresponding source to GitHub Release',
-    );
-    final verify = _namedStep(
-      workflow,
-      'Verify downloaded GitHub Release asset',
-    );
-
-    expect(publish, contains(r'GH_TOKEN: ${{ github.token }}'));
-    expect(verify, contains(r'GH_TOKEN: ${{ github.token }}'));
+    final preflight = workflow.substring(preflightStart, buildStart);
+    final build = workflow.substring(buildStart, publisherStart);
+    final publisher = workflow.substring(publisherStart);
+    expect(preflight, contains('actions: read'));
+    expect(preflight, contains(r'GH_TOKEN: \${{ github.token }}'));
+    expect(build, contains(r'GH_TOKEN: \${{ github.token }}'));
+    expect(publisher, contains(r'GH_TOKEN: \${{ github.token }}'));
+    expect(preflight, isNot(contains('contents: write')));
+    expect(build, isNot(contains('contents: write')));
+    expect(publisher, contains('contents: write'));
     expect(
       RegExp(r'^\s*GH_TOKEN:', multiLine: true).allMatches(workflow),
-      hasLength(2),
+      hasLength(6),
     );
+
+    for (final stepName in [
+      'Reconfirm validated source is still current main',
+      'Reconfirm current main before production signing',
+      'Reconfirm current main before Release publication',
+      'Publish APK and corresponding source to GitHub Release',
+      'Verify downloaded GitHub Release asset',
+    ]) {
+      expect(_namedStep(workflow, stepName), contains(r'GH_TOKEN: \${{ github.token }}'));
+    }
   });
 
   test(
@@ -257,7 +265,7 @@ void main() {
         'Verified using v1 scheme (JAR signing): true',
         'Verified using v2 scheme (APK Signature Scheme v2): true',
         'Verified using v3 scheme (APK Signature Scheme v3): true',
-        r'test "$TAG_TARGET_SHA" = "$GITHUB_SHA"',
+        r'test "$TAG_TARGET_SHA" = "$SOURCE_SHA"',
         r'test "$APK_COUNT" = "1"',
         r'test "$ASSET_COUNT" = "2"',
       ]) {
