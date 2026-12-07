@@ -1,0 +1,81 @@
+# JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 — Peltier soft-start correlates with phone ghost touch
+
+- Status: READY_FOR_REPAIR.
+- Category: FIRMWARE / CI-WORKFLOW / HARDWARE-SAFETY.
+- First reported: 2026-12-08 (Asia/Jakarta).
+- Last updated: 2026-12-08 (Asia/Jakarta).
+- Reporter / source: USER-REPORTED / SOURCE-INSPECTED.
+- Severity / priority: HIGH.
+- Confidence: MEDIUM for the temporal correlation; LOW for the electrical coupling/root cause.
+
+## Owner-reported problem
+
+The owner reports that severe VBUS ripple occurs during Peltier soft-start and that the switching disturbance is associated with ghost touches on the connected phone touchscreen. The owner requests a Firmware-side mitigation so the change can be executed through Eksekusi Code Full.
+
+## Expected versus observed behavior
+
+- Expected: Peltier activation should introduce a controlled, bounded change in average load demand, without a sudden multi-step duty catch-up after a delayed firmware loop, while all existing cooling/rail/safety behavior remains intact.
+- Observed: The owner reports phone ghost touch temporally associated with Peltier soft-start switching. No oscilloscope trace, measured VBUS ripple value at a defined bandwidth, phone charging state, touchscreen error log, or controlled A/B evidence was supplied.
+- User impact: Unintended phone touch input while controlling the cooler can disrupt App interaction and may result in accidental control requests.
+- Frequency / recurrence: Owner-reported during Peltier soft-start. Exact repeatability and phone/device conditions remain unverified.
+
+## Affected system and environment
+
+- Component / feature: ESP32-C3 Firmware Peltier MOSFET PWM soft-start.
+- Repository / branch: TenzoNkz/JEXFYZ-App / main.
+- Relevant source SHA / tree SHA: Firmware source blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`; repository main at task intake `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`, recursive tree complete, 354 entries, `truncated=false`.
+- App / Firmware / Android / OS / dependency versions: Active source `FW_VERSION="V7.2"`; ESP32-C3 Super Mini / Dev Module; documented target Arduino-ESP32 Core 3.3.7. Exact phone model/OS, supply model and installed BIN identity were not supplied.
+- Exact affected paths: `firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino`; `app/test/firmware_qc_contract_test.dart`; `.github/workflows/jexfyz-app-validation.yml`; firmware-specific repository tests.
+- Related issue / task / decision IDs: Code Work Package `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; separate rail-transition contract `evidence/firmware/regressions/VOLTAGE_TRANSITION_MEMORY.md`.
+
+## Reproduction and evidence
+
+1. Owner reports ghost touch occurs during Peltier soft-start; this is USER-REPORTED temporal correlation, not independently reproduced.
+2. Live source at the recorded blob sets Peltier PWM to 20 kHz / 8-bit and a 5,000 ms OFF-to-ON ramp.
+3. The active `processPeltierSoftStart()` computes duty from total elapsed time and can increase the commanded duty by more than one count on a loop iteration after a delayed loop.
+4. Firmware technical notes state that the sketch does not include a VBUS voltage/current sensor or Peltier current-feedback channel; output telemetry is controller-reported state, not measured current/voltage.
+5. The existing rail-transition contract captures an interrupted soft-start, forces PWM to 0% during selector handoff, waits the existing 200 ms deadtime and 1,000 ms guard, then restarts only that interrupted ramp. Completed ramps stay at 100%; OFF, NTC/Hotside safety and OTA cancel deferred resume.
+6. Evidence classification: USER-REPORTED / SOURCE-INSPECTED. No electrical waveform, physical touch reproduction, Firmware compile or device test is yet available.
+
+## Diagnosis
+
+- Root cause: HYPOTHESIS.
+- Explanation: The present elapsed-time duty formula is a five-second linear average-duty ramp; if the cooperative loop is delayed it can catch up by several PWM counts in one update. A slower bounded duty-slew envelope may reduce the rate of average load-current change and associated low-frequency supply transient during soft-start. It cannot suppress the 20 kHz PWM edges themselves or guarantee elimination of common-mode/radiated EMI.
+- Supporting evidence: Current source uses 20 kHz / 8-bit PWM, a 5-second ramp, and elapsed-time-derived duty. The reviewed sketch has no VBUS or Peltier current measurement. The owner reports a temporal correlation with phone ghost touch.
+- Alternative causes not ruled out: Conducted differential/common-mode coupling through charger/power wiring; radiated coupling from MOSFET switching loop or Peltier cabling; ground bounce; phone/touch-controller susceptibility; charger common-mode leakage; USB cable routing; capture artifact or another EMI source.
+- Unknowns / limitations: No measured VBUS ripple waveform/amplitude, current trace, probe setup/bandwidth, phone model, charging/no-charging A/B result, Peltier electrical spec, driver schematic, gate waveform or physical validation. Firmware-only work cannot prove or fully eliminate these paths.
+
+## Resolution plan and authorization
+
+- Matching CODE_WORK_PACKAGE: `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`.
+- Authorized implementation paths and operations: Bump active sketch to `FW_VERSION="V7.3"` and matching `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`; replace the current V7.2 active .ino while preserving the one-active-sketch rule; update the Firmware source contract test, add a host-side deterministic test of the real duty-slew helper, add `firmware/**` to the read-only Source Validation push path filter, and update the exact Firmware source/transition reference documents named in the Code Work Package.
+- Explicit exclusions / protected invariants: No App runtime changes, BLE/P1 protocol/security, OTA, bootloader, NVS schema, sensor cadence, pinout, PWM frequency/resolution, selector state machine, hardware/PCB, power supply, wiring, GPIO, flashing or device operation. No dependencies/toolchain upgrade or BIN repository mutation.
+- Proposed minimum repair: Change the average-duty soft-start profile to a nominal approximately 12-second monotonic ramp with a maximum increase of one 8-bit duty count per 47 ms. If the main loop stalls, update at most one count when it resumes; do not accumulate missed intervals or jump duty to catch up. Use wrap-safe unsigned elapsed-time comparisons and update the last-step timestamp to the actual current time. Preserve immediate safety/off and all existing pause/resume logic.
+- Acceptance criteria: Source uses 20 kHz / 8-bit PWM unchanged; target duty advances by no more than one count per eligible call and never decreases during ordinary ramp; interval gating is rollover-safe; delayed-loop simulation still produces a single-count step; duty saturates at 255; stop/explicit OFF/safety/OTA clear ramp timestamps and deferred resume; interrupted voltage transitions retain the existing fresh-ramp and guard contract; completed ramp remains continuous at 100%; source has exactly one active versioned .ino and matching filename/FW_VERSION; host C++ helper tests and App source-contract tests pass; Documentation Validation and Flutter Source Validation reach terminal SUCCESS on the same exact SHA.
+- Retry / rollback / stop conditions: If implementation requires a sensor, power-stage, PWM frequency or OTA change, stop and return to Diskusi for a separately scoped decision. No arbitrary current, voltage or thermal thresholds may be invented.
+- Rollback/containment: Revert only the V7.3 source/test changes if source or contract validation fails; preserve V7.2 in Git history. Do not flash an unvalidated sketch.
+- Residual risk: This reduces average-duty slew only. It is not closed-loop current limiting, does not reduce the amplitude of each individual 20 kHz ON pulse, and cannot be claimed to resolve all forms of conducted/common-mode/radiated EMI or phone ghost touch without physical testing.
+
+## Resolution evidence
+
+- Fix commit / exact SHA: NOT YET APPLIED.
+- Changed paths: NONE.
+- Tests and commands actually run: No Firmware implementation test or compile run for this report.
+- CI workflow / run / job / terminal conclusions: New Firmware task validation NOT RUN.
+- Build / artifact / device evidence, if applicable: No BIN, ArduinoDroid compile, OTA, flash or physical test performed.
+- Final disposition: OPEN.
+- Verified by evidence: Pending Code Full source/tests and owner manual hardware acceptance.
+- Date verified: NOT VERIFIED.
+
+## Occurrence and handoff history
+
+- 2026-12-08: Owner clarified that the ghost touch correlates with Peltier soft-start switching and requested a Firmware-side fix. Diskusi inspected the active V7.2 source and preserved the limits above. Firmware Code Work Package is READY_FOR_EXECUTION_COMMAND; App icon work is deferred by owner priority.
+
+## Resume without the original chat
+
+- Search terms / recognizable symptom: Ghost touch on phone during Peltier soft-start; VBUS ripple; 20 kHz PWM; five-second ramp.
+- Current exact problem status: READY_FOR_REPAIR under `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`.
+- Files and evidence to re-fetch: Active V7.2 .ino; `FIRMWARE_NOTES.md`; `FIRMWARE_TECHNICAL_REFERENCE.md`; `VOLTAGE_TRANSITION_MEMORY.md`; `firmware_qc_contract_test.dart`; validation workflow.
+- Task packet to consume: `brain/operations/CHAT_TRANSFER.md` — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`.
+- One precise next action: Code Full implements the V7.3 one-count/47ms non-blocking duty-slew profile, adds deterministic host-side and source-contract tests, updates source paths/docs/validation trigger, then runs exact-SHA Documentation + Source Validation.
+- Owner input required: NONE to implement the scoped firmware-only mitigation; ArduinoDroid compile and device A/B/oscilloscope evidence must be supplied by the owner later.
