@@ -17,6 +17,8 @@ on:
       - "app/analysis_options.yaml"
       - "app/pubspec.yaml"
       - "app/pubspec.lock"
+      - "docs/templates/BUILD_APP_TASK_TEMPLATE.md"
+      - "docs/validation/APP_BUILD_NOTES.md"
       - "app/lib/**"
       - "app/test/**"
       - "app/assets/**"
