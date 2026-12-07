@@ -53,7 +53,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def test_signed_release_preflight_verifies_documentation_validation_run_and_job(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
+        preflight = content.split("  preflight:\\n", 1)[1].split("\n  build:\n", 1)[0]
         for required in (
             "Documentation Validation run/job/result",
             "Documentation Validation exact SHA",
@@ -73,7 +73,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def test_documentation_only_commits_do_not_invalidate_source_validation(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
+        preflight = content.split("  preflight:\\n", 1)[1].split("\n  build:\n", 1)[0]
         self.assertIn('git merge-base --is-ancestor "$source_sha" "$expected_sha"', preflight)
         self.assertIn('git diff --quiet "$source_sha" "$expected_sha" --', preflight)
         self.assertIn('*.md|brain/operations/CHAT_TRANSFER.md', preflight)
