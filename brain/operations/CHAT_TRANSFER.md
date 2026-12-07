@@ -6,14 +6,62 @@
 - **Normal result:** Code Full validates source and tests on exact SHA until clean. Build App uses the existing signed Release pipeline directly; a separate Debug APK is not mandatory. Build App may repair observed App code/build failures, revalidate each repair SHA and retrigger with a fresh owner-authored issue until the existing `jexfyz-latest` GitHub Release and its downloaded assets are verified or a genuine blocker remains.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current BUILD_APP_TASK slot:** NONE until Code Full closes and creates the linked release task. No Build App workflow is triggered by this Code Full package.
+- **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-REPAIR-TO-RELEASE-001`; the linked signed-release task is recorded below. No issue trigger or Build App workflow has been created by Code Full.
+
+
+### CODE FULL exact-SHA closeout — 2026-12-07
+
+- **Disposition:** \`JE-APP-FULL-REBUILD-001\` COMPLETED. The 80-path source/caller/state-owner/test and requirement-to-test static audit is closed; task/workflow guard hardening and regression coverage are committed.
+- **Validated source identity:** e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb; recursive tree \`3e9f6b5be563a7ac84d0b9a3ca4a64c3b181c381\` (350 entries, 239 blobs, 111 trees, \`truncated=false\`).
+- **Documentation Validation:** terminal SUCCESS — run [47817135968](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47817135968), job 146622057196, exact head/source SHA e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb; 104/104 repository tests passed; 143 tracked Markdown files checked with no broken local links or heading fragments.
+- **Flutter Source Validation:** terminal SUCCESS — run [47817136014](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47817136014), job 146622060767, exact head/source SHA e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer SUCCESS with 158 info diagnostics, zero warnings and zero errors; Flutter tests 368/368 PASS.
+- **Exact-SHA invariant:** both terminal-success validation runs and their successful jobs identify the identical SHA e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb. Source SHA tree and run provenance were read back from GitHub.
+- **Audited implementation diff:** from the recovered baseline through the scoped hardening: \`.github/workflows/jexfyz-app-build-trigger.yml\`, \`docs/templates/BUILD_APP_TASK_TEMPLATE.md\`, \`docs/validation/APP_BUILD_NOTES.md\`, \`evidence/app/audits/APP_PREBUILD_AUDIT.md\`, \`scripts/check_task_slots.py\`, \`tests/repository/test_check_task_slots.py\` and \`tests/repository/test_je_app_workflow_contract.py\`; the final one-line assertion correction changed only \`tests/repository/test_check_task_slots.py\`. All are exact MODIFY paths in the signed CODE_WORK_PACKAGE. No source adds/deletes/renames, dependency/lockfile changes, asset/binary changes or scope expansion.
+- **Repository control:** \`docs/templates/BUILD_APP_TASK_TEMPLATE.md\` now has exactly one monotonic implementation-commit repair counter. The checker constrains App repair paths to App Dart/tests, named Kotlin source and five approved Android build files. The signed workflow validates issue/task/source SHA provenance, successful Source Validation, repair ancestry and metadata-only descendants. The Source Validation push filter covers repository tests, scripts and approved Android build paths.
+- **Static architecture disposition:** \`DashboardScreen\` remains the sole Flutter BLE/GATT/P1/session/command/telemetry owner; queued P1 writes remain fenced to the active GATT generation. Floating Monitor native service remains a renderer/platform owner only. P1 wire/ACK semantics, app identity, persisted schemas/keys, service channel contracts, Firmware and OTA were not changed.
+- **Post-validation metadata boundary:** the only allowed descendants of the validated source SHA are MODIFY \`brain/operations/00_WORK_STATUS.md\` and MODIFY \`brain/operations/CHAT_TRANSFER.md\`; no other paths may change before Build App preflight. The Build App lane must resolve the current live \`main\` SHA immediately before the fresh issue event and use it for \`EXPECTED_SOURCE_SHA\`.
+- **Build separation:** Debug push workflow run [47817136038](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47817136038) was SKIPPED. No Build App issue event, signed build, signing, APK, artifact, GitHub Release, Firmware, device or physical operation was triggered in Code Full.
+- **Residual limits:** analyzer retains the 158 info-level lints/deprecations (not suppressed); no warnings/errors. Android native compilation, emulator/OEM behavior, complete visual screenshot acceptance, real BLE/P1, SQLite migration/performance soak and physical cooler validation were not performed. Whole-App visual acceptance remains VISUAL NOT VERIFIED / hardware WAITING_FOR_HARDWARE.
+- **Separate protected finding:** the generic BLE write exception in \`app/lib/main.dart\` can log raw command text; OTA includes a password-bearing \`PASS:<password>\` command. OTA is frozen and this was not changed. Preserve as a separate Diskusi security decision and explicit scope; do not repair it in Build App.
+
+### BUILD_APP_TASK — JE-APP-REPAIR-TO-RELEASE-001 — signed GitHub Release with continuous evidence-backed App repair
+
+- Status: READY_FOR_BUILD_COMMAND
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb
+- Exact recursive source tree SHA: 3e9f6b5be563a7ac84d0b9a3ca4a64c3b181c381
+- Source Validation run/job/result: 47817136014 / 146622060767 / SUCCESS
+- Source Validation exact SHA: e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb
+- Documentation Validation run/job/result: 47817135968 / 146622057196 / SUCCESS
+- Documentation Validation exact SHA: e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb
+- REPAIR_BASE_SHA: e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — repair only concrete, observed App implementation/build failures while preserving the product contract and all security/release gates.
+- WRITE_SCOPE: MODIFY app/lib/app_bootstrap.dart; MODIFY app/lib/app_root.dart; MODIFY app/lib/app_security.dart; MODIFY app/lib/app_settings.dart; MODIFY app/lib/connection_scan_coordinator.dart; MODIFY app/lib/connection_scan_state.dart; MODIFY app/lib/connection_sheet.dart; MODIFY app/lib/dashboard_control_components.dart; MODIFY app/lib/dashboard_control_tabs.dart; MODIFY app/lib/dashboard_display_menu.dart; MODIFY app/lib/dashboard_home_tab.dart; MODIFY app/lib/dashboard_shared_components.dart; MODIFY app/lib/dashboard_temperature_tab.dart; MODIFY app/lib/floating_monitor.dart; MODIFY app/lib/floating_monitor_bridge.dart; MODIFY app/lib/floating_monitor_models.dart; MODIFY app/lib/floating_monitor_settings_view.dart; MODIFY app/lib/floating_monitor_state.dart; MODIFY app/lib/floating_monitor_store.dart; MODIFY app/lib/home_notify.dart; MODIFY app/lib/jex_animated_glyph.dart; MODIFY app/lib/jex_animated_icon.dart; MODIFY app/lib/jex_design_tokens.dart; MODIFY app/lib/led_controls.dart; MODIFY app/lib/main.dart; MODIFY app/lib/p1_ack_waiters.dart; MODIFY app/lib/p1_command_contract.dart; MODIFY app/lib/p1_frame_decoder.dart; MODIFY app/lib/p1_telemetry_contract.dart; MODIFY app/lib/settings_pages.dart; MODIFY app/lib/usage_statistics.dart; MODIFY app/test/app_bootstrap_test.dart; MODIFY app/test/app_protocol_notify_contract_test.dart; MODIFY app/test/app_security_test.dart; MODIFY app/test/app_settings_model_test.dart; MODIFY app/test/app_settings_store_test.dart; MODIFY app/test/connection_scan_coordinator_test.dart; MODIFY app/test/connection_scan_state_test.dart; MODIFY app/test/dashboard_battery_telemetry_contract_test.dart; MODIFY app/test/dashboard_control_components_test.dart; MODIFY app/test/dashboard_display_menu_test.dart; MODIFY app/test/dashboard_shared_components_test.dart; MODIFY app/test/device_copy_notification_contract_test.dart; MODIFY app/test/firmware_qc_contract_test.dart; MODIFY app/test/firmware_touch_adaptive_sync_test.dart; MODIFY app/test/floating_monitor_accessibility_test.dart; MODIFY app/test/floating_monitor_bridge_test.dart; MODIFY app/test/floating_monitor_layout_contract_test.dart; MODIFY app/test/floating_monitor_store_test.dart; MODIFY app/test/github_actions_workflow_contract_test.dart; MODIFY app/test/home_notify_ota_copy_test.dart; MODIFY app/test/jex_design_tokens_test.dart; MODIFY app/test/led_controls_accessibility_test.dart; MODIFY app/test/localization_contract_test.dart; MODIFY app/test/p1_ack_waiters_test.dart; MODIFY app/test/p1_command_contract_test.dart; MODIFY app/test/p1_frame_decoder_test.dart; MODIFY app/test/p1_telemetry_contract_test.dart; MODIFY app/test/settings_pages_accessibility_test.dart; MODIFY app/test/support/source_contract_helpers.dart; MODIFY app/test/temperature_accessibility_test.dart; MODIFY app/test/usage_statistics_test.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt; MODIFY app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/JeForegroundService.kt; MODIFY app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/JexNotificationUtils.kt; MODIFY app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt; MODIFY app/android/app/build.gradle; MODIFY app/android/build.gradle; MODIFY app/android/settings.gradle; MODIFY app/android/gradle.properties; MODIFY app/android/app/proguard-rules.pro
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-REPAIR-TO-RELEASE-001-REPAIR
+- Failing step record: NONE
+- Task/status invariant: this packet and the \`BUILD_APP_TASK\` row in \`brain/operations/00_WORK_STATUS.md\` must carry this exact task ID and matching READY_FOR_BUILD_COMMAND state. Initial dispatch requires retry NO, failure NONE and repair count 0.
+- Trigger workflow: \`.github/workflows/jexfyz-app-build-trigger.yml\`; owner-authored issue event only. Build App must re-fetch live \`main\`, verify its complete recursive tree and confirm that descendants of \`Exact source SHA\` contain only the two permitted execution-record MODIFY paths above. \`EXPECTED_SOURCE_SHA\` must equal that live \`main\` HEAD at issue creation; do not assume it equals the validated code SHA after metadata commits.
+- Trigger title: \`JE X FYZ — EKSEKUSI BUILD APP TRIGGER\`.
+- Fresh issue body (one per attempt):
+  ~~~text
+  JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1
+  TASK_ID=JE-APP-REPAIR-TO-RELEASE-001
+  EXPECTED_SOURCE_SHA=<resolve live main HEAD immediately before creating this fresh issue>
+  ~~~
+- Every repair requires an observed failed Build App run/job/step, a task-marker implementation commit fully inside WRITE_SCOPE, monotonic repair count and terminal exact-SHA Source Validation SUCCESS before a new fresh owner-authored issue. Continue until the existing \`jexfyz-latest\` signed Release and both downloaded assets verify, or a genuine blocker remains. Do not reuse issues #52/#53/#54.
+- Protected exclusions: dependency manifests/lockfiles/packages/toolchain, Firebase/backend, secrets/certificates/keystore, app identity/version, permission escalation, assets/binaries, Release workflow self-modification, BLE identity/P1 protocol/security, protected OTA, Firmware/hardware, device/serial/GPIO/flashing and physical operations. No Debug APK stage is required by DEC-BRAIN-024.
 
 ### Diskusi continuation verification — 2026-12-07
 
 - This owner prompt continues the existing DEC-BRAIN-024 JE App delivery request; it does not specify a new feature or distinct failure that supersedes the active package. Retain the single active `JE-APP-FULL-REBUILD-001` package without duplication or scope expansion.
 - Re-fetched live `main` and the complete recursive tree (`truncated=false`, 350 entries). The active package contains 80 unique `MODIFY` implementation paths, and all 80 exist in the current tree. Diskusi bookkeeping remains restricted to the active checkpoint and status projection.
 - `JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001` remains `READY_FOR_REPAIR` and is covered by this package. The separate `JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001` remains a Debug-only record outside the normal DEC-BRAIN-024 signed Release path; this package does not resolve or reopen it.
-- `CODE_WORK_PACKAGE` remains `READY_FOR_EXECUTION_COMMAND`; `BUILD_APP_TASK` remains `NONE` until Code Full records terminal Documentation Validation and Flutter Source Validation SUCCESS on the same exact SHA. Diskusi has not run Source Validation, triggered Build App, built an APK or published a Release.
+- Historical Diskusi checkpoint at this point: `CODE_WORK_PACKAGE` was `READY_FOR_EXECUTION_COMMAND` and `BUILD_APP_TASK` was `NONE`; that pre-execution snapshot is superseded by the exact-SHA Code Full closeout above.
 - Handoff: the dedicated `Eksekusi Code Full!` conversation consumes only `JE-APP-FULL-REBUILD-001` and resolves the current baseline itself. Base SHA, Tree SHA and target-blob identifiers are not owner inputs.
 
 ### Eksekusi Code Full recovery — 2026-12-07 — CHAT STUCK HANDOFF
@@ -32,7 +80,8 @@
 
 ### CODE_WORK_PACKAGE — JE-APP-FULL-REBUILD-001 — Full JE App source cleanup and delivery-pipeline integrity
 
-- **Status:** READY_FOR_EXECUTION_COMMAND.
+- **Status:** COMPLETED — exact-SHA Documentation and Flutter Source Validation SUCCESS on `e5bc41f4bef0d1522a5fb08eb2db3685f17fb6eb`.
+
 - **Owner authorization:** DEC-BRAIN-024, explicitly confirmed by the owner on 2026-12-07: Diskusi plans/saves; Code Full implements and validates until clean; Build App repairs App build errors and completes the existing signed GitHub Release after all gates pass.
 - **Objective:** Audit and clean the full JE X FYZ Flutter/Android App against its product requirements, fix all confirmed in-scope defects, strengthen real regression tests, restore complete Source Validation path coverage, and harden the existing signed Build App trigger so it requires exact task/source/Source Validation provenance before Release.
 - **Execution baseline:** start from latest live `main`; do not request Base SHA/Tree SHA from Diskusi. Inspect current paths/blobs and compare the full implementation diff to the executor-resolved start state.
