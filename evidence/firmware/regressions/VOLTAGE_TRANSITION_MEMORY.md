@@ -4,7 +4,7 @@ Last reconciled: 2026-10-23 (Asia/Jakarta). This is the current rail/transition 
 
 ## Current source and evidence
 
-- Active Firmware source: firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino, FW_VERSION="V7.3", blob 783ea1db1fcc0a2b38c6a1d0b51ab6a57a0d9f3c.
+- Active Firmware source: firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino, FW_VERSION="V7.3", blob b891086129888ad79d7c510271dcca1c2c675187.
 - V7.1 owner-reported compile/Online OTA and V7.2 source are historical; neither validates V7.3. The existing voltage-transition/Peltier soft-start contract below remains required.
 - V7.2 adds a persistent V5 lock. Lock ON retargets an in-flight transition to V5 without resetting voltageTransitionAt, rechecks the lock before selector assertion and keeps the loop enforcing a V5 endpoint. The lock command does not manipulate selector GPIO directly.
 - V7.3 source has not been compiled; no V7.3 BIN/source identity, Firebase/OTA/flash/device operation or physical power/rail test is established.

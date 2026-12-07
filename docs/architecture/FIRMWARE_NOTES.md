@@ -6,7 +6,7 @@ Durable hardware/user requirements live here. The source-level architecture and 
 
 ### Active source — Firmware V7.3 Peltier soft-start duty slew — 2026-12-08
 
-- Active sketch: `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`; embedded `FW_VERSION="V7.3"`; source blob `783ea1db1fcc0a2b38c6a1d0b51ab6a57a0d9f3c`.
+- Active sketch: `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`; embedded `FW_VERSION="V7.3"`; source blob `b891086129888ad79d7c510271dcca1c2c675187`.
 - The owner reports phone ghost touch during Peltier soft-start and substantial VBUS ripple (OWNER-REPORTED). No scope waveform, measured VBUS/current data or controlled touch reproduction is present. Electrical coupling remains a hypothesis, not a verified root cause.
 - Peltier PWM remains 20 kHz / 8-bit. A fresh OFF→ON request starts at duty 0 and increases by no more than one 8-bit duty count per 47 ms. Integer interval: 12,000 / 255 = 47 ms; uninterrupted progression takes 11,985 ms (nominally 12 s). A delayed loop may apply one count only and schedules the next interval from its actual execution time; stalls therefore extend the ramp instead of causing catch-up jumps.
 - Existing OFF, NTC/Hotside, OTA, Fan and selector behavior is retained. An interrupted active ramp pauses at 0%, then restarts from 0% after the existing 200 ms selector deadtime and 1,000 ms settle guard. A completed ramp stays at 100% throughout selector handoff.

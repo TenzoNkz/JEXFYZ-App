@@ -6,7 +6,7 @@ Last reconciled: 2026-12-08 (Asia/Jakarta). Source identity and behavior are rec
 
 - Active source: firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino.
 - Embedded version: FW_VERSION="V7.3".
-- Current source blob: 783ea1db1fcc0a2b38c6a1d0b51ab6a57a0d9f3c.
+- Current source blob: b891086129888ad79d7c510271dcca1c2c675187.
 - Historical owner report on 2026-11-13: Firmware V7.2 and App Build #159 were reported installed safely (USER-REPORTED). It does not establish V7.3 installation, exact BIN-to-source identity, independent compile logs, NVS/rail/Touch/LED verification or thermal/electrical behavior.
 - Target toolchain: ESP32-C3 Super Mini / ESP32-C3 Dev Module; Arduino-ESP32 Core 3.3.7.
 - Build #124 is Android App release evidence only, not a Firmware compile.
