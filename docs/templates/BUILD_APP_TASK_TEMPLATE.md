@@ -4,6 +4,7 @@
 - Owner authorization: `DEC-BRAIN-024` — automatic progression to the existing GitHub Release after every build/QC/signing/asset gate passes.
 - Build mode: `SIGNED_GITHUB_RELEASE` (the normal JE path does not require a preceding Debug APK).
 - Repair mode: `CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER`.
+- Repair domain activation state: `PENDING` while the task retains a legacy exact `WRITE_SCOPE`; set to `ACTIVE` only in the same task-packet migration that sets `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2` after terminal exact-SHA Documentation and Source Validation SUCCESS. A continuous signed Release task requires exactly one state field; the checker accepts legacy exact scope only with `PENDING`, accepts V2 only with `ACTIVE`, and the signed workflow refuses dispatch unless V2 is `ACTIVE`. Non-continuous historical tasks omit this field.
 - `REPAIR_CYCLES_USED`: `0` initially; increment exactly once for each distinct evidence-backed App implementation repair commit. The value must equal the number of implementation repair commits in `REPAIR_BASE_SHA..Exact source SHA`. Metadata-only task/status commits and failed attempts without an implementation repair commit are excluded. Never reset or decrease it.
 - Exact source SHA: <40-character current main commit SHA from Code Full closeout or latest validated repair commit>.
 - Exact recursive source tree SHA: <40-character current tree SHA>.
@@ -20,11 +21,11 @@
 - `REPAIR_RETRY_ENABLED`: `NO` while READY; `YES` only while IN_PROGRESS after a real failed Build App run/job/step has been recorded and before a new fresh issue trigger.
 - `REPAIR_COMMIT_MARKER`: <unique uppercase marker containing the exact active task ID; must appear in every repair commit>.
 - Failing step record: `NONE` initially; after a failed Build App attempt record the exact run ID / job ID / step name and concise observed failure before any repair.
-- Task/status invariant: the `BUILD_APP_TASK` status row state and the active task packet `Status` must match exactly. The task ID in the status row, packet heading and trigger body must be the same.
+- Task/status invariant: the `BUILD_APP_TASK` status row state and the active task packet `Status` must match exactly. The task ID in the status row, packet heading and trigger body must be the same. For continuous signed Release, exactly one `Repair domain activation state` field is mandatory and its value must agree with the scope transition above.
 
 ## Trigger contract
 
-- Build workflow: `.github/workflows/jexfyz-app-build-trigger.yml` — owner-authored issue event only. Before signing/build/publication it must verify exact title/token, repository-owner authorship, one task ID, the current main SHA, matching active task slot/packet, exact Source Validation run/job on the task source SHA, and exact Documentation Validation run/job on the initial repair base. The preflight permits only Markdown/status-only descendants after the validated source SHA; every path in the Source Validation push filter must remain byte-identical. This prevents unrelated documentation/status commits from forcing source SHA refreshes.
+- Build workflow: `.github/workflows/jexfyz-app-build-trigger.yml` — owner-authored issue event only. Before signing/build/publication it must verify exact title/token, repository-owner authorship, one task ID, the current main SHA, matching active task slot/packet, exact Source Validation run/job on the task source SHA, and exact Documentation Validation run/job on the initial repair base. The preflight permits only Markdown/status-only descendants after the validated source SHA; every path in the Source Validation push filter must remain byte-identical. This prevents unrelated documentation/status commits from forcing source SHA refreshes. For the continuous signed Release task it additionally requires `Repair domain activation state=ACTIVE` and `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2` before dispatch; a `PENDING` or legacy exact-scope task is intentionally not dispatchable.
 - Trigger title: `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`.
 - Trigger body (one fresh owner-authored issue per attempt):
   ~~~text
