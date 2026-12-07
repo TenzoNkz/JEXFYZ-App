@@ -13,7 +13,7 @@ Checkpoint date: 2026-10-20 (Asia/Jakarta). Baseline source parent: `14e90e7e26b
 
 ## Live source findings
 
-Firmware source: `firmware/JEXFYZ-V7.2.ino`, blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`. V7.2 adds P1 command VOLTAGE_LOCK:ON|OFF and VOLTAGE_LOCK / VOLTAGE_LOCK_SAVED telemetry, but does not implement cryptographic App authorization. The Just Works + SYNC_READY identity limitation remains unchanged.
+Firmware source: `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`, blob `b891086129888ad79d7c510271dcca1c2c675187` (source provenance only; not BIN identity). V7.2 introduced P1 command VOLTAGE_LOCK:ON|OFF and VOLTAGE_LOCK / VOLTAGE_LOCK_SAVED telemetry; V7.3 retains them but does not implement cryptographic App authorization. The Just Works + SYNC_READY identity limitation remains unchanged.
 
 - RX writes are configured as encrypted and bonded, but pairing uses Just Works and does not provide MITM identity assurance.
 - `dispatchBleLine()` gates normal commands on `bleCommandGateOpen`; `SYNC_READY` itself opens that gate.
@@ -54,6 +54,6 @@ Secure automatic first enrollment therefore needs backend source, managed signin
 
 ## Independent Lock Voltage review — 2026-11-12
 
-- The Gemini review correctly restated the existing limitation: encrypted/bonded Just Works plus `SYNC_READY` does not authenticate the official App. A third-party bonded client may be able to send `VOLTAGE_LOCK:OFF`. This remains BLOCKED / NOT IMPLEMENTED and is not a new regression introduced by V7.2.
+- The Gemini review correctly restated the existing limitation: encrypted/bonded Just Works plus `SYNC_READY` does not authenticate the official App. A third-party bonded client may be able to send `VOLTAGE_LOCK:OFF`. This remains BLOCKED / NOT IMPLEMENTED and is a pre-existing limitation unchanged by V7.3.
 - Do not treat a static/shared "App Secret" or token embedded in the APK, or a public key accepted from the first BLE peer, as a sufficient fix. The intended design above requires a per-install Android Keystore signing key, trusted owner/device enrollment backed by a server-signed device-bound grant, Firmware-pinned authorized public key, fresh session nonce/challenge, signature verification, device binding, expiry and replay protection, and gating all command paths before handlers run.
 - This is a separate App/Firmware/backend security workstream. The source review does not authorize Firebase/backend deployment, key provisioning, Firmware changes, OTA or device operations.

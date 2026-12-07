@@ -5,12 +5,12 @@ Last updated: 2026-12-08 Asia/Jakarta
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | EKSEKUSI_CODE / BLOCKED — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; SCOPE_AMENDMENT_REQUIRED for two unlisted stale V7.2 references |
-| Work status | BLOCKED — Source Validation run `47913565750` and Documentation Validation run `47913565628` both failed on exact SHA `437371597a3e5a913c3cc6013bf2d5e3c5e83671`; failures are confined to two paths outside the active write allowlist |
+| Session status | EKSEKUSI_CODE / FIRMWARE_SOFTSTART_VALIDATION_REPAIR_IN_PROGRESS — owner-authorized continuation for `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` |
+| Work status | IN_PROGRESS — stale V7.2 Touch-test/inventory references and current OTA/BLE source pointers are being reconciled under the owner's continuation instruction; previous failed runs remain historical evidence |
 | Workspace | JE Child EKSEKUSI_CODE — Firmware-only Peltier soft-start package; no App runtime, Android packaging, BIN, OTA, flash or physical operation |
 | Diskusi prompt budget | 7/10 — this dedicated JE Child Diskusi conversation; only separately submitted owner messages count. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Code Full prompt budget | 1/10 — owner-supplied counter for this dedicated Code Full conversation |
+| Code Full prompt budget | 2/10 — independent owner-message counter for this dedicated Code Full conversation |
 | Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): JE App uses Diskusi → Code Full exact-SHA Source Validation → Build App signed Release/self-repair. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
 | Build App source baseline (internal provenance) | READY — validated source SHA `74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97`, tree `90c386fe18bf1faacc6e282dcd8dd4c170b3a22c` (352 entries, truncated=false); Build App reads live main before fresh issue; only permitted status/checkpoint metadata descendants may differ. |
 | Parent reset | SUPERSEDED for future JE work by DEC-BRAIN-024. Previous Parent package BRAIN-JE-FULL-APP-REBUILD-001 is superseded by the Child three-lane route; its audit findings remain retained. |
@@ -18,18 +18,18 @@ Last updated: 2026-12-08 Asia/Jakarta
 | Documentation Validation — exact-SHA and task-packet evidence | FAILURE — [run `47913565628`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47913565628), job `146957228142`, same exact SHA; 124/124 repository Python tests PASS (including host C++ helper test); Markdown link checker fails on stale V7.2 link in unlisted `brain/maps/REPOSITORY_UPGRADE_PLAN.md:390` |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — parser-fix exact SHA | SUCCESS — [run `47677941977`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677941977), job `146171998140`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; checker tests and Markdown references passed. |
-| CODE_WORK_PACKAGE | BLOCKED — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; awaiting explicit Diskusi amendment for the two exact stale-reference paths |
+| CODE_WORK_PACKAGE | IN_PROGRESS — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; owner-authorized continuation paths are recorded in the active checkpoint |
 | BUILD_APP_TASK | NONE |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual and native OEM evidence remain VISUAL NOT VERIFIED; BLE/App identity authorization and OTA security remain distinct unresolved blockers. No Firmware/device/physical operation. |
-| External operation | Issue #61 / signed run `47885089634` completed SUCCESS. Jobs `146859907094`, `146860137112` and `146866947071` all SUCCESS. Release `jexfyz-latest` now targets `1e382be01dbbd7b928bf124b49bf13932b46481e`, with exactly one APK plus one corresponding source ZIP. Both were re-downloaded and passed SHA-256/byte-equality checks. |
-| Current request | Owner reports phone ghost touch during Peltier soft-start and requests a Firmware-side correction. Problem `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` is READY_FOR_REPAIR. The prior App icon task `JE-APP-HOME-ICON-QUALITY-001` is SUPERSEDED/deferred, with its icon problem record retained as DEFERRED; no App implementation started. |
-| Interaction phase | BLOCKED — SCOPE_AMENDMENT_REQUIRED; source/host tests pass within scope, but two unlisted stale V7.2 references prevent terminal SUCCESS |
+| External operation | No new external operation in this Code Full continuation. Historical owner issue #61 / signed run `47885089634` remains COMPLETED and is not reused. No Build App trigger, Android packaging, signing or Release is part of this Firmware-only task. |
+| Current request | Owner directed Code Full to autonomously finish the V7.3 soft-start validation/reference remediation. Problem `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` remains open pending CI and owner physical acceptance. The prior App icon task remains deferred; no App runtime implementation is part of this Firmware task. |
+| Interaction phase | OWNER_AUTHORIZED_SCOPE_EXPANSION_AND_SOURCE_REFERENCE_REPAIR — implementation and exact-SHA validation in progress |
 | Documentation Validation — cleared Build App slot contract | SUCCESS — run `47895998974`, job `146898596789`, exact SHA `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`; all 123 repository tests and Markdown references passed after setting the active slot to NONE and updating the live status lifecycle test. |
 | Source Validation — cleared Build App slot contract | SUCCESS — run `47895999004`, job `146898596029`, same exact SHA `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`; locked dependencies, formatter, analyzer and all Flutter tests passed. This does not compile Firmware. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
 | Documentation Validation — latest Diskusi handoff | SUCCESS — run `47898041438`, job `146905819338`, exact SHA `7d991d1bc230a30d49eccb9f3291fe27cba1441e`; all repository tests and tracked Markdown link/heading checks passed for the Firmware task, problem index, handover and Code Full starter update. |
-| Last verified checkpoint | Main `437371597a3e5a913c3cc6013bf2d5e3c5e83671`; recursive tree 358 entries (`truncated=false`); active V7.3 sketch blob `783ea1db1fcc0a2b38c6a1d0b51ab6a57a0d9f3c`; Source Validation run/job `47913565750` / `146957225752` FAILURE and Documentation Validation run/job `47913565628` / `146957228142` FAILURE on the identical SHA |
+| Last verified checkpoint | Main `02bf52953bc814a26678163066a771f1b9c5db59`; recursive tree 358 entries (`truncated=false`); active V7.3 sketch blob `783ea1db1fcc0a2b38c6a1d0b51ab6a57a0d9f3c`; prior Source/Docs failures remain tied to `437371597a3e5a913c3cc6013bf2d5e3c5e83671`; fresh exact-SHA validation is pending |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 

@@ -8,14 +8,14 @@ Last reconciled: 2026-10-21 (Asia/Jakarta). This is the canonical incident recor
 - No serial transcript establishing an exact HTTP/TLS error code was supplied. Do not invent one based on LEDs.
 - The failed path used `GITHUB_ROOT_CA`, `cloudClient.setCACert(...)`, `configTime(0, 0, "pool.ntp.org", "time.google.com")`, `OnlineOtaFlow::TIME_SYNCING`, epoch-validity state and a 20-second gate.
 
-## Historical OTA correction retained in current V7.2 source
+## Historical OTA correction retained in current V7.3 source
 
-- The correction originated in the then-current V6.3 source and remains present in active `firmware/JEXFYZ-V7.2.ino` (current blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`). V7.2 does not modify OTA transport; V7.1 is the preceding source checkpoint and V7.0/V6.7/V6.9 are historical.
+- The correction originated in the then-current V6.3 source and remains present in active `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino` (current blob `b891086129888ad79d7c510271dcca1c2c675187`). V7.2 and V7.3 do not modify OTA transport; V7.2 is the preceding source checkpoint and V7.1/V7.0/V6.7/V6.9 are historical.
 - Restored `cloudClient.setInsecure()` for the Online OTA client.
 - Removed the embedded CA PEM, `setCACert()`, `configTime()`, `TIME_SYNCING`, epoch-validity condition and OTA-only 20-second NTP time gate.
 - Flow is Wi-Fi success → blue feedback → `prepareOnlineOtaDownload()` → GitHub GET attempt.
 - Kept allowlisted URL prefix `https://raw.githubusercontent.com/TenzoNkz/JEXFYZ-Firmware/`, redirect blocking, HTTP/length/size/image checks, ESP image magic byte `0xE9`, streaming Update lifecycle, all-safe output, OTA lifecycle and failure recovery.
-- Historical OTA source-contract evidence: `test/v6_7_qc_contract_test.dart` was used in App Build #35 (`38669526891`, code commit `d25ca28af9f2c04ff77ea710daac3edf3a44f3c8`); all 74 Flutter tests passed at that older checkpoint. That file has since been retired with V6.7. Current suite `test/firmware_qc_contract_test.dart` (current blob `367acddd4ca9123c2834f8a5177039d9dadaabc9`) contains source-level OTA/version-contract and V7.1 Adaptive target-band checks. The V7.2 source-contract tests were added but were not run during this execution. Source checks are not an Arduino compile or a physical Online OTA/reboot validation.
+- Historical OTA source-contract evidence: `test/v6_7_qc_contract_test.dart` was used in App Build #35 (`38669526891`, code commit `d25ca28af9f2c04ff77ea710daac3edf3a44f3c8`); all 74 Flutter tests passed at that older checkpoint. That file has since been retired with V6.7. Current suite `app/test/firmware_qc_contract_test.dart` (current blob `c78821e7dea52a8f504056311e43b2f80b1a41dc`) contains source-level OTA/version contracts and V7.3 Adaptive target-band checks. The V7.2 source-contract tests were added but were not run during this execution. Source checks are not an Arduino compile or a physical Online OTA/reboot validation.
 
 ## User-reported evidence boundary
 

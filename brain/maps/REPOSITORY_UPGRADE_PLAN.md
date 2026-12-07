@@ -1283,8 +1283,8 @@ The Firmware-safety and hardware/power skills are retained as protected project 
 | [evidence/hardware/README.md](../../evidence/hardware/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [evidence/repository/README.md](../../evidence/repository/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [firmware/README.md](../../firmware/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
-| [firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino](../../firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
-| [firmware/sketches/JEXFYZ-V7.2/README.md](../../firmware/sketches/JEXFYZ-V7.2/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
+| [firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino](../../firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino) | Sole active versioned Firmware sketch; folder, basename and FW_VERSION match. | TRACKED |
+| [firmware/sketches/JEXFYZ-V7.3/README.md](../../firmware/sketches/JEXFYZ-V7.3/README.md) | Canonical tracked path for the active V7.3 sketch directory. | TRACKED |
 | [firmware/sketches/README.md](../../firmware/sketches/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [hardware/README.md](../../hardware/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [hardware/components/README.md](../../hardware/components/README.md) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |

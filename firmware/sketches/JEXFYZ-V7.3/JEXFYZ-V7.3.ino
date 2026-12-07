@@ -430,7 +430,7 @@ Voltage pendingVoltage = Voltage::V5;
 bool fanOn = false;
 bool peltierOn = false;
 // Hardware single-tap direction: 5V -> 9V -> 12V -> 9V -> 5V -> ...
-// V7.2 derives Touch rail progression from currentVoltage; no direction flag is retained.
+// Touch rail progression derives from currentVoltage; no direction flag is retained.
 bool peltierSoftStarting = false;
 uint32_t peltierSoftStartLastStepMs = 0;
 bool peltierVoltagePauseActive = false;
