@@ -404,9 +404,1719 @@ PROTECTED_STEPS
             cmp -s "$base_pins" "$current_pins"
 
             git show "$base_sha:.github/workflows/jexfyz-app-build-trigger.yml" \
-              | grep -E '^[[:space:]]*(permissions:([[:space:]]*\{\})?|actions:[[:space:]]+(read|write)|contents:[[:space:]]+(read|write))$' \
+              | grep -E '^[[:space:]]*(permissions:([[:space:]]*\{\})?|[A-Za-z0-9_-]+:[[:space:]]+(read|write|none)) \
               > "$base_permissions"
             grep -E '^[[:space:]]*(permissions:([[:space:]]*\{\})?|actions:[[:space:]]+(read|write)|contents:[[:space:]]+(read|write))$' \
+              .github/workflows/jexfyz-app-build-trigger.yml > "$current_permissions"
+            cmp -s "$base_permissions" "$current_permissions"
+
+            git show "$base_sha:app/android/app/build.gradle" \
+              | grep -E '^[[:space:]]*(namespace|applicationId|versionCode|versionName)[[:space:]]' > "$base_gradle"
+            grep -E '^[[:space:]]*(namespace|applicationId|versionCode|versionName)[[:space:]]' \
+              app/android/app/build.gradle > "$current_gradle"
+            cmp -s "$base_gradle" "$current_gradle"
+
+            git show "$base_sha:app/pubspec.yaml" \
+              | grep -E '^version:[[:space:]]' > "$base_version"
+            grep -E '^version:[[:space:]]' app/pubspec.yaml > "$current_version"
+            cmp -s "$base_version" "$current_version"
+          }
+
+          # APP_REPAIR_DOMAIN_V2_CONTRACT_END
+
+          source_descendant_diff="$RUNNER_TEMP/je-source-descendant-diff.txt"
+          git diff --name-status "$source_sha" "$expected_sha" > "$source_descendant_diff"
+          while read -r change path; do
+            [ -z "$change" ] && continue
+            if [ "$change" != "M" ] || ! is_execution_record_change "MODIFY" "$path"; then
+              echo "Unexpected post-validation change: $change $path"
+              exit 1
+            fi
+          done < "$source_descendant_diff"
+
+          git diff --quiet "$source_sha" "$expected_sha" -- \
+            .github/workflows/jexfyz-app-validation.yml \
+            .github/workflows/jexfyz-app-build-trigger.yml \
+            .github/workflows/jexfyz-app-debug-build.yml \
+            app/android scripts tests/repository \
+            app/analysis_options.yaml app/pubspec.yaml app/pubspec.lock \
+            app/lib app/test app/assets
+          [[ "$source_sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$source_tree" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$repair_base" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$documentation_validation_sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$cycles_used" =~ ^[0-9]+$ ]]
+          test "$(git rev-parse "$source_sha^{tree}")" = "$source_tree"
+          git cat-file -e "$repair_base^{commit}"
+          git merge-base --is-ancestor "$repair_base" "$expected_sha"
+          verify_app_repair_domain_v2_contract "$repair_base"
+          verify_protected_release_contract "$repair_base"
+          test "$validation_sha" = "$source_sha"
+          test "$documentation_validation_sha" = "$repair_base"
+          [[ "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
+          validation_run_id="${BASH_REMATCH[1]}"
+          validation_job_id="${BASH_REMATCH[2]}"
+
+          validation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$validation_run_id"
+          validation_run_json="$(curl --fail --silent --show-error \\
+            -H "Accept: application/vnd.github+json" \\
+            -H "Authorization: Bearer $GH_TOKEN" \\
+            -H "X-GitHub-Api-Version: 2022-11-28" \\
+            "$validation_run_url")"
+          jq -e \\
+            --argjson expected_run_id "$validation_run_id" \\
+            --arg validation_sha "$validation_sha" \\
+            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/jexfyz-app-validation.yml" and .head_branch == "main" and .head_sha == $validation_sha and .event == "push"' \\
+            <<< "$validation_run_json" >/dev/null
+
+          validation_jobs_json="$(curl --fail --silent --show-error \\
+            -H "Accept: application/vnd.github+json" \\
+            -H "Authorization: Bearer $GH_TOKEN" \\
+            -H "X-GitHub-Api-Version: 2022-11-28" \\
+            "$validation_run_url/jobs?per_page=100")"
+          jq -e \\
+            --argjson expected_run_id "$validation_run_id" \\
+            --argjson expected_job_id "$validation_job_id" \\
+            '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Flutter quality checks (non-publishing)")] | length) == 1' \\
+            <<< "$validation_jobs_json" >/dev/null
+
+          [[ "$documentation_validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
+          documentation_run_id="${BASH_REMATCH[1]}"
+          documentation_job_id="${BASH_REMATCH[2]}"
+          documentation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$documentation_run_id"
+          documentation_run_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$documentation_run_url")"
+          jq -e \
+            --argjson expected_run_id "$documentation_run_id" \
+            --arg documentation_sha "$documentation_validation_sha" \
+            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/documentation-validation.yml" and .head_branch == "main" and .head_sha == $documentation_sha and .event == "push"' \
+            <<< "$documentation_run_json" >/dev/null
+          documentation_jobs_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$documentation_run_url/jobs?per_page=100")"
+          jq -e \
+            --argjson expected_run_id "$documentation_run_id" \
+            --argjson expected_job_id "$documentation_job_id" \
+            '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Markdown references and checker tests")] | length) == 1' \
+            <<< "$documentation_jobs_json" >/dev/null
+
+          if [ "$task_state" = "READY_FOR_BUILD_COMMAND" ]; then
+            test "$retry" = "NO"
+            test "$failure" = "NONE"
+            test "$cycles_used" = "0"
+            test "$repair_base" = "$source_sha"
+            test "$max_cycles" = "UNBOUNDED"
+          else
+            test "$retry" = "YES"
+            [[ "$failure" =~ ^[0-9]{8,}[[:space:]]*/[[:space:]]*[0-9]{8,}[[:space:]]*/[[:space:]]*[^[:space:]].+$ ]]
+            test "$write_scope" != "NONE"
+            test "$max_cycles" = "UNBOUNDED"
+
+            scope_entries=()
+            if [ "$write_scope" != "APP_REPAIR_DOMAIN_V2" ]; then
+              IFS=';' read -r -a scope_entries <<< "$write_scope"
+              test "${#scope_entries[@]}" -gt 0
+              for entry in "${scope_entries[@]}"; do
+                entry="$(xargs <<< "$entry")"
+                [[ "$entry" =~ ^(MODIFY|ADD|DELETE)[[:space:]]+[A-Za-z0-9_./-]+$ ]]
+                path="${entry#* }"
+                [[ "$path" != /* ]]
+                [[ "$path" != *..* ]]
+                case "$path" in
+                  firmware/*|hardware/*|secrets/*|credentials/*|keys/*|*pubspec.yaml|*pubspec.lock|*gradle-wrapper*|*key.properties|*.jks|*.keystore|*.p12|*.pem|*.lock|.github/workflows/jexfyz-app-build-trigger.yml)
+                    echo "WRITE_SCOPE path is explicitly prohibited: $path"; exit 1 ;;
+                esac
+              done
+            fi
+
+            diff_file="$RUNNER_TEMP/je-repair-diff.txt"
+            git diff --name-status "$repair_base..$expected_sha" > "$diff_file"
+            test -s "$diff_file"
+            while read -r change path; do
+              [ -z "$change" ] && continue
+              case "$change" in M) operation="MODIFY" ;; A) operation="ADD" ;; D) operation="DELETE" ;; *)
+                echo "Unsupported repair diff status: $change"; exit 1 ;;
+              esac
+              matched=0
+              if [ "$write_scope" = "APP_REPAIR_DOMAIN_V2" ]; then
+                domain_class="$(app_repair_domain_v2_classify "$operation" "$path")" || domain_class=""
+                case "$domain_class" in implementation|metadata) matched=1 ;; esac
+              else
+                for allowed in "${scope_entries[@]}"; do
+                  allowed="$(xargs <<< "$allowed")"
+                  if [ "$allowed" = "$operation $path" ]; then matched=1; break; fi
+                done
+                if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$path"; then matched=1; fi
+              fi
+              if [ "$matched" -ne 1 ]; then echo "Unscoped repair change: $operation $path"; exit 1; fi
+            done < "$diff_file"
+            repair_commit_count=0
+            while read -r commit_sha; do
+              mapfile -t commit_changes < <(git diff-tree --no-commit-id --name-status -r "$commit_sha")
+              test "${#commit_changes[@]}" -gt 0
+              implementation_changes=0
+              for changed_entry in "${commit_changes[@]}"; do
+                read -r change changed_path <<< "$changed_entry"
+                case "$change" in M) operation="MODIFY" ;; A) operation="ADD" ;; D) operation="DELETE" ;; *)
+                  echo "Unsupported repair operation $change in $commit_sha"; exit 1 ;;
+                esac
+                matched=0
+                if [ "$write_scope" = "APP_REPAIR_DOMAIN_V2" ]; then
+                  domain_class="$(app_repair_domain_v2_classify "$operation" "$changed_path")" || domain_class=""
+                  case "$domain_class" in
+                    implementation)
+                      matched=1
+                      implementation_changes=$((implementation_changes + 1))
+                      ;;
+                    metadata)
+                      matched=1
+                      ;;
+                  esac
+                else
+                  for allowed in "${scope_entries[@]}"; do
+                    allowed="$(xargs <<< "$allowed")"
+                    if [ "$allowed" = "$operation $changed_path" ]; then
+                      matched=1
+                      implementation_changes=$((implementation_changes + 1))
+                      break
+                    fi
+                  done
+                  if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$changed_path"; then matched=1; fi
+                fi
+                if [ "$matched" -ne 1 ]; then
+                  echo "Unscoped commit change in $commit_sha: $operation $changed_path"; exit 1
+                fi
+              done
+              if [ "$implementation_changes" -gt 0 ]; then
+                repair_commit_count=$((repair_commit_count + 1))
+                commit_message="$(git log -1 --format=%B "$commit_sha")"
+                grep -Fxq "$marker" <<< "$commit_message"
+                grep -Fxq "JE-BUILD-APP-REPAIR: $task_id" <<< "$commit_message"
+              fi
+            done < <(git rev-list --reverse "$repair_base..$expected_sha")
+            test "$repair_commit_count" -gt 0
+            test "$repair_commit_count" = "$cycles_used"
+          fi
+
+          test "$write_objective" != "NONE"
+          [[ "$marker" =~ ^[A-Z0-9][A-Z0-9-]{7,63}$ ]]
+          [[ "$marker" == *"$task_id"* ]]
+          current_source_tree_sha="$(git rev-parse "$expected_sha^{tree}")"
+          echo "source_sha=$expected_sha" >> "$GITHUB_OUTPUT"
+          echo "source_tree_sha=$current_source_tree_sha" >> "$GITHUB_OUTPUT"
+          echo "task_id=$task_id" >> "$GITHUB_OUTPUT"
+          echo "Validated task $task_id on current main SHA $expected_sha; task source SHA $source_sha passed exact Source Validation run/job $validation_run_id/$validation_job_id with all filtered source paths unchanged, and Documentation Validation run/job $documentation_run_id/$documentation_job_id passed on repair base $repair_base."
+
+  build:
+    # APP_RELEASE_BUILD_AUTHORITY_V1_START
+    needs: preflight
+    if: >-
+      needs.preflight.result == 'success'
+      && github.event.issue.user.login == github.repository_owner
+      && github.event.issue.title == 'JE X FYZ — EKSEKUSI BUILD APP TRIGGER'
+      && contains(github.event.issue.body, 'JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1')
+    outputs:
+      app_version: ${{ steps.release_metadata.outputs.app_version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    permissions:
+      contents: read
+    env:
+      SOURCE_SHA: ${{ needs.preflight.outputs.source_sha }}
+    # APP_RELEASE_BUILD_AUTHORITY_V1_END
+    steps:
+      # Direct actions are pinned to verified immutable commits; comments retain their upstream release labels.
+      # Fetch App source/assets only, without leaving the token in Git configuration.
+      - name: Checkout validated source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.preflight.outputs.source_sha }}
+          persist-credentials: false
+
+      - name: Reconfirm validated source is still current main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          current_main_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits/main")"
+          current_main_sha="$(jq -r '.sha // empty' <<< "$current_main_json")"
+          test "$current_main_sha" = "$SOURCE_SHA"
+
+      # APK delivery intentionally avoids Actions-artifact storage quota.
+
+      # Tested Android release toolchain.
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: zulu
+          java-version: "17"
+
+      # Tested Flutter version for the App.
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.47.2"
+          channel: stable
+          # The pinned composite action invokes actions/cache@v5 internally when enabled.
+          # Keep that nested mutable ref disabled; the pinned Gradle action retains Gradle caching.
+          cache: false
+
+      # Tested Gradle version for the App.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Verify toolchain
+        run: |
+          flutter --version
+          dart --version
+          java -version
+          gradle --version
+
+      - name: Prepare Flutter local.properties
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'flutter.sdk=%s\n' "$FLUTTER_ROOT" > android/local.properties
+          test -s android/local.properties
+
+      # Production signing is mandatory. The workflow never falls back to an
+      # unsigned or debug-signed release APK.
+      - name: Reconfirm current main before production signing
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_main_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits/main")"
+          test "$(jq -r '.sha // empty' <<< "$current_main_json")" = "$SOURCE_SHA"
+
+      - name: Prepare production release signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64; do
+            if [ -z "${!name}" ]; then
+              echo "Missing required GitHub secret: $name"
+              exit 1
+            fi
+          done
+
+          umask 077
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/signing/jexfyz-release.p12"
+          test -s "$RUNNER_TEMP/signing/jexfyz-release.p12"
+
+          # Only the temporary file path is shared; credentials are injected where they are consumed.
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/signing/jexfyz-release.p12" >> "$GITHUB_ENV"
+
+      - name: Restore Gradle wrapper if missing
+        working-directory: app/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The repo intentionally keeps generated Gradle wrapper files out of Git.
+          # Do not run `gradle wrapper` here because Gradle 9.3.1 validates the
+          # distribution URL and can fail the entire workflow on a transient
+          # services.gradle.org/network error before the Android build starts.
+          # Flutter only needs an executable `gradlew`; delegate it to the
+          # already-installed Gradle 9.3.1 supplied by setup-gradle.
+          if [ ! -f gradlew ] || [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            cat > gradlew <<'EOF2'
+          #!/usr/bin/env sh
+          exec gradle "$@"
+          EOF2
+            chmod +x gradlew
+          fi
+
+      # Static App-only architecture/security audit.
+      - name: JE X FYZ security and architecture audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          source = Path("lib/main.dart").read_text(encoding="utf-8")
+          pubspec = Path("pubspec.yaml").read_text(encoding="utf-8")
+          manifest = Path("android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
+          activity = Path("android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt").read_text(encoding="utf-8")
+          floating = Path("lib/floating_monitor.dart").read_text(encoding="utf-8")
+          floating_bridge = Path("lib/floating_monitor_bridge.dart").read_text(encoding="utf-8")
+          floating_models = Path("lib/floating_monitor_models.dart").read_text(encoding="utf-8")
+          gradle = Path("android/app/build.gradle").read_text(encoding="utf-8")
+
+          required = [
+              "6f1c0001-7f35-4d0f-9b9a-7e9b2f5c1001",
+              "6f1c0002-7f35-4d0f-9b9a-7e9b2f5c1001",
+              "6f1c0003-7f35-4d0f-9b9a-7e9b2f5c1001",
+              "PHONE:BT=",
+              "CLOUDOTA",
+              "flutter_secure_storage",
+              "assets/jexfyzcooler.png",
+              "assets/jexfyzicon.png",
+              "firebase_app_check",
+              "firmwareMetadataUrl",
+              "providerAndroid: const AndroidPlayIntegrityProvider()",
+              "TamperScreen",
+              "je_x_fyz/security",
+          ]
+          combined = source + pubspec + activity + floating + floating_bridge + floating_models
+          missing = [token for token in required if token not in combined]
+          if missing:
+              raise SystemExit("JE X FYZ audit failed; missing: " + ", ".join(missing))
+
+          if "assets/hzcooler.png" in combined or "assets/hzicon.png" in combined:
+              raise SystemExit("JE X FYZ audit failed; legacy asset reference found")
+          if "@drawable/hzicon" in manifest:
+              raise SystemExit("JE X FYZ audit failed; legacy Android icon reference found")
+          if "@drawable/jexfyzicon" not in manifest:
+              raise SystemExit("JE X FYZ audit failed; Android icon is not jexfyzicon")
+
+          for pattern in [r"\bCFG:", r"\bADAPT:", r"RGBTOGGLE", r"RGBPREV", r"RGBNEXT", r"\bBR:", r"AIM:"]:
+              if re.search(pattern, source):
+                  raise SystemExit("JE X FYZ audit failed; legacy command found: " + pattern)
+
+          if "setString('saved_pass'" in source or 'setString("saved_pass"' in source:
+              raise SystemExit("JE X FYZ audit failed; Wi-Fi password stored outside secure storage")
+
+          if "minifyEnabled true" not in gradle or "shrinkResources true" not in gradle:
+              raise SystemExit("JE X FYZ security audit failed; R8/resource shrinking is disabled")
+          if "OFFICIAL_SIGNING_CERT_B64" not in gradle:
+              raise SystemExit("JE X FYZ security audit failed; production signing identity embedding is missing")
+
+          for forbidden in [
+              "FirebaseDatabase.instanceFor",
+              "firebase_database",
+          ]:
+              if forbidden in source or forbidden in pubspec:
+                  raise SystemExit("JE X FYZ audit failed; legacy Firebase firmware metadata reference found: " + forbidden)
+
+
+          # Floating Monitor must use its dedicated MethodChannel end-to-end.
+          # The controller delegates the stable Dart/native channel to floating_monitor_bridge.dart.
+          floating_methods = [
+              "hasOverlayPermission",
+              "openOverlaySettings",
+              "startFloatingMonitor",
+              "stopFloatingMonitor",
+              "updateFloatingConfig",
+              "updateFloatingData",
+              "getFloatingRuntimeState",
+          ]
+          if floating_bridge.count("MethodChannel('je_x_fyz/floating')") != 1:
+              raise SystemExit("JE X FYZ audit failed; Flutter Floating Monitor bridge channel is missing or duplicated")
+          missing_floating_methods = [
+              method
+              for method in floating_methods
+              if f"'{method}'" not in floating_bridge or f'"{method}"' not in activity
+          ]
+          if missing_floating_methods:
+              raise SystemExit("JE X FYZ audit failed; Floating Monitor Dart/native method mismatch: " + ", ".join(missing_floating_methods))
+          if 'private val FLOATING_CHANNEL = "je_x_fyz/floating"' not in activity:
+              raise SystemExit("JE X FYZ audit failed; native Floating Monitor channel contract is missing")
+          if activity.count('"startFloatingMonitor"') != 1 or activity.count('"getFloatingRuntimeState"') != 1:
+              raise SystemExit("JE X FYZ audit failed; Floating methods are not isolated to the dedicated channel")
+
+          # Floating Monitor must stay independent of privileged FPS/Shizuku integrations.
+          if "rikka.shizuku.ShizukuProvider" in manifest or "dev.rikka.shizuku:" in gradle:
+              raise SystemExit("JE X FYZ audit failed; retired FPS/Shizuku integration remains")
+          retired_paths = [
+              "android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FpsShizukuUserService.kt",
+              "android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FpsTimeStatsParser.kt",
+              "android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FpsSamplerWatchdogPolicy.kt",
+              "android/app/src/test/kotlin/com/horizontalzzz/jexfyz/FpsTimeStatsParserTest.kt",
+              "android/app/src/test/kotlin/com/horizontalzzz/jexfyz/FpsSamplerWatchdogPolicyTest.kt",
+              "android/app/src/main/aidl/com/horizontalzzz/jexfyz/IFpsShizukuUserService.aidl",
+              "android/app/src/main/assets/licenses/shizuku-api-MIT.txt",
+              "third_party/Shizuku-API-MIT.txt",
+              "third_party/THIRD_PARTY_NOTICES.md",
+              "test/shizuku_fps_contract_test.dart",
+          ]
+          leftovers = [path for path in retired_paths if Path(path).exists()]
+          if leftovers:
+              raise SystemExit("JE X FYZ audit failed; retired FPS/Shizuku files remain: " + ", ".join(leftovers))
+          if "FloatingBridge.fpsAccessStatus" in floating or "requestShizukuFpsPermission" in activity:
+              raise SystemExit("JE X FYZ audit failed; retired FPS permission bridge remains")
+          if '"F" -> "F:" + if (!data.connected) "--" else if (data.fanOn) "${data.speed}%" else offText' not in Path("android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt").read_text(encoding="utf-8"):
+              raise SystemExit("JE X FYZ audit failed; Floating metric F must display Fan Speed")
+          if "metricSchemaVersion" not in floating_models or "fromStored" not in floating_models:
+              raise SystemExit("JE X FYZ audit failed; legacy Floating Monitor metric migration is missing")
+
+          # Firmware .ino source is intentionally stored in this App repository.
+          # It must not be referenced as a Flutter source/build dependency.
+          firmware_dir = Path("../firmware")
+          if firmware_dir.exists():
+              for ino in firmware_dir.glob("*.ino"):
+                  rel = ino.as_posix()
+                  if rel in source or rel in pubspec:
+                      raise SystemExit(
+                          "JE X FYZ audit failed; App code references firmware source path: " + rel
+                      )
+
+          if re.search(r"(?m)^\\s*shared_preferences\\s*:", pubspec):
+              raise SystemExit("JE X FYZ audit failed; unused shared_preferences dependency is present")
+
+          for asset in [
+              Path("assets/jexfyzcooler.png"),
+              Path("assets/jexfyzicon.png"),
+              Path("android/app/src/main/res/drawable-nodpi/jexfyzicon.png"),
+          ]:
+              if not asset.is_file() or asset.stat().st_size == 0:
+                  raise SystemExit("JE X FYZ audit failed; missing/empty asset: " + str(asset))
+
+          # The continuity firmware source may be documented in comments and kept under firmware/.
+          # Reject only executable Dart import/export/part references to that path.
+          if re.search(r"""(?m)^\s*(?:import|export|part)\s+['"][^'"]*firmware/""", source):
+              raise SystemExit("JE X FYZ audit failed; App Dart code imports firmware source")
+
+          print("JE X FYZ App-only security, architecture and Floating Monitor audit passed.")
+          PY
+
+      # Resolve the Dart/Flutter dependency graph.
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Static analysis must remain clean.
+      - name: Analyze Dart code
+        # Flutter 3.47.2 defaults fatal-infos=true; deprecations remain visible but do not block the release build.
+        run: flutter analyze --no-fatal-infos
+
+      # Source/UI tests; no physical hardware assumptions.
+      - name: Run Flutter tests
+        run: flutter test
+
+      # Keep the Android unit-test/compile gate for native source changes.
+      - name: Run Android unit-test gate
+        working-directory: app/android
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+      # Obfuscated production APK plus symbols.
+      - name: Build latest release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "Missing required GitHub secret: $name"
+              exit 1
+            fi
+          done
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols
+
+      # Explicitly sign all required APK schemes with the official production key.
+      # The current AGP build output may omit JAR/v1 signing even when requested
+      # by the Gradle DSL, so enforce it directly before verification/publication.
+      - name: Enforce V1/V2/V3 APK signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          SIGNED_APK="$RUNNER_TEMP/jexfyz-release-signed.apk"
+          APK_SIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+
+          test -s "$APK"
+          test -n "$APK_SIGNER"
+
+          "$APK_SIGNER" sign \
+            --ks "$ANDROID_KEYSTORE_FILE" \
+            --ks-type PKCS12 \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --min-sdk-version 23 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --v4-signing-enabled false \
+            --out "$SIGNED_APK" \
+            "$APK"
+
+          test -s "$SIGNED_APK"
+          mv "$SIGNED_APK" "$APK"
+
+          # Validate JAR/v1 independently; apksigner's Android-platform check follows minSdk=24.
+          set +e
+          JAR_SIGNATURE_OUTPUT="$(jarsigner -verify -verbose -certs "$APK" 2>&1)"
+          JAR_SIGNATURE_STATUS=$?
+          set -e
+          printf '%s\n' "$JAR_SIGNATURE_OUTPUT"
+          if [ "$JAR_SIGNATURE_STATUS" -ne 0 ] || ! grep -Eiq 'jar verified\.' <<< "$JAR_SIGNATURE_OUTPUT"; then
+            echo "JAR/v1 signature validation failed."
+            exit 1
+          fi
+
+          # Verify V1 compatibility below API 24 plus modern V2/V3; manifest minSdk remains API 24.
+          SIGNATURE_OUTPUT="$("$APK_SIGNER" verify --min-sdk-version 23 --verbose --print-certs "$APK" 2>&1)"
+          printf '%s\n' "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v1 scheme (JAR signing): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v3 scheme (APK Signature Scheme v3): true" <<< "$SIGNATURE_OUTPUT"
+
+      # Verify the official JE X FYZ production certificate.
+      - name: Verify APK signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          test -s "$APK"
+
+          APK_SIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+          test -n "$APK_SIGNER"
+
+          # Verify the JAR/v1 signature separately from Android platform schemes.
+          set +e
+          JAR_SIGNATURE_OUTPUT="$(jarsigner -verify -certs "$APK" 2>&1)"
+          JAR_SIGNATURE_STATUS=$?
+          set -e
+          printf '%s\n' "$JAR_SIGNATURE_OUTPUT"
+          if [ "$JAR_SIGNATURE_STATUS" -ne 0 ] || ! grep -Eiq 'jar verified\.' <<< "$JAR_SIGNATURE_OUTPUT"; then
+            echo "JAR/v1 signature validation failed."
+            exit 1
+          fi
+
+          # Verify V1 compatibility below API 24 plus modern V2/V3; manifest minSdk remains API 24.
+          SIGNATURE_OUTPUT="$("$APK_SIGNER" verify --min-sdk-version 23 --verbose --print-certs "$APK" 2>&1)"
+          printf '%s\n' "$SIGNATURE_OUTPUT"
+
+          # Android platform verification covers the APK's declared minSdk (24).
+          grep -Fq "Verified using v1 scheme (JAR signing): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v3 scheme (APK Signature Scheme v3): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Number of signers: 1" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "$EXPECTED_SIGNING_CERT_DN" <<< "$SIGNATURE_OUTPUT"
+          SIGNATURE_OUTPUT_LOWER="${SIGNATURE_OUTPUT,,}"
+          grep -Fq "$EXPECTED_SIGNING_CERT_SHA256" <<< "$SIGNATURE_OUTPUT_LOWER"
+
+          echo "Production APK signature verified: v1/v2/v3 + official JE X FYZ certificate."
+          ls -lh "$APK"
+
+      # Stable delivery filename keeps the latest release asset replaceable.
+      - name: Prepare release APK filename
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp build/app/outputs/flutter-apk/app-release.apk \
+             "build/app/outputs/flutter-apk/JEXFYZ-release.apk"
+          test -s "build/app/outputs/flutter-apk/JEXFYZ-release.apk"
+          ls -lh "build/app/outputs/flutter-apk/JEXFYZ-release.apk"
+
+      # Package corresponding App source for the exact source commit used by the APK.
+      - name: Package corresponding source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SOURCE_PARENT="$RUNNER_TEMP/jexfyz-source"
+          SOURCE_ROOT="$SOURCE_PARENT/JEXFYZ-corresponding-source"
+          SOURCE_ARCHIVE="$GITHUB_WORKSPACE/app/build/app/outputs/flutter-apk/JEXFYZ-corresponding-source.zip"
+          mkdir -p "$SOURCE_ROOT" "$(dirname "$SOURCE_ARCHIVE")"
+
+          # App source, build configuration, assets, locks and tests from exact checked-out commit.
+          git archive --format=tar "$SOURCE_SHA" \
+            app/lib app/assets app/android app/test app/pubspec.yaml app/pubspec.lock app/analysis_options.yaml app/README.md \
+            | tar -xf - -C "$SOURCE_ROOT"
+          # The release workflow generates this launcher because wrapper binaries are intentionally not tracked.
+          cp -a android/gradlew "$SOURCE_ROOT/app/android/gradlew"
+          if [ -f android/gradle/wrapper/gradle-wrapper.jar ]; then
+            mkdir -p "$SOURCE_ROOT/app/android/gradle/wrapper"
+            cp -a android/gradle/wrapper/gradle-wrapper.jar "$SOURCE_ROOT/app/android/gradle/wrapper/gradle-wrapper.jar"
+          fi
+
+          cat > "$SOURCE_ROOT/SOURCE_BUNDLE_README.md" <<EOF2
+          # JE X FYZ corresponding source bundle
+
+          - Exact App source commit used for the APK: $SOURCE_SHA
+          - Flutter application source, Android host source, build configuration, assets and tests are included in this archive.
+          - Floating Monitor supports six live metrics: Battery, Hotside, Voltage, Adaptive, Peltier and Fan Speed (F).
+          - FPS sampling and its Shizuku/SurfaceFlinger integration have been removed from the App.
+          - This source archive is attached to the same private GitHub Release as JEXFYZ-release.apk.
+          EOF2
+
+          (cd "$SOURCE_PARENT" && zip -qr "$SOURCE_ARCHIVE" JEXFYZ-corresponding-source)
+          test -s "$SOURCE_ARCHIVE"
+          unzip -t "$SOURCE_ARCHIVE"
+          unzip -l "$SOURCE_ARCHIVE" | grep -F 'JEXFYZ-corresponding-source/app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt'
+          unzip -l "$SOURCE_ARCHIVE" | grep -F 'JEXFYZ-corresponding-source/app/lib/floating_monitor.dart'
+          unzip -p "$SOURCE_ARCHIVE" JEXFYZ-corresponding-source/SOURCE_BUNDLE_README.md | grep -F "$SOURCE_SHA"
+          echo "Corresponding source archive prepared for $SOURCE_SHA"
+
+      # Publish one APK plus the source archive as GitHub Release assets.
+      # The source archive matches the exact App commit; still exactly one APK is delivered.
+      - name: Expose release metadata
+        id: release_metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          app_version="$(sed -n 's/^version: //p' pubspec.yaml | head -n 1)"
+          test -n "$app_version"
+          echo "app_version=$app_version" >> "$GITHUB_OUTPUT"
+
+      - name: Upload signed release payload for publisher
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: je-signed-release-payload
+          path: |
+            app/build/app/outputs/flutter-apk/JEXFYZ-release.apk
+            app/build/app/outputs/flutter-apk/JEXFYZ-corresponding-source.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    # APP_RELEASE_PUBLISH_AUTHORITY_V1_START
+    needs: [preflight, build]
+    if: >-
+      needs.preflight.result == 'success'
+      && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      SOURCE_SHA: ${{ needs.preflight.outputs.source_sha }}
+      APP_VERSION: ${{ needs.build.outputs.app_version }}
+    # APP_RELEASE_PUBLISH_AUTHORITY_V1_END
+    steps:
+      - name: Download signed release payload
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: je-signed-release-payload
+          path: je-signed-release
+
+      - name: Verify signed release payload is complete
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-release.apk"
+          test -s "$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-corresponding-source.zip"
+          unzip -t "$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-corresponding-source.zip"
+      - name: Reconfirm current main before Release publication
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_main_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits/main")"
+          test "$(jq -r '.sha // empty' <<< "$current_main_json")" = "$SOURCE_SHA"
+
+      - name: Publish APK and corresponding source to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          APK="$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-release.apk"
+          SOURCE_ARCHIVE="$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-corresponding-source.zip"
+          RELEASE_TAG="jexfyz-latest"
+          RELEASE_TITLE="JE X FYZ — Latest App"
+          APP_VERSION="$APP_VERSION"
+
+          test -s "$APK"
+          test -s "$SOURCE_ARCHIVE"
+          test -n "$APP_VERSION"
+
+          RELEASE_NOTES="Automated JE X FYZ App release.
+          App version: $APP_VERSION
+          Source commit: $SOURCE_SHA
+          APK: JEXFYZ-release.apk
+          Corresponding source: JEXFYZ-corresponding-source.zip (App source commit $SOURCE_SHA; includes the six-metric Floating Monitor with Fan Speed labeled F)."
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Updating existing GitHub Release $RELEASE_TAG"
+            gh release upload "$RELEASE_TAG" "$APK" "$SOURCE_ARCHIVE" --clobber
+            gh release edit "$RELEASE_TAG" \
+              --target "$SOURCE_SHA" \
+              --title "$RELEASE_TITLE" \
+              --notes "$RELEASE_NOTES" \
+              --latest
+          else
+            echo "Creating GitHub Release $RELEASE_TAG"
+            gh release create "$RELEASE_TAG" "$APK" "$SOURCE_ARCHIVE" \
+              --target "$SOURCE_SHA" \
+              --title "$RELEASE_TITLE" \
+              --notes "$RELEASE_NOTES" \
+              --latest
+          fi
+
+          # `gh release edit --target` updates Release metadata but does not move an existing Git tag ref.
+          gh api --method PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/${RELEASE_TAG}" \
+            -f "sha=${SOURCE_SHA}" \
+            -F force=true >/dev/null
+          TAG_TARGET_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" --jq '.object.sha')"
+          test "$TAG_TARGET_SHA" = "$SOURCE_SHA"
+          echo "Release tag $RELEASE_TAG points to exact source commit: $TAG_TARGET_SHA"
+
+          APK_ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name == "JEXFYZ-release.apk")] | length')"
+          SOURCE_ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name == "JEXFYZ-corresponding-source.zip")] | length')"
+          APK_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name | endswith(".apk"))] | length')"
+          ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets | length')"
+          test "$APK_ASSET_COUNT" = "1"
+          test "$SOURCE_ASSET_COUNT" = "1"
+          test "$APK_COUNT" = "1"
+          test "$ASSET_COUNT" = "2"
+          echo "GitHub Release assets verified: exactly one APK plus one matching source archive."
+
+      # This closes the release-delivery loop: the bytes users receive from
+      # GitHub must be identical to the signed APK that passed CI verification.
+      - name: Verify downloaded GitHub Release asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          APK="$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-release.apk"
+          SOURCE_ARCHIVE="$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-corresponding-source.zip"
+          RELEASE_TAG="jexfyz-latest"
+          # Independently verify the Git ref in the same final step that checks
+          # the downloaded release bytes. Release metadata alone is insufficient.
+          TAG_TARGET_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" --jq '.object.sha')"
+          test "$TAG_TARGET_SHA" = "$SOURCE_SHA"
+          echo "Release tag verified for source commit: $TAG_TARGET_SHA"
+          DOWNLOADED="$RUNNER_TEMP/release-verify/JEXFYZ-release.apk"
+          DOWNLOADED_SOURCE="$RUNNER_TEMP/release-verify/JEXFYZ-corresponding-source.zip"
+
+          mkdir -p "$RUNNER_TEMP/release-verify"
+          gh release download "$RELEASE_TAG" \
+            --pattern "JEXFYZ-release.apk" \
+            --dir "$RUNNER_TEMP/release-verify" \
+            --clobber
+          gh release download "$RELEASE_TAG" \
+            --pattern "JEXFYZ-corresponding-source.zip" \
+            --dir "$RUNNER_TEMP/release-verify" \
+            --clobber
+
+          test -s "$DOWNLOADED"
+          test -s "$DOWNLOADED_SOURCE"
+
+          LOCAL_SHA="$(sha256sum "$APK" | awk '{print $1}')"
+          DOWNLOADED_SHA="$(sha256sum "$DOWNLOADED" | awk '{print $1}')"
+          test "$LOCAL_SHA" = "$DOWNLOADED_SHA"
+          LOCAL_SOURCE_SHA="$(sha256sum "$SOURCE_ARCHIVE" | awk '{print $1}')"
+          DOWNLOADED_SOURCE_SHA="$(sha256sum "$DOWNLOADED_SOURCE" | awk '{print $1}')"
+          test "$LOCAL_SOURCE_SHA" = "$DOWNLOADED_SOURCE_SHA"
+          unzip -t "$DOWNLOADED_SOURCE"
+          unzip -p "$DOWNLOADED_SOURCE" JEXFYZ-corresponding-source/SOURCE_BUNDLE_README.md | grep -F "$SOURCE_SHA"
+          echo "Corresponding source bundle SHA-256: $DOWNLOADED_SOURCE_SHA"
+
+          APK_SIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+          test -n "$APK_SIGNER"
+
+          set +e
+          DOWNLOADED_JAR_SIGNATURE_OUTPUT="$(jarsigner -verify -certs "$DOWNLOADED" 2>&1)"
+          DOWNLOADED_JAR_SIGNATURE_STATUS=$?
+          set -e
+          printf '%s\n' "$DOWNLOADED_JAR_SIGNATURE_OUTPUT"
+          if [ "$DOWNLOADED_JAR_SIGNATURE_STATUS" -ne 0 ] || ! grep -Eiq 'jar verified\.' <<< "$DOWNLOADED_JAR_SIGNATURE_OUTPUT"; then
+            echo "Downloaded JAR/v1 signature validation failed."
+            exit 1
+          fi
+
+          DOWNLOADED_SIGNATURE_OUTPUT="$("$APK_SIGNER" verify --min-sdk-version 23 --verbose --print-certs "$DOWNLOADED" 2>&1)"
+          printf '%s\n' "$DOWNLOADED_SIGNATURE_OUTPUT"
+
+          grep -Fq "Verified using v1 scheme (JAR signing): true" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v3 scheme (APK Signature Scheme v3): true" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+          grep -Fq "Number of signers: 1" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+
+          DOWNLOADED_SIGNATURE_OUTPUT_LOWER="${DOWNLOADED_SIGNATURE_OUTPUT,,}"
+          grep -Fq "$EXPECTED_SIGNING_CERT_DN" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+          grep -Fq "$EXPECTED_SIGNING_CERT_SHA256" <<< "$DOWNLOADED_SIGNATURE_OUTPUT_LOWER"
+
+          echo "Published GitHub Release asset re-download verification passed."
+          echo "SHA-256: $DOWNLOADED_SHA"
+ \
+              > "$base_permissions"
+            grep -E '^[[:space:]]*(permissions:([[:space:]]*\{\})?|[A-Za-z0-9_-]+:[[:space:]]+(read|write|none)) \
+              .github/workflows/jexfyz-app-build-trigger.yml > "$current_permissions"
+            cmp -s "$base_permissions" "$current_permissions"
+
+            git show "$base_sha:app/android/app/build.gradle" \
+              | grep -E '^[[:space:]]*(namespace|applicationId|versionCode|versionName)[[:space:]]' > "$base_gradle"
+            grep -E '^[[:space:]]*(namespace|applicationId|versionCode|versionName)[[:space:]]' \
+              app/android/app/build.gradle > "$current_gradle"
+            cmp -s "$base_gradle" "$current_gradle"
+
+            git show "$base_sha:app/pubspec.yaml" \
+              | grep -E '^version:[[:space:]]' > "$base_version"
+            grep -E '^version:[[:space:]]' app/pubspec.yaml > "$current_version"
+            cmp -s "$base_version" "$current_version"
+          }
+
+          # APP_REPAIR_DOMAIN_V2_CONTRACT_END
+
+          source_descendant_diff="$RUNNER_TEMP/je-source-descendant-diff.txt"
+          git diff --name-status "$source_sha" "$expected_sha" > "$source_descendant_diff"
+          while read -r change path; do
+            [ -z "$change" ] && continue
+            if [ "$change" != "M" ] || ! is_execution_record_change "MODIFY" "$path"; then
+              echo "Unexpected post-validation change: $change $path"
+              exit 1
+            fi
+          done < "$source_descendant_diff"
+
+          git diff --quiet "$source_sha" "$expected_sha" -- \
+            .github/workflows/jexfyz-app-validation.yml \
+            .github/workflows/jexfyz-app-build-trigger.yml \
+            .github/workflows/jexfyz-app-debug-build.yml \
+            app/android scripts tests/repository \
+            app/analysis_options.yaml app/pubspec.yaml app/pubspec.lock \
+            app/lib app/test app/assets
+          [[ "$source_sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$source_tree" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$repair_base" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$documentation_validation_sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$cycles_used" =~ ^[0-9]+$ ]]
+          test "$(git rev-parse "$source_sha^{tree}")" = "$source_tree"
+          git cat-file -e "$repair_base^{commit}"
+          git merge-base --is-ancestor "$repair_base" "$expected_sha"
+          verify_app_repair_domain_v2_contract "$repair_base"
+          verify_protected_release_contract "$repair_base"
+          test "$validation_sha" = "$source_sha"
+          test "$documentation_validation_sha" = "$repair_base"
+          [[ "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
+          validation_run_id="${BASH_REMATCH[1]}"
+          validation_job_id="${BASH_REMATCH[2]}"
+
+          validation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$validation_run_id"
+          validation_run_json="$(curl --fail --silent --show-error \\
+            -H "Accept: application/vnd.github+json" \\
+            -H "Authorization: Bearer $GH_TOKEN" \\
+            -H "X-GitHub-Api-Version: 2022-11-28" \\
+            "$validation_run_url")"
+          jq -e \\
+            --argjson expected_run_id "$validation_run_id" \\
+            --arg validation_sha "$validation_sha" \\
+            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/jexfyz-app-validation.yml" and .head_branch == "main" and .head_sha == $validation_sha and .event == "push"' \\
+            <<< "$validation_run_json" >/dev/null
+
+          validation_jobs_json="$(curl --fail --silent --show-error \\
+            -H "Accept: application/vnd.github+json" \\
+            -H "Authorization: Bearer $GH_TOKEN" \\
+            -H "X-GitHub-Api-Version: 2022-11-28" \\
+            "$validation_run_url/jobs?per_page=100")"
+          jq -e \\
+            --argjson expected_run_id "$validation_run_id" \\
+            --argjson expected_job_id "$validation_job_id" \\
+            '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Flutter quality checks (non-publishing)")] | length) == 1' \\
+            <<< "$validation_jobs_json" >/dev/null
+
+          [[ "$documentation_validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
+          documentation_run_id="${BASH_REMATCH[1]}"
+          documentation_job_id="${BASH_REMATCH[2]}"
+          documentation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$documentation_run_id"
+          documentation_run_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$documentation_run_url")"
+          jq -e \
+            --argjson expected_run_id "$documentation_run_id" \
+            --arg documentation_sha "$documentation_validation_sha" \
+            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/documentation-validation.yml" and .head_branch == "main" and .head_sha == $documentation_sha and .event == "push"' \
+            <<< "$documentation_run_json" >/dev/null
+          documentation_jobs_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$documentation_run_url/jobs?per_page=100")"
+          jq -e \
+            --argjson expected_run_id "$documentation_run_id" \
+            --argjson expected_job_id "$documentation_job_id" \
+            '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Markdown references and checker tests")] | length) == 1' \
+            <<< "$documentation_jobs_json" >/dev/null
+
+          if [ "$task_state" = "READY_FOR_BUILD_COMMAND" ]; then
+            test "$retry" = "NO"
+            test "$failure" = "NONE"
+            test "$cycles_used" = "0"
+            test "$repair_base" = "$source_sha"
+            test "$max_cycles" = "UNBOUNDED"
+          else
+            test "$retry" = "YES"
+            [[ "$failure" =~ ^[0-9]{8,}[[:space:]]*/[[:space:]]*[0-9]{8,}[[:space:]]*/[[:space:]]*[^[:space:]].+$ ]]
+            test "$write_scope" != "NONE"
+            test "$max_cycles" = "UNBOUNDED"
+
+            scope_entries=()
+            if [ "$write_scope" != "APP_REPAIR_DOMAIN_V2" ]; then
+              IFS=';' read -r -a scope_entries <<< "$write_scope"
+              test "${#scope_entries[@]}" -gt 0
+              for entry in "${scope_entries[@]}"; do
+                entry="$(xargs <<< "$entry")"
+                [[ "$entry" =~ ^(MODIFY|ADD|DELETE)[[:space:]]+[A-Za-z0-9_./-]+$ ]]
+                path="${entry#* }"
+                [[ "$path" != /* ]]
+                [[ "$path" != *..* ]]
+                case "$path" in
+                  firmware/*|hardware/*|secrets/*|credentials/*|keys/*|*pubspec.yaml|*pubspec.lock|*gradle-wrapper*|*key.properties|*.jks|*.keystore|*.p12|*.pem|*.lock|.github/workflows/jexfyz-app-build-trigger.yml)
+                    echo "WRITE_SCOPE path is explicitly prohibited: $path"; exit 1 ;;
+                esac
+              done
+            fi
+
+            diff_file="$RUNNER_TEMP/je-repair-diff.txt"
+            git diff --name-status "$repair_base..$expected_sha" > "$diff_file"
+            test -s "$diff_file"
+            while read -r change path; do
+              [ -z "$change" ] && continue
+              case "$change" in M) operation="MODIFY" ;; A) operation="ADD" ;; D) operation="DELETE" ;; *)
+                echo "Unsupported repair diff status: $change"; exit 1 ;;
+              esac
+              matched=0
+              if [ "$write_scope" = "APP_REPAIR_DOMAIN_V2" ]; then
+                domain_class="$(app_repair_domain_v2_classify "$operation" "$path")" || domain_class=""
+                case "$domain_class" in implementation|metadata) matched=1 ;; esac
+              else
+                for allowed in "${scope_entries[@]}"; do
+                  allowed="$(xargs <<< "$allowed")"
+                  if [ "$allowed" = "$operation $path" ]; then matched=1; break; fi
+                done
+                if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$path"; then matched=1; fi
+              fi
+              if [ "$matched" -ne 1 ]; then echo "Unscoped repair change: $operation $path"; exit 1; fi
+            done < "$diff_file"
+            repair_commit_count=0
+            while read -r commit_sha; do
+              mapfile -t commit_changes < <(git diff-tree --no-commit-id --name-status -r "$commit_sha")
+              test "${#commit_changes[@]}" -gt 0
+              implementation_changes=0
+              for changed_entry in "${commit_changes[@]}"; do
+                read -r change changed_path <<< "$changed_entry"
+                case "$change" in M) operation="MODIFY" ;; A) operation="ADD" ;; D) operation="DELETE" ;; *)
+                  echo "Unsupported repair operation $change in $commit_sha"; exit 1 ;;
+                esac
+                matched=0
+                if [ "$write_scope" = "APP_REPAIR_DOMAIN_V2" ]; then
+                  domain_class="$(app_repair_domain_v2_classify "$operation" "$changed_path")" || domain_class=""
+                  case "$domain_class" in
+                    implementation)
+                      matched=1
+                      implementation_changes=$((implementation_changes + 1))
+                      ;;
+                    metadata)
+                      matched=1
+                      ;;
+                  esac
+                else
+                  for allowed in "${scope_entries[@]}"; do
+                    allowed="$(xargs <<< "$allowed")"
+                    if [ "$allowed" = "$operation $changed_path" ]; then
+                      matched=1
+                      implementation_changes=$((implementation_changes + 1))
+                      break
+                    fi
+                  done
+                  if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$changed_path"; then matched=1; fi
+                fi
+                if [ "$matched" -ne 1 ]; then
+                  echo "Unscoped commit change in $commit_sha: $operation $changed_path"; exit 1
+                fi
+              done
+              if [ "$implementation_changes" -gt 0 ]; then
+                repair_commit_count=$((repair_commit_count + 1))
+                commit_message="$(git log -1 --format=%B "$commit_sha")"
+                grep -Fxq "$marker" <<< "$commit_message"
+                grep -Fxq "JE-BUILD-APP-REPAIR: $task_id" <<< "$commit_message"
+              fi
+            done < <(git rev-list --reverse "$repair_base..$expected_sha")
+            test "$repair_commit_count" -gt 0
+            test "$repair_commit_count" = "$cycles_used"
+          fi
+
+          test "$write_objective" != "NONE"
+          [[ "$marker" =~ ^[A-Z0-9][A-Z0-9-]{7,63}$ ]]
+          [[ "$marker" == *"$task_id"* ]]
+          current_source_tree_sha="$(git rev-parse "$expected_sha^{tree}")"
+          echo "source_sha=$expected_sha" >> "$GITHUB_OUTPUT"
+          echo "source_tree_sha=$current_source_tree_sha" >> "$GITHUB_OUTPUT"
+          echo "task_id=$task_id" >> "$GITHUB_OUTPUT"
+          echo "Validated task $task_id on current main SHA $expected_sha; task source SHA $source_sha passed exact Source Validation run/job $validation_run_id/$validation_job_id with all filtered source paths unchanged, and Documentation Validation run/job $documentation_run_id/$documentation_job_id passed on repair base $repair_base."
+
+  build:
+    # APP_RELEASE_BUILD_AUTHORITY_V1_START
+    needs: preflight
+    if: >-
+      needs.preflight.result == 'success'
+      && github.event.issue.user.login == github.repository_owner
+      && github.event.issue.title == 'JE X FYZ — EKSEKUSI BUILD APP TRIGGER'
+      && contains(github.event.issue.body, 'JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1')
+    outputs:
+      app_version: ${{ steps.release_metadata.outputs.app_version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    permissions:
+      contents: read
+    env:
+      SOURCE_SHA: ${{ needs.preflight.outputs.source_sha }}
+    # APP_RELEASE_BUILD_AUTHORITY_V1_END
+    steps:
+      # Direct actions are pinned to verified immutable commits; comments retain their upstream release labels.
+      # Fetch App source/assets only, without leaving the token in Git configuration.
+      - name: Checkout validated source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.preflight.outputs.source_sha }}
+          persist-credentials: false
+
+      - name: Reconfirm validated source is still current main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          current_main_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits/main")"
+          current_main_sha="$(jq -r '.sha // empty' <<< "$current_main_json")"
+          test "$current_main_sha" = "$SOURCE_SHA"
+
+      # APK delivery intentionally avoids Actions-artifact storage quota.
+
+      # Tested Android release toolchain.
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: zulu
+          java-version: "17"
+
+      # Tested Flutter version for the App.
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.47.2"
+          channel: stable
+          # The pinned composite action invokes actions/cache@v5 internally when enabled.
+          # Keep that nested mutable ref disabled; the pinned Gradle action retains Gradle caching.
+          cache: false
+
+      # Tested Gradle version for the App.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Verify toolchain
+        run: |
+          flutter --version
+          dart --version
+          java -version
+          gradle --version
+
+      - name: Prepare Flutter local.properties
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'flutter.sdk=%s\n' "$FLUTTER_ROOT" > android/local.properties
+          test -s android/local.properties
+
+      # Production signing is mandatory. The workflow never falls back to an
+      # unsigned or debug-signed release APK.
+      - name: Reconfirm current main before production signing
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_main_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits/main")"
+          test "$(jq -r '.sha // empty' <<< "$current_main_json")" = "$SOURCE_SHA"
+
+      - name: Prepare production release signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64; do
+            if [ -z "${!name}" ]; then
+              echo "Missing required GitHub secret: $name"
+              exit 1
+            fi
+          done
+
+          umask 077
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/signing/jexfyz-release.p12"
+          test -s "$RUNNER_TEMP/signing/jexfyz-release.p12"
+
+          # Only the temporary file path is shared; credentials are injected where they are consumed.
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/signing/jexfyz-release.p12" >> "$GITHUB_ENV"
+
+      - name: Restore Gradle wrapper if missing
+        working-directory: app/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The repo intentionally keeps generated Gradle wrapper files out of Git.
+          # Do not run `gradle wrapper` here because Gradle 9.3.1 validates the
+          # distribution URL and can fail the entire workflow on a transient
+          # services.gradle.org/network error before the Android build starts.
+          # Flutter only needs an executable `gradlew`; delegate it to the
+          # already-installed Gradle 9.3.1 supplied by setup-gradle.
+          if [ ! -f gradlew ] || [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            cat > gradlew <<'EOF2'
+          #!/usr/bin/env sh
+          exec gradle "$@"
+          EOF2
+            chmod +x gradlew
+          fi
+
+      # Static App-only architecture/security audit.
+      - name: JE X FYZ security and architecture audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          source = Path("lib/main.dart").read_text(encoding="utf-8")
+          pubspec = Path("pubspec.yaml").read_text(encoding="utf-8")
+          manifest = Path("android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
+          activity = Path("android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt").read_text(encoding="utf-8")
+          floating = Path("lib/floating_monitor.dart").read_text(encoding="utf-8")
+          floating_bridge = Path("lib/floating_monitor_bridge.dart").read_text(encoding="utf-8")
+          floating_models = Path("lib/floating_monitor_models.dart").read_text(encoding="utf-8")
+          gradle = Path("android/app/build.gradle").read_text(encoding="utf-8")
+
+          required = [
+              "6f1c0001-7f35-4d0f-9b9a-7e9b2f5c1001",
+              "6f1c0002-7f35-4d0f-9b9a-7e9b2f5c1001",
+              "6f1c0003-7f35-4d0f-9b9a-7e9b2f5c1001",
+              "PHONE:BT=",
+              "CLOUDOTA",
+              "flutter_secure_storage",
+              "assets/jexfyzcooler.png",
+              "assets/jexfyzicon.png",
+              "firebase_app_check",
+              "firmwareMetadataUrl",
+              "providerAndroid: const AndroidPlayIntegrityProvider()",
+              "TamperScreen",
+              "je_x_fyz/security",
+          ]
+          combined = source + pubspec + activity + floating + floating_bridge + floating_models
+          missing = [token for token in required if token not in combined]
+          if missing:
+              raise SystemExit("JE X FYZ audit failed; missing: " + ", ".join(missing))
+
+          if "assets/hzcooler.png" in combined or "assets/hzicon.png" in combined:
+              raise SystemExit("JE X FYZ audit failed; legacy asset reference found")
+          if "@drawable/hzicon" in manifest:
+              raise SystemExit("JE X FYZ audit failed; legacy Android icon reference found")
+          if "@drawable/jexfyzicon" not in manifest:
+              raise SystemExit("JE X FYZ audit failed; Android icon is not jexfyzicon")
+
+          for pattern in [r"\bCFG:", r"\bADAPT:", r"RGBTOGGLE", r"RGBPREV", r"RGBNEXT", r"\bBR:", r"AIM:"]:
+              if re.search(pattern, source):
+                  raise SystemExit("JE X FYZ audit failed; legacy command found: " + pattern)
+
+          if "setString('saved_pass'" in source or 'setString("saved_pass"' in source:
+              raise SystemExit("JE X FYZ audit failed; Wi-Fi password stored outside secure storage")
+
+          if "minifyEnabled true" not in gradle or "shrinkResources true" not in gradle:
+              raise SystemExit("JE X FYZ security audit failed; R8/resource shrinking is disabled")
+          if "OFFICIAL_SIGNING_CERT_B64" not in gradle:
+              raise SystemExit("JE X FYZ security audit failed; production signing identity embedding is missing")
+
+          for forbidden in [
+              "FirebaseDatabase.instanceFor",
+              "firebase_database",
+          ]:
+              if forbidden in source or forbidden in pubspec:
+                  raise SystemExit("JE X FYZ audit failed; legacy Firebase firmware metadata reference found: " + forbidden)
+
+
+          # Floating Monitor must use its dedicated MethodChannel end-to-end.
+          # The controller delegates the stable Dart/native channel to floating_monitor_bridge.dart.
+          floating_methods = [
+              "hasOverlayPermission",
+              "openOverlaySettings",
+              "startFloatingMonitor",
+              "stopFloatingMonitor",
+              "updateFloatingConfig",
+              "updateFloatingData",
+              "getFloatingRuntimeState",
+          ]
+          if floating_bridge.count("MethodChannel('je_x_fyz/floating')") != 1:
+              raise SystemExit("JE X FYZ audit failed; Flutter Floating Monitor bridge channel is missing or duplicated")
+          missing_floating_methods = [
+              method
+              for method in floating_methods
+              if f"'{method}'" not in floating_bridge or f'"{method}"' not in activity
+          ]
+          if missing_floating_methods:
+              raise SystemExit("JE X FYZ audit failed; Floating Monitor Dart/native method mismatch: " + ", ".join(missing_floating_methods))
+          if 'private val FLOATING_CHANNEL = "je_x_fyz/floating"' not in activity:
+              raise SystemExit("JE X FYZ audit failed; native Floating Monitor channel contract is missing")
+          if activity.count('"startFloatingMonitor"') != 1 or activity.count('"getFloatingRuntimeState"') != 1:
+              raise SystemExit("JE X FYZ audit failed; Floating methods are not isolated to the dedicated channel")
+
+          # Floating Monitor must stay independent of privileged FPS/Shizuku integrations.
+          if "rikka.shizuku.ShizukuProvider" in manifest or "dev.rikka.shizuku:" in gradle:
+              raise SystemExit("JE X FYZ audit failed; retired FPS/Shizuku integration remains")
+          retired_paths = [
+              "android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FpsShizukuUserService.kt",
+              "android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FpsTimeStatsParser.kt",
+              "android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FpsSamplerWatchdogPolicy.kt",
+              "android/app/src/test/kotlin/com/horizontalzzz/jexfyz/FpsTimeStatsParserTest.kt",
+              "android/app/src/test/kotlin/com/horizontalzzz/jexfyz/FpsSamplerWatchdogPolicyTest.kt",
+              "android/app/src/main/aidl/com/horizontalzzz/jexfyz/IFpsShizukuUserService.aidl",
+              "android/app/src/main/assets/licenses/shizuku-api-MIT.txt",
+              "third_party/Shizuku-API-MIT.txt",
+              "third_party/THIRD_PARTY_NOTICES.md",
+              "test/shizuku_fps_contract_test.dart",
+          ]
+          leftovers = [path for path in retired_paths if Path(path).exists()]
+          if leftovers:
+              raise SystemExit("JE X FYZ audit failed; retired FPS/Shizuku files remain: " + ", ".join(leftovers))
+          if "FloatingBridge.fpsAccessStatus" in floating or "requestShizukuFpsPermission" in activity:
+              raise SystemExit("JE X FYZ audit failed; retired FPS permission bridge remains")
+          if '"F" -> "F:" + if (!data.connected) "--" else if (data.fanOn) "${data.speed}%" else offText' not in Path("android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt").read_text(encoding="utf-8"):
+              raise SystemExit("JE X FYZ audit failed; Floating metric F must display Fan Speed")
+          if "metricSchemaVersion" not in floating_models or "fromStored" not in floating_models:
+              raise SystemExit("JE X FYZ audit failed; legacy Floating Monitor metric migration is missing")
+
+          # Firmware .ino source is intentionally stored in this App repository.
+          # It must not be referenced as a Flutter source/build dependency.
+          firmware_dir = Path("../firmware")
+          if firmware_dir.exists():
+              for ino in firmware_dir.glob("*.ino"):
+                  rel = ino.as_posix()
+                  if rel in source or rel in pubspec:
+                      raise SystemExit(
+                          "JE X FYZ audit failed; App code references firmware source path: " + rel
+                      )
+
+          if re.search(r"(?m)^\\s*shared_preferences\\s*:", pubspec):
+              raise SystemExit("JE X FYZ audit failed; unused shared_preferences dependency is present")
+
+          for asset in [
+              Path("assets/jexfyzcooler.png"),
+              Path("assets/jexfyzicon.png"),
+              Path("android/app/src/main/res/drawable-nodpi/jexfyzicon.png"),
+          ]:
+              if not asset.is_file() or asset.stat().st_size == 0:
+                  raise SystemExit("JE X FYZ audit failed; missing/empty asset: " + str(asset))
+
+          # The continuity firmware source may be documented in comments and kept under firmware/.
+          # Reject only executable Dart import/export/part references to that path.
+          if re.search(r"""(?m)^\s*(?:import|export|part)\s+['"][^'"]*firmware/""", source):
+              raise SystemExit("JE X FYZ audit failed; App Dart code imports firmware source")
+
+          print("JE X FYZ App-only security, architecture and Floating Monitor audit passed.")
+          PY
+
+      # Resolve the Dart/Flutter dependency graph.
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Static analysis must remain clean.
+      - name: Analyze Dart code
+        # Flutter 3.47.2 defaults fatal-infos=true; deprecations remain visible but do not block the release build.
+        run: flutter analyze --no-fatal-infos
+
+      # Source/UI tests; no physical hardware assumptions.
+      - name: Run Flutter tests
+        run: flutter test
+
+      # Keep the Android unit-test/compile gate for native source changes.
+      - name: Run Android unit-test gate
+        working-directory: app/android
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+      # Obfuscated production APK plus symbols.
+      - name: Build latest release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "Missing required GitHub secret: $name"
+              exit 1
+            fi
+          done
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols
+
+      # Explicitly sign all required APK schemes with the official production key.
+      # The current AGP build output may omit JAR/v1 signing even when requested
+      # by the Gradle DSL, so enforce it directly before verification/publication.
+      - name: Enforce V1/V2/V3 APK signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          SIGNED_APK="$RUNNER_TEMP/jexfyz-release-signed.apk"
+          APK_SIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+
+          test -s "$APK"
+          test -n "$APK_SIGNER"
+
+          "$APK_SIGNER" sign \
+            --ks "$ANDROID_KEYSTORE_FILE" \
+            --ks-type PKCS12 \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --min-sdk-version 23 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --v4-signing-enabled false \
+            --out "$SIGNED_APK" \
+            "$APK"
+
+          test -s "$SIGNED_APK"
+          mv "$SIGNED_APK" "$APK"
+
+          # Validate JAR/v1 independently; apksigner's Android-platform check follows minSdk=24.
+          set +e
+          JAR_SIGNATURE_OUTPUT="$(jarsigner -verify -verbose -certs "$APK" 2>&1)"
+          JAR_SIGNATURE_STATUS=$?
+          set -e
+          printf '%s\n' "$JAR_SIGNATURE_OUTPUT"
+          if [ "$JAR_SIGNATURE_STATUS" -ne 0 ] || ! grep -Eiq 'jar verified\.' <<< "$JAR_SIGNATURE_OUTPUT"; then
+            echo "JAR/v1 signature validation failed."
+            exit 1
+          fi
+
+          # Verify V1 compatibility below API 24 plus modern V2/V3; manifest minSdk remains API 24.
+          SIGNATURE_OUTPUT="$("$APK_SIGNER" verify --min-sdk-version 23 --verbose --print-certs "$APK" 2>&1)"
+          printf '%s\n' "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v1 scheme (JAR signing): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v3 scheme (APK Signature Scheme v3): true" <<< "$SIGNATURE_OUTPUT"
+
+      # Verify the official JE X FYZ production certificate.
+      - name: Verify APK signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          test -s "$APK"
+
+          APK_SIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+          test -n "$APK_SIGNER"
+
+          # Verify the JAR/v1 signature separately from Android platform schemes.
+          set +e
+          JAR_SIGNATURE_OUTPUT="$(jarsigner -verify -certs "$APK" 2>&1)"
+          JAR_SIGNATURE_STATUS=$?
+          set -e
+          printf '%s\n' "$JAR_SIGNATURE_OUTPUT"
+          if [ "$JAR_SIGNATURE_STATUS" -ne 0 ] || ! grep -Eiq 'jar verified\.' <<< "$JAR_SIGNATURE_OUTPUT"; then
+            echo "JAR/v1 signature validation failed."
+            exit 1
+          fi
+
+          # Verify V1 compatibility below API 24 plus modern V2/V3; manifest minSdk remains API 24.
+          SIGNATURE_OUTPUT="$("$APK_SIGNER" verify --min-sdk-version 23 --verbose --print-certs "$APK" 2>&1)"
+          printf '%s\n' "$SIGNATURE_OUTPUT"
+
+          # Android platform verification covers the APK's declared minSdk (24).
+          grep -Fq "Verified using v1 scheme (JAR signing): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v3 scheme (APK Signature Scheme v3): true" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "Number of signers: 1" <<< "$SIGNATURE_OUTPUT"
+          grep -Fq "$EXPECTED_SIGNING_CERT_DN" <<< "$SIGNATURE_OUTPUT"
+          SIGNATURE_OUTPUT_LOWER="${SIGNATURE_OUTPUT,,}"
+          grep -Fq "$EXPECTED_SIGNING_CERT_SHA256" <<< "$SIGNATURE_OUTPUT_LOWER"
+
+          echo "Production APK signature verified: v1/v2/v3 + official JE X FYZ certificate."
+          ls -lh "$APK"
+
+      # Stable delivery filename keeps the latest release asset replaceable.
+      - name: Prepare release APK filename
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp build/app/outputs/flutter-apk/app-release.apk \
+             "build/app/outputs/flutter-apk/JEXFYZ-release.apk"
+          test -s "build/app/outputs/flutter-apk/JEXFYZ-release.apk"
+          ls -lh "build/app/outputs/flutter-apk/JEXFYZ-release.apk"
+
+      # Package corresponding App source for the exact source commit used by the APK.
+      - name: Package corresponding source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SOURCE_PARENT="$RUNNER_TEMP/jexfyz-source"
+          SOURCE_ROOT="$SOURCE_PARENT/JEXFYZ-corresponding-source"
+          SOURCE_ARCHIVE="$GITHUB_WORKSPACE/app/build/app/outputs/flutter-apk/JEXFYZ-corresponding-source.zip"
+          mkdir -p "$SOURCE_ROOT" "$(dirname "$SOURCE_ARCHIVE")"
+
+          # App source, build configuration, assets, locks and tests from exact checked-out commit.
+          git archive --format=tar "$SOURCE_SHA" \
+            app/lib app/assets app/android app/test app/pubspec.yaml app/pubspec.lock app/analysis_options.yaml app/README.md \
+            | tar -xf - -C "$SOURCE_ROOT"
+          # The release workflow generates this launcher because wrapper binaries are intentionally not tracked.
+          cp -a android/gradlew "$SOURCE_ROOT/app/android/gradlew"
+          if [ -f android/gradle/wrapper/gradle-wrapper.jar ]; then
+            mkdir -p "$SOURCE_ROOT/app/android/gradle/wrapper"
+            cp -a android/gradle/wrapper/gradle-wrapper.jar "$SOURCE_ROOT/app/android/gradle/wrapper/gradle-wrapper.jar"
+          fi
+
+          cat > "$SOURCE_ROOT/SOURCE_BUNDLE_README.md" <<EOF2
+          # JE X FYZ corresponding source bundle
+
+          - Exact App source commit used for the APK: $SOURCE_SHA
+          - Flutter application source, Android host source, build configuration, assets and tests are included in this archive.
+          - Floating Monitor supports six live metrics: Battery, Hotside, Voltage, Adaptive, Peltier and Fan Speed (F).
+          - FPS sampling and its Shizuku/SurfaceFlinger integration have been removed from the App.
+          - This source archive is attached to the same private GitHub Release as JEXFYZ-release.apk.
+          EOF2
+
+          (cd "$SOURCE_PARENT" && zip -qr "$SOURCE_ARCHIVE" JEXFYZ-corresponding-source)
+          test -s "$SOURCE_ARCHIVE"
+          unzip -t "$SOURCE_ARCHIVE"
+          unzip -l "$SOURCE_ARCHIVE" | grep -F 'JEXFYZ-corresponding-source/app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt'
+          unzip -l "$SOURCE_ARCHIVE" | grep -F 'JEXFYZ-corresponding-source/app/lib/floating_monitor.dart'
+          unzip -p "$SOURCE_ARCHIVE" JEXFYZ-corresponding-source/SOURCE_BUNDLE_README.md | grep -F "$SOURCE_SHA"
+          echo "Corresponding source archive prepared for $SOURCE_SHA"
+
+      # Publish one APK plus the source archive as GitHub Release assets.
+      # The source archive matches the exact App commit; still exactly one APK is delivered.
+      - name: Expose release metadata
+        id: release_metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          app_version="$(sed -n 's/^version: //p' pubspec.yaml | head -n 1)"
+          test -n "$app_version"
+          echo "app_version=$app_version" >> "$GITHUB_OUTPUT"
+
+      - name: Upload signed release payload for publisher
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: je-signed-release-payload
+          path: |
+            app/build/app/outputs/flutter-apk/JEXFYZ-release.apk
+            app/build/app/outputs/flutter-apk/JEXFYZ-corresponding-source.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    # APP_RELEASE_PUBLISH_AUTHORITY_V1_START
+    needs: [preflight, build]
+    if: >-
+      needs.preflight.result == 'success'
+      && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      SOURCE_SHA: ${{ needs.preflight.outputs.source_sha }}
+      APP_VERSION: ${{ needs.build.outputs.app_version }}
+    # APP_RELEASE_PUBLISH_AUTHORITY_V1_END
+    steps:
+      - name: Download signed release payload
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: je-signed-release-payload
+          path: je-signed-release
+
+      - name: Verify signed release payload is complete
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-release.apk"
+          test -s "$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-corresponding-source.zip"
+          unzip -t "$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-corresponding-source.zip"
+      - name: Reconfirm current main before Release publication
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current_main_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/commits/main")"
+          test "$(jq -r '.sha // empty' <<< "$current_main_json")" = "$SOURCE_SHA"
+
+      - name: Publish APK and corresponding source to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          APK="$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-release.apk"
+          SOURCE_ARCHIVE="$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-corresponding-source.zip"
+          RELEASE_TAG="jexfyz-latest"
+          RELEASE_TITLE="JE X FYZ — Latest App"
+          APP_VERSION="$APP_VERSION"
+
+          test -s "$APK"
+          test -s "$SOURCE_ARCHIVE"
+          test -n "$APP_VERSION"
+
+          RELEASE_NOTES="Automated JE X FYZ App release.
+          App version: $APP_VERSION
+          Source commit: $SOURCE_SHA
+          APK: JEXFYZ-release.apk
+          Corresponding source: JEXFYZ-corresponding-source.zip (App source commit $SOURCE_SHA; includes the six-metric Floating Monitor with Fan Speed labeled F)."
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Updating existing GitHub Release $RELEASE_TAG"
+            gh release upload "$RELEASE_TAG" "$APK" "$SOURCE_ARCHIVE" --clobber
+            gh release edit "$RELEASE_TAG" \
+              --target "$SOURCE_SHA" \
+              --title "$RELEASE_TITLE" \
+              --notes "$RELEASE_NOTES" \
+              --latest
+          else
+            echo "Creating GitHub Release $RELEASE_TAG"
+            gh release create "$RELEASE_TAG" "$APK" "$SOURCE_ARCHIVE" \
+              --target "$SOURCE_SHA" \
+              --title "$RELEASE_TITLE" \
+              --notes "$RELEASE_NOTES" \
+              --latest
+          fi
+
+          # `gh release edit --target` updates Release metadata but does not move an existing Git tag ref.
+          gh api --method PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/${RELEASE_TAG}" \
+            -f "sha=${SOURCE_SHA}" \
+            -F force=true >/dev/null
+          TAG_TARGET_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" --jq '.object.sha')"
+          test "$TAG_TARGET_SHA" = "$SOURCE_SHA"
+          echo "Release tag $RELEASE_TAG points to exact source commit: $TAG_TARGET_SHA"
+
+          APK_ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name == "JEXFYZ-release.apk")] | length')"
+          SOURCE_ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name == "JEXFYZ-corresponding-source.zip")] | length')"
+          APK_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name | endswith(".apk"))] | length')"
+          ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets | length')"
+          test "$APK_ASSET_COUNT" = "1"
+          test "$SOURCE_ASSET_COUNT" = "1"
+          test "$APK_COUNT" = "1"
+          test "$ASSET_COUNT" = "2"
+          echo "GitHub Release assets verified: exactly one APK plus one matching source archive."
+
+      # This closes the release-delivery loop: the bytes users receive from
+      # GitHub must be identical to the signed APK that passed CI verification.
+      - name: Verify downloaded GitHub Release asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          APK="$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-release.apk"
+          SOURCE_ARCHIVE="$GITHUB_WORKSPACE/je-signed-release/JEXFYZ-corresponding-source.zip"
+          RELEASE_TAG="jexfyz-latest"
+          # Independently verify the Git ref in the same final step that checks
+          # the downloaded release bytes. Release metadata alone is insufficient.
+          TAG_TARGET_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" --jq '.object.sha')"
+          test "$TAG_TARGET_SHA" = "$SOURCE_SHA"
+          echo "Release tag verified for source commit: $TAG_TARGET_SHA"
+          DOWNLOADED="$RUNNER_TEMP/release-verify/JEXFYZ-release.apk"
+          DOWNLOADED_SOURCE="$RUNNER_TEMP/release-verify/JEXFYZ-corresponding-source.zip"
+
+          mkdir -p "$RUNNER_TEMP/release-verify"
+          gh release download "$RELEASE_TAG" \
+            --pattern "JEXFYZ-release.apk" \
+            --dir "$RUNNER_TEMP/release-verify" \
+            --clobber
+          gh release download "$RELEASE_TAG" \
+            --pattern "JEXFYZ-corresponding-source.zip" \
+            --dir "$RUNNER_TEMP/release-verify" \
+            --clobber
+
+          test -s "$DOWNLOADED"
+          test -s "$DOWNLOADED_SOURCE"
+
+          LOCAL_SHA="$(sha256sum "$APK" | awk '{print $1}')"
+          DOWNLOADED_SHA="$(sha256sum "$DOWNLOADED" | awk '{print $1}')"
+          test "$LOCAL_SHA" = "$DOWNLOADED_SHA"
+          LOCAL_SOURCE_SHA="$(sha256sum "$SOURCE_ARCHIVE" | awk '{print $1}')"
+          DOWNLOADED_SOURCE_SHA="$(sha256sum "$DOWNLOADED_SOURCE" | awk '{print $1}')"
+          test "$LOCAL_SOURCE_SHA" = "$DOWNLOADED_SOURCE_SHA"
+          unzip -t "$DOWNLOADED_SOURCE"
+          unzip -p "$DOWNLOADED_SOURCE" JEXFYZ-corresponding-source/SOURCE_BUNDLE_README.md | grep -F "$SOURCE_SHA"
+          echo "Corresponding source bundle SHA-256: $DOWNLOADED_SOURCE_SHA"
+
+          APK_SIGNER="$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -n 1)"
+          test -n "$APK_SIGNER"
+
+          set +e
+          DOWNLOADED_JAR_SIGNATURE_OUTPUT="$(jarsigner -verify -certs "$DOWNLOADED" 2>&1)"
+          DOWNLOADED_JAR_SIGNATURE_STATUS=$?
+          set -e
+          printf '%s\n' "$DOWNLOADED_JAR_SIGNATURE_OUTPUT"
+          if [ "$DOWNLOADED_JAR_SIGNATURE_STATUS" -ne 0 ] || ! grep -Eiq 'jar verified\.' <<< "$DOWNLOADED_JAR_SIGNATURE_OUTPUT"; then
+            echo "Downloaded JAR/v1 signature validation failed."
+            exit 1
+          fi
+
+          DOWNLOADED_SIGNATURE_OUTPUT="$("$APK_SIGNER" verify --min-sdk-version 23 --verbose --print-certs "$DOWNLOADED" 2>&1)"
+          printf '%s\n' "$DOWNLOADED_SIGNATURE_OUTPUT"
+
+          grep -Fq "Verified using v1 scheme (JAR signing): true" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v2 scheme (APK Signature Scheme v2): true" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+          grep -Fq "Verified using v3 scheme (APK Signature Scheme v3): true" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+          grep -Fq "Number of signers: 1" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+
+          DOWNLOADED_SIGNATURE_OUTPUT_LOWER="${DOWNLOADED_SIGNATURE_OUTPUT,,}"
+          grep -Fq "$EXPECTED_SIGNING_CERT_DN" <<< "$DOWNLOADED_SIGNATURE_OUTPUT"
+          grep -Fq "$EXPECTED_SIGNING_CERT_SHA256" <<< "$DOWNLOADED_SIGNATURE_OUTPUT_LOWER"
+
+          echo "Published GitHub Release asset re-download verification passed."
+          echo "SHA-256: $DOWNLOADED_SHA"
+ \
               .github/workflows/jexfyz-app-build-trigger.yml > "$current_permissions"
             cmp -s "$base_permissions" "$current_permissions"
 
