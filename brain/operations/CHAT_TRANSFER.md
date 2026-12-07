@@ -67,6 +67,15 @@
 - **Required handoff:** Diskusi must prepare a separate correction package for `.github/workflows/jexfyz-app-build-trigger.yml`; Code Full must correct the Bash escape, add/update a regression contract test, and run Documentation Validation plus Flutter Source Validation to terminal SUCCESS on the same exact SHA. Then reconcile the Build App task's source SHA/tree, Source Validation provenance and fixed repair base/scope before a new fresh owner-authored issue is created. Do not trigger again while the workflow defect remains.
 - **Consumed history:** issue #55 is the only trigger event for this attempt. Issues #52/#53/#54 remain consumed historical Debug triggers and are untouched.
 
+### Owner continuation — Build App prompt 2/10 — 2026-12-07
+
+- Owner restated the completion objective: produce a new JE X FYZ App build and finish the existing signed GitHub Release publication; the owner also stated broad permission to continue execution.
+- The live task remains `JE-APP-REPAIR-TO-RELEASE-001`, READY_FOR_BUILD_COMMAND, with `REPAIR_CYCLES_USED=0`, `REPAIR_RETRY_ENABLED=NO`, and the exact App-only `WRITE_SCOPE` unchanged. This owner message does not create a new exact task packet or remove the independent Source Validation, signing, least-privilege, and release-integrity gates.
+- Issue #55 is consumed. The single observed failure is a defect in `.github/workflows/jexfyz-app-build-trigger.yml` (preflight job 146644760930, step 3), not an App source/build failure. The existing task expressly excludes Release workflow self-modification and routes such a defect to Diskusi/Code Full.
+- Required next action: Diskusi creates a separate `CODE_WORK_PACKAGE` for the narrow Bash backtick-escape correction in the guarded workflow and regression coverage in `tests/repository/test_je_app_workflow_contract.py`. Code Full implements and validates Documentation + Flutter Source Validation SUCCESS on the same exact new SHA. Then update/reissue the linked Build App task with that new SHA/tree and its exact Source Validation/Documentation run/job evidence, while retaining the App-only repair envelope. Only then may Build App create a fresh owner-authored trigger issue.
+- No task-scope bypass, production-signing secret/certificate change, permissions escalation, Release workflow relaxation, or repeat of the consumed issue #55 was made in this prompt.
+
+
 ### Diskusi continuation verification — 2026-12-07
 
 - This owner prompt continues the existing DEC-BRAIN-024 JE App delivery request; it does not specify a new feature or distinct failure that supersedes the active package. Retain the single active `JE-APP-FULL-REBUILD-001` package without duplication or scope expansion.
