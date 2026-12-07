@@ -6,6 +6,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 ## Active and unresolved problems
 
+| JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001 | CI-WORKFLOW / PROCESS / TEST | READY_FOR_REPAIR | Completed signed-release task was left in active Build App slot; live docs tests expect READY/IN_PROGRESS or NONE. | [Open record](records/JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001.md) |
 | JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | READY_FOR_REPAIR | Home Voltage bolt appears soft/doubled at compact size; audit and refine all Home status/action icons and motion. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
