@@ -9,7 +9,7 @@ Last updated: 2026-12-07 (Asia/Jakarta)
 | Work status | CODE_WORK_PACKAGE READY — `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; task 003 remains terminal BLOCKED; current main status row is corrected. |
 | Workspace | DISKUSI — current Child discussion interaction; the owner-authorized JE parser successor is routed to the separate Child Eksekusi Code Full conversation. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 3/10 — NORMAL. This is the independent Child Diskusi counter; Code Full, Build App and Parent counters are separate. |
+| Conversation prompt budget | PROMPT 4/10 — NORMAL. This is the independent Child Diskusi counter; Code Full, Build App and Parent counters are separate. |
 | Parent authority | OWNER OVERRIDE — 2026-12-07: Child Code Full is authorized for the new JE parser successor package only. Parent Stage A remains completed history; task 003 is blocked; LOGOS remains read-only; no Release authorization transferred. |
 | Build App source baseline (internal provenance) | The linked run-only Build App task retains its existing validated source and Source Validation evidence. Code Full must not ask Diskusi or the owner to copy or refresh Git identifiers for this parser-only task. |
 | Parent reset | COMPLETED — historical reset closeout; its NONE/NONE snapshot was superseded by the later owner-approved Build App task and the new Code Full guard-fix task below. |
