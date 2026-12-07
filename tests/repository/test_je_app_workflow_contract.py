@@ -461,6 +461,18 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                     self.assertEqual(0, result.returncode, result.stderr)
                     self.assertEqual([expected], result.stdout.splitlines())
 
+    def test_protected_release_contract_marker_loop_does_not_clobber_task_marker(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        match = re.search(
+            r"(?ms)^          verify_protected_release_contract\\(\\) \\{\\n.*?^          \\}\\n",
+            workflow,
+        )
+        self.assertIsNotNone(match, "Signed workflow must define the protected Release contract verifier.")
+        function_source = match.group(0)
+        self.assertRegex(function_source, r"(?m)^            local .*\\bmarker\\b")
+        self.assertIn("for marker in \\\\", function_source)
+        self.assertIn("APP_RELEASE_PUBLISH_AUTHORITY_V1", function_source)
+
     def test_v2_domain_is_versioned_frozen_from_repair_base_and_enforced_for_every_repair_commit(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         preflight = workflow.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
