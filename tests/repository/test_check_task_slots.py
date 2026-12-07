@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -27,7 +28,16 @@ def status(code: str = "NONE — Child Code Full dispatch is disabled during Par
     )
 
 def none_packets(include_code: bool = True, include_build: bool = True) -> str:
-    packets = ["<!-- ACTIVE_CHECKPOINTdef build_packet(
+    packets = ["<!-- ACTIVE_CHECKPOINT_START -->"]
+    if include_code:
+        packets.extend(["### CODE_WORK_PACKAGE — NONE", "- Status: `NONE`"])
+    if include_build:
+        packets.extend(["### BUILD_APP_TASK — NONE", "- Status: `NONE`"])
+    packets.append("<!-- ACTIVE_CHECKPOINT_END -->")
+    return "\n".join(packets)
+
+
+def build_packet(
     task_id: str = "JE-APP-DEBUG-BUILD-001",
     write_objective: str = "Repair the observed App compile failure only.",
     write_scope: str = ALLOWED,
@@ -67,17 +77,7 @@ def none_packets(include_code: bool = True, include_build: bool = True) -> str:
 - REPAIR_COMMIT_MARKER: {marker}
 - Failing step record: {failing_step}
 <!-- ACTIVE_CHECKPOINT_END -->
-"""urce Validation exact SHA: {SHA}
-- REPAIR_BASE_SHA: {SHA}
-- WRITE_OBJECTIVE: {write_objective}
-- WRITE_SCOPE: {write_scope}
-- MAX_REPAIR_CYCLES: {cycles}
-- REPAIR_RETRY_ENABLED: {retry}
-- REPAIR_COMMIT_MARKER: {marker}
-- Failing step record: {failing_step}
-<!-- ACTIVE_CHECKPOINT_END -->
 """
-
 
 STARTERS = """## 1. Diskusi!
 ~~~text
