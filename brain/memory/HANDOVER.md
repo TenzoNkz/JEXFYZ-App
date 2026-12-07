@@ -1,35 +1,28 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** JE-DEBUG-STATUS-ROW-PARSER-001 is COMPLETED with exact-SHA Documentation Validation and Source Validation SUCCESS. The existing Child Build App task remains READY and run-only; this Parent adoption does not consume it. The Debug Build workflow now receives a separate, task-marked repair-push continuation only when its active task is IN_PROGRESS with retry/failure/marker/scope/cycle gates and exact-commit Source Validation API verification. Initial execution remains owner-triggered; Code Full and ordinary pushes cannot start APK creation.
+> **Current disposition:** Parent DEC-BRAIN-023 / BRAIN-JE-LOGOS-CLEAR-001 Amendment 1 / Phase 2 remains assigned to the existing Parent Eksekusi as sole executor. JE Stage A is COMPLETED with exact-SHA Documentation and Flutter Source Validation SUCCESS. Child Build App task `JE-DEBUG-APK-LATEST-003` is BLOCKED at preflight step 3; its only owner trigger (#54) is consumed and its zero-repair/no-retry contract is terminal.
 
-## Current work
+## Current checkpoint
 
 | Topic | Current record |
 |---|---|
-| Code Full task | `JE-DEBUG-STATUS-ROW-PARSER-001` — READY_FOR_EXECUTION_COMMAND; implementation paths: `.github/workflows/jexfyz-app-debug-build.yml` and `tests/repository/test_je_app_workflow_contract.py`. |
-| Execution baseline | Resolved automatically by Code Full from latest live `main`. No Base SHA, Tree SHA or target-blob value is an owner/Diskusi prerequisite. |
-| Task continuity | Unrelated commits do not invalidate READY. Relevant in-scope edits are reconciled against current file contents; stop only for a real authorization, scope, safety or material source conflict. |
-| Build App task | `JE-DEBUG-APK-LATEST-001` — READY_FOR_BUILD_COMMAND, run-only (`WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`). Issue [#52](https://github.com/TenzoNkz/JEXFYZ-App/issues/52) is already open; use owner-only `workflow_dispatch` as the existing fallback after Code Full closes. |
-| Existing failure evidence | Debug Build run [47294833623](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47294833623) / job `144911714659` failed at preflight because fixed-string matching rejected the canonical backticked/suffixed task row. No Flutter/Android build ran and no artifact was produced. |
-| Code Full / Build App separation | Code Full runs source-quality validation only. It does not dispatch Build App, build APK/AAB, upload artifacts, sign or release. Build App alone owns the later APK operation. |
-| Problem Memory | [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) tracks the parser defect. [JE-PROBLEM-CODEFULL-BASELINE-GATE-001](../registries/problems/records/JE-PROBLEM-CODEFULL-BASELINE-GATE-001.md) records the stale-baseline reissue loop and its policy correction; final validation is pending. |
-| Product hold | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual, Firmware compile, BLE/P1, OTA, device and physical acceptance remain separate and unverified. |
+| Parent execution | DEC-BRAIN-023, Parent package BRAIN-JE-LOGOS-CLEAR-001 Amendment 1 / Phase 2; existing Parent Eksekusi is the sole executor. No Child or Parent Diskusi parallel execution/trigger. |
+| Stage A source | COMPLETED — SHA `7e465596a302efa6aec4720732558ed425cbd1b5`, tree `3ca00bc4fb382c478dbc3d0faf681ea52a75b391` (348 entries; `truncated=false`). |
+| Documentation Validation | SUCCESS — run/job `47700300551 / 146242574406` on exact Stage A SHA. |
+| Flutter Source Validation | SUCCESS — run/job `47700300623 / 146242611317` on exact Stage A SHA. |
+| Child Build App task | `JE-DEBUG-APK-LATEST-003` — IN_PROGRESS / BLOCKED: `PREFLIGHT_STATUS_ROW_FORMAT_MISMATCH`; `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, retry NO, cycles 0/0. |
+| Consumed trigger | Owner issue [#54](https://github.com/TenzoNkz/JEXFYZ-App/issues/54), OPEN but consumed; Debug run [47701429020](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47701429020) / job `146246137307`, failure at step 3. Do not reuse it. |
+| Debug result | Steps 4–17 were SKIPPED; zero APK/artifacts. No build, QC, upload/download or round-trip validation completed. |
+| Problem memory | [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) — BLOCKED; the task-003 occurrence is appended and indexed. |
+| Product hold | PAUSED — WAITING_FOR_HARDWARE. BLE/P1, OTA, Firmware, device, physical and whole-App visual acceptance remain out of scope or unverified. |
 
 ## Immediate next action
 
-Start the dedicated Eksekusi Code Full conversation and consume the existing READY `JE-DEBUG-STATUS-ROW-PARSER-001` package. Code Full resolves the current main state itself, inspects the two implementation files as they exist now, fixes the row parser and regression tests, then runs Documentation Validation and Source Validation. Do not ask Diskusi to refresh hashes, reissue the same package or copy commit/tree values. Do not start Build App from Code Full.
-
-After Code Full closes with both required validations successful, start the dedicated Eksekusi Build App conversation. It consumes the unchanged READY `JE-DEBUG-APK-LATEST-001` task and uses its existing owner-only workflow-dispatch fallback. Issue #52 is already open; do not create another issue.
-
+No further action is authorized under task 003. Do not correct its status metadata, rerun the Debug workflow, reopen/edit/reuse issue #54, or create a duplicate issue/task. Do not initiate the existing signed Release. The Parent Eksekusi lane remains the only executor for the active Parent package. A later Debug attempt requires a separate owner-approved package and fresh task with its own trigger and acceptance evidence.
 
 ## Protected boundaries
 
-- Preserve JE Flutter/App, ESP32-C3 Firmware, BLE/P1, OTA, localization, persisted data, product design, security, release and physical-device contracts.
-- Parent Eksekusi is global Code Full for exact READY Parent paths and source-level validation; it never runs or triggers Child Build App or APK/AAB operations.
-- Child Build App remains local to JE and may repair only minimum evidence-backed blockers within its exact task-declared write scope. `WRITE_SCOPE=NONE` is run-only.
-- No Firmware flashing, OTA execution, signing, release publication, device operation or physical work without separate explicit owner authorization and required safety gates.
-
-
-## DEC-BRAIN-021 adoption — task-marked repair continuation
-
-Parent-authorized adoption is limited to governance, task-checker, contract-test and Debug Build workflow behavior. The existing JE-DEBUG-APK-LATEST-001 remains READY_FOR_BUILD_COMMAND and run-only (WRITE_OBJECTIVE=NONE, WRITE_SCOPE=NONE, MAX_REPAIR_CYCLES=0); issue #52 remains OPEN and unchanged. Initial Build App execution still requires the owner-authored issue or owner-only workflow_dispatch from the Child Build App conversation. A subsequent push may continue only the same active task while IN_PROGRESS with retry enabled, a real failure record, its exact task-specific marker and complete diff limited to exact WRITE_SCOPE paths/operations within the remaining cycle cap. Before Android packaging, Actions API must confirm a completed successful jexfyz-app-validation.yml run and job on the exact repair commit SHA. No Build App execution, APK, Release, signing, issue operation or physical activity was performed by Parent Eksekusi.
+- Keep Code Full source validation separate from Child Build App APK execution.
+- Keep the production signed Release workflow, tag and secrets unchanged; Release remains ineligible until a separate future Debug task passes all gates and the owner separately authorizes Release.
+- Preserve App identity, BLE/P1, ESP32-C3 Firmware, OTA, localization, persisted data, security and product requirements.
+- No Firmware compile/flash, BLE/P1, OTA, serial/GPIO, device, signing, release publication or physical work is authorized or claimed.
