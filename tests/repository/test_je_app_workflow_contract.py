@@ -213,7 +213,7 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
 
         checkpoint_content = checkpoint_path.read_text(encoding="utf-8")
         matching_headings = re.findall(
-            rf"^### BUILD_APP_TASK — {re.escape(task_id)}(?: — [^\\n]*)?$",
+            rf"^### BUILD_APP_TASK — {re.escape(task_id)}(?: — .*)?$",
             checkpoint_content,
             re.MULTILINE,
         )
@@ -227,7 +227,7 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         self.assertEqual(0, extracted_packet.returncode, extracted_packet.stderr)
         self.assertTrue(extracted_packet.stdout.strip(), "The canonical task packet must not be empty.")
         packet_states = re.findall(
-            r"^- Status:\\s*(.*?)\\s*$",
+            r"^- Status:\s*(.*?)\s*$",
             extracted_packet.stdout,
             re.MULTILINE,
         )
@@ -239,7 +239,7 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
             "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — "
             "JE-DEBUG-APK-LATEST-003; run-only; WRITE_OBJECTIVE=NONE; WRITE_SCOPE=NONE; "
             "REPAIR_BASE_SHA=7e465596a302efa6aec4720732558ed425cbd1b5; "
-            "MAX_REPAIR_CYCLES=0; retry NO; cycles 0/0. |\\n"
+            "MAX_REPAIR_CYCLES=0; retry NO; cycles 0/0. |\n"
         )
         result = self._run_task_slot_parser(
             historical_row,
