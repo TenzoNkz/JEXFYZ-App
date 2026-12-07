@@ -30,10 +30,7 @@ void main() {
   });
 
   test('only the manually guarded issue event can enter the release workflow', () {
-    expect(
-      workflow,
-      contains('  issues:\n    types:\n      - opened'),
-    );
+    expect(workflow, contains('  issues:\n    types:\n      - opened'));
     expect(
       workflow,
       contains('github.event.issue.user.login == github.repository_owner'),
@@ -71,6 +68,7 @@ void main() {
       ).allMatches(workflow).map((match) => match.group(1)!).toList();
 
       expect(uses, [
+        'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803',
         'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803',
         'actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880',
         'subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2',
@@ -250,7 +248,10 @@ void main() {
       'Publish APK and corresponding source to GitHub Release',
       'Verify downloaded GitHub Release asset',
     ]) {
-      expect(_namedStep(workflow, stepName), contains(r'GH_TOKEN: ${{ github.token }}'));
+      expect(
+        _namedStep(workflow, stepName),
+        contains(r'GH_TOKEN: ${{ github.token }}'),
+      );
     }
   });
 
@@ -394,3 +395,4 @@ void main() {
     expect(debugWorkflow, contains('cmp --silent'));
   });
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
