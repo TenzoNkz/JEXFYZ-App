@@ -16,6 +16,15 @@
 - `CODE_WORK_PACKAGE` remains `READY_FOR_EXECUTION_COMMAND`; `BUILD_APP_TASK` remains `NONE` until Code Full records terminal Documentation Validation and Flutter Source Validation SUCCESS on the same exact SHA. Diskusi has not run Source Validation, triggered Build App, built an APK or published a Release.
 - Handoff: the dedicated `Eksekusi Code Full!` conversation consumes only `JE-APP-FULL-REBUILD-001` and resolves the current baseline itself. Base SHA, Tree SHA and target-blob identifiers are not owner inputs.
 
+### Eksekusi Code Full recovery — 2026-12-07
+
+- The owner selected the dedicated Code Full lane. This interaction consumes only `JE-APP-FULL-REBUILD-001`; no Build App task, owner issue trigger, package, signing or Release is started here.
+- Executor-resolved working HEAD: `3a223a42be28d05d99e23d35f4f8314b343d0474`; recursive tree: `7798fd195c63cd25b37d753d8aca406d436cb50b` (350 entries, `truncated=false`). The 80-path package allowlist remains authoritative. All implementation changes must stay within its exact MODIFY paths; the checkpoint/status may change only in the active/current regions named by the packet.
+- Current Source Validation interim evidence: run `47802252942`, job `146571044126`, exact SHA `3a223a42be28d05d99e23d35f4f8314b343d0474`, terminal SUCCESS; locked dependencies PASS, formatter PASS (62 Dart files / 0 changed), analyzer PASS with 158 informational findings and zero warnings/errors, Flutter tests 366/366 PASS.
+- Current Documentation Validation evidence is only predecessor run `47801774351`, job `146569378761`, exact SHA `d93e7a696b369378f016ee09f9302004a4406bfc`, terminal SUCCESS; it is not yet the final Code Full acceptance SHA. Both workflows must pass on the same final commit before closeout.
+- The previous continuation's formatter-repair regression came from a copied diagnostic footer in `app/test/github_actions_workflow_contract_test.dart`; the footer was removed in commit `3a223a42be28d05d99e23d35f4f8314b343d0474`. Its exact-SHA Source Validation is green. Earlier failed attempts remain in Actions history and are not treated as acceptance.
+- Next: finish the full allowlisted source/test/native/build/workflow review, capture per-file dispositions and requirement-to-test traceability in `evidence/app/audits/APP_PREBUILD_AUDIT.md`, then run Documentation Validation and Flutter Source Validation on one identical final SHA. Do not package the App or create a Build App issue from Code Full.
+
 ### CODE_WORK_PACKAGE — JE-APP-FULL-REBUILD-001 — Full JE App source cleanup and delivery-pipeline integrity
 
 - **Status:** READY_FOR_EXECUTION_COMMAND.
