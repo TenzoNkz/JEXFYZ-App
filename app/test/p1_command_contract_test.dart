@@ -28,14 +28,29 @@ void main() {
 
     test('Dashboard fences delayed commands and heartbeat callbacks at GATT boundaries', () {
       final source = File('lib/main.dart').readAsStringSync();
-      final connectStart = source.indexOf('Future<void> _connect(BluetoothDevice target) async {');
-      final connectEnd = source.indexOf('Future<void> _cancelDisconnectRediscovery()', connectStart);
+      final connectStart = source.indexOf(
+        'Future<void> _connect(BluetoothDevice target) async {',
+      );
+      final connectEnd = source.indexOf(
+        'Future<void> _cancelDisconnectRediscovery()',
+        connectStart,
+      );
       final disconnectStart = source.indexOf('void _handleBleDisconnected()');
-      final disconnectEnd = source.indexOf('Future<void> _discoverServices(', disconnectStart);
-      final sendStart = source.indexOf('Future<bool> sendCommand(String command, {bool showError = true})');
+      final disconnectEnd = source.indexOf(
+        'Future<void> _discoverServices(',
+        disconnectStart,
+      );
+      final sendStart = source.indexOf(
+        'Future<bool> sendCommand(String command, {bool showError = true})',
+      );
       final sendEnd = source.indexOf('String? _ackItemForCommand', sendStart);
-      final heartbeatStart = source.indexOf('void _queuePhoneBatteryHeartbeat(String command)');
-      final heartbeatEnd = source.indexOf('Future<void> _readBatteryTemperatureOnce', heartbeatStart);
+      final heartbeatStart = source.indexOf(
+        'void _queuePhoneBatteryHeartbeat(String command)',
+      );
+      final heartbeatEnd = source.indexOf(
+        'Future<void> _readBatteryTemperatureOnce',
+        heartbeatStart,
+      );
 
       expect(connectStart, isNonNegative);
       expect(connectEnd, greaterThan(connectStart));
@@ -63,9 +78,18 @@ void main() {
         lessThan(send.indexOf('P1CommandContract.canSendCommand')),
       );
 
-      expect(heartbeat, contains('final queuedSession = _p1WriteSession.current;'));
-      expect(heartbeat, contains('if (!_p1WriteSession.isCurrent(queuedSession)) return;'));
-      expect(heartbeat, contains('if (_p1WriteSession.isCurrent(queuedSession)) {'));
+      expect(
+        heartbeat,
+        contains('final queuedSession = _p1WriteSession.current;'),
+      );
+      expect(
+        heartbeat,
+        contains('if (!_p1WriteSession.isCurrent(queuedSession)) return;'),
+      );
+      expect(
+        heartbeat,
+        contains('if (_p1WriteSession.isCurrent(queuedSession)) {'),
+      );
     });
 
     test('maps every existing command family to its exact ACK item', () {

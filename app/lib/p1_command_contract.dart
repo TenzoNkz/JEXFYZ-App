@@ -1,7 +1,7 @@
 // AI-MEMORY / MODULE CONTRACT
-// Pure classification for existing P1 commands. It maps unchanged command text to ACK items,
-// expected telemetry and GATT write-response policy; it never sends commands or owns session state.
-// Dashboard remains the sole owner of serialized writes, ACK waiters and telemetry confirmation.
+// Pure classification for existing P1 commands and a value-only write-session generation fence.
+// It maps unchanged command text to ACK items, expected telemetry and GATT write-response policy.
+// Dashboard remains the sole owner of the BLE session, serialized writes, ACK waiters and telemetry.
 
 // A queued write captures a generation token so it cannot cross a GATT reconnect.
 // This value fence owns no BLE client, characteristic, transport or protocol state.
