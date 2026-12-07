@@ -1,17 +1,17 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-07 Asia/Jakarta
+Last updated: 2026-12-08 Asia/Jakarta
 
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | BUILD_APP_READY — Eksekusi Build App prompt 4/10; GH CLI publisher and round-trip downloads fixed for checkout-free job; both exact-SHA validations SUCCESS; next fresh Release trigger ready. |
-| Work status | READY — Build App fixed checkout-free publisher context by passing the repository explicitly to every `gh release` call, including both asset downloads; added regression coverage; Source + Docs validation pass on one exact SHA. The previous run built and signed the APK and source ZIP successfully but publication failed before updating Release. |
-| Workspace | JE Child EKSEKUSI_APP — corrected V2 baseline validated; ready for a fresh signed Release trigger. |
-| Diskusi prompt budget | 3/10 — this dedicated JE Child Diskusi conversation; only owner messages count, and assistant/tool activity does not. |
+| Session status | DISKUSI / CODE_WORK_PACKAGE_READY — latest signed JE App Release completed and verified; new Home icon quality package is READY for Code Full. |
+| Work status | READY — `JE-APP-HOME-ICON-QUALITY-001` captures the owner screenshot issue: refine the compact Voltage bolt and audit all Home icons for clarity, correct state and smooth motion. Implementation remains unstarted. |
+| Workspace | JE Child DISKUSI — current owner request documented; no App source or Build App operation performed in this lane. |
+| Diskusi prompt budget | 6/10 — this dedicated JE Child Diskusi conversation; only separately submitted owner messages count. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Code Full prompt budget | 2/10 — this is the dedicated Code Full conversation counter; independent from Diskusi, Build App and Parent. |
-| Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): future JE App work returns to JE Diskusi → Eksekusi Code Full → Eksekusi Build App. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
+| Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): JE App uses Diskusi → Code Full exact-SHA Source Validation → Build App signed Release/self-repair. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
 | Build App source baseline (internal provenance) | READY — validated source SHA `74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97`, tree `90c386fe18bf1faacc6e282dcd8dd4c170b3a22c` (352 entries, truncated=false); Build App reads live main before fresh issue; only permitted status/checkpoint metadata descendants may differ. |
 | Parent reset | SUPERSEDED for future JE work by DEC-BRAIN-024. Previous Parent package BRAIN-JE-FULL-APP-REBUILD-001 is superseded by the Child three-lane route; its audit findings remain retained. |
 | Source Validation | SUCCESS — [run `47883997632`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47883997632), job `146856036977`, exact SHA `74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies PASS; formatter 63 files / 0 changed; analyzer 158 info / 0 warnings / 0 errors; Flutter tests 368/368 PASS; all steps SUCCESS. |
@@ -19,15 +19,15 @@ Last updated: 2026-12-07 Asia/Jakarta
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — parser-fix exact SHA | SUCCESS — [run `47677941977`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677941977), job `146171998140`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; checker tests and Markdown references passed. |
 | CODE_WORK_PACKAGE | COMPLETED — `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`; nine authorized MODIFY paths; final code SHA `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`; Docs + Source Validation both SUCCESS. |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `JE-APP-REPAIR-TO-RELEASE-001`; V2 active; base/source SHA `74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97`; cycles 0; retry NO; failing step NONE; fresh owner trigger ready. |
+| BUILD_APP_TASK | COMPLETED — `JE-APP-REPAIR-TO-RELEASE-001`; issue #61; signed workflow run `47885089634`; preflight/build/publish jobs all SUCCESS; existing `jexfyz-latest` and both downloaded assets verified. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual and native OEM evidence remain VISUAL NOT VERIFIED; BLE/App identity authorization and OTA security remain distinct unresolved blockers. No Firmware/device/physical operation. |
-| External operation | Issues #55–#60 are consumed. #55 failed on backtick parsing; #56 on doubled curl/jq continuations; #57 on a silent preflight exit; #58 on global task-marker shadowing (now fixed). #59 run `47878360622` / build job `146836291587`: preflight, Flutter analyzer/tests, Android unit tests, APK build, V1/V2/V3 enforcement and APK signature verification all SUCCESS. Step 21 source archive initially failed on `app/lib` pathspec; corrected in baseline `58f135e2…`. #60 run `47881518896`: preflight/build succeeded; APK build, V1/V2/V3 signing, signature verification, source archive packaging and payload upload all SUCCESS. Publisher job `146852214189` failed because `gh release` used implicit Git context in a job with no checkout (`fatal: not a git repository`); round-trip download skipped. Existing `jexfyz-latest` and its prior assets stayed unchanged. All publisher and round-trip `gh release` calls now use explicit `--repo "$GITHUB_REPOSITORY"`; regression tests cover eight publisher calls and two downloads. |
-| Current request | Build App updated every `gh release view/upload/edit/create/download` call to supply `--repo "$GITHUB_REPOSITORY"`, preserving the publisher's checkout-free design and least-privilege `contents: write` permission. Regression coverage locks all eight publisher calls and both round-trip downloads. Both exact-SHA validators pass; next fresh owner trigger retries signed Release publication and asset verification. |
-| Interaction phase | BUILD_APP_ATTEMPT_6_BASELINE_REPAIRED — explicit GH repo context fixed for publisher and round-trip verification; Source + Docs exact-SHA PASS; fresh signed Release trigger ready. |
+| External operation | Issue #61 / signed run `47885089634` completed SUCCESS. Jobs `146859907094`, `146860137112` and `146866947071` all SUCCESS. Release `jexfyz-latest` now targets `1e382be01dbbd7b928bf124b49bf13932b46481e`, with exactly one APK plus one corresponding source ZIP. Both were re-downloaded and passed SHA-256/byte-equality checks. |
+| Current request | Owner reports the newly installed App works but the Home Voltage bolt looks visually faulty; all Home icons should be audited for errors and insufficiently smooth motion. New problem record `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` and Code Work Package `JE-APP-HOME-ICON-QUALITY-001` are READY. |
+| Interaction phase | HOME_ICON_QUALITY_REVIEW — Voltage bolt layered-rendering hypothesis identified; icon-wide tests/goldens required; awaiting Code Full. |
 | Last verified checkpoint | Validated baseline SHA `74e4c10dbb160de6817e6ba8e4fe81b6dab5eb97`, tree `90c386fe18bf1faacc6e282dcd8dd4c170b3a22c` (352 entries, truncated=false); Source run `47883997632`/job `146856036977` and Docs run `47883997402`/job `146856011736` SUCCESS on identical SHA. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Eksekusi Build App verifies only MODIFY changes to `00_WORK_STATUS.md` and `CHAT_TRANSFER.md` since validated baseline `74e4c10d...`, reads live main, creates one fresh owner-authored trigger issue, then verifies build/sign/source archive, Release publication and round-trip downloads. Never reuse issues #55–#60 or #52–#54. |
+| Next action | Paste the complete `Eksekusi Code Full!` starter into its dedicated conversation and consume only `JE-APP-HOME-ICON-QUALITY-001`. Inspect current source, implement the minimum verified icon correction, add dark/light visual regression fixtures and relevant animation tests, then run Documentation + Flutter Source Validation to terminal SUCCESS on the same SHA. Build App receives a linked fresh task only after Code Full closeout. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
@@ -87,3 +87,13 @@ Last updated: 2026-12-07 Asia/Jakarta
 - Current Code Full package is READY; it includes 77 exact MODIFY paths: App Dart source/tests, named Android native/build files, Source Validation and guarded signed Release workflows, repository workflow tests and audit/build docs. App identity, lockfile/dependencies, assets, Firebase config/secrets, P1/BLE security, OTA, Firmware and hardware/physical changes remain excluded.
 - Child Master Policy, Operating Model, role starters, Build App task template, and App Build Notes were updated and read back. The active checkpoint and this status projection identify one Code Full task; there is no Build App task until the exact-SHA Code Full closeout.
 - No implementation code, workflow, issue, build, signing or release operation has been performed in this Diskusi turn.
+
+## Latest owner request — Home icon quality — PROMPT 6/10 — 2026-12-08
+
+- Live JE main at intake: `1e382be01dbbd7b928bf124b49bf13932b46481e`; complete recursive tree, 352 entries, `truncated=false`.
+- Screenshot shows the Home Voltage bolt with a soft/doubled or over-highlighted edge at compact scale. Home code renders animated indicator glyphs at 26 logical pixels inside 38 logical-pixel containers.
+- Source inspection found the Voltage painter layers a shifted shadow, translucent fill, white outer stroke, accent outline, inner highlight/stroke and active glow plus moving edge pulses. This is a likely small-scale overdraw cause, not yet a confirmed runtime root cause.
+- The audit scope includes the Bluetooth icon, Settings gear, Battery, Hotside, Voltage (5V/9V/12V), Adaptive, Peltier, Fan and Fan Speed. No defect in the other icons is presumed until reviewed.
+- Problem record: `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` — READY_FOR_REPAIR, root cause remains HYPOTHESIS.
+- Code Work Package: `JE-APP-HOME-ICON-QUALITY-001` — READY_FOR_EXECUTION_COMMAND. Exact implementation/test paths and visual + animation acceptance criteria are in the active checkpoint.
+- Source/Docs workflows, APK build, issue trigger, signed Release and device tests have NOT been run for this new icon request. Diskusi changed no App source, App tests or build files.
