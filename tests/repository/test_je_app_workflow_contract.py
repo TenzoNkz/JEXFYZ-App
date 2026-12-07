@@ -195,6 +195,59 @@ class NonPublishingDebugWorkflowContractTests(unittest.TestCase):
         result = self._run_task_slot_parser(missing_delimiter)
         self.assertNotEqual(result.returncode, 0)
 
+    def test_live_build_app_status_row_matches_active_checkpoint_packet(self):
+        """Exercise both production Bash parsers against the canonical task records."""
+        root = Path(__file__).resolve().parents[2]
+        status_path = root / "brain" / "operations" / "00_WORK_STATUS.md"
+        checkpoint_path = root / "brain" / "operations" / "CHAT_TRANSFER.md"
+
+        status_content = status_path.read_text(encoding="utf-8")
+        parsed_row = self._run_task_slot_parser(status_content, expected_task_id="")
+        self.assertEqual(0, parsed_row.returncode, parsed_row.stderr)
+
+        parsed_values = parsed_row.stdout.splitlines()
+        self.assertEqual(2, len(parsed_values), parsed_row.stdout)
+        state, task_id = parsed_values
+        self.assertIn(state, {"READY_FOR_BUILD_COMMAND", "IN_PROGRESS"})
+        self.assertRegex(task_id, r"^[A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+$")
+
+        checkpoint_content = checkpoint_path.read_text(encoding="utf-8")
+        matching_headings = re.findall(
+            rf"^### BUILD_APP_TASK — {re.escape(task_id)}(?: — [^\\n]*)?$",
+            checkpoint_content,
+            re.MULTILINE,
+        )
+        self.assertEqual(
+            1,
+            len(matching_headings),
+            f"Expected exactly one active task packet for parsed task ID {task_id}.",
+        )
+
+        extracted_packet = self._run_task_packet_extractor(checkpoint_content, task_id)
+        self.assertEqual(0, extracted_packet.returncode, extracted_packet.stderr)
+        self.assertTrue(extracted_packet.stdout.strip(), "The canonical task packet must not be empty.")
+        packet_states = re.findall(
+            r"^- Status:\\s*(.*?)\\s*$",
+            extracted_packet.stdout,
+            re.MULTILINE,
+        )
+        self.assertEqual([state], packet_states)
+
+    def test_historical_unbackticked_task_003_status_row_is_rejected(self):
+        """Preserve the malformed row that failed Debug preflight at commit 53c6efb."""
+        historical_row = (
+            "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — "
+            "JE-DEBUG-APK-LATEST-003; run-only; WRITE_OBJECTIVE=NONE; WRITE_SCOPE=NONE; "
+            "REPAIR_BASE_SHA=7e465596a302efa6aec4720732558ed425cbd1b5; "
+            "MAX_REPAIR_CYCLES=0; retry NO; cycles 0/0. |\\n"
+        )
+        result = self._run_task_slot_parser(
+            historical_row,
+            expected_task_id="JE-DEBUG-APK-LATEST-003",
+        )
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("status row must contain", result.stderr)
+
     def test_task_field_reader_handles_slash_delimited_labels(self):
         content = DEBUG_WORKFLOW.read_text(encoding="utf-8")
         parser_match = re.search(
