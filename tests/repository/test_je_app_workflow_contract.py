@@ -616,9 +616,8 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         for line in publisher.splitlines():
             if line.lstrip().startswith("#"):
                 continue
-            release_commands.extend(
-                re.findall(r"(?:if )?gh release (?:view|upload|edit|create)\\b[^\\n]*", line)
-            )
+            if "gh release " in line:
+                release_commands.append(line[line.index("gh release "):])
         self.assertEqual(8, len(release_commands), "Every gh release invocation in the publisher must be explicit.")
         for command in release_commands:
             with self.subTest(command=command):
