@@ -303,18 +303,44 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 result = self._run_signed_release_status_row_parser(malformed, expected)
                 self.assertNotEqual(0, result.returncode)
 
-    def test_live_signed_release_status_row_is_accepted_by_the_signed_workflow_parser(self):
+    def test_live_signed_release_status_slot_matches_active_task_lifecycle(self):
         root = Path(__file__).resolve().parents[2]
         status_path = root / "brain" / "operations" / "00_WORK_STATUS.md"
-        result = self._run_signed_release_status_row_parser(
-            status_path.read_text(encoding="utf-8"),
-            "JE-APP-REPAIR-TO-RELEASE-001",
+        checkpoint_path = root / "brain" / "operations" / "CHAT_TRANSFER.md"
+        status_content = status_path.read_text(encoding="utf-8")
+        rows = re.findall(
+            r"^\|\s*BUILD_APP_TASK\s*\|\s*(.*?)\s*\|$",
+            status_content,
+            re.MULTILINE,
         )
+        self.assertEqual(1, len(rows), "The canonical status must have one Build App row.")
+        value = rows[0].strip()
+        checkpoint_content = checkpoint_path.read_text(encoding="utf-8")
+        active_checkpoint = checkpoint_content.split(
+            "<!-- ACTIVE_CHECKPOINT_START -->", 1
+        )[-1].split("<!-- ACTIVE_CHECKPOINT_END -->", 1)[0]
+
+        if value == "NONE" or value.startswith("NONE —"):
+            placeholders = re.findall(
+                r"(?ms)^###\s*BUILD_APP_TASK\s*[—-]\s*NONE\s*\n- Status: \x60NONE\x60\s*$",
+                active_checkpoint,
+            )
+            self.assertEqual(
+                1,
+                len(placeholders),
+                "A completed Release task must leave one explicit NONE placeholder in the active checkpoint.",
+            )
+            return
+
+        live_row = re.fullmatch(
+            r"(READY_FOR_BUILD_COMMAND|IN_PROGRESS)\s+—\s+`([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)`(?:\s*;\s*[^|]+)?",
+            value,
+        )
+        self.assertIsNotNone(live_row, "The live Build App slot must be NONE or a valid active task row.")
+        state, task_id = live_row.groups()
+        result = self._run_signed_release_status_row_parser(status_content, task_id)
         self.assertEqual(0, result.returncode, result.stderr)
-        self.assertEqual(
-            ["READY_FOR_BUILD_COMMAND", "JE-APP-REPAIR-TO-RELEASE-001"],
-            result.stdout.splitlines(),
-        )
+        self.assertEqual([state, task_id], result.stdout.splitlines())
 
     def test_source_validation_api_checks_execute_with_single_shell_continuations(self):
         content = WORKFLOW.read_text(encoding="utf-8")
