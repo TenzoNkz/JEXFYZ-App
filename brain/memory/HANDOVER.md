@@ -46,22 +46,23 @@ Start the existing dedicated JE `Eksekusi Code Full!` conversation using the ful
 
 ## Documentation Validation regression — completed Build App slot — 2026-12-08
 
-- Run `47892685701` / job `146886893449` failed three live-state tests after a completed Release task was represented as `COMPLETED` in the active `BUILD_APP_TASK` row.
-- The checker already supports `BUILD_APP_TASK = NONE` with exactly one explicit `### BUILD_APP_TASK — NONE` checkpoint placeholder. Diskusi has set the slot to NONE and retained the finished Release task packet as COMPLETED history.
-- New problem record: `JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001`.
-- The stale `test_live_signed_release_status_row_is_accepted_by_the_signed_workflow_parser` currently parses the live row unconditionally and expects the old task ID. The current Code WP allows MODIFY to `tests/repository/test_je_app_workflow_contract.py` to branch on a canonical NONE slot while its existing fixture tests continue to prove READY/IN_PROGRESS parser acceptance and malformed/NONE trigger rejection.
-- No checker, parser, workflow, security or build gate change is authorized by this correction. The regression remains OPEN until Code Full's exact-SHA Documentation + Source Validation succeeds.
+- Run `47892685701` / job `146886893449` initially failed three live-state tests after a completed Release task was represented as `COMPLETED` in the active `BUILD_APP_TASK` row.
+- Diskusi set the current slot to `NONE` with exactly one explicit `### BUILD_APP_TASK — NONE` checkpoint placeholder, retaining the completed Release task packet as historical `COMPLETED` evidence.
+- Code-test correction commit `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42` changed only `tests/repository/test_je_app_workflow_contract.py`: the live status test accepts a canonical NONE slot with its placeholder, while active READY/IN_PROGRESS rows still go through the actual signed parser and fixture tests still reject malformed/NONE trigger rows.
+- Documentation Validation: SUCCESS — run `47895998974` / job `146898596789`, exact SHA `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`.
+- Flutter Source Validation: SUCCESS — run `47895999004` / job `146898596029`, same exact SHA. No checker, parser, signed workflow, security or build gate was weakened.
+- Latest Docs-only handoff commit `db40f36058704277baa4d03249e46b4802d1fef9` was also checked by Documentation Validation run `47897636094` / job `146904397379` SUCCESS. The task-slot lifecycle regression is RESOLVED_VERIFIED; retain the original failed run as immutable history.
 
 ## Latest Diskusi handover — Home status icon quality — 2026-12-08
 
 - Owner supplied a screenshot from the newly installed JE X FYZ App and reported a small defect in the Voltage icon, asking for all Home icons to be checked for errors and unsmooth motion.
 - Source inspection at JE main `1e382be01dbbd7b928bf124b49bf13932b46481e` found Home metric glyphs render at 26 logical pixels inside 38 logical-pixel containers. The Voltage painter stacks a shifted shadow, translucent fill, white outline, accent outline, clipped inner core, glow and animated edge pulses; this makes small-size overdraw a plausible cause, not a confirmed runtime diagnosis.
 - The owner-visible Home audit covers Bluetooth, Settings, Battery, Hotside, Voltage (5V/9V/12V accents), Adaptive, Peltier, Fan and Fan Speed. No issue is presumed in the other icons until the audit/goldens establish it.
-- Problem record `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` and index row are committed; status READY_FOR_REPAIR, root cause HYPOTHESIS.
-- Code Work Package `JE-APP-HOME-ICON-QUALITY-001` is READY_FOR_EXECUTION_COMMAND. Allowed paths: MODIFY `app/lib/jex_animated_icon.dart`; conditionally MODIFY `app/lib/jex_animated_glyph.dart` and `app/lib/dashboard_home_tab.dart` for confirmed presentation issues only; ADD `app/test/jex_animated_icon_test.dart` and dark/light Home icon golden files. Acceptance includes real compact-size goldens, known/unknown and on/off state rendering, reduced motion/disconnect policy, phase-continuous transitions, no clipping and same-exact-SHA Documentation + Flutter Source Validation SUCCESS.
+- Problem record `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` and index row are committed; status DEFERRED by owner priority, root cause remains HYPOTHESIS.
+- Code Work Package `JE-APP-HOME-ICON-QUALITY-001` is SUPERSEDED/deferred by the owner on 2026-12-08; no App implementation started. Preserve the existing exact path/acceptance record for later resumption.
 - Protected: no dashboard BLE/GATT/P1/session/ACK/telemetry state owner, persisted schemas, Firmware, OTA/security, dependencies, app identity/version, signing or release workflow changes. No device or physical actions.
 - The signed Build App task is already COMPLETED under issue #61/run `47885089634`. The new icon refinement has not yet been implemented or built.
-- Immediate next action: consume `JE-APP-HOME-ICON-QUALITY-001` in the existing dedicated Eksekusi Code Full conversation. After exact-SHA Docs + Source closeout, prepare a new linked Build App task for the installed release update.
+- Immediate next action at that time: defer App icon work; owner now directs Code Full to consume the Firmware task `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` instead.
 
 ## Latest Diskusi handover — Firmware Peltier soft-start mitigation — 2026-12-08
 
