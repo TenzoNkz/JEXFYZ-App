@@ -1174,17 +1174,17 @@ jobs:
           APK: JEXFYZ-release.apk
           Corresponding source: JEXFYZ-corresponding-source.zip (App source commit $SOURCE_SHA; includes the six-metric Floating Monitor with Fan Speed labeled F)."
 
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Updating existing GitHub Release $RELEASE_TAG"
-            gh release upload "$RELEASE_TAG" "$APK" "$SOURCE_ARCHIVE" --clobber
-            gh release edit "$RELEASE_TAG" \
+            gh release upload "$RELEASE_TAG" "$APK" "$SOURCE_ARCHIVE" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
               --target "$SOURCE_SHA" \
               --title "$RELEASE_TITLE" \
               --notes "$RELEASE_NOTES" \
               --latest
           else
             echo "Creating GitHub Release $RELEASE_TAG"
-            gh release create "$RELEASE_TAG" "$APK" "$SOURCE_ARCHIVE" \
+            gh release create "$RELEASE_TAG" "$APK" "$SOURCE_ARCHIVE" --repo "$GITHUB_REPOSITORY" \
               --target "$SOURCE_SHA" \
               --title "$RELEASE_TITLE" \
               --notes "$RELEASE_NOTES" \
@@ -1199,10 +1199,10 @@ jobs:
           test "$TAG_TARGET_SHA" = "$SOURCE_SHA"
           echo "Release tag $RELEASE_TAG points to exact source commit: $TAG_TARGET_SHA"
 
-          APK_ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name == "JEXFYZ-release.apk")] | length')"
-          SOURCE_ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name == "JEXFYZ-corresponding-source.zip")] | length')"
-          APK_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '[.assets[] | select(.name | endswith(".apk"))] | length')"
-          ASSET_COUNT="$(gh release view "$RELEASE_TAG" --json assets --jq '.assets | length')"
+          APK_ASSET_COUNT="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[] | select(.name == "JEXFYZ-release.apk")] | length')"
+          SOURCE_ASSET_COUNT="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[] | select(.name == "JEXFYZ-corresponding-source.zip")] | length')"
+          APK_COUNT="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[] | select(.name | endswith(".apk"))] | length')"
+          ASSET_COUNT="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')"
           test "$APK_ASSET_COUNT" = "1"
           test "$SOURCE_ASSET_COUNT" = "1"
           test "$APK_COUNT" = "1"
