@@ -289,18 +289,25 @@ void main() {
     expect(source, contains('PELTIER_SOFT_START_MS = 12000UL'));
     expect(
       source,
-      contains('PELTIER_SOFT_START_STEP_INTERVAL_MS =\n    PELTIER_SOFT_START_MS / 255UL;'),
+      contains(
+        'PELTIER_SOFT_START_STEP_INTERVAL_MS =\n    PELTIER_SOFT_START_MS / 255UL;',
+      ),
     );
     expect(
       source,
-      contains('static bool peltierSoftStartStepDue(uint32_t nowMs, uint32_t lastStepMs)'),
+      contains(
+        'static bool peltierSoftStartStepDue(uint32_t nowMs, uint32_t lastStepMs)',
+      ),
     );
     expect(
       source,
       contains('static uint8_t nextPeltierSoftStartDuty(uint8_t currentDuty)'),
     );
     expect(source, isNot(contains('peltierSoftStartAtMs')));
-    expect(source, isNot(contains('(elapsed * 255UL) / PELTIER_SOFT_START_MS')));
+    expect(
+      source,
+      isNot(contains('(elapsed * 255UL) / PELTIER_SOFT_START_MS')),
+    );
     expect(source, contains('bool peltierVoltagePauseActive = false;'));
     expect(source, contains('bool peltierVoltageResumeSoftStart = false;'));
     expect(source, contains('static void pausePeltierForVoltageTransition()'));
@@ -364,7 +371,10 @@ void main() {
     final stopHelper = source.substring(stopStart, beginStart);
     final beginHelper = source.substring(
       beginStart,
-      source.indexOf('static void pausePeltierForVoltageTransition()', beginStart),
+      source.indexOf(
+        'static void pausePeltierForVoltageTransition()',
+        beginStart,
+      ),
     );
     expect(beginHelper, contains('peltierSoftStartLastStepMs = millis();'));
     expect(stopHelper, contains('peltierVoltagePauseActive = false;'));
@@ -382,8 +392,14 @@ void main() {
     final nextDuty = process.indexOf(
       'nextPeltierSoftStartDuty(lastPeltierDuty)',
     );
-    final dutyWrite = process.indexOf('ledcWrite(PIN_PELTIER, nextDuty)', nextDuty);
-    final stepClockUpdate = process.indexOf('peltierSoftStartLastStepMs = nowMs;', dutyWrite);
+    final dutyWrite = process.indexOf(
+      'ledcWrite(PIN_PELTIER, nextDuty)',
+      nextDuty,
+    );
+    final stepClockUpdate = process.indexOf(
+      'peltierSoftStartLastStepMs = nowMs;',
+      dutyWrite,
+    );
     expect(stepDue, greaterThanOrEqualTo(0));
     expect(nextDuty, greaterThan(stepDue));
     expect(dutyWrite, greaterThan(nextDuty));
