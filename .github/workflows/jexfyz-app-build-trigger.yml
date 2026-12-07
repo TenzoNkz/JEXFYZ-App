@@ -121,7 +121,11 @@ jobs:
               return 1
             fi
             slot_value="$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' <<< "${BASH_REMATCH[1]}")"
-            printf -v markdown_tick '\\140'
+            printf -v markdown_tick '\x60'
+            if [ "\${#markdown_tick}" -ne 1 ] || [[ "$markdown_tick" != $'\x60' ]]; then
+              echo "Internal parser error: markdown_tick must be exactly one ASCII backtick byte." >&2
+              return 1
+            fi
             slot_pattern="^(READY_FOR_BUILD_COMMAND|IN_PROGRESS)[[:space:]]+—[[:space:]]+${markdown_tick}([A-Z][A-Z0-9]+(-[A-Z0-9]+)+)${markdown_tick}([[:space:]]*;[[:space:]]*[^|]+)?$"
             if [[ ! "$slot_value" =~ $slot_pattern ]]; then
               echo "BUILD_APP_TASK status row must contain READY_FOR_BUILD_COMMAND or IN_PROGRESS, one backticked task ID and an optional semicolon suffix." >&2
@@ -202,6 +206,111 @@ jobs:
             esac
           }
 
+          # APP_REPAIR_DOMAIN_V2_CONTRACT_START
+          app_repair_domain_v2_classify() {
+            local operation="$1"
+            local path="$2"
+            local name="\${path##*/}"
+
+            case "$operation" in
+              ADD|MODIFY) ;;
+              *) return 1 ;;
+            esac
+            [[ -n "$path" && "$path" != /* && "$path" != *..* && "$path" != *\\* && "$path" != *//* ]] || return 1
+
+            case "$path" in
+              brain/operations/CHAT_TRANSFER.md|brain/operations/00_WORK_STATUS.md)
+                [ "$operation" = "MODIFY" ] || return 1
+                printf 'metadata\n'
+                return 0
+                ;;
+            esac
+
+            case "$path" in
+              .github/workflows/jexfyz-app-debug-build.yml|\
+              app/android/app/src/main/AndroidManifest.xml|\
+              app/android/app/google-services.json|\
+              app/android/google-services.json|\
+              app/lib/main.dart|\
+              app/lib/app_security.dart|\
+              app/lib/p1_ack_waiters.dart|\
+              app/lib/p1_command_contract.dart|\
+              app/lib/p1_frame_decoder.dart|\
+              app/lib/p1_telemetry_contract.dart|\
+              app/lib/firebase_options.dart|\
+              app/test/app_security_test.dart|\
+              app/test/firmware_qc_contract_test.dart|\
+              app/test/home_notify_ota_copy_test.dart|\
+              app/test/p1_ack_waiters_test.dart|\
+              app/test/p1_command_contract_test.dart|\
+              app/test/p1_frame_decoder_test.dart|\
+              app/test/p1_telemetry_contract_test.dart|\
+              app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt|\
+              firmware/*|hardware/*|app/assets/*|app/android/app/src/main/res/*|\
+              app/android/app/src/androidTest/*|secrets/*|credentials/*|certificates/*|keys/*)
+                return 1
+                ;;
+            esac
+
+            case "$name" in
+              .env*|key.properties|google-services.json|.firebaserc|*firebase*|*signing*)
+                return 1
+                ;;
+            esac
+            case "$path" in
+              *.apk|*.aab|*.aar|*.jar|*.so|*.jks|*.keystore|*.p12|*.pfx|*.pem|*.key|*.crt|*.cer|*.png|*.jpg|*.jpeg|*.webp|*.gif|*.ico)
+                return 1
+                ;;
+              *.lock)
+                [ "$path" = "app/pubspec.lock" ] || return 1
+                ;;
+            esac
+
+            case "$path" in
+              .github/workflows/jexfyz-app-build-trigger.yml|\
+              .github/workflows/jexfyz-app-validation.yml|\
+              app/android/app/build.gradle|app/android/build.gradle|\
+              app/android/settings.gradle|app/android/gradle.properties|\
+              app/android/app/proguard-rules.pro|\
+              app/android/gradle/wrapper/gradle-wrapper.properties|app/android/gradlew|\
+              app/pubspec.yaml|app/pubspec.lock|\
+              docs/templates/BUILD_APP_TASK_TEMPLATE.md|docs/validation/APP_BUILD_NOTES.md|\
+              app/lib/*.dart|app/test/*.dart|\
+              app/android/app/src/main/kotlin/*.kt|app/android/app/src/test/kotlin/*.kt|\
+              app/android/app/src/main/java/*.java|app/android/app/src/test/java/*.java|\
+              app/android/*.gradle|app/android/*.gradle.kts|app/android/*.properties|app/android/*.toml|\
+              app/android/app/*.gradle|app/android/app/*.gradle.kts|\
+              scripts/*.py|scripts/*.sh|tests/repository/*.py)
+                printf 'implementation\n'
+                return 0
+                ;;
+            esac
+            return 1
+          }
+
+          verify_app_repair_domain_v2_contract() {
+            local base_sha="$1"
+            local base_workflow="$RUNNER_TEMP/app-repair-domain-v2-workflow-base.txt"
+            local current_workflow="$RUNNER_TEMP/app-repair-domain-v2-workflow-current.txt"
+            local base_checker="$RUNNER_TEMP/app-repair-domain-v2-checker-base.txt"
+            local current_checker="$RUNNER_TEMP/app-repair-domain-v2-checker-current.txt"
+
+            git show "$base_sha:.github/workflows/jexfyz-app-build-trigger.yml" \
+              | sed -n '/^          # APP_REPAIR_DOMAIN_V2_CONTRACT_START$/,/^          # APP_REPAIR_DOMAIN_V2_CONTRACT_END$/p' > "$base_workflow"
+            sed -n '/^          # APP_REPAIR_DOMAIN_V2_CONTRACT_START$/,/^          # APP_REPAIR_DOMAIN_V2_CONTRACT_END$/p' \
+              .github/workflows/jexfyz-app-build-trigger.yml > "$current_workflow"
+            git show "$base_sha:scripts/check_task_slots.py" \
+              | sed -n '/^# APP_REPAIR_DOMAIN_V2_CONTRACT_START$/,/^# APP_REPAIR_DOMAIN_V2_CONTRACT_END$/p' > "$base_checker"
+            sed -n '/^# APP_REPAIR_DOMAIN_V2_CONTRACT_START$/,/^# APP_REPAIR_DOMAIN_V2_CONTRACT_END$/p' \
+              scripts/check_task_slots.py > "$current_checker"
+
+            test -s "$base_workflow" && test -s "$current_workflow"
+            test -s "$base_checker" && test -s "$current_checker"
+            cmp -s "$base_workflow" "$current_workflow"
+            cmp -s "$base_checker" "$current_checker"
+          }
+          # APP_REPAIR_DOMAIN_V2_CONTRACT_END
+
           source_descendant_diff="$RUNNER_TEMP/je-source-descendant-diff.txt"
           git diff --name-status "$source_sha" "$expected_sha" > "$source_descendant_diff"
           while read -r change path; do
@@ -227,6 +336,12 @@ jobs:
           test "$(git rev-parse "$source_sha^{tree}")" = "$source_tree"
           git cat-file -e "$repair_base^{commit}"
           git merge-base --is-ancestor "$repair_base" "$expected_sha"
+          if [ "$write_scope" = "APP_REPAIR_DOMAIN_V2" ]; then
+            test "$max_cycles" = "UNBOUNDED"
+            test "$build_mode" = "SIGNED_GITHUB_RELEASE"
+            test "$repair_mode" = "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER"
+            verify_app_repair_domain_v2_contract "$repair_base"
+          fi
           test "$validation_sha" = "$source_sha"
           test "$documentation_validation_sha" = "$repair_base"
           [[ "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
@@ -293,19 +408,22 @@ jobs:
             test "$write_scope" != "NONE"
             test "$max_cycles" = "UNBOUNDED"
 
-            IFS=';' read -r -a scope_entries <<< "$write_scope"
-            test "${#scope_entries[@]}" -gt 0
-            for entry in "${scope_entries[@]}"; do
-              entry="$(xargs <<< "$entry")"
-              [[ "$entry" =~ ^(MODIFY|ADD|DELETE)[[:space:]]+[A-Za-z0-9_./-]+$ ]]
-              path="${entry#* }"
-              [[ "$path" != /* ]]
-              [[ "$path" != *..* ]]
-              case "$path" in
-                firmware/*|hardware/*|secrets/*|credentials/*|keys/*|*pubspec.yaml|*pubspec.lock|*gradle-wrapper*|*key.properties|*.jks|*.keystore|*.p12|*.pem|*.lock|.github/workflows/jexfyz-app-build-trigger.yml)
-                  echo "WRITE_SCOPE path is explicitly prohibited: $path"; exit 1 ;;
-              esac
-            done
+            scope_entries=()
+            if [ "$write_scope" != "APP_REPAIR_DOMAIN_V2" ]; then
+              IFS=';' read -r -a scope_entries <<< "$write_scope"
+              test "\${#scope_entries[@]}" -gt 0
+              for entry in "\${scope_entries[@]}"; do
+                entry="$(xargs <<< "$entry")"
+                [[ "$entry" =~ ^(MODIFY|ADD|DELETE)[[:space:]]+[A-Za-z0-9_./-]+$ ]]
+                path="\${entry#* }"
+                [[ "$path" != /* ]]
+                [[ "$path" != *..* ]]
+                case "$path" in
+                  firmware/*|hardware/*|secrets/*|credentials/*|keys/*|*pubspec.yaml|*pubspec.lock|*gradle-wrapper*|*key.properties|*.jks|*.keystore|*.p12|*.pem|*.lock|.github/workflows/jexfyz-app-build-trigger.yml)
+                    echo "WRITE_SCOPE path is explicitly prohibited: $path"; exit 1 ;;
+                esac
+              done
+            fi
 
             diff_file="$RUNNER_TEMP/je-repair-diff.txt"
             git diff --name-status "$repair_base..$expected_sha" > "$diff_file"
@@ -316,14 +434,18 @@ jobs:
                 echo "Unsupported repair diff status: $change"; exit 1 ;;
               esac
               matched=0
-              for allowed in "${scope_entries[@]}"; do
-                allowed="$(xargs <<< "$allowed")"
-                if [ "$allowed" = "$operation $path" ]; then matched=1; break; fi
-              done
-              if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$path"; then matched=1; fi
+              if [ "$write_scope" = "APP_REPAIR_DOMAIN_V2" ]; then
+                domain_class="$(app_repair_domain_v2_classify "$operation" "$path")" || domain_class=""
+                case "$domain_class" in implementation|metadata) matched=1 ;; esac
+              else
+                for allowed in "\${scope_entries[@]}"; do
+                  allowed="$(xargs <<< "$allowed")"
+                  if [ "$allowed" = "$operation $path" ]; then matched=1; break; fi
+                done
+                if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$path"; then matched=1; fi
+              fi
               if [ "$matched" -ne 1 ]; then echo "Unscoped repair change: $operation $path"; exit 1; fi
             done < "$diff_file"
-
             repair_commit_count=0
             while read -r commit_sha; do
               mapfile -t commit_changes < <(git diff-tree --no-commit-id --name-status -r "$commit_sha")
@@ -335,15 +457,28 @@ jobs:
                   echo "Unsupported repair operation $change in $commit_sha"; exit 1 ;;
                 esac
                 matched=0
-                for allowed in "${scope_entries[@]}"; do
-                  allowed="$(xargs <<< "$allowed")"
-                  if [ "$allowed" = "$operation $changed_path" ]; then
-                    matched=1
-                    implementation_changes=$((implementation_changes + 1))
-                    break
-                  fi
-                done
-                if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$changed_path"; then matched=1; fi
+                if [ "$write_scope" = "APP_REPAIR_DOMAIN_V2" ]; then
+                  domain_class="$(app_repair_domain_v2_classify "$operation" "$changed_path")" || domain_class=""
+                  case "$domain_class" in
+                    implementation)
+                      matched=1
+                      implementation_changes=$((implementation_changes + 1))
+                      ;;
+                    metadata)
+                      matched=1
+                      ;;
+                  esac
+                else
+                  for allowed in "\${scope_entries[@]}"; do
+                    allowed="$(xargs <<< "$allowed")"
+                    if [ "$allowed" = "$operation $changed_path" ]; then
+                      matched=1
+                      implementation_changes=$((implementation_changes + 1))
+                      break
+                    fi
+                  done
+                  if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$changed_path"; then matched=1; fi
+                fi
                 if [ "$matched" -ne 1 ]; then
                   echo "Unscoped commit change in $commit_sha: $operation $changed_path"; exit 1
                 fi
