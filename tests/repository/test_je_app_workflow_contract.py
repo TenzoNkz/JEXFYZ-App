@@ -612,11 +612,13 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             len(workflow_lines),
         )
         publisher = "\n".join(workflow_lines[start:end])
-        release_commands = [
-            line.strip()
-            for line in publisher.splitlines()
-            if line.strip().startswith(("if gh release ", "gh release "))
-        ]
+        release_commands = []
+        for line in publisher.splitlines():
+            if line.lstrip().startswith("#"):
+                continue
+            release_commands.extend(
+                re.findall(r"(?:if )?gh release (?:view|upload|edit|create)\\b[^\\n]*", line)
+            )
         self.assertEqual(8, len(release_commands), "Every gh release invocation in the publisher must be explicit.")
         for command in release_commands:
             with self.subTest(command=command):
