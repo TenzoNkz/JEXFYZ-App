@@ -186,6 +186,7 @@ jobs:
           authorization="$(field "Owner authorization")"
           write_objective="$(field "WRITE_OBJECTIVE")"
           write_scope="$(field "WRITE_SCOPE")"
+          domain_activation_state="$(field "Repair domain activation state")"
           max_cycles="$(field "MAX_REPAIR_CYCLES")"
           cycles_used="$(field "REPAIR_CYCLES_USED")"
           retry="$(field "REPAIR_RETRY_ENABLED")"
@@ -195,6 +196,9 @@ jobs:
           test "$build_mode" = "SIGNED_GITHUB_RELEASE"
           test "$repair_mode" = "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER"
           grep -Fq "DEC-BRAIN-024" <<< "$authorization"
+          test "$max_cycles" = "UNBOUNDED"
+          test "$write_scope" = "APP_REPAIR_DOMAIN_V2"
+          test "$domain_activation_state" = "ACTIVE"
           git merge-base --is-ancestor "$source_sha" "$expected_sha"
           is_execution_record_change() {
             local operation="$1"
@@ -343,12 +347,7 @@ jobs:
           test "$(git rev-parse "$source_sha^{tree}")" = "$source_tree"
           git cat-file -e "$repair_base^{commit}"
           git merge-base --is-ancestor "$repair_base" "$expected_sha"
-          if [ "$write_scope" = "APP_REPAIR_DOMAIN_V2" ]; then
-            test "$max_cycles" = "UNBOUNDED"
-            test "$build_mode" = "SIGNED_GITHUB_RELEASE"
-            test "$repair_mode" = "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER"
-            verify_app_repair_domain_v2_contract "$repair_base"
-          fi
+          verify_app_repair_domain_v2_contract "$repair_base"
           test "$validation_sha" = "$source_sha"
           test "$documentation_validation_sha" = "$repair_base"
           [[ "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
