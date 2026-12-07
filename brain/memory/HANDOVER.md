@@ -1,6 +1,6 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** OWNER OVERRIDE — 2026-12-07. The owner transferred the remaining JE Debug status-row parser remediation to the separate Child Eksekusi Code Full lane under READY package `JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001`. Parent Stage A remains COMPLETED history. Child Build App task `JE-DEBUG-APK-LATEST-003` remains BLOCKED at preflight step 3; issue #54 is consumed and its zero-repair/no-retry contract is terminal.
+> **Current disposition:** OWNER OVERRIDE — 2026-12-07. The owner transferred the remaining JE Debug status-row parser remediation to the separate Child Eksekusi Code Full lane under READY package `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`. Parent Stage A remains COMPLETED history. Child Build App task `JE-DEBUG-APK-LATEST-003` remains BLOCKED at preflight step 3; issue #54 is consumed and its zero-repair/no-retry contract is terminal.
 
 ## Current checkpoint
 
@@ -13,7 +13,7 @@
 | Child Build App task | `JE-DEBUG-APK-LATEST-003` — IN_PROGRESS / BLOCKED: `PREFLIGHT_STATUS_ROW_FORMAT_MISMATCH`; `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, retry NO, cycles 0/0. |
 | Consumed trigger | Owner issue [#54](https://github.com/TenzoNkz/JEXFYZ-App/issues/54), OPEN but consumed; Debug run [47701429020](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47701429020) / job `146246137307`, failure at step 3. Do not reuse it. |
 | Debug result | Steps 4–17 were SKIPPED; zero APK/artifacts. No build, QC, upload/download or round-trip validation completed. |
-| Problem memory | [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) — READY_FOR_REPAIR; task 003 remains BLOCKED; the new bounded Code Full successor is READY. |
+| Problem memory | [JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001](../registries/problems/records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) — READY_FOR_REPAIR; task 003 remains BLOCKED; the new test-only Code Full regression package is READY. |
 | Product hold | PAUSED — WAITING_FOR_HARDWARE. BLE/P1, OTA, Firmware, device, physical and whole-App visual acceptance remain out of scope or unverified. |
 
 ## Immediate next action
