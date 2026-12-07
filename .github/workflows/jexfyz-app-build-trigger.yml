@@ -475,26 +475,26 @@ jobs:
           validation_job_id="${BASH_REMATCH[2]}"
 
           validation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$validation_run_id"
-          validation_run_json="$(curl --fail --silent --show-error \\
-            -H "Accept: application/vnd.github+json" \\
-            -H "Authorization: Bearer $GH_TOKEN" \\
-            -H "X-GitHub-Api-Version: 2022-11-28" \\
+          validation_run_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
             "$validation_run_url")"
-          jq -e \\
-            --argjson expected_run_id "$validation_run_id" \\
-            --arg validation_sha "$validation_sha" \\
-            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/jexfyz-app-validation.yml" and .head_branch == "main" and .head_sha == $validation_sha and .event == "push"' \\
+          jq -e \
+            --argjson expected_run_id "$validation_run_id" \
+            --arg validation_sha "$validation_sha" \
+            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/jexfyz-app-validation.yml" and .head_branch == "main" and .head_sha == $validation_sha and .event == "push"' \
             <<< "$validation_run_json" >/dev/null
 
-          validation_jobs_json="$(curl --fail --silent --show-error \\
-            -H "Accept: application/vnd.github+json" \\
-            -H "Authorization: Bearer $GH_TOKEN" \\
-            -H "X-GitHub-Api-Version: 2022-11-28" \\
+          validation_jobs_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
             "$validation_run_url/jobs?per_page=100")"
-          jq -e \\
-            --argjson expected_run_id "$validation_run_id" \\
-            --argjson expected_job_id "$validation_job_id" \\
-            '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Flutter quality checks (non-publishing)")] | length) == 1' \\
+          jq -e \
+            --argjson expected_run_id "$validation_run_id" \
+            --argjson expected_job_id "$validation_job_id" \
+            '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Flutter quality checks (non-publishing)")] | length) == 1' \
             <<< "$validation_jobs_json" >/dev/null
 
           [[ "$documentation_validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
