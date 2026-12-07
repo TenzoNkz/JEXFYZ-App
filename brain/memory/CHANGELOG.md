@@ -9,6 +9,14 @@
 - Previous test-only successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is superseded; its commit and Documentation Validation evidence remain historical. Build task 003 remains terminal BLOCKED after run `47701429020` / job `146246137307` step-3 failure, zero artifacts; issues #52/#53/#54 and tasks 001/002/003 remain consumed and must never be reused.
 - Preserved App identity, dependency lockfile, approved assets, user data, BLE/P1 and OTA safety boundaries. BLE App identity authorization and OTA certificate/secure-boot/anti-rollback risks remain distinct unresolved blockers. No source implementation, Build App trigger, signing, Release, Firmware, device or physical operation was performed by this Diskusi change.
 
+## 2026-12-07 — Expand JE full-App Code WP to continuous Build App repair contract
+
+- Expanded `JE-APP-FULL-REBUILD-001` from 77 to 80 exact MODIFY paths by adding `scripts/check_task_slots.py`, `tests/repository/test_check_task_slots.py` and `docs/templates/BUILD_APP_TASK_TEMPLATE.md`.
+- Source Validation coverage now explicitly includes `tests/repository/**`, `scripts/**` and approved `app/android/**` paths.
+- Code Full must align task-slot checker/tests/template with DEC-BRAIN-024: `MAX_REPAIR_CYCLES=UNBOUNDED` is allowed only for the `SIGNED_GITHUB_RELEASE` / `CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER` task with DEC-BRAIN-024 owner authorization. Preserve historic 1–3-cycle tasks and run-only `WRITE_SCOPE=NONE` / 0-cycle semantics.
+- Every repair attempt retains the original `REPAIR_BASE_SHA`, exact `WRITE_SCOPE`, task-specific commit marker and monotonic `REPAIR_CYCLES_USED`; the Release workflow must verify task/status-row parity and the complete base-to-HEAD diff before signing. Each new SHA requires Source Validation SUCCESS and a fresh owner-authored issue.
+- Updated the Build App starter, template, Build App Notes and problem record so the continuous repair mode is an enforceable repository contract, not just prose.
+
 ---
 
 ## 2026-12-04 — Permanent per-problem repository memory and Diskusi auto-recall
