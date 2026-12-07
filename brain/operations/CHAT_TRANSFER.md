@@ -8,6 +8,14 @@
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
 - **Current BUILD_APP_TASK slot:** NONE until Code Full closes and creates the linked release task. No Build App workflow is triggered by this Code Full package.
 
+### Diskusi continuation verification — 2026-12-07
+
+- This owner prompt continues the existing DEC-BRAIN-024 JE App delivery request; it does not specify a new feature or distinct failure that supersedes the active package. Retain the single active `JE-APP-FULL-REBUILD-001` package without duplication or scope expansion.
+- Re-fetched live `main` and the complete recursive tree (`truncated=false`, 350 entries). The active package contains 80 unique `MODIFY` implementation paths, and all 80 exist in the current tree. Diskusi bookkeeping remains restricted to the active checkpoint and status projection.
+- `JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001` remains `READY_FOR_REPAIR` and is covered by this package. The separate `JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001` remains a Debug-only record outside the normal DEC-BRAIN-024 signed Release path; this package does not resolve or reopen it.
+- `CODE_WORK_PACKAGE` remains `READY_FOR_EXECUTION_COMMAND`; `BUILD_APP_TASK` remains `NONE` until Code Full records terminal Documentation Validation and Flutter Source Validation SUCCESS on the same exact SHA. Diskusi has not run Source Validation, triggered Build App, built an APK or published a Release.
+- Handoff: the dedicated `Eksekusi Code Full!` conversation consumes only `JE-APP-FULL-REBUILD-001` and resolves the current baseline itself. Base SHA, Tree SHA and target-blob identifiers are not owner inputs.
+
 ### CODE_WORK_PACKAGE — JE-APP-FULL-REBUILD-001 — Full JE App source cleanup and delivery-pipeline integrity
 
 - **Status:** READY_FOR_EXECUTION_COMMAND.
