@@ -611,17 +611,17 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             ),
             len(workflow_lines),
         )
-        publisher = "\\n".join(workflow_lines[start:end])
-        release_commands = re.findall(
-            r"(?m)^\\s*(?:if )?gh release (?:view|upload|edit|create)\\b[^\\n]*",
-            publisher,
-        )
+        publisher = "\n".join(workflow_lines[start:end])
+        release_commands = [
+            line.strip()
+            for line in publisher.splitlines()
+            if line.strip().startswith(("if gh release ", "gh release "))
+        ]
         self.assertEqual(8, len(release_commands), "Every gh release invocation in the publisher must be explicit.")
         for command in release_commands:
             with self.subTest(command=command):
                 self.assertIn('--repo "$GITHUB_REPOSITORY"', command)
         self.assertNotIn("actions/checkout@", publisher, "Publisher should not need a checkout when --repo is explicit.")
-        self.assertIn('permissions:\\n      contents: write', workflow_lines[start - 4] if start >= 4 else publisher)
     def test_release_workflow_uses_least_privilege_job_permissions(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         jobs = content.split("jobs:\n", 1)[1]
