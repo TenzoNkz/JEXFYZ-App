@@ -259,6 +259,7 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
                 errors.append("BUILD_APP_TASK: REPAIR_CYCLES_USED must be a non-negative integer.")
         if scope.upper() == "NONE":
             errors.append("BUILD_APP_TASK: continuous signed Release repair requires a non-empty WRITE_SCOPE.")
+            errors.append("BUILD_APP_TASK: UNBOUNDED repair is prohibited for run-only tasks.")
         if not SHA_RE.fullmatch(repair_base):
             errors.append("BUILD_APP_TASK: continuous repair requires a valid REPAIR_BASE_SHA.")
         if state not in {"READY_FOR_BUILD_COMMAND", "IN_PROGRESS"}:

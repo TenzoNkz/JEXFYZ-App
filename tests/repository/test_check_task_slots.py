@@ -137,7 +137,7 @@ class TaskSlotContractTests(unittest.TestCase):
         self.assertTrue(any("BUILD_APP_TASK: NONE requires exactly one" in error for error in errors))
 
     def test_duplicate_none_placeholder_is_rejected(self):
-        checkpoint = none_packets() + "### BUILD_APP_TASK — NONE\n- Status: " + TICK + "NONE" + TICK + "\n"
+        checkpoint = insert_before_end(none_packets(), "### BUILD_APP_TASK — NONE\n- Status: " + TICK + "NONE" + TICK)
         errors = validate(status(), checkpoint, STARTERS)
         self.assertTrue(any("exactly one" in error for error in errors))
 
