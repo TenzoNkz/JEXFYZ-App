@@ -1230,11 +1230,11 @@ jobs:
           DOWNLOADED_SOURCE="$RUNNER_TEMP/release-verify/JEXFYZ-corresponding-source.zip"
 
           mkdir -p "$RUNNER_TEMP/release-verify"
-          gh release download "$RELEASE_TAG" \
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --pattern "JEXFYZ-release.apk" \
             --dir "$RUNNER_TEMP/release-verify" \
             --clobber
-          gh release download "$RELEASE_TAG" \
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --pattern "JEXFYZ-corresponding-source.zip" \
             --dir "$RUNNER_TEMP/release-verify" \
             --clobber
