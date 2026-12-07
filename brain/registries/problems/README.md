@@ -1,11 +1,12 @@
 # JE X FYZ — Problem Memory Index
 
-Last reconciled: 2026-12-07 (Asia/Jakarta).
+Last reconciled: 2026-12-08 (Asia/Jakarta).
 
 This is the canonical discovery index for JE project problems. Every distinct owner complaint, defect, regression, unwanted behavior, requirement conflict, workflow/build/test failure or safety concern that may need follow-up receives one standalone record under `records/`. The index stores a concise summary, lifecycle state and link; the individual record stores the durable diagnosis and recovery context.
 
 ## Active and unresolved problems
 
+| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | READY_FOR_REPAIR | Home Voltage bolt appears soft/doubled at compact size; audit and refine all Home status/action icons and motion. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
 | JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001 | CI / Build App Release | READY_FOR_REPAIR | Signed Release preflight rejects valid backticked BUILD_APP_TASK row because markdown_tick is over-escaped. | [Open record](records/JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001.md) |
