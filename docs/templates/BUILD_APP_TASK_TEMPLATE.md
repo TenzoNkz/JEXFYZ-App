@@ -4,6 +4,7 @@
 - Owner authorization: `DEC-BRAIN-024` — automatic progression to the existing GitHub Release after every build/QC/signing/asset gate passes.
 - Build mode: `SIGNED_GITHUB_RELEASE` (the normal JE path does not require a preceding Debug APK).
 - Repair mode: `CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER`.
+- `REPAIR_CYCLES_USED`: `0` initially; monotonically increment once for each distinct evidence-backed App implementation repair commit. The value must equal the number of implementation repair commits in `REPAIR_BASE_SHA..Exact source SHA`; metadata-only task/status commits are excluded. Never reset or decrease it.
 - Exact source SHA: <40-character current main commit SHA from Code Full closeout or latest validated repair commit>.
 - Exact recursive source tree SHA: <40-character current tree SHA>.
 - Source Validation run/job/result: <run ID> / <successful job ID> / SUCCESS.
@@ -16,7 +17,7 @@
 - `REPAIR_CYCLES_USED`: `0` initially; monotonically increment once for every distinct evidence-backed repair commit/attempt. Never reset or decrement it.
 - `REPAIR_RETRY_ENABLED`: `NO` while READY; `YES` only while IN_PROGRESS after a real failed Build App run/job/step has been recorded and before a new fresh issue trigger.
 - `REPAIR_COMMIT_MARKER`: <unique uppercase marker containing the exact active task ID; must appear in every repair commit>.
-- Failing step record: `NONE` initially; after a failed Build App attempt record the exact run/job/step and concise observed failure before any repair.
+- Failing step record: `NONE` initially; after a failed Build App attempt record the exact run ID / job ID / step name and concise observed failure before any repair.
 - Task/status invariant: the `BUILD_APP_TASK` status row state and the active task packet `Status` must match exactly. The task ID in the status row, packet heading and trigger body must be the same.
 
 ## Trigger contract
