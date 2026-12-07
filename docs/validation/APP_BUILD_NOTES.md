@@ -59,39 +59,43 @@ JE's normal App delivery path is now Diskusi → Code Full → Build App → exi
 - Android `versionName` remains exactly `Telegram @horizontalzzz`; Flutter package version is `1.0.0+3`.
 - Exact asset checksums, signing identity, complete gate evidence, warnings and every historical attempt are preserved in [APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md).
 
-## Authorization and trigger
+## Authorization and trigger — DEC-BRAIN-024
 
-- Only an explicit owner command in the dedicated **Eksekusi Build App!** workspace authorizes the guarded App Build/QC/release workflow.
-- Read the full live `.github/workflows/jexfyz-app-build-trigger.yml` before any trigger. It is issue-triggered only; required title: `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`; required body token: `JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1`.
-- Do not add push/PR release triggers, duplicate a trigger or weaken workflow gates.
-- Preserve Android Gradle `versionName "Telegram @horizontalzzz"`.
-- Produce only the guarded ordinary obfuscated production-signed APK and corresponding source ZIP. Do not produce an App Bundle.
+- Only the dedicated JE **Eksekusi Build App!** lane may create the owner-authored issue event for the active `BUILD_APP_TASK`. Code Full completion and ordinary App pushes must never package, sign or publish.
+- Required title: `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`. The body must contain exactly one task ID and one expected current source SHA, in the schema required by the active task and guarded workflow.
+- The existing signed workflow must verify repository-owner authorship, exact task ID, exact current source SHA and a terminal-success Source Validation run/job on that exact SHA before production signing/build/publication.
+- Every new Build App attempt, including repair continuation, uses a fresh issue event bound to the newly validated SHA. Never reopen/reuse a consumed issue, blindly repeat a no-change failure, or use ordinary push/PR events to trigger publication.
+- The owner has authorized automatic progression from all successful Build App gates to the existing GitHub Release/tag `jexfyz-latest`; no separate second Release command is required for the DEC-BRAIN-024 workstream.
+- Preserve the existing workflow, least-privilege write scope, signing secret/certificate identity and exact Release asset controls. Do not create another release workflow/channel or change signing material.
 
 ## Required release gates
 
-1. Confirm live `main`, intended source SHA, workflow and exact trigger input.
-2. Pass architecture/security/license/dependency checks, Dart analyzer and the full Flutter suite.
-3. Pass Android Gradle packaging and enforce V1/V2/V3 signing plus the pinned production certificate.
-4. Verify source-ZIP path/license/source-marker checks and exact correspondence to the built source.
-5. Confirm Release publication and exact live tag target.
-6. Download the published APK and ZIP; verify asset count, names, sizes, digests and identity against build outputs.
-7. Record actual results, warnings, skips and physical-evidence limits in APP_BUILD_REPORT.md.
+1. Verify current `main`, the active Build App task, owner-authored issue title/marker, task ID, expected source SHA and successful exact-SHA Source Validation run/job.
+2. Pass the existing architecture/security audit, locked dependency resolution, Dart formatter, Flutter analyzer and full Flutter test suite.
+3. Pass Android release packaging and the existing V1/V2/V3 signing checks with the pinned production certificate. Preserve app ID `com.horizontalzzz.jexfyz`, Flutter version `1.0.0+3` and Android version name `Telegram @horizontalzzz`.
+4. Verify the corresponding source ZIP contains the exact source SHA and only approved source paths, with required notices and no secrets.
+5. Publish only to the existing GitHub Release/tag `jexfyz-latest`; verify that the tag points to the exact build source SHA and that exactly one APK plus one matching source archive are present.
+6. Download both assets; verify names, file counts, sizes, SHA-256, byte-for-byte correspondence, APK signature schemes and certificate identity.
+7. Record exact issue/task/source SHA/tree, run/job/step results, repair attempts, tag target, asset IDs/sizes/digests, warnings/skips and residual visual/device limitations in `APP_BUILD_REPORT.md`.
 
-## Evidence-based repair and retry
+## Evidence-based repair and retry — continuous JE repair-to-release
 
-- Diagnose the failing job/step from its actual logs. Repair the root cause; never lower test expectations or bypass a gate.
-- Commit justified repairs to `main`, verify the new source SHA and only then consider a new explicitly authorized trigger.
-- Retry only for a concrete fix or documented transient infrastructure cause; never launch duplicate builds blindly.
-- Stop as BLOCKED when a required permission, runner, secret, external service or owner/device action is unavailable.
-- A successful App package does not authorize Firmware compilation, BIN publication/replacement, Firebase mutation, OTA, flashing or device operations.
-
+- Diagnose every failed job/step from its actual workflow log. Classify it as an App source/test/native-build defect, an in-scope workflow-runtime issue, or a genuine external/owner/dependency/credential/permission/security/safety blocker.
+- Build App may repair observed App source/test/native-build failures only within the exact active task repair envelope. Make the smallest root-cause correction, add or update regression coverage, inspect the complete diff, and preserve every existing test and security/release gate.
+- After every repair commit, wait for terminal Flutter Source Validation SUCCESS on the exact new SHA. Update the active task's exact SHA/tree and successful run/job provenance, then create one fresh owner-authored issue event for that same task and new SHA.
+- Continue evidence-led repair, validation and Build App attempts until the existing `jexfyz-latest` Release and both downloaded assets verify, or a genuine blocker remains. DEC-BRAIN-024 does not use an arbitrary fixed three-cycle cap for this JE task, but it prohibits blind, duplicate, unchanged-source or no-corrective-action retries.
+- Stop when a required secret/certificate/permission/service/runner/dependency is unavailable; a protected BLE/P1/OTA/Firmware/hardware/security change is needed; the Release workflow itself requires modification; the task repair envelope reaches a genuine scope boundary; or evidence-backed corrections no longer exist. Record exact failing run/job/step and the resolver. Workflow-definition defects route to Diskusi/Code Full; Build App must not modify its own signed Release workflow.
+- Do not lower test expectations, hide warnings/errors, weaken signatures/certificates, bypass source validation, alter app identity, publish an AAB/store artifact, or change Firebase/backend/physical operation as a workaround.
 ## History ownership
 
 [APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md) is the append-only source of truth for attempt-by-attempt Build and Validation evidence. [CHANGELOG.md](../../brain/memory/CHANGELOG.md) records dated project decisions and changes. This file intentionally contains only the current package pointer and guarded procedure; do not copy historical attempt narratives back here.
 
 
-## Non-publishing Debug APK validation
+## Optional non-publishing Debug APK validation
 
-Routine Android Debug APK build/QC uses the dedicated `.github/workflows/jexfyz-app-debug-build.yml` workflow. It is separate from the production signed-release workflow above and has only `contents: read` permissions. It requires an owner-authored task trigger (or guarded owner workflow dispatch), exact BUILD_APP_TASK identity and source SHA, locked Pub resolution, formatter/analyzer/tests, Debug APK creation and artifact checksum/round-trip validation.
+The standalone `.github/workflows/jexfyz-app-debug-build.yml` remains available only when an owner-approved task explicitly requests a Debug APK for development/testing. It is not a mandatory predecessor to the normal signed Build App / GitHub Release flow under DEC-BRAIN-024.
 
-The active Child-local BUILD_APP_TASK may authorize bounded build-blocking App/build repairs only through its exact `WRITE_OBJECTIVE` and `WRITE_SCOPE`. `WRITE_SCOPE=NONE` is run-only with `MAX_REPAIR_CYCLES=0`; a non-empty scope lists exact path/operation entries and declares a 1–3 retry cap (default 3). Every retry verifies the complete source-base-to-head diff against WRITE_SCOPE, marker and retry state. Dependency/lockfile changes, signing/secrets, permission escalation, production publication, Firmware and physical operations remain excluded. Never use or repurpose `jexfyz-app-build-trigger.yml` for a Debug APK.
+- Debug remains non-publishing and uses `contents: read`; it must not invoke the signed Release workflow.
+- A standalone Debug task must still verify its exact task identity/source SHA/Source Validation provenance and all formatter/analyzer/test, APK identity, debug-certificate and artifact checksum/round-trip gates.
+- Historical Debug tasks 001/002/003 and issues #52/#53/#54 are consumed. Never reopen or reuse them. Task 003 remains BLOCKED after its single step-3 preflight failure; zero APK/artifacts were produced.
+- A Debug APK success is not a signed Release and does not authorize publication. The normal release path is the signed Build App lane only after exact-SHA source validation.
