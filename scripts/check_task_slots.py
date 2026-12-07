@@ -405,6 +405,9 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         and repair_mode == "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER"
         and owner_authorization == "DEC-BRAIN-024"
     )
+    domain_state_count = _field_count(packet, "Repair domain activation state:")
+    if continuous_mode and domain_state_count != 1:
+        errors.append("BUILD_APP_TASK: continuous signed Release task requires exactly one Repair domain activation state field.")
     if mode_fields_complete and not continuous_mode:
         errors.append("BUILD_APP_TASK: unsupported signed Release mode or owner authorization.")
     cycles_used = 0
