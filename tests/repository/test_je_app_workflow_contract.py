@@ -14,6 +14,22 @@ VALIDATION_WORKFLOW = Path(__file__).resolve().parents[2] / ".github" / "workflo
 
 
 class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
+    def test_signed_release_workflow_has_valid_yaml_syntax(self):
+        """Parse the actual workflow file so GitHub's zero-job config failure cannot recur."""
+        result = subprocess.run(
+            [
+                "ruby",
+                "-e",
+                "require 'yaml'; YAML.parse_file(ARGV.fetch(0)); puts 'YAML syntax parsed'",
+                str(WORKFLOW),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(0, result.returncode, result.stderr + result.stdout)
+        self.assertIn("YAML syntax parsed", result.stdout)
+
     def test_flutter_commands_run_from_app_root(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn(
