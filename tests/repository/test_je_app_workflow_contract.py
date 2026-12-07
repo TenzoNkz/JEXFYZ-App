@@ -592,6 +592,36 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         ):
             self.assertIn(required, preflight)
 
+    def test_publisher_gh_release_commands_always_use_explicit_repository(self):
+        workflow_lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
+        start = next(
+            (
+                index
+                for index, line in enumerate(workflow_lines)
+                if line.strip() == "- name: Publish APK and corresponding source to GitHub Release"
+            ),
+            None,
+        )
+        self.assertIsNotNone(start, "Signed workflow must define the existing Release publisher step.")
+        end = next(
+            (
+                index
+                for index in range(start + 1, len(workflow_lines))
+                if workflow_lines[index].startswith("      - name: ")
+            ),
+            len(workflow_lines),
+        )
+        publisher = "\\n".join(workflow_lines[start:end])
+        release_commands = re.findall(
+            r"(?m)^\\s*(?:if )?gh release (?:view|upload|edit|create)\\b[^\\n]*",
+            publisher,
+        )
+        self.assertEqual(8, len(release_commands), "Every gh release invocation in the publisher must be explicit.")
+        for command in release_commands:
+            with self.subTest(command=command):
+                self.assertIn('--repo "$GITHUB_REPOSITORY"', command)
+        self.assertNotIn("actions/checkout@", publisher, "Publisher should not need a checkout when --repo is explicit.")
+        self.assertIn('permissions:\\n      contents: write', workflow_lines[start - 4] if start >= 4 else publisher)
     def test_release_workflow_uses_least_privilege_job_permissions(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         jobs = content.split("jobs:\n", 1)[1]
