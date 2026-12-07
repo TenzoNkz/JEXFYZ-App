@@ -430,3 +430,36 @@ This section is the current operative Child role policy and supersedes any confl
 - Repair continuation must preserve the exact source ancestry/tree, current task identity, owner/branch restrictions, read-only token permissions, pinned actions, dependency/secret/signing boundaries, APK identity/QC and exactly-one artifact SHA/size/byte-for-byte round trip. No automatic retry loop or permission escalation.
 - Release is a later stage in this same Child Build App conversation and needs separate explicit owner authorization bound to the completed task/source/artifact, version/tag, notes/channel and signing gates. The JE production signed Release workflow remains separate and unchanged. No Debug Build or Code Full event may publish a Release.
 - Exclude dependency/lockfile and toolchain upgrades, secrets/signing, production publication, Firmware, BLE/P1, OTA, device/serial/GPIO, flashing and physical operations unless a separate owner decision explicitly authorizes them.
+
+## DEC-BRAIN-024 — JE simple three-lane App delivery and repair-to-release — owner decision 2026-12-07
+
+This JE-specific owner decision adopts Brain-Memory DEC-BRAIN-024 and supersedes the earlier JE lifecycle clauses only for JE X FYZ App work. It does not change LOGOS or JE Firmware authority.
+
+### The three-lane operating contract
+
+- **Diskusi!** discusses requirements, scope, risks and acceptance; it records the approved decisions and a complete CODE_WORK_PACKAGE in the repository. It does not change App/Firmware implementation source, run Source Validation, trigger Build App or publish Release.
+- **Eksekusi Code Full!** implements all approved App changes and tests in CODE_WORK_PACKAGE. It runs the GitHub Actions read-only Source Validation / repository validation and repairs in-scope source/test/workflow failures until the exact final SHA reaches terminal SUCCESS. It does not run Android packaging or trigger Release. On closeout it records exact SHA/tree and successful run/job provenance, then prepares the linked BUILD_APP_TASK.
+- **Eksekusi Build App!** triggers the existing owner-guarded signed Build App workflow, repairs actual App-source/test/native-build failures within its declared App repair envelope, and re-runs exact-SHA Source Validation before each new build trigger. It continues until the existing GitHub Release/tag jexfyz-latest is published and both Release assets have passed downloaded-byte verification, or a genuine external/owner/dependency/security/safety blocker remains.
+
+### One normal delivery path
+
+1. Diskusi decision and repository CODE_WORK_PACKAGE.
+2. Code Full implementation, regression tests, read-back and GitHub Actions Source Validation until exact-SHA SUCCESS.
+3. Build App issue trigger bound to the exact validated SHA.
+4. Existing signed JE Build App pipeline performs its security/architecture audit, locked dependency check, formatter/analyzer/tests, Android release build, official certificate checks, matching source archive, GitHub Release publication and downloaded APK/source archive verification.
+5. If the Build App workflow reports an App code/build failure, Build App diagnoses the actual step, repairs App code/tests inside the active repair envelope, waits for Source Validation SUCCESS on the new exact SHA, updates task provenance and creates a fresh owner-authored issue trigger. Never reuse a consumed issue or blindly repeat an unchanged failure.
+
+### Repair and Release authorization
+
+- The owner authorizes automatic progression into the existing JE GitHub Release once every Build App gate passes. A separate second Release request is not required for this JE work order. The existing jexfyz-latest Release/tag and existing production signing identity are the only target.
+- A mandatory Debug APK stage is removed from the normal path. The existing non-publishing Debug workflow may be used only for a separately specified test; normal delivery uses the signed Build App/release pipeline directly.
+- No fixed 1–3 repair-cycle cap applies to this JE repair-to-release workstream. Continue only on concrete failure evidence and an evidence-backed root-cause correction. Stop for an actual external/owner/security/credential/dependency/safety blocker, a protected change, or when no justified corrective action remains. Do not perform blind no-change retries or weaken a gate.
+- The Build App repair envelope is App-owned Dart source/tests and explicitly named Android native/build files. It excludes dependency/lockfile changes, new packages/toolchain upgrades, App identity, production credentials or signing changes, permission escalation, Firebase/backend production, Firmware, BLE/P1 protocol/security, protected OTA, device/serial/GPIO, flashing and physical work. A workflow-definition defect routes to Diskusi and Code Full, not self-modification by Build App.
+- Every repair commit must pass the read-only Source Validation workflow on its exact SHA before a fresh Build App issue may be created. The issue body must contain one task ID and one expected source SHA. App source changes never directly trigger signed Release.
+- Publication is limited to the existing GitHub Release. No AAB, Play Store, Firebase App Distribution or other external store/channel publication is authorized.
+
+### Scope of older decisions
+
+- The prior owner-approved Parent Eksekusi takeover in DEC-BRAIN-023 remains historical for the exact BRAIN-JE-LOGOS-CLEAR-001 package and its consumed tasks/issues. It does not authorize future JE work from Parent Eksekusi; future JE work uses the three Child lanes above.
+- Task 003 and issues #52/#53/#54 remain consumed immutable history. They are never revived or reused.
+- Preserve independent counters and the dedicated Diskusi!, Eksekusi Code Full! and Eksekusi Build App! conversations.
