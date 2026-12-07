@@ -156,6 +156,8 @@ jobs:
           source_tree="$(field "Exact recursive source tree SHA")"
           validation="$(field "Source Validation run/job/result")"
           validation_sha="$(field "Source Validation exact SHA")"
+          documentation_validation="$(field "Documentation Validation run/job/result")"
+          documentation_validation_sha="$(field "Documentation Validation exact SHA")"
           repair_base="$(field "REPAIR_BASE_SHA")"
           build_mode="$(field "Build mode")"
           repair_mode="$(field "Repair mode")"
@@ -171,15 +173,24 @@ jobs:
           test "$build_mode" = "SIGNED_GITHUB_RELEASE"
           test "$repair_mode" = "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER"
           grep -Fq "DEC-BRAIN-024" <<< "$authorization"
-          test "$source_sha" = "$expected_sha"
+          git merge-base --is-ancestor "$source_sha" "$expected_sha"
+          git diff --quiet "$source_sha" "$expected_sha" -- \
+            .github/workflows/jexfyz-app-validation.yml \
+            .github/workflows/jexfyz-app-build-trigger.yml \
+            .github/workflows/jexfyz-app-debug-build.yml \
+            app/android scripts tests/repository \
+            app/analysis_options.yaml app/pubspec.yaml app/pubspec.lock \
+            app/lib app/test app/assets
           [[ "$source_sha" =~ ^[0-9a-f]{40}$ ]]
           [[ "$source_tree" =~ ^[0-9a-f]{40}$ ]]
           [[ "$repair_base" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$documentation_validation_sha" =~ ^[0-9a-f]{40}$ ]]
           [[ "$cycles_used" =~ ^[0-9]+$ ]]
           test "$(git rev-parse "$source_sha^{tree}")" = "$source_tree"
           git cat-file -e "$repair_base^{commit}"
           git merge-base --is-ancestor "$repair_base" "$expected_sha"
-          test "$validation_sha" = "$expected_sha"
+          test "$validation_sha" = "$source_sha"
+          test "$documentation_validation_sha" = "$repair_base"
           [[ "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
           validation_run_id="${BASH_REMATCH[1]}"
           validation_job_id="${BASH_REMATCH[2]}"
@@ -192,8 +203,8 @@ jobs:
             "$validation_run_url")"
           jq -e \\
             --argjson expected_run_id "$validation_run_id" \\
-            --arg expected_sha "$expected_sha" \\
-            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/jexfyz-app-validation.yml" and .head_branch == "main" and .head_sha == $expected_sha and .event == "push"' \\
+            --arg validation_sha "$validation_sha" \\
+            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/jexfyz-app-validation.yml" and .head_branch == "main" and .head_sha == $validation_sha and .event == "push"' \\
             <<< "$validation_run_json" >/dev/null
 
           validation_jobs_json="$(curl --fail --silent --show-error \\
@@ -207,11 +218,36 @@ jobs:
             '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Flutter quality checks (non-publishing)")] | length) == 1' \\
             <<< "$validation_jobs_json" >/dev/null
 
+          [[ "$documentation_validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
+          documentation_run_id="${BASH_REMATCH[1]}"
+          documentation_job_id="${BASH_REMATCH[2]}"
+          documentation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$documentation_run_id"
+          documentation_run_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$documentation_run_url")"
+          jq -e \
+            --argjson expected_run_id "$documentation_run_id" \
+            --arg documentation_sha "$documentation_validation_sha" \
+            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/documentation-validation.yml" and .head_branch == "main" and .head_sha == $documentation_sha and .event == "push"' \
+            <<< "$documentation_run_json" >/dev/null
+          documentation_jobs_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$documentation_run_url/jobs?per_page=100")"
+          jq -e \
+            --argjson expected_run_id "$documentation_run_id" \
+            --argjson expected_job_id "$documentation_job_id" \
+            '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Markdown references and checker tests")] | length) == 1' \
+            <<< "$documentation_jobs_json" >/dev/null
+
           if [ "$task_state" = "READY_FOR_BUILD_COMMAND" ]; then
             test "$retry" = "NO"
             test "$failure" = "NONE"
             test "$cycles_used" = "0"
-            test "$repair_base" = "$expected_sha"
+            test "$repair_base" = "$source_sha"
             test "$max_cycles" = "UNBOUNDED"
           else
             test "$retry" = "YES"
@@ -238,7 +274,7 @@ jobs:
               local path="$2"
               [ "$operation" = "MODIFY" ] || return 1
               case "$path" in
-                brain/operations/CHAT_TRANSFER.md|brain/operations/00_WORK_STATUS.md) return 0 ;;
+                *.md|brain/operations/CHAT_TRANSFER.md|brain/operations/00_WORK_STATUS.md) return 0 ;;
                 *) return 1 ;;
               esac
             }
@@ -298,10 +334,11 @@ jobs:
           test "$write_objective" != "NONE"
           [[ "$marker" =~ ^[A-Z0-9][A-Z0-9-]{7,63}$ ]]
           [[ "$marker" == *"$task_id"* ]]
+          current_source_tree_sha="$(git rev-parse "$expected_sha^{tree}")"
           echo "source_sha=$expected_sha" >> "$GITHUB_OUTPUT"
-          echo "source_tree_sha=$source_tree" >> "$GITHUB_OUTPUT"
+          echo "source_tree_sha=$current_source_tree_sha" >> "$GITHUB_OUTPUT"
           echo "task_id=$task_id" >> "$GITHUB_OUTPUT"
-          echo "Validated task $task_id against exact main SHA $expected_sha and Source Validation run/job $validation_run_id/$validation_job_id."
+          echo "Validated task $task_id on current main SHA $expected_sha; task source SHA $source_sha passed exact Source Validation run/job $validation_run_id/$validation_job_id with all filtered source paths unchanged, and Documentation Validation run/job $documentation_run_id/$documentation_job_id passed on repair base $repair_base."
 
   build:
     needs: preflight

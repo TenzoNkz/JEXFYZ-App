@@ -23,7 +23,7 @@
 
 ## Trigger contract
 
-- Build workflow: `.github/workflows/jexfyz-app-build-trigger.yml` — owner-authored issue event only. Before signing/build/publication it must verify exact title/token, repository-owner authorship, one task ID, one expected current source SHA, matching active task slot/packet, and terminal-success Source Validation run/job on the exact same SHA.
+- Build workflow: `.github/workflows/jexfyz-app-build-trigger.yml` — owner-authored issue event only. Before signing/build/publication it must verify exact title/token, repository-owner authorship, one task ID, the current main SHA, matching active task slot/packet, exact Source Validation run/job on the task source SHA, and exact Documentation Validation run/job on the initial repair base. The preflight permits only Markdown/status-only descendants after the validated source SHA; every path in the Source Validation push filter must remain byte-identical. This prevents unrelated documentation/status commits from forcing source SHA refreshes.
 - Trigger title: `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`.
 - Trigger body (one fresh owner-authored issue per attempt):
   ~~~text

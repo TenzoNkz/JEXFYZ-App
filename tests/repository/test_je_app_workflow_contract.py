@@ -51,6 +51,35 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         ):
             self.assertIn(required, preflight)
 
+    def test_signed_release_preflight_verifies_documentation_validation_run_and_job(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
+        for required in (
+            "Documentation Validation run/job/result",
+            "Documentation Validation exact SHA",
+            'test "$documentation_validation_sha" = "$repair_base"',
+            "/actions/runs/$documentation_run_id",
+            "/jobs?per_page=100",
+            '.path == ".github/workflows/documentation-validation.yml"',
+            '.head_branch == "main"',
+            '.head_sha == $documentation_sha',
+            '.status == "completed"',
+            '.conclusion == "success"',
+            '.event == "push"',
+            '.id == $expected_job_id',
+            '"Markdown references and checker tests"',
+        ):
+            self.assertIn(required, preflight)
+
+    def test_documentation_only_commits_do_not_invalidate_source_validation(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
+        self.assertIn('git merge-base --is-ancestor "$source_sha" "$expected_sha"', preflight)
+        self.assertIn('git diff --quiet "$source_sha" "$expected_sha" --', preflight)
+        self.assertIn('*.md|brain/operations/CHAT_TRANSFER.md', preflight)
+        self.assertIn('app/lib app/test app/assets', preflight)
+        self.assertIn('tests/repository', preflight)
+
     def test_signed_release_preflight_verifies_exact_sha_source_validation_api(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
@@ -58,12 +87,15 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             "actions: read",
             "contents: read",
             "Source Validation run/job",
-            'test "$validation_sha" = "$expected_sha"',
+            'test "$validation_sha" = "$source_sha"',
+            'git merge-base --is-ancestor "$source_sha" "$expected_sha"',
+            'git diff --quiet "$source_sha" "$expected_sha" --',
+            "app/android scripts tests/repository",
             "/actions/runs/$validation_run_id",
             "/jobs?per_page=100",
             '.path == ".github/workflows/jexfyz-app-validation.yml"',
             '.head_branch == "main"',
-            '.head_sha == $expected_sha',
+            '.head_sha == $validation_sha',
             '.status == "completed"',
             '.conclusion == "success"',
             ".event == \"push\"",
