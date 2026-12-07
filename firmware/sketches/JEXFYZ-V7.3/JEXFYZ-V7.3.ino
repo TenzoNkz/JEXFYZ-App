@@ -4,8 +4,8 @@
  * Safety contract: preserve cooperative millis() timing, safe outputs, radio ownership,
  * voltage/Peltier transitions, and Local/Online OTA recovery semantics.
  * Version contract: FW_VERSION below must match this filename; keep exactly one active .ino.
- * The owner confirms this revision was compiled and OTA-updated to the sold unit; this comment
- * is documentation, not independent compile, BIN-provenance, or hardware-test evidence.
+ * This V7.3 source has not been compiled, packaged, flashed, or hardware-tested by Code Full.
+ * The owner will perform Arduino-ESP32 Core 3.3.7 compilation and device acceptance manually.
  */
 
 #include <Arduino.h>
