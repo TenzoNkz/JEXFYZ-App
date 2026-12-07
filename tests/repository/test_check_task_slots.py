@@ -55,6 +55,7 @@ def build_packet(
     repair_mode: str = "",
     owner_authorization: str = "",
     cycles_used: str = "",
+    domain_activation_state: str = "",
     source_sha: str = SHA,
     validation_sha: str = SHA,
     validation: str = RUNS,
@@ -72,6 +73,8 @@ def build_packet(
         extra += f"- Owner authorization: {owner_authorization}\n"
     if cycles_used != "":
         extra += f"- REPAIR_CYCLES_USED: {cycles_used}\n"
+    if domain_activation_state:
+        extra += f"- Repair domain activation state: {domain_activation_state}\n"
     return f"""<!-- ACTIVE_CHECKPOINT_START -->
 ### CODE_WORK_PACKAGE — NONE
 - Status: {TICK}NONE{TICK}
@@ -119,6 +122,7 @@ def continuous_packet(**overrides: str) -> str:
         "repair_mode": "CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER",
         "owner_authorization": "DEC-BRAIN-024",
         "cycles_used": "0",
+        "domain_activation_state": "ACTIVE",
     }
     values.update(overrides)
     return build_packet(**values)
@@ -401,6 +405,58 @@ class TaskSlotContractTests(unittest.TestCase):
         packet = continuous_packet(write_scope=APP_REPAIR_DOMAIN_V2_TOKEN)
         errors = validate(status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"), packet, STARTERS)
         self.assertEqual(errors, [])
+
+    def test_signed_release_task_keeps_legacy_scope_only_while_v2_is_pending(self):
+        pending = continuous_packet(
+            write_scope=ALLOWED,
+            domain_activation_state="PENDING",
+        )
+        pending_errors = validate(
+            status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
+            pending,
+            STARTERS,
+        )
+        self.assertEqual([], pending_errors)
+
+        missing_state = continuous_packet(write_scope=ALLOWED, domain_activation_state="")
+        missing_errors = validate(
+            status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
+            missing_state,
+            STARTERS,
+        )
+        self.assertTrue(
+            any("Repair domain activation state=PENDING" in error for error in missing_errors),
+            missing_errors,
+        )
+
+        active_legacy = continuous_packet(
+            write_scope=ALLOWED,
+            domain_activation_state="ACTIVE",
+        )
+        active_errors = validate(
+            status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
+            active_legacy,
+            STARTERS,
+        )
+        self.assertTrue(
+            any("Repair domain activation state=PENDING" in error for error in active_errors),
+            active_errors,
+        )
+
+    def test_v2_domain_cannot_be_used_before_explicit_activation(self):
+        pending_v2 = continuous_packet(
+            write_scope=APP_REPAIR_DOMAIN_V2_TOKEN,
+            domain_activation_state="PENDING",
+        )
+        errors = validate(
+            status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
+            pending_v2,
+            STARTERS,
+        )
+        self.assertTrue(
+            any("requires Repair domain activation state=ACTIVE" in error for error in errors),
+            errors,
+        )
 
     def test_app_repair_domain_v2_is_rejected_for_debug_finite_and_run_only_tasks(self):
         debug_packet = build_packet(write_scope=APP_REPAIR_DOMAIN_V2_TOKEN)
