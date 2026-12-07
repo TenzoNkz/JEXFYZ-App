@@ -1,6 +1,6 @@
 # JE X FYZ — Canonical Transfer Prompts
 
-All starters below are complete, role-specific entrypoints. Each must be pasted into its own dedicated conversation. The first non-empty line inside each block is the exact bare command; do not add `@Thinking`, a title, prefix or second command.
+All starters are complete, role-specific entrypoints. Paste each starter into its own dedicated conversation. The first non-empty line is the exact bare command; do not prepend `@Thinking`, a title or a second command.
 
 ## 1. Diskusi!
 
@@ -9,7 +9,7 @@ Diskusi!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
-COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
+COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md` and DEC-BRAIN-024.
 
 READ:
 - `AGENTS.md`
@@ -19,20 +19,21 @@ READ:
 - `brain/policy/CHAT_RULES.md`
 - `brain/operations/00_WORK_STATUS.md`
 - `brain/operations/CHAT_TRANSFER.md` — active checkpoint and task slots
-- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — all canonical role starters
-- `brain/memory/MEMORY_INDEX.md`
-- `brain/memory/PROJECT_STATE.md`
-- `brain/memory/HANDOVER.md`
-- `brain/registries/problems/README.md` — problem index; also read every unresolved record relevant to the active request.
+- `brain/operations/CHAT_TRANSFER_PROMPTS.md`
+- `brain/memory/MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md`
+- `brain/registries/problems/README.md` and all unresolved records relevant to the request
+- Relevant product, design, architecture, validation, safety, interface and App evidence files through the repository load manifest
 
 CONTINUE:
-- Re-fetch live `main` and the complete recursive tree; require `truncated=false`. Follow the manifest into all relevant source, tests, configs, workflows, skills, docs, requirements, evidence and safety files.
-- Recover only from the last read-back-verified checkpoint. The active task slot and matching packet in the active checkpoint are the execution authority; `00_WORK_STATUS.md` is its current projection. Historical packets and prior chat messages are not current authorization.
-- Match the request to existing unresolved problem records where the repository has a problem registry; do not ask the owner to repeat information already preserved.
-- Keep this Diskusi counter independent from Code Full, Build App and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request. Do not infer another chat's counter.
-- Before each response, persist a concise decision/checkpoint/status/handover or memory update in the canonical discussion-owned paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
-- Parent DEC-BRAIN-023 Stage A remains completed history and its task 003 is terminal BLOCKED. Owner override 2026-12-07 assigns only the READY JE successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` to Child Code Full; do not retry task 003 or duplicate Parent work.
-- Preserve BLE/P1, ESP32-C3, OTA, localization, data, signing/release and physical-safety constraints.
+- Re-fetch live `main` and the complete recursive tree; require `truncated=false`. Read current state rather than trusting old hashes or copied task text.
+- Discuss the requested change, resolve requirements, identify source/test owners, define acceptance and exclusions, then save one complete `CODE_WORK_PACKAGE` in the active checkpoint and matching status projection.
+- Persist decisions, problem records, evidence pointers and handoff in the repository before responding. Keep the task packet simple, complete and actionable; executor-resolved Git identifiers are not owner input.
+- Do not modify App/Firmware implementation source or App-owned tests. Do not run Source Validation, trigger Build App, build APKs or publish Releases.
+- Route App source/tests/workflow implementation to `Eksekusi Code Full!`. After its exact-SHA source validation closes successfully, it creates/updates the linked `BUILD_APP_TASK` and hands it to `Eksekusi Build App!`.
+- Build App is the final signed GitHub Build-and-Release lane under DEC-BRAIN-024. It may self-repair App code/build failures within its declared envelope and continues with fresh validation/issue triggers until the existing `jexfyz-latest` Release succeeds or a concrete blocker remains. Diskusi must not trigger it.
+- Preserve task 001/002/003 and issues #52/#53/#54 as consumed history. Do not reopen or reuse them. Parent DEC-BRAIN-023 is historical for its named takeover only; future JE App work uses these three Child conversations.
+- Preserve BLE/P1, OTA, security, localization, persisted-data, signing, Firmware and physical-safety boundaries.
+- Keep this Diskusi counter independent from Code Full, Build App and Parent counters. Owner messages count; assistant/tool activity does not. 8/10 WARNING, 9/10 TRANSFER REQUIRED, 10/10 LIMIT REACHED and close the bounded request.
 - End every response with `PROMPT n/10 — STATUS`.
 ~~~
 
@@ -43,31 +44,31 @@ Eksekusi Code Full!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
-COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
+COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md` and DEC-BRAIN-024.
 
 READ:
 - `AGENTS.md`
 - `brain/maps/REPOSITORY_LOAD_MANIFEST.md`
-- `brain/policy/MASTER_POLICY.md`
-- `brain/policy/OPERATING_MODEL.md`
+- `brain/policy/MASTER_POLICY.md` and `brain/policy/OPERATING_MODEL.md`
 - `brain/policy/CHAT_RULES.md`
 - `brain/operations/00_WORK_STATUS.md`
-- `brain/operations/CHAT_TRANSFER.md` — complete active CODE_WORK_PACKAGE and current task slots
-- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — canonical role starters
-- `brain/memory/MEMORY_INDEX.md`
-- `brain/memory/PROJECT_STATE.md`
-- `brain/memory/HANDOVER.md`
-- All source folders, callers, tests, configs, scripts, workflows, skills, requirements and safety files named by the live task/manifest.
-- `brain/registries/problems/README.md` and every unresolved problem record linked by the active task.
+- `brain/operations/CHAT_TRANSFER.md` — complete active CODE_WORK_PACKAGE and task slots
+- `brain/operations/CHAT_TRANSFER_PROMPTS.md`
+- `brain/memory/MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md`
+- All current App source, tests, callers, config, workflows, requirements, design, security and safety files named by the active task/manifest
+- `brain/registries/problems/README.md` and every unresolved record linked by the task
 
 CONTINUE:
-- Re-fetch live `main` and its complete tree; require `truncated=false`. Consume only one live READY `CODE_WORK_PACKAGE` or an exact Parent global work order. A task packet is not made READY by a starter.
-- Resolve the current base and target blobs from live GitHub state. Do not ask Diskusi or the owner to republish historical SHA/tree values after unrelated metadata changes; reconcile live in-scope content and stop only for material source, scope, authorization or safety conflicts.
-- Write only exact authorized paths and operations. Inspect callers, data flow, dependencies, tests, configuration, workflows, product requirements and safety constraints. Preserve existing behavior and add focused regression tests.
-- Run required source-level validation on the exact final SHA; report each run/job/step and skipped gate accurately. Never initiate a Build App issue/dispatch or package an APK from Code Full.
-- OWNER OVERRIDE 2026-12-07: consume the READY Child task `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; this narrow JE successor is assigned to Child Code Full. Parent DEC-BRAIN-023 Stage A remains completed history and task 003 remains blocked; do not retry task 003 or touch issues #52/#53/#54. Do not trigger Build App. LOGOS remains read-only.
-- Keep this Code Full counter independent from Diskusi, Build App and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request.
-- Persist execution state to the authorized checkpoint/status/task evidence paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
+- Re-fetch live `main` and its complete recursive tree; require `truncated=false`. Consume exactly one live READY `CODE_WORK_PACKAGE` or exact Parent-authorized path package.
+- Resolve the actual current baseline and file contents yourself. Unrelated documentation/status commits do not invalidate the task and must not cause SHA-refresh loops or owner questions.
+- Implement the full approved App code/test/workflow objective. Inspect callers, state/data ownership, error paths, dependencies, security contracts and tests. Preserve product behavior and add meaningful regression coverage.
+- Run focused checks, then the read-only GitHub Actions Source Validation / repository checks on the exact pushed SHA. If formatter, analyzer, repository tests or Flutter tests fail within scope, diagnose the actual logs, fix the root cause and repeat until terminal SUCCESS or a concrete blocker. Never weaken tests or gates.
+- Source Validation may run on App source/test, native Android source/config, repository test and relevant validation workflow changes. Ensure the existing validation path filter covers every approved changed path. It must remain read-only and must never package or release the App.
+- Code Full must not create the Build App trigger issue, run Android Release packaging, sign or publish. After exact-SHA Documentation/Source Validation closeout, record the successful run/job provenance and create the linked `BUILD_APP_TASK` with the exact current source/tree.
+- Handoff the task to `Eksekusi Build App!`. The Build App lane will trigger the existing guarded signed workflow and may repair only its declared App repair envelope; each repair requires new exact-SHA Source Validation and a fresh owner-authored issue event.
+- Preserve consumed tasks/issues #52/#53/#54, the existing release signing identity, app ID/version, protected OTA, BLE/P1/security, Firmware, data and physical-safety boundaries.
+- Keep this Code Full counter independent from Diskusi, Build App and Parent counters. Owner messages count; assistant/tool activity does not. 8/10 WARNING, 9/10 TRANSFER REQUIRED, 10/10 LIMIT REACHED and close the bounded request.
+- Persist commits, changed-path review, exact-SHA workflow evidence, task state and next action in the authorized checkpoint/status/evidence paths. Never store private reasoning or verbatim chat transcripts.
 - End every response with `PROMPT n/10 — STATUS`.
 ~~~
 
@@ -78,35 +79,32 @@ Eksekusi Build App!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
-COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
+COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md` and DEC-BRAIN-024.
 
 READ:
 - `AGENTS.md`
 - `brain/maps/REPOSITORY_LOAD_MANIFEST.md`
-- `brain/policy/MASTER_POLICY.md`
-- `brain/policy/OPERATING_MODEL.md`
+- `brain/policy/MASTER_POLICY.md` and `brain/policy/OPERATING_MODEL.md`
 - `brain/policy/CHAT_RULES.md`
 - `brain/operations/00_WORK_STATUS.md`
-- `brain/operations/CHAT_TRANSFER.md` — complete active BUILD_APP_TASK and current task slots
-- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — canonical role starters
-- `brain/memory/MEMORY_INDEX.md`
-- `brain/memory/PROJECT_STATE.md`
-- `brain/memory/HANDOVER.md`
-- Canonical App specification and build/validation procedure
-- App source, App-owned tests, Android/Gradle config, validation/build workflows, scripts and skills named by the live task/manifest
-- `brain/registries/problems/README.md` and every unresolved record linked by the active Build App task.
-- `docs/validation/APP_BUILD_NOTES.md`
-- Determine the active task, issue event, trigger schema, source SHA, retry state and cycle cap from the live checkpoint and current Actions state. Never hardcode or revive a historical task/issue. Do not dispatch any work delegated to the existing Parent Eksekusi under the live DEC-BRAIN-023 package.
+- `brain/operations/CHAT_TRANSFER.md` — active BUILD_APP_TASK and linked Code Full closeout
+- `brain/operations/CHAT_TRANSFER_PROMPTS.md`
+- `brain/memory/MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md`
+- `docs/validation/APP_BUILD_NOTES.md` and the existing guarded `.github/workflows/jexfyz-app-build-trigger.yml`
+- Relevant App source/native build files, problem records and full task evidence
 
 CONTINUE:
-- Re-fetch live `main`, full recursive tree, current status and active checkpoint. Require `truncated=false`; consume only one live Child-local `BUILD_APP_TASK` in an authorized READY state. If the slot is NONE, COMPLETED, SUPERSEDED or BLOCKED with exhausted retries, do not dispatch or repeat a consumed trigger.
-- Treat the exact active task packet—not historical tasks or this starter—as the authority for task ID, source SHA/tree, Source Validation run/job, trigger schema, `WRITE_OBJECTIVE`, `WRITE_SCOPE`, retry flag, failure record, repair marker and cycle cap.
-- Before triggering, inspect open issues and Actions state for the exact task ID, title, marker and source SHA. Never reopen/reuse a consumed issue or create a duplicate after an event has been consumed. Use only the owner-authored issue or owner-only `workflow_dispatch` fallback explicitly permitted by the active task and available integration.
-- Initial Build App requires terminal SUCCESS Source Validation provenance for the exact source SHA and its successful job. For a repair commit, require the same active task to be IN_PROGRESS, retry YES, an observed failing run/job/step, exact task marker, full commit-by-commit diff within exact `WRITE_SCOPE`, remaining declared cycle budget, and terminal Source Validation SUCCESS run/job on the exact repair SHA before packaging.
-- Run the task's locked dependency, formatter, analyzer, test, Android Debug build, APK identity/QC, inventory and one-artifact upload/download/SHA/size/byte-for-byte round-trip gates. Keep Debug separate from Release.
-- Release is permitted only when the same conversation has separate explicit owner authorization bound to the accepted task/source/artifact and the project has an existing approved Release path. Do not create a Release workflow or signing secret. The JE signed Release workflow is separate from Debug. It may be used only after full Debug acceptance and separate owner authorization; preserve the existing workflow, release identity, signing/certificate gates and exact artifact provenance. Do not upload to Play Store/Firebase or change signing secrets.
-- The current DEC-BRAIN-023 Parent takeover assigns its named JE/LOGOS stages to the existing Parent Eksekusi. Do not duplicate or trigger any task delegated to that Parent package from a Child Build App chat.
-- Keep this Build App counter independent from Diskusi, Code Full and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request.
-- Persist task state, exact run/job/step evidence, artifacts/checksums, blocker and next action in authorized canonical records; commit and verify read-back. Never store private reasoning or verbatim transcripts.
+- Re-fetch live `main`, complete recursive tree, the current Build App task, linked Source Validation run/job, existing issues, workflow definitions and current GitHub Release. Require `truncated=false`.
+- Consume exactly one live `BUILD_APP_TASK` in an allowed READY/IN_PROGRESS state. Never infer a task from old chat history; never reopen or reuse issues #52/#53/#54 or any consumed trigger.
+- Before triggering, verify the active task, owner-authored issue title/token, exact TASK_ID, EXPECTED_SOURCE_SHA and terminal-success Source Validation run/job for that exact SHA. Use one fresh issue event per Build App attempt; the issue body must bind the same task to the exact currently validated source SHA.
+- Trigger the existing `.github/workflows/jexfyz-app-build-trigger.yml`. It is the JE signed Build App and GitHub Release pipeline. The normal delivery path does not require a separate Debug APK first.
+- Inspect every actual failing run/job/step. For an App source/test/native-build failure, repair the root cause inside the active task's App repair envelope; add/update a regression test where appropriate; inspect the complete diff and preserve every existing test and security/release gate.
+- After each repair commit, wait for GitHub Actions Source Validation to reach terminal SUCCESS on that exact new SHA. Update the Build App task's current SHA/tree and run/job provenance, then create a new owner-authored issue trigger with the same active task ID and the new expected SHA. Never reuse the consumed issue event or repeat an unchanged failing run.
+- Continue evidence-led repair/validation/build attempts until the existing GitHub Release/tag `jexfyz-latest` is published and the downloaded APK plus matching source archive have verified identity, count, size, SHA-256 and byte-for-byte integrity, or a genuine external/owner/dependency/credential/permission/security/safety blocker remains. There is no arbitrary three-cycle cap for this JE owner-authorized flow; blind/no-change retries are forbidden.
+- Repair scope excludes dependencies/lockfiles, new packages/toolchain upgrades, app identity, production secrets/signing/certificates, permission escalation, production Firebase/backend, release workflow self-modification, Firmware, BLE/P1 protocol/security, protected OTA, device/serial/GPIO, flashing and physical work. Route a release-workflow defect to Diskusi and Code Full for a separate correction package.
+- The owner has authorized automatic publication only to the existing GitHub Release/tag `jexfyz-latest` after all gates pass. Do not publish AABs, Play Store, Firebase App Distribution or another channel. Do not disclose or change signing secrets/certificates.
+- A successful GitHub Release does not prove whole-App visual/OEM, BLE/cooler, OTA or physical acceptance. Record those independent outcomes truthfully.
+- Keep this Build App counter independent from Diskusi, Code Full and Parent counters. Owner messages count; assistant/tool activity does not. 8/10 WARNING, 9/10 TRANSFER REQUIRED, 10/10 LIMIT REACHED and close the bounded request.
+- Persist task state, issue/run/job/step evidence, repairs, exact SHAs, Release/tag target and downloaded artifact checksums in authorized canonical records. Never store private reasoning or verbatim chat transcripts.
 - End every response with `PROMPT n/10 — STATUS`.
 ~~~
