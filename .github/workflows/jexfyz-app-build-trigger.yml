@@ -353,7 +353,7 @@ jobs:
             local current_step_names="$RUNNER_TEMP/app-release-protected-steps-current"
             local base_step="$RUNNER_TEMP/app-release-protected-step-base"
             local current_step="$RUNNER_TEMP/app-release-protected-step-current"
-            local step_name
+            local step_name marker
 
             git show "$base_sha:.github/workflows/jexfyz-app-build-trigger.yml" > "$base_workflow"
 
