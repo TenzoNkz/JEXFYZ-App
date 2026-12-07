@@ -42,6 +42,8 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             "github.event.issue.user.login == github.repository_owner",
             "TASK_ID=",
             "EXPECTED_SOURCE_SHA=",
+            "parse_issue_trigger()",
+            'trigger_values="$(parse_issue_trigger "$ISSUE_BODY")"',
             "marker_count=",
             "task_line_count=",
             "source_line_count=",
@@ -50,6 +52,105 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             "fetch-depth: 0",
         ):
             self.assertIn(required, preflight)
+
+    def _run_issue_trigger_parser(self, body: str):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        parser_match = re.search(
+            r"(?ms)^          parse_issue_trigger\(\) \{\n.*?^          \}\n",
+            content,
+        )
+        self.assertIsNotNone(parser_match, "Workflow must define the tested issue-body parser.")
+        parser_source = "\n".join(
+            line[10:] if line.startswith("          ") else line
+            for line in parser_match.group(0).splitlines()
+        )
+        command = "set -euo pipefail\n" + parser_source + '\nparse_issue_trigger "$1"'
+        return subprocess.run(
+            ["bash", "-c", command, "issue-trigger-parser-test", body],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    def test_issue_trigger_parser_accepts_exactly_one_task_and_source_sha(self):
+        task_id = "JE-APP-REPAIR-TO-RELEASE-001"
+        source_sha = "a" * 40
+        body = "\n".join(
+            [
+                "JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1",
+                "TASK_ID=" + task_id,
+                "EXPECTED_SOURCE_SHA=" + source_sha,
+            ]
+        )
+        result = self._run_issue_trigger_parser(body)
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual([task_id, source_sha], result.stdout.splitlines())
+
+    def test_issue_trigger_parser_rejects_duplicate_or_malformed_fields(self):
+        marker = "JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1"
+        task = "JE-APP-REPAIR-TO-RELEASE-001"
+        sha = "a" * 40
+        invalid_bodies = {
+            "missing marker": "\n".join(["TASK_ID=" + task, "EXPECTED_SOURCE_SHA=" + sha]),
+            "duplicate marker": "\n".join([marker, marker, "TASK_ID=" + task, "EXPECTED_SOURCE_SHA=" + sha]),
+            "missing task": "\n".join([marker, "EXPECTED_SOURCE_SHA=" + sha]),
+            "duplicate task": "\n".join([marker, "TASK_ID=" + task, "TASK_ID=" + task, "EXPECTED_SOURCE_SHA=" + sha]),
+            "missing source SHA": "\n".join([marker, "TASK_ID=" + task]),
+            "duplicate source SHA": "\n".join([marker, "TASK_ID=" + task, "EXPECTED_SOURCE_SHA=" + sha, "EXPECTED_SOURCE_SHA=" + sha]),
+            "malformed task ID": "\n".join([marker, "TASK_ID=bad task", "EXPECTED_SOURCE_SHA=" + sha]),
+            "malformed source SHA": "\n".join([marker, "TASK_ID=" + task, "EXPECTED_SOURCE_SHA=ABC123"]),
+        }
+        for case, body in invalid_bodies.items():
+            with self.subTest(case=case):
+                result = self._run_issue_trigger_parser(body)
+                self.assertNotEqual(0, result.returncode, case)
+
+    def test_release_repair_scope_allows_only_the_active_status_and_checkpoint_records(self):
+        content = WORKFLOW.read_text(encoding="utf-8")
+        parser_match = re.search(
+            r"(?ms)^          is_execution_record_change\(\) \{\n.*?^          \}\n",
+            content,
+        )
+        self.assertIsNotNone(parser_match, "Signed Release preflight must define the exact metadata allowlist.")
+        parser_source = "\n".join(
+            line[10:] if line.startswith("          ") else line
+            for line in parser_match.group(0).splitlines()
+        )
+        command = (
+            "set -euo pipefail\n"
+            + parser_source
+            + '\nis_execution_record_change "$1" "$2"'
+        )
+        for path in ("brain/operations/CHAT_TRANSFER.md", "brain/operations/00_WORK_STATUS.md"):
+            result = subprocess.run(
+                ["bash", "-c", command, "release-metadata-allowlist-test", "MODIFY", path],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(0, result.returncode, result.stderr)
+        for operation, path in (
+            ("ADD", "brain/operations/CHAT_TRANSFER.md"),
+            ("DELETE", "brain/operations/00_WORK_STATUS.md"),
+            ("MODIFY", "docs/validation/APP_BUILD_NOTES.md"),
+            ("MODIFY", "README.md"),
+            ("MODIFY", "brain/operations/OTHER.md"),
+            ("MODIFY", "app/lib/main.dart"),
+            ("MODIFY", ".github/workflows/jexfyz-app-build-trigger.yml"),
+        ):
+            result = subprocess.run(
+                ["bash", "-c", command, "release-metadata-allowlist-test", operation, path],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertNotEqual(0, result.returncode, path)
+        self.assertIn('git diff --name-status "$source_sha" "$expected_sha"', content)
+        self.assertIn('if [ "$change" != "M" ] || ! is_execution_record_change "MODIFY" "$path"; then', content)
+        self.assertIn(
+            'if [ "$matched" -ne 1 ] && is_execution_record_change "$operation" "$path"; then',
+            content,
+        )
 
     def test_signed_release_preflight_verifies_documentation_validation_run_and_job(self):
         content = WORKFLOW.read_text(encoding="utf-8")
@@ -75,8 +176,10 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         content = WORKFLOW.read_text(encoding="utf-8")
         preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
         self.assertIn('git merge-base --is-ancestor "$source_sha" "$expected_sha"', preflight)
+        self.assertIn('git diff --name-status "$source_sha" "$expected_sha"', preflight)
         self.assertIn('git diff --quiet "$source_sha" "$expected_sha" --', preflight)
-        self.assertIn('*.md|brain/operations/CHAT_TRANSFER.md', preflight)
+        self.assertIn('brain/operations/CHAT_TRANSFER.md|brain/operations/00_WORK_STATUS.md', preflight)
+        self.assertNotIn('*.md|', preflight)
         self.assertIn('app/lib app/test app/assets', preflight)
         self.assertIn('tests/repository', preflight)
 

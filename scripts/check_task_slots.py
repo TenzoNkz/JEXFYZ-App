@@ -14,6 +14,29 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 STATUS_VALUES = {"DRAFT", "BLOCKED", "READY_FOR_BUILD_COMMAND", "IN_PROGRESS", "COMPLETED", "SUPERSEDED"}
 
 
+APP_REPAIR_ANDROID_BUILD_PATHS = frozenset(
+    {
+        "app/android/app/build.gradle",
+        "app/android/build.gradle",
+        "app/android/settings.gradle",
+        "app/android/gradle.properties",
+        "app/android/app/proguard-rules.pro",
+    }
+)
+APP_REPAIR_KOTLIN_ROOTS = (
+    "app/android/app/src/main/kotlin/",
+    "app/android/app/src/test/kotlin/",
+)
+
+
+def _is_app_repair_path(path: str) -> bool:
+    if path in APP_REPAIR_ANDROID_BUILD_PATHS:
+        return True
+    if path.startswith(("app/lib/", "app/test/")) and path.endswith(".dart"):
+        return True
+    return any(path.startswith(root) for root in APP_REPAIR_KOTLIN_ROOTS) and path.endswith(".kt")
+
+
 def _slot(status: str, name: str) -> str:
     rows = re.findall(rf"^\|\s*{re.escape(name)}\s*\|\s*(.*?)\s*\|", status, re.M)
     if len(rows) != 1:
@@ -92,6 +115,13 @@ def _scope_errors(scope: str) -> list[str]:
         )
         if prohibited:
             errors.append(f"BUILD_APP_TASK: prohibited high-impact or dependency path: {path}")
+            continue
+        if not _is_app_repair_path(path):
+            errors.append(
+                "BUILD_APP_TASK: path is outside the approved App repair envelope "
+                "(App Dart, Flutter tests, named Kotlin source or approved Android build file): "
+                f"{path}"
+            )
     return errors
 
 

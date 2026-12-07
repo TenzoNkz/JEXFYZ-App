@@ -4,7 +4,7 @@
 - Owner authorization: `DEC-BRAIN-024` — automatic progression to the existing GitHub Release after every build/QC/signing/asset gate passes.
 - Build mode: `SIGNED_GITHUB_RELEASE` (the normal JE path does not require a preceding Debug APK).
 - Repair mode: `CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER`.
-- `REPAIR_CYCLES_USED`: `0` initially; monotonically increment once for each distinct evidence-backed App implementation repair commit. The value must equal the number of implementation repair commits in `REPAIR_BASE_SHA..Exact source SHA`; metadata-only task/status commits are excluded. Never reset or decrease it.
+- `REPAIR_CYCLES_USED`: `0` initially; increment exactly once for each distinct evidence-backed App implementation repair commit. The value must equal the number of implementation repair commits in `REPAIR_BASE_SHA..Exact source SHA`. Metadata-only task/status commits and failed attempts without an implementation repair commit are excluded. Never reset or decrease it.
 - Exact source SHA: <40-character current main commit SHA from Code Full closeout or latest validated repair commit>.
 - Exact recursive source tree SHA: <40-character current tree SHA>.
 - Source Validation run/job/result: <run ID> / <successful job ID> / SUCCESS.
@@ -15,7 +15,6 @@
 - `WRITE_OBJECTIVE`: `REPAIR_APP_BUILD_OR_QC_FAILURES` — correct evidence-backed App source/test/native-build failures without changing product requirements or weakening gates.
 - `WRITE_SCOPE`: <exact semicolon-separated MODIFY/ADD/DELETE App-owned paths; no wildcards>. It may include approved `app/lib/**`, `app/test/**`, named Kotlin App source paths and individually listed Android build files, but must never include the Release workflow, dependency/lockfile, secrets/certificates, app identity, protected OTA/BLE/Firmware or physical paths.
 - `MAX_REPAIR_CYCLES`: `UNBOUNDED` — valid only for the DEC-BRAIN-024 signed GitHub Release task with the exact `Repair mode` and owner authorization above. This does not permit blind or unchanged retries.
-- `REPAIR_CYCLES_USED`: `0` initially; monotonically increment once for every distinct evidence-backed repair commit/attempt. Never reset or decrement it.
 - `REPAIR_RETRY_ENABLED`: `NO` while READY; `YES` only while IN_PROGRESS after a real failed Build App run/job/step has been recorded and before a new fresh issue trigger.
 - `REPAIR_COMMIT_MARKER`: <unique uppercase marker containing the exact active task ID; must appear in every repair commit>.
 - Failing step record: `NONE` initially; after a failed Build App attempt record the exact run ID / job ID / step name and concise observed failure before any repair.

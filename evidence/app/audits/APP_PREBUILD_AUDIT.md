@@ -15,6 +15,158 @@
 
 ---
 
+## CODE_FULL audit — JE-APP-FULL-REBUILD-001 — baseline 2026-12-07
+
+**Disposition: live 80-path static audit completed; targeted workflow/task-contract hardening prepared for exact-SHA hosted validation.** This report is a source/caller/test review, not a claim of Flutter CI, native Android, whole-App visual, BLE/device or physical acceptance.
+
+- Baseline: TenzoNkz/JEXFYZ-App, main, 02155db09f271cf57a7a7f47e227d5822805d5c4. The live recursive tree contained 350 entries and returned truncated=false. All 80 package-authorized MODIFY paths existed and were fetched from live main.
+- Ownership: app/lib/main.dart DashboardScreen remains the only Flutter BLE/GATT/P1/session/command/telemetry owner. Native MainActivity supplies platform bridges and public Android utilities. FloatingMonitorService owns only its WindowManager overlay renderer and receives values through the existing Flutter bridge. Floating Monitor config, model, state, store, bridge and view remain separated.
+- Existing P1 regression: P1WriteSessionFence is already owned by Dashboard, captures a session generation before command/heartbeat queueing, rejects stale queued writes after a GATT session change, begins a fresh generation at connect and invalidates on disconnect. Existing regression tests cover reconnect-generation rejection, command ACK mapping and telemetry confirmation. No P1 wire format, UUID, command/ACK vocabulary or readiness gate was changed.
+- Protected boundaries: App ID com.horizontalzzz.jexfyz and Android versionName Telegram @horizontalzzz remain unchanged; secure storage keys, Floating Monitor schema v2/channel/method contract, BLE/P1, native service identity, Firmware, OTA and hardware paths are not changed by this package.
+
+### Verified findings and changes
+
+1. Validation Only is already main-only, contents:read, formatter read-only, analyzer and full Flutter suite only. Its path filter already includes app/android, scripts, tests/repository, App Dart/tests/assets and the Build App trigger workflows. No additional path filter edit is needed.
+2. Signed Release preflight already validates owner-open issue, exact task ID and source SHA, current main, task slots, source tree, Source Validation and Documentation Validation API run/job provenance, least-privilege job permissions, signer identity and release artifact integrity. A bypass was found: arbitrary Markdown changes could be treated as post-validation metadata. The implementation narrows that exception to MODIFY of only brain/operations/CHAT_TRANSFER.md and brain/operations/00_WORK_STATUS.md, and checks every descendant path from the validated source SHA to current main.
+3. Issue body validation had only lexical/structural repository coverage. The same inline Bash parser is now extracted into parse_issue_trigger and directly executed by regression tests against valid, missing, duplicated and malformed marker/task/SHA bodies.
+4. Build App WRITE_SCOPE previously accepted arbitrary exact paths outside the intended repair envelope, including documentation, workflows, repository tools/tests and AndroidManifest. The checker now permits App Dart, Flutter test Dart, Kotlin App source/test, and only five individually enumerated Android build files. Existing denials for Firmware, hardware, signing, credentials, dependencies, lockfiles and self-editing release/debug workflows remain.
+5. BUILD_APP_TASK_TEMPLATE duplicated REPAIR_CYCLES_USED and used inconsistent “attempt” semantics. It now defines a single counter aligned with preflight: the count equals evidence-backed implementation repair commits in REPAIR_BASE_SHA..Exact source SHA; metadata-only task/status commits and failed attempts with no implementation repair commit are excluded.
+6. No existing test or release gate has been removed, weakened or bypassed. Repository regression tests were added for the actual Bash trigger parser, the exact two-file metadata allowlist, the App-only Build App repair path allowlist and one canonical repair-counter template field.
+
+### 80-path inventory and requirement traceability
+
+All listed paths were inspected in the live baseline. “No source edit” means the audit found no evidence-backed defect justifying a broad rewrite; it does not imply device/runtime verification.
+
+#### Native Android source (4)
+
+| Path | Owner and linked contract/tests | Finding / disposition |
+|---|---|---|
+| app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/FloatingMonitorService.kt | Native WindowManager overlay lifecycle, geometry, drag/resize and telemetry presentation; floating_monitor_bridge_test, floating_monitor_layout_contract_test, device_copy_notification_contract_test, github_actions_workflow_contract_test. | Renderer does not own BLE; no edit; Android/OEM overlay remains NOT VERIFIED. |
+| app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/JeForegroundService.kt | Existing connected-device foreground notification lifecycle; AndroidManifest and device_copy_notification_contract_test. | No second BLE client or service-contract change; runtime NOT VERIFIED. |
+| app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/JexNotificationUtils.kt | Shared notification construction/content intent; device_copy_notification_contract_test. | Returns to existing Activity; no channel/ID changes. |
+| app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt | Native MethodChannel host, permissions/settings, phone battery and notifications; main.dart callers, floating bridge and device_copy_notification_contract_test. | No bridge/permission edits; Kotlin/Android execution NOT RUN. |
+
+#### Flutter production source (31)
+
+| Path | State/data owner and main regression trace | Disposition |
+|---|---|---|
+| app/lib/app_bootstrap.dart | Bootstrap/tamper/cloud ordering; app_bootstrap_test (6). | Existing restore and failure ordering retained. |
+| app/lib/app_root.dart | Root MaterialApp/theme/navigation; widget_test and settings/theme coverage. | No competing root/theme owner found. |
+| app/lib/app_security.dart | Official-build platform gate; app_security_test (4), widget_test. | Fail-closed behavior retained; no identity bypass. |
+| app/lib/app_settings.dart | AppLanguage/theme/value model, secure settings and KnownCooler stores; app_settings_model_test (13), app_settings_store_test (17), localization_contract_test. | Storage identity/schema and defaults retained. |
+| app/lib/connection_scan_coordinator.dart | Manual/passive/one-shot scan arbitration; connection_scan_coordinator_test (14). | FIFO, generation invalidation and lifecycle ownership retained. |
+| app/lib/connection_scan_state.dart | Connection empty/error/service priority and display name; connection_scan_state_test (16). | Unknown/disconnected copy remains explicit. |
+| app/lib/connection_sheet.dart | Manual sheet, Bluetooth permissions and scanner lifecycle; connection state/coordinator tests, device_copy_notification_contract_test, widget_test. | No scan/connect ownership change; physical BLE not tested. |
+| app/lib/dashboard_control_components.dart | Shared switches, toggles and Adaptive choices; dashboard_control_components_test (3), widget_test. | Unknown hardware remains disabled; semantics/geometry preserved. |
+| app/lib/dashboard_control_tabs.dart | Dashboard tab content/callback composition; widget_test, firmware_qc_contract_test, localization_contract_test. | Callbacks continue to route to Dashboard owner. |
+| app/lib/dashboard_display_menu.dart | Disconnected/Adaptive/Lock Voltage precedence and informational lock view; dashboard_display_menu_test (6), widget_test. | No new Connect action or lock bypass. |
+| app/lib/dashboard_home_tab.dart | Home content/telemetry rendering; widget_test, dashboard_battery_telemetry_contract_test (2). | Physical metrics remain sourced from Dashboard telemetry. |
+| app/lib/dashboard_shared_components.dart | Cards, transitions and section titles; dashboard_shared_components_test (3), jex_design_tokens_test. | Shared visual roles retained. |
+| app/lib/dashboard_temperature_tab.dart | Temperature controls and range state; temperature_accessibility_test (4), widget_test. | Limits, endpoints and target geometry preserved. |
+| app/lib/floating_monitor.dart | Flutter overlay controller, settings and lifecycle; floating_monitor_layout_contract_test (16), floating_monitor_accessibility_test, widget_test. | Single Flutter lifecycle owner retained; native visual runtime NOT VERIFIED. |
+| app/lib/floating_monitor_bridge.dart | je_x_fyz/floating platform channel; floating_monitor_bridge_test (10), workflow contract tests. | Existing methods/payloads/failure semantics retained. |
+| app/lib/floating_monitor_models.dart | Config/telemetry/runtime DTO, schema migration; floating_monitor_layout_contract_test, widget_test. | Schema v2 and legacy metric migration retained. |
+| app/lib/floating_monitor_settings_view.dart | Stateless overlay setting renderer; floating_monitor_accessibility_test and layout tests. | Presentation only; no new service or BLE owner. |
+| app/lib/floating_monitor_state.dart | Process-local overlay configuration/telemetry notifiers; layout tests. | Single state owner retained. |
+| app/lib/floating_monitor_store.dart | Secure persisted overlay configuration; floating_monitor_store_test (4), layout tests. | Key/schema and storage failure behavior retained. |
+| app/lib/home_notify.dart | Localized safety/device/OTA notification text; app_protocol_notify_contract_test (2), home_notify_ota_copy_test (9), localization/widget tests. | No OTA state-machine change. |
+| app/lib/jex_animated_glyph.dart | Compact action glyph; widget_test. | Static action behavior retained. |
+| app/lib/jex_animated_icon.dart | Telemetry animation state/ticker/painter; widget_test motion/reduced-motion suite. | Lifecycle/reduced-motion contracts retained. |
+| app/lib/jex_design_tokens.dart | Semantic colors, 360-dp canvas, geometry, motion and typography; jex_design_tokens_test (11), shared component/widget tests. | No parallel tokens or palette shift. |
+| app/lib/led_controls.dart | LED preview, mode/color selection; led_controls_accessibility_test, widget_test. | Firmware mode IDs and preview state retained. |
+| app/lib/main.dart | Sole Dashboard BLE/GATT/P1/session/command/telemetry and OTA coordinator; P1 tests, firmware_qc_contract_test (27), firmware_touch_adaptive_sync_test (3), widget_test (123), usage_statistics_test (31). | Existing P1 generation fence covered by regression. Generic BLE write error output can include raw command text, and OTA has a password-bearing PASS command; logged as a separate security concern, not changed under the frozen OTA boundary. |
+| app/lib/p1_ack_waiters.dart | FIFO ACK waiter ownership; p1_ack_waiters_test (6), P1 command tests. | Timeout/cancel/disconnect order retained. |
+| app/lib/p1_command_contract.dart | Pure ACK/telemetry/write policy and write-session generation fence; p1_command_contract_test (12). | ACK remains separate from physical output telemetry. |
+| app/lib/p1_frame_decoder.dart | P1 newline/SYNC frame parser; p1_frame_decoder_test (8). | Atomic, partial and oversized frame handling retained. |
+| app/lib/p1_telemetry_contract.dart | Pure P1 key/value parser; p1_telemetry_contract_test (7), firmware QC and widget tests. | Protocol casing and ACK/telemetry separation retained. |
+| app/lib/settings_pages.dart | Settings and preference subpages; settings_pages_accessibility_test, Floating Monitor layout and widget tests. | Theme, locale and navigation contracts retained. |
+| app/lib/usage_statistics.dart | Local SQLite recorder, bounded queue, analytics and charts; usage_statistics_test (31), widget/localization tests. | Local schema v2 and retention retained; production SQLite migration/long-run profiles NOT RUN. |
+
+#### Flutter App tests and shared test helpers (32)
+
+| Path | Linked test coverage | Disposition |
+|---|---|---|
+| app/test/app_bootstrap_test.dart | 6 bootstrap/tamper/cloud failure cases. | Existing cases retained. |
+| app/test/app_protocol_notify_contract_test.dart | 2 P1 protocol and stale notice cases. | Retained. |
+| app/test/app_security_test.dart | 4 official-build fail-closed cases. | Retained. |
+| app/test/app_settings_model_test.dart | 13 model/default/serialization/theme cases. | Retained. |
+| app/test/app_settings_store_test.dart | 17 persistence/default/storage failure cases. | Retained. |
+| app/test/connection_scan_coordinator_test.dart | 14 scanner arbitration/generation/FIFO cases. | Retained. |
+| app/test/connection_scan_state_test.dart | 16 connection state/name/accessibility cases. | Retained. |
+| app/test/dashboard_battery_telemetry_contract_test.dart | 2 phone battery source/heartbeat cases. | Retained. |
+| app/test/dashboard_control_components_test.dart | 3 control state/geometry/semantics cases. | Retained. |
+| app/test/dashboard_display_menu_test.dart | 6 lock precedence, action and viewport/locale/theme cases. | Retained. |
+| app/test/dashboard_shared_components_test.dart | 3 shared card/section token cases. | Retained. |
+| app/test/device_copy_notification_contract_test.dart | 7 API, notification, overlay/offline and OTA copy cases. | Retained. |
+| app/test/firmware_qc_contract_test.dart | 27 static Firmware/App safety, OTA, BLE and telemetry contracts. | Retained; Firmware was read-only. |
+| app/test/firmware_touch_adaptive_sync_test.dart | 3 Touch/Adaptive authority and synchronization cases. | Retained. |
+| app/test/floating_monitor_accessibility_test.dart | 1 localized slider semantics/viewport/theme case. | Retained. |
+| app/test/floating_monitor_bridge_test.dart | 10 method/argument/error/runtime-state cases. | Retained. |
+| app/test/floating_monitor_layout_contract_test.dart | 16 ownership, schema, geometry and presentation cases. | Retained; not native screenshot evidence. |
+| app/test/floating_monitor_store_test.dart | 4 schema/storage/failure cases. | Retained. |
+| app/test/github_actions_workflow_contract_test.dart | 12 Dart workflow/security/release contract cases. | Retained. |
+| app/test/home_notify_ota_copy_test.dart | 9 safe OTA result/localization cases. | Retained; no OTA execution. |
+| app/test/jex_design_tokens_test.dart | 11 semantic token/geometry/motion cases. | Retained. |
+| app/test/led_controls_accessibility_test.dart | 1 localized 48-dp LED action case. | Retained. |
+| app/test/localization_contract_test.dart | 10 EN/ID parity, placeholders and safety semantics cases. | Retained. |
+| app/test/p1_ack_waiters_test.dart | 6 FIFO/cancel/timeout/disconnect waiter cases. | Retained. |
+| app/test/p1_command_contract_test.dart | 12 session fence/command/ACK/telemetry/readiness cases. | Retained. |
+| app/test/p1_frame_decoder_test.dart | 8 atomic/split/oversized frame cases. | Retained. |
+| app/test/p1_telemetry_contract_test.dart | 7 telemetry parsing/casing/ACK separation cases. | Retained. |
+| app/test/settings_pages_accessibility_test.dart | 1 Settings root/subpage locale/theme/width matrix. | Retained; no Android screenshot. |
+| app/test/support/source_contract_helpers.dart | Shared lexical source-fragment assertion helper. | Helper only; no standalone test declaration. |
+| app/test/temperature_accessibility_test.dart | 4 localized target/range/viewport cases. | Retained. |
+| app/test/usage_statistics_test.dart | 31 analytics/freshness/queue/retention/local storage/widget cases. | Retained; fake/injected repository is not a real migration fixture. |
+| app/test/widget_test.dart | 123 App/dashboard/motion/localization/telemetry/accessibility regressions. | Retained; widget coverage is not Android/OEM screenshot proof. |
+
+#### Android App build configuration (5)
+
+| Path | Contract | Disposition |
+|---|---|---|
+| app/android/app/build.gradle | App id/namespace, SDK, version and production signing config. | App id com.horizontalzzz.jexfyz; versionName Telegram @horizontalzzz; minSdk 24, targetSdk 36, compileSdk 37; no changes. |
+| app/android/build.gradle | Root Android build plugins/configuration. | No toolchain or dependency changes. |
+| app/android/settings.gradle | Flutter/Android plugin management and project inclusion. | No wrapper/plugin changes. |
+| app/android/gradle.properties | Gradle runtime/JVM behavior. | No memory/daemon changes. |
+| app/android/app/proguard-rules.pro | Native entrypoint/MethodChannel keep rules. | No keep-rule weakening. |
+
+#### Workflow and Code Full repository support (8)
+
+| Path | Contract and tests | Disposition |
+|---|---|---|
+| .github/workflows/jexfyz-app-validation.yml | Main-only read-only source checks; test_je_app_workflow_contract.py. | Existing path filter already covers repo tests, scripts, app/android and signed/debug workflows; contents:read and no package/release stage. |
+| .github/workflows/jexfyz-app-build-trigger.yml | Signed Release owner trigger, exact-SHA preflight, repair scope, signing and asset integrity; test_je_app_workflow_contract.py. | Narrowed metadata descendant allowlist; executable issue-body parser; original signer and Release gates retained. |
+| tests/repository/test_je_app_workflow_contract.py | Live workflow source parser/guard/release tests. | Added parser and metadata-allowlist execution regressions. |
+| scripts/check_task_slots.py | Exact task/status/SHA/cycle/scope slot validator. | New App-only repair WRITE_SCOPE path allowlist. |
+| tests/repository/test_check_task_slots.py | Task-slot schema/continuous mode/scope regression suite. | Positive/negative App repair envelope and one-counter template tests added. |
+| docs/templates/BUILD_APP_TASK_TEMPLATE.md | Canonical future Build App task packet. | Duplicate counter field removed; semantics now align with implementation commit counting. |
+| docs/validation/APP_BUILD_NOTES.md | DEC-BRAIN-024 workflow and release procedure. | Explicit App-only repair paths and two-file metadata descendant rule added. |
+| evidence/app/audits/APP_PREBUILD_AUDIT.md | Full current 80-path source/caller/test/requirements/workflow audit. | This traceability snapshot; hosted exact-SHA validation still pending. |
+
+### Requirement-to-test/evidence matrix
+
+| Requirement | Source of truth | Regression coverage | Evidence boundary |
+|---|---|---|---|
+| Official-build verification/bootstrap fail-closed | app_security.dart, app_bootstrap.dart, MainActivity.kt | app_security_test, app_bootstrap_test, widget_test | Source and hosted tests only; native verification runtime NOT RUN. |
+| One BLE/GATT/session owner and scan arbitration | main.dart, connection_scan_coordinator.dart, connection_sheet.dart | connection_scan_coordinator_test, connection_scan_state_test, widget_test | Static/hosted checks; no physical BLE session. |
+| P1 framing, ACK sequencing, session freshness and telemetry authority | p1_frame_decoder, p1_ack_waiters, p1_command_contract, p1_telemetry_contract, main.dart | Four P1 test files, Firmware QC, Touch Adaptive sync | Regression contracts; no hardware BLE validation. |
+| Safe control/unknown state, display lock and temperature controls | dashboard controls/tabs/display/home/temperature | dashboard component/menu/temperature tests, widget_test | Widget/source coverage; no physical output validation. |
+| Settings persistence, language and theme | app_settings.dart, settings_pages.dart | model/store/accessibility/localization tests | Mocked/unit/widget tests; no user data migration. |
+| Floating Monitor schema/channel/ownership/native bridge | Flutter floating modules and Kotlin bridge/service | bridge/store/layout/accessibility/device copy tests | Flutter/static contracts; WindowManager/OEM runtime NOT VERIFIED. |
+| Notifications/permissions and API compatibility | home_notify.dart, MainActivity.kt, foreground services | device-copy, localization and widget tests | Static/Flutter coverage; native notification runtime NOT RUN. |
+| Usage Statistics data freshness, retention and bounded queue | usage_statistics.dart | usage_statistics_test and widget tests | Fake/injected repository plus source contracts; real SQLite migration and 1h/6h/24h profiling NOT RUN. |
+| Visual hierarchy, canvas, locale/theme, accessibility and motion | Dashboard, settings, tokens, controls, icons | widget/token/settings/temperature/LED tests | Whole-App visual acceptance NOT VERIFIED; no source-bound screenshot matrix in this package. |
+| Read-only Source Validation | jexfyz-app-validation.yml | test_je_app_workflow_contract.py | Path filter verified statically; exact-SHA hosted run pending. |
+| Signed Release task/source/provenance/security | jexfyz-app-build-trigger.yml, task checker and template | Python workflow/task-slot tests and Dart workflow contract tests | Preflight hardening source added; no Build App issue/run was created. |
+
+### Separate risks and explicit non-claims
+
+- BLE App identity remains BLOCKED as recorded in docs/interfaces/BLE_APP_AUTH.md. Bonded Just Works plus SYNC_READY is not proof of official App identity; no backend enrollment or Firmware security change was made.
+- OTA remains protected/frozen by docs/safety/OTA_PROTECTION.md. The existing generic BLE write exception log in main.dart includes the raw command string; the OTA password command uses PASS:<password>. This is a separate potential credential-log exposure; no change was made because OTA/security remediation requires separate Diskusi scope and authorization.
+- Local Flutter, Dart, Gradle, ADB and emulator execution were not available from this repository interface. Do not claim local formatter/analyzer/Flutter/Android checks; hosted Actions on the final exact SHA are the required validation.
+- No current Android/Kotlin runtime, OEM notification/WindowManager, whole-App screenshot matrix, native overlay proof, real SQLite migration fixture or multi-hour statistics profile was observed. Whole-App visual status remains VISUAL NOT VERIFIED.
+- No Build App issue or signed workflow was triggered. No APK, Android release package, signing, GitHub Release/tag/asset, Firebase production operation, Firmware compile/BIN/OTA/flash, BLE hardware connection or physical cooler test was performed.
+
+
 ## Historical CODE_FULL checkpoint — WP10 FINAL CLOSURE COMPLETED — 2026-11-29
 
 **Disposition: WP10 COMPLETED.** The owner issued a fresh explicit @Thinking Eksekusi Code! command authorizing exactly this final work package. No next package was started.

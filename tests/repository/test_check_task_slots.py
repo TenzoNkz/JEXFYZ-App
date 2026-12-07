@@ -197,10 +197,40 @@ class TaskSlotContractTests(unittest.TestCase):
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
         self.assertTrue(any("prohibited high-impact or dependency path" in error for error in errors))
 
-    def test_exact_task_scope_is_not_restricted_to_fixed_folders(self):
-        packet = build_packet(write_scope="MODIFY docs/validation/APP_BUILD_NOTES.md")
-        errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
-        self.assertEqual(errors, [])
+    def test_build_app_scope_accepts_only_app_source_tests_and_approved_android_build_files(self):
+        allowed_paths = (
+            "app/lib/main.dart",
+            "app/test/support/source_contract_helpers.dart",
+            "app/android/app/src/main/kotlin/com/horizontalzzz/jexfyz/MainActivity.kt",
+            "app/android/app/src/test/kotlin/com/horizontalzzz/jexfyz/MainActivityTest.kt",
+            "app/android/app/build.gradle",
+            "app/android/build.gradle",
+            "app/android/settings.gradle",
+            "app/android/gradle.properties",
+            "app/android/app/proguard-rules.pro",
+        )
+        for path in allowed_paths:
+            with self.subTest(path=path):
+                packet = build_packet(write_scope=f"MODIFY {path}")
+                errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
+                self.assertEqual(errors, [])
+
+    def test_build_app_scope_rejects_docs_workflows_repository_tools_and_manifest(self):
+        forbidden_paths = (
+            "docs/validation/APP_BUILD_NOTES.md",
+            ".github/workflows/jexfyz-app-validation.yml",
+            "tests/repository/test_je_app_workflow_contract.py",
+            "scripts/check_task_slots.py",
+            "app/android/app/src/main/AndroidManifest.xml",
+        )
+        for path in forbidden_paths:
+            with self.subTest(path=path):
+                packet = build_packet(write_scope=f"MODIFY {path}")
+                errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
+                self.assertTrue(
+                    any("outside the approved App repair envelope" in error for error in errors),
+                    errors,
+                )
 
     def test_build_workflow_self_write_is_rejected(self):
         packet = build_packet(write_scope="MODIFY .github/workflows/jexfyz-app-debug-build.yml")
@@ -349,6 +379,22 @@ class TaskSlotContractTests(unittest.TestCase):
         packet = build_packet(cycles="2", cycles_used="3")
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
         self.assertTrue(any("cannot exceed MAX_REPAIR_CYCLES" in error for error in errors))
+
+
+    def test_build_app_template_declares_one_implementation_commit_repair_counter(self):
+        template_path = Path(__file__).resolve().parents[2] / "docs" / "templates" / "BUILD_APP_TASK_TEMPLATE.md"
+        template = template_path.read_text(encoding="utf-8")
+        declarations = re.findall(r"(?m)^- .REPAIR_CYCLES_USED.:.*$", template)
+        self.assertEqual(1, len(declarations))
+        declaration = declarations[0]
+        for required in (
+            "increment exactly once",
+            "implementation repair commits",
+            "REPAIR_BASE_SHA..Exact source SHA",
+            "metadata-only task/status commits",
+            "failed attempts without an implementation repair commit are excluded",
+        ):
+            self.assertIn(required, declaration)
 
 
 if __name__ == "__main__":
