@@ -623,6 +623,33 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             with self.subTest(command=command):
                 self.assertIn('--repo "$GITHUB_REPOSITORY"', command)
         self.assertNotIn("actions/checkout@", publisher, "Publisher should not need a checkout when --repo is explicit.")
+        verify_start = next(
+            (
+                index
+                for index, line in enumerate(workflow_lines)
+                if line.strip() == "- name: Verify downloaded GitHub Release asset"
+            ),
+            None,
+        )
+        self.assertIsNotNone(verify_start, "Signed workflow must verify the downloaded Release assets.")
+        verify_end = next(
+            (
+                index
+                for index in range(verify_start + 1, len(workflow_lines))
+                if workflow_lines[index].startswith("      - name: ")
+            ),
+            len(workflow_lines),
+        )
+        verification = "\n".join(workflow_lines[verify_start:verify_end])
+        download_commands = [
+            line[line.index("gh release download "):].strip()
+            for line in verification.splitlines()
+            if "gh release download " in line
+        ]
+        self.assertEqual(2, len(download_commands), "Both Release assets must be downloaded for round-trip verification.")
+        for command in download_commands:
+            with self.subTest(command=command):
+                self.assertIn('--repo "$GITHUB_REPOSITORY"', command)
     def test_release_workflow_uses_least_privilege_job_permissions(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         jobs = content.split("jobs:\n", 1)[1]
