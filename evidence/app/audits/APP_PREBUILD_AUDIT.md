@@ -1,4 +1,21 @@
-## Latest CODE_FULL checkpoint — WP10 FINAL CLOSURE COMPLETED — 2026-11-29
+## Latest CODE_FULL recovery — Chat Stuck handoff — 2026-12-07
+
+**Disposition: IN_PROGRESS.** This is the current recovery checkpoint for `JE-APP-FULL-REBUILD-001`; it does not close the Code Full package or assert whole-App acceptance.
+
+- **Canonical live baseline:** TenzoNkz/JEXFYZ-App, branch `main`, exact HEAD `febcf5cd666c939ac70c922218ae285eab399d43`; recursive tree SHA `53422295dfa9f1e17745a81a711dbdfcac7a1957`, 350 entries, `truncated=false`.
+- **Implemented in the current package:** P1 write-session generation fencing across connect/retry/disconnect/dispose; stale queued commands and phone-battery heartbeats are rejected across GATT generations. Regression coverage is in `app/test/p1_command_contract_test.dart`; implementation changes are limited to `app/lib/main.dart`, `app/lib/p1_command_contract.dart` and that test.
+- **Exact-SHA Flutter Source Validation:** run `47807576656` / job `146589373668`, SUCCESS on `febcf5cd666c939ac70c922218ae285eab399d43`: locked dependencies PASS; formatter 63 Dart files / 0 changed; analyzer PASS; Flutter tests 368/368 PASS; summary/job SUCCESS.
+- **Documentation evidence:** latest SUCCESS is run `47805954045` / job `146583795675` on predecessor SHA `7d3b4b04fcfd218e1b92a5c594cb01735d0a4d38`. Documentation Validation on the final Code Full SHA remains pending; both Docs and Source Validation must pass on one identical final SHA.
+- **Validation recovery:** run `47806888867` on `10377197256b1346e1fb4989d10bb9fb7a37bf70` failed only the formatter gate. Dependencies, analyzer and 368/368 tests passed. Canonical formatter output was applied without modifying test assertions; run `47807576656` validates the formatted result.
+- **Confirmed in-scope follow-up:** `docs/templates/BUILD_APP_TASK_TEMPLATE.md` duplicates `REPAIR_CYCLES_USED`; `scripts/check_task_slots.py` rejects more than one such field. Repair the template and add a regression assertion in `tests/repository/test_check_task_slots.py`.
+- **Protected follow-up:** the generic BLE write error path logs the full command value; OTA sends `PASS:<password>`. Treat this as a potential credential-log exposure. OTA is frozen and excluded from this package; do not change it here. Route a separate security decision through Diskusi before any remediation.
+- **Remaining audit:** complete per-path dispositions and requirement-to-test traceability for the 80 approved MODIFY paths, then update this audit with the verified closeout. Native Android/OEM runtime, whole-App visual, BLE/device and physical behavior remain unverified; hosted Flutter CI does not establish those results.
+- **Build boundary:** no Build App issue/task, Android package, APK, signing, Release, Firmware compile/flash, BLE device operation or physical test was started. `BUILD_APP_TASK = NONE`.
+- **Next:** use the new dedicated Code Full chat with Section 2 of `brain/operations/CHAT_TRANSFER_PROMPTS.md`; repair the template defect, complete the audit, then obtain Docs and Source Validation terminal SUCCESS on the same final SHA before preparing the linked Build App task.
+
+---
+
+## Historical CODE_FULL checkpoint — WP10 FINAL CLOSURE COMPLETED — 2026-11-29
 
 **Disposition: WP10 COMPLETED.** The owner issued a fresh explicit @Thinking Eksekusi Code! command authorizing exactly this final work package. No next package was started.
 
