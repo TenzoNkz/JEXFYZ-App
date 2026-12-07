@@ -22,7 +22,7 @@ Last reconciled: 2026-12-07 (Asia/Jakarta).
 ## Owner override — Child Code Full JE parser successor — 2026-12-07
 
 - OWNER-DECIDED: The owner affirmatively revoked Parent Eksekusi-only routing for the remaining JE Debug parser remediation and assigned the bounded successor to Child Eksekusi Code Full.
-- READY package: `JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001`; implementation paths are only `.github/workflows/jexfyz-app-debug-build.yml` and `tests/repository/test_je_app_workflow_contract.py`. Execution persistence is limited to the active checkpoint and current status fields.
+- READY package: `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; the only implementation path is `tests/repository/test_je_app_workflow_contract.py`; the production workflow/parser remains unchanged. Execution persistence is limited to the active checkpoint and current status fields.
 - Objective: add a test-only regression guard that runs the actual canonical status file through the existing strict Debug workflow Bash parser and verifies that its parsed task ID/state match the active Build App packet.
 - Build App task 003 and issue #54 remain BLOCKED/consumed; no retry, Build App dispatch, APK, artifact or Release. A fresh Build App task will be prepared only after Code Full exact-SHA validations pass.
 - LOGOS S10 remains READ ONLY; Firmware, BLE/P1, OTA, device, serial, GPIO, flashing and physical operations remain NOT PERFORMED / WAITING_OWNER.
