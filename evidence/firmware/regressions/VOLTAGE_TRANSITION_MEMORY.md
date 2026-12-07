@@ -76,3 +76,11 @@ This file concerns rail transitions. Hotside/NTC thermal safety and OTA override
 - H4's proposed 10-second power-cut window is not applicable to Lock: `vLock5V` is written immediately and read back, independently of the shared settings debounce. A reboot test must distinguish a completed OFF write from power loss during the write and assert the recovered persisted state rather than assume OFF.
 - H5 must follow the actual safety indicator state machine. NTC/Hotside preemption must cancel the rejection flash and preserve safe outputs; the pasted excerpts do not guarantee one universal red thermal blink for every invalid-NTC condition.
 - This review was source-only. No test, Firmware compile, BIN, power-cycle, rail, Touch, LED or device operation was performed.
+
+## Code Full validation record — 2026-12-08
+
+- Source identity: `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`, embedded `FW_VERSION="V7.3"`, current source blob `783ea1db1fcc0a2b38c6a1d0b51ab6a57a0d9f3c`; Code Full validation SHA `437371597a3e5a913c3cc6013bf2d5e3c5e83671` (358-entry complete tree, `truncated=false`). This is source identity only; it is not BIN identity or a firmware compilation result.
+- Source Validation run `47913565750` / job `146957225752`: FAILURE. Dependency resolution, Dart formatter and analyzer passed; Flutter tests 366/368. Two source-contract tests in `app/test/firmware_touch_adaptive_sync_test.dart` cannot open the no-longer-tracked V7.2 path.
+- Documentation Validation run `47913565628` / job `146957228142`: FAILURE. Repository tests 124/124 passed, including host compilation/execution of the actual extracted .ino helper. Markdown checker failed on the V7.2 source link in `brain/maps/REPOSITORY_UPGRADE_PLAN.md:390`.
+- Those two paths are not in the active CODE_WORK_PACKAGE write allowlist and have no Parent-authorized path package. No edits were made to them. Diskusi must add explicit MODIFY entries before Code Full can update the source path in the Manual/Adaptive test and the Markdown inventory link, then rerun both validations on one identical SHA.
+- Firmware scope remains source-only. No ArduinoDroid compile, BIN identity, OTA, flash, device or physical touch/VBUS waveform evidence is present. The reported ghost-touch association and its electrical cause remain unverified.
