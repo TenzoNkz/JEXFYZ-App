@@ -4,7 +4,7 @@ Last reconciled: 2026-12-07 (Asia/Jakarta).
 
 ## Current execution
 
-- Current execution authority: OWNER OVERRIDE — 2026-12-07. The owner transferred the remaining JE Debug status-row parser remediation to Child Eksekusi Code Full through READY package `JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001`. This supersedes prior Parent Eksekusi-only routing for this bounded JE successor only; it does not reopen task 003, transfer LOGOS or authorize Build App, Release or physical operations.
+- Current execution authority: OWNER OVERRIDE — 2026-12-07. The owner transferred the remaining JE Debug status-row parser remediation to Child Eksekusi Code Full through READY package `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`. This supersedes prior Parent Eksekusi-only routing for this bounded JE successor only; it does not reopen task 003, transfer LOGOS or authorize Build App, Release or physical operations.
 - JE Stage A is COMPLETED on source SHA `7e465596a302efa6aec4720732558ed425cbd1b5`, tree `3ca00bc4fb382c478dbc3d0faf681ea52a75b391` (348 recursive entries, `truncated=false`). Its scoped implementation changed only `.github/workflows/jexfyz-app-debug-build.yml` and `tests/repository/test_je_app_workflow_contract.py`.
 - Documentation Validation run/job `47700300551 / 146242574406` and Flutter Source Validation `47700300623 / 146242611317` both reached terminal SUCCESS on that exact Stage A SHA. The ordinary-push Debug workflow was SKIPPED as designed; it did not build an APK.
 - Current Child `BUILD_APP_TASK`: `JE-DEBUG-APK-LATEST-003`, IN_PROGRESS with terminal disposition BLOCKED — `PREFLIGHT_STATUS_ROW_FORMAT_MISMATCH`. It is run-only: `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`, `REPAIR_RETRY_ENABLED=NO`, cycles `0/0`.
@@ -23,6 +23,6 @@ Last reconciled: 2026-12-07 (Asia/Jakarta).
 
 - OWNER-DECIDED: The owner affirmatively revoked Parent Eksekusi-only routing for the remaining JE Debug parser remediation and assigned the bounded successor to Child Eksekusi Code Full.
 - READY package: `JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001`; implementation paths are only `.github/workflows/jexfyz-app-debug-build.yml` and `tests/repository/test_je_app_workflow_contract.py`. Execution persistence is limited to the active checkpoint and current status fields.
-- Objective: accept valid Build App status rows with either plain or Markdown-backticked task IDs while preserving unique-row, exact-ID, allowed-state, malformed-row and fail-closed guards.
+- Objective: add a test-only regression guard that runs the actual canonical status file through the existing strict Debug workflow Bash parser and verifies that its parsed task ID/state match the active Build App packet.
 - Build App task 003 and issue #54 remain BLOCKED/consumed; no retry, Build App dispatch, APK, artifact or Release. A fresh Build App task will be prepared only after Code Full exact-SHA validations pass.
 - LOGOS S10 remains READ ONLY; Firmware, BLE/P1, OTA, device, serial, GPIO, flashing and physical operations remain NOT PERFORMED / WAITING_OWNER.
