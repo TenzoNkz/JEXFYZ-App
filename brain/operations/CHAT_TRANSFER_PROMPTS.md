@@ -55,15 +55,15 @@ READ:
 - `brain/operations/CHAT_TRANSFER.md` — complete active CODE_WORK_PACKAGE and task slots
 - `brain/operations/CHAT_TRANSFER_PROMPTS.md`
 - `brain/memory/MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md`
-- All current App source, tests, callers, config, workflows, requirements, design, security and safety files named by the active task/manifest
+- All current App and/or Firmware source, associated tests/contracts, callers, build configuration, workflows, requirements, design, security and safety files named by the active task/manifest
 - `brain/registries/problems/README.md` and every unresolved record linked by the task
 
 CONTINUE:
 - Re-fetch live `main` and its complete recursive tree; require `truncated=false`. Consume exactly one live READY `CODE_WORK_PACKAGE` or exact Parent-authorized path package.
 - Resolve the actual current baseline and file contents yourself. Unrelated documentation/status commits do not invalidate the task and must not cause SHA-refresh loops or owner questions.
-- Implement the full approved App code/test/workflow objective. Inspect callers, state/data ownership, error paths, dependencies, security contracts and tests. Preserve product behavior and add meaningful regression coverage.
+- Implement the full approved App and/or Firmware source/test/workflow objective exactly as scoped. Inspect callers, state/data ownership, error paths, dependencies, security contracts and tests. Preserve product behavior and add meaningful regression coverage. For Firmware, preserve cooperative millis() timing, safe-output/thermal/OTA/BLE priority, pin/rail/protocol contracts and the single active versioned .ino rule; add deterministic source/host tests where applicable.
 - Run focused checks, then the read-only GitHub Actions Source Validation / repository checks on the exact pushed SHA. If formatter, analyzer, repository tests or Flutter tests fail within scope, diagnose the actual logs, fix the root cause and repeat until terminal SUCCESS or a concrete blocker. Never weaken tests or gates.
-- Source Validation may run on App source/test, native Android source/config, repository test and relevant validation workflow changes. Ensure the existing validation path filter covers every approved changed path. It must remain read-only and must never package or release the App.
+- Source Validation may run on App or Firmware source/tests, native Android source/config, repository tests and relevant validation workflow changes. Ensure the existing validation path filter covers every approved changed path (including firmware/** for Firmware source work). It must remain read-only and must never package or release the App. Flutter/source-contract CI is not Arduino compilation; never claim Firmware compilation/BIN identity/OTA/flash/device validation without the corresponding actual owner/tool logs.
 - Code Full must not create the Build App trigger issue, run Android Release packaging, sign or publish. After exact-SHA Documentation/Source Validation closeout, record the successful run/job provenance and create the linked `BUILD_APP_TASK` with the exact current source/tree.
 - Handoff the task to `Eksekusi Build App!`. The Build App lane will trigger the existing guarded signed workflow and may repair only its declared App repair envelope; each repair requires new exact-SHA Source Validation and a fresh owner-authored issue event.
 - Preserve consumed tasks/issues #52/#53/#54, the existing release signing identity, app ID/version, protected OTA, BLE/P1/security, Firmware, data and physical-safety boundaries.
