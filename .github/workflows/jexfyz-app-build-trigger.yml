@@ -261,7 +261,7 @@ jobs:
             esac
 
             case "$name_lower" in
-              .env*|key.properties|google-services.json|.firebaserc|*firebase*|*signing*)
+              .env*|key.properties|google-services.json|.firebaserc|*ota*|*p1*|*firmware*|*firebase*|*security*|*identity*|*signing*)
                 return 1
                 ;;
             esac
