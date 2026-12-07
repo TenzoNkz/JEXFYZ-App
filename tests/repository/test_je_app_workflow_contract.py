@@ -351,6 +351,10 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
     def test_v2_domain_is_versioned_frozen_from_repair_base_and_enforced_for_every_repair_commit(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         preflight = workflow.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
+        self.assertEqual(1, len(re.findall(r"(?m)^jobs:$", workflow)))
+        self.assertEqual(1, len(re.findall(r"(?m)^  preflight:$", workflow)))
+        self.assertEqual(1, len(re.findall(r"(?m)^  build:$", workflow)))
+        self.assertEqual(1, len(re.findall(r"(?m)^  publish:$", workflow)))
         self.assertIn("# APP_REPAIR_DOMAIN_V2_CONTRACT_START", workflow)
         self.assertIn("# APP_REPAIR_DOMAIN_V2_CONTRACT_END", workflow)
         self.assertIn('verify_app_repair_domain_v2_contract "$repair_base"', preflight)
@@ -367,7 +371,9 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         for protected_step in (
             "Verify owner trigger, task state and exact-SHA Source Validation",
             "Prepare production release signing",
+            "Build latest release APK",
             "Enforce V1/V2/V3 APK signing",
+            "Prepare release APK filename",
             "Verify APK signature",
             "Package corresponding source archive",
             "Publish APK and corresponding source to GitHub Release",
@@ -375,6 +381,9 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         ):
             self.assertIn(protected_step, workflow)
         self.assertIn('cmp -s "$base_pins" "$current_pins"', workflow)
+        self.assertIn('cmp -s "$base_permissions" "$current_permissions"', workflow)
+        self.assertIn('cmp -s "$base_job_names" "$current_job_names"', workflow)
+        self.assertIn('cmp -s "$base_step_names" "$current_step_names"', workflow)
         self.assertIn('cmp -s "$base_gradle" "$current_gradle"', workflow)
         self.assertIn('cmp -s "$base_version" "$current_version"', workflow)
         self.assertIn('domain_activation_state="$(field "Repair domain activation state")"', preflight)
