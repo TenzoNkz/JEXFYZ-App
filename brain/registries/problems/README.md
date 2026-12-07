@@ -8,7 +8,6 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
-| JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001 | CI / Release integrity | RESOLVED_VERIFIED | Original Source Validation coverage and signed task/SHA/Source Validation provenance gaps were verified fixed by Code Full; a separate Bash task-row parser defect is tracked independently. | [Open record](records/JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001.md) |
 | JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001 | CI / Build App Release | READY_FOR_REPAIR | Signed Release preflight rejects valid backticked BUILD_APP_TASK row because markdown_tick is over-escaped. | [Open record](records/JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001.md) |
 | JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | READY_FOR_REPAIR | Task 003 remains blocked/consumed; owner-approved Code Full successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` adds a regression guard for the real status-row/checkpoint contract. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
 
