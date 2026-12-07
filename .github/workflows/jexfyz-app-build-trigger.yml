@@ -388,8 +388,8 @@ JE X FYZ security and architecture audit
 Analyze Dart code
 Run Flutter tests
 Run Android unit-test gate
-Build latest release APK
 Prepare production release signing
+Build latest release APK
 Enforce V1/V2/V3 APK signing
 Prepare release APK filename
 Verify APK signature
