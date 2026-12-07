@@ -8,7 +8,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
-| JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | IN_PROGRESS | First status-row parser fixed; second packet-heading exact-match defect identified after run 47676755543; new parser/test fix requires exact-SHA validation and a fresh Build App task. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
+| JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | BLOCKED | Latest task 003 owner trigger (#54) failed preflight step 3 on status-row formatting; the consumed trigger and zero-repair/no-retry task contract prohibit another attempt. Earlier task 001/002 incidents remain documented. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
 
 
 ## Resolved problems
