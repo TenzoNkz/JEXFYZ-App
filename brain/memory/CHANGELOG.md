@@ -1644,3 +1644,11 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Adopted Parent DEC-BRAIN-019 under `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001`: Parent Diskusi is global Child-Diskusi, Parent Eksekusi is global Code Full and does not run App builds, Child Build App remains Child-local with exact WRITE_OBJECTIVE/WRITE_SCOPE.
 - JE Code Full recovery remains COMPLETED; both current JE slots are set to NONE by this reset. Completed source-validation evidence is retained; Build App remains undispatched.
 - JE hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE. No App build, APK, release, Firmware, BLE/P1, OTA, device or physical operation was performed.
+
+## 2026-12-08 — V7.3 bounded Peltier soft-start and Code Full closeout
+
+- V7.3 source remains one active ESP32-C3 sketch and implements a 12,000 ms nominal Peltier average-duty envelope, at most one 8-bit count per 47 ms and no catch-up after delayed cooperative-loop iterations. PWM remains 20 kHz / 8-bit.
+- Corrected the stale V7.2 Touch test path/version label and the active repository inventory link; reconciled the current OTA/BLE and Firmware source fingerprints to sketch blob `b891086129888ad79d7c510271dcca1c2c675187`.
+- Exact-SHA Source Validation: run `47916004237` / job `146965941333`, SUCCESS on `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; Flutter 3.47.2 / Dart 3.13.2, formatter 63 files / 0 changed, analyzer 158 info / 0 warnings / 0 errors, tests 368/368 PASS.
+- Exact-SHA Documentation Validation: run `47916003918` / job `146965942489`, SUCCESS on the identical SHA; 124/124 Python tests PASS and 149 Markdown files have no broken local links/fragments.
+- Debug Build App push workflow was SKIPPED; no App package, signing, Release, Arduino compile, BIN, OTA, flashing or physical test was performed. Ghost-touch/EMI reduction remains FIX_APPLIED_NOT_VERIFIED until owner A/B and waveform evidence is supplied.

@@ -1,6 +1,6 @@
 # JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 — Peltier soft-start correlates with phone ghost touch
 
-- Status: READY_FOR_REPAIR.
+- Status: FIX_APPLIED_NOT_VERIFIED.
 - Category: FIRMWARE / CI-WORKFLOW / HARDWARE-SAFETY.
 - First reported: 2026-12-08 (Asia/Jakarta).
 - Last updated: 2026-12-08 (Asia/Jakarta).
@@ -23,7 +23,7 @@ The owner reports that severe VBUS ripple occurs during Peltier soft-start and t
 
 - Component / feature: ESP32-C3 Firmware Peltier MOSFET PWM soft-start.
 - Repository / branch: TenzoNkz/JEXFYZ-App / main.
-- Relevant source SHA / tree SHA: Firmware source blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`; repository main at task intake `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`, recursive tree complete, 354 entries, `truncated=false`.
+- Historical intake baseline: Firmware V7.2 blob `842e2a3952739001b232a3d9e327c592ff9a6b5a`; task intake `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`, recursive tree complete, 354 entries, `truncated=false`. Current implemented source: V7.3 blob `b891086129888ad79d7c510271dcca1c2c675187`; final repository SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`, recursive tree 358 entries, `truncated=false`.
 - App / Firmware / Android / OS / dependency versions: Active source `FW_VERSION="V7.2"`; ESP32-C3 Super Mini / Dev Module; documented target Arduino-ESP32 Core 3.3.7. Exact phone model/OS, supply model and installed BIN identity were not supplied.
 - Exact affected paths: `firmware/sketches/JEXFYZ-V7.2/JEXFYZ-V7.2.ino`; `app/test/firmware_qc_contract_test.dart`; `.github/workflows/jexfyz-app-validation.yml`; firmware-specific repository tests.
 - Related issue / task / decision IDs: Code Work Package `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; separate rail-transition contract `evidence/firmware/regressions/VOLTAGE_TRANSITION_MEMORY.md`.
@@ -79,3 +79,15 @@ The owner reports that severe VBUS ripple occurs during Peltier soft-start and t
 - Task packet to consume: `brain/operations/CHAT_TRANSFER.md` — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`.
 - One precise next action: Code Full implements the V7.3 one-count/47ms non-blocking duty-slew profile, adds deterministic host-side and source-contract tests, updates source paths/docs/validation trigger, then runs exact-SHA Documentation + Source Validation.
 - Owner input required: NONE to implement the scoped firmware-only mitigation; ArduinoDroid compile and device A/B/oscilloscope evidence must be supplied by the owner later.
+
+## Code Full implementation and CI closeout — 2026-12-08
+
+- **Disposition:** FIX APPLIED / SOURCE VALIDATION VERIFIED. The V7.3 Firmware implementation and related regression/reference repairs are committed. This does not prove that the owner-reported physical ghost-touch symptom is resolved.
+- **Current source:** `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`, `FW_VERSION="V7.3"`, source blob `b891086129888ad79d7c510271dcca1c2c675187`. Exactly one active versioned `.ino` is tracked.
+- **Firmware profile:** PWM remains 20 kHz / 8-bit. The OFF→ON envelope is 12,000 ms nominal, with at most one duty count per 47 ms. The helper uses wrap-safe unsigned elapsed-time comparison; a delayed loop adds only one count and schedules the next step from its actual execution time. This limits average commanded-duty slew only and is not current/VBUS feedback.
+- **Implementation commits:** `5dbb5c29cccbd7d24f54ef562230e1d5db03b6c1` corrected the stale Touch-test path/version, current tracked-file inventory and current OTA/BLE pointers. `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77` reconciled the remaining Firmware source fingerprints to the final sketch blob.
+- **Source Validation:** SUCCESS — run `47916004237`, job `146965941333`, exact SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; Flutter 3.47.2 / Dart 3.13.2; dependencies PASS; formatter 63 files / 0 changed; analyzer 158 info, 0 warnings, 0 errors; Flutter tests 368/368 PASS.
+- **Documentation Validation:** SUCCESS — run `47916003918`, job `146965942489`, exact identical SHA; Python tests 124/124 PASS, including the actual extracted-helper host C++ test; 149 tracked Markdown files checked without broken local links or heading fragments.
+- **Release boundary:** Push-triggered Debug Build App run `47916003836` was SKIPPED. No Android package/APK, signing, Build App trigger, Release or publication was run. `BUILD_APP_TASK = NONE`.
+- **Residual risk:** The code does not measure Peltier current or VBUS, lower PWM frequency, suppress switching-edge amplitude or guarantee elimination of conducted/common-mode/radiated EMI. The root cause and physical mitigation remain unverified.
+- **Owner-only acceptance:** Compile manually in ArduinoDroid with Arduino-ESP32 Core 3.3.7 and record BIN/source identity. When device and instrumentation are available, compare touch behavior and VBUS/Peltier current waveforms under controlled OFF→ON soft-start conditions. Code Full did not compile Arduino Firmware, generate BIN, perform OTA/flash, operate the device or conduct physical testing.

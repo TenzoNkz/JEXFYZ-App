@@ -1,6 +1,14 @@
 # JE X FYZ / JE Cooler — Documentation Map & Retention Policy
 
-Last reconciled: 2026-12-04 (Asia/Jakarta).
+Last reconciled: 2026-12-08 (Asia/Jakarta).
+
+
+## Current Firmware source and validation memory — 2026-12-08
+
+- Sole active sketch: `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`; `FW_VERSION="V7.3"`; blob `b891086129888ad79d7c510271dcca1c2c675187`.
+- Duty-slew contract: 20 kHz / 8-bit PWM remains unchanged; nominal ramp 12,000 ms; at most one duty count per 47 ms; unsigned elapsed-time gate is rollover-safe; delayed iterations do not catch up. This limits average commanded-duty slew only, not switching-edge amplitude or measured peak current.
+- Current references: `firmware/README.md`, `docs/architecture/FIRMWARE_NOTES.md`, `docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md`, `docs/safety/OTA_PROTECTION.md`, `docs/interfaces/BLE_APP_AUTH.md`, and `evidence/firmware/regressions/VOLTAGE_TRANSITION_MEMORY.md`. OTA and BLE security/protocol contracts are preserved.
+- Current linked problem: `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` — FIX_APPLIED_NOT_VERIFIED; hardware/physical symptom reduction awaits owner measurements.
 
 ## DEC-BRAIN-017 — current shared execution-lane contract — 2026-12-03
 
