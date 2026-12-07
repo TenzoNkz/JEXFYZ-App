@@ -17,7 +17,6 @@ Last updated: 2026-12-07 (Asia/Jakarta)
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — parser-fix exact SHA | SUCCESS — [run `47677941977`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677941977), job `146171998140`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; checker tests and Markdown references passed. |
 | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001`; exact two-path implementation scope is in the active checkpoint. |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-DEBUG-STATUS-ROW-PARSER-COMPAT-001`; exact two-path implementation scope is in the active checkpoint. |
 | BUILD_APP_TASK | IN_PROGRESS — `JE-DEBUG-APK-LATEST-003`; DISPOSITION=BLOCKED — PREFLIGHT_STATUS_ROW_FORMAT_MISMATCH; WRITE_OBJECTIVE=NONE; WRITE_SCOPE=NONE; MAX_REPAIR_CYCLES=0; REPAIR_RETRY_ENABLED=NO; cycles 0/0. |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
