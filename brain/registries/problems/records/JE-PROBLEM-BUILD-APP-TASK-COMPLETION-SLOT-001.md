@@ -78,3 +78,12 @@ No separate owner complaint. Diskusi closed the completed signed Release task in
 - Task packet to consume: `brain/operations/CHAT_TRANSFER.md` — `JE-APP-HOME-ICON-QUALITY-001`.
 - One precise next action: Code Full updates the live Release status contract test to accept the cleared NONE slot while retaining all valid READY-row parser fixture assertions.
 - Owner input required: NONE.
+
+
+## Documentation CI failure on completed active slot — 2026-12-08
+
+- Documentation Validation run `47892685701` / job `146886893449` failed three live task-slot tests after the status row was changed to `COMPLETED` for the finished signed Release task.
+- Exact assertion: the continuous signed Release checker accepts only `READY_FOR_BUILD_COMMAND` or `IN_PROGRESS` as a populated active slot; a completed historical packet must no longer occupy the active slot. The validator already supports the `NONE` slot plus exactly one `### BUILD_APP_TASK — NONE` placeholder.
+- `tests/repository/test_je_app_workflow_contract.py::test_live_signed_release_status_row_is_accepted_by_the_signed_workflow_parser` has a stale live-state assumption: it always tries to parse the live status row as the old task, instead of recognizing a cleared slot. Its fixture tests already independently cover valid READY parsing.
+- Fix route: Diskusi clears the current status row to `BUILD_APP_TASK = NONE` and retains the completed packet in historical checkpoint records. Code Full updates only the live-state contract test to accept the canonical NONE slot while retaining the valid READY parser fixtures.
+- No workflow/parser/security gate is to be weakened. The new icon task's exact-SHA validation acceptance includes passing Documentation Validation after this correction.
