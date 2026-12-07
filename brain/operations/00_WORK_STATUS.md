@@ -5,11 +5,11 @@ Last updated: 2026-12-07 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | COMPLETED — Diskusi startup, live-state reconciliation, problem-memory update and handover/status read-back verified. Parent task 003 remains BLOCKED; Parent Eksekusi retains sole execution authority for DEC-BRAIN-023. |
+| Session status | WAITING_OWNER — owner requests broad Code Full remediation and grants repository access; this message is in the Child Diskusi conversation, not the dedicated Code Full conversation. DEC-BRAIN-023 still assigns its named package to Parent Eksekusi; no successor task or executor transfer is yet recorded. |
 | Work status | IN_PROGRESS — `JE-DEBUG-APK-LATEST-003`; DISPOSITION=BLOCKED — PREFLIGHT_STATUS_ROW_FORMAT_MISMATCH; WRITE_SCOPE=NONE; MAX_REPAIR_CYCLES=0; REPAIR_RETRY_ENABLED=NO; 0/0. |
 | Workspace | DISKUSI — current Child discussion interaction. Parent Eksekusi remains the sole executor of Parent DEC-BRAIN-023 package. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Conversation prompt budget | PROMPT 1/10 — NORMAL. This is the independent Child Diskusi counter; Code Full, Build App and Parent counters are separate. |
+| Conversation prompt budget | PROMPT 2/10 — NORMAL. This is the independent Child Diskusi counter; Code Full, Build App and Parent counters are separate. |
 | Parent authority | DEC-BRAIN-023 — READY Parent package BRAIN-JE-LOGOS-CLEAR-001; Parent Eksekusi is the single executor for named JE/LOGOS build and conditional Release sequence. |
 | Build App source baseline (internal provenance) | The linked run-only Build App task retains its existing validated source and Source Validation evidence. Code Full must not ask Diskusi or the owner to copy or refresh Git identifiers for this parser-only task. |
 | Parent reset | COMPLETED — historical reset closeout; its NONE/NONE snapshot was superseded by the later owner-approved Build App task and the new Code Full guard-fix task below. |
@@ -21,11 +21,11 @@ Last updated: 2026-12-07 (Asia/Jakarta)
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual acceptance and physical/device acceptance remain separate and unverified. |
 | External operation | Owner issue #54 triggered Debug run 47701429020 / job 146246137307; step 3 failed on missing Markdown backticks in BUILD_APP_TASK status row. All build/APK/artifact steps SKIPPED, zero artifacts. Issue #54 consumed; #52/#53 untouched. No signed Release, Firmware, device or physical operation. |
-| Current request | Task 003 is terminal BLOCKED under its zero-repair/NO-retry contract. Do not rerun or fix/retry within this task. Any future Debug attempt needs a separate owner-authorized package and fresh task. Existing signed Release remains ineligible. |
-| Interaction phase | DISKUSI STARTUP AND RECONCILIATION COMPLETED / PARENT STAGE A COMPLETED / TASK 003 PREFLIGHT FAILURE / ZERO-REPAIR BLOCKED. |
+| Current request | OWNER-REQUESTED broad Code Full remediation. Existing task 003 remains terminal BLOCKED under its zero-repair/NO-retry contract. No Child Code Work Package is READY; do not reuse issue #54 or bypass the separate Parent executor assignment. |
+| Interaction phase | WAITING_OWNER — confirm whether this request revokes DEC-BRAIN-023 Parent Eksekusi exclusivity and transfers remaining work to the separate Child Code Full lane. |
 | Last verified checkpoint | Stage A SHA 7e465596a302efa6aec4720732558ed425cbd1b5; Docs 47700300551 / 146242574406 SUCCESS; Source 47700300623 / 146242611317 SUCCESS. Task-003 Debug run 47701429020 / job 146246137307 FAILED step 3; artifact count 0. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
-| Next action | Stop task 003. Do not repair, rerun, reopen or recreate its trigger. Obtain a separate owner-approved package and new task before any subsequent JE Debug build. Do not start Release. |
+| Next action | Resolve executor ownership and prepare a bounded successor CODE_WORK_PACKAGE before any new source change. Task 003 remains blocked; no retry, trigger, Release or physical operation. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
