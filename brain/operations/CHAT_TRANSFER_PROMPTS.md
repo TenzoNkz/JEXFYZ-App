@@ -31,7 +31,7 @@ CONTINUE:
 - Match the request to existing unresolved problem records where the repository has a problem registry; do not ask the owner to repeat information already preserved.
 - Keep this Diskusi counter independent from Code Full, Build App and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request. Do not infer another chat's counter.
 - Before each response, persist a concise decision/checkpoint/status/handover or memory update in the canonical discussion-owned paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
-- Do not implement App/Firmware source, trigger Build App, or perform Release/physical operations from Diskusi. For work assigned to the live Parent DEC-BRAIN-023 package, Parent Eksekusi is the sole executor; do not create a parallel Child task or trigger.
+- Parent DEC-BRAIN-023 Stage A remains completed history and its task 003 is terminal BLOCKED. Owner override 2026-12-07 assigns only the READY JE successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` to Child Code Full; do not retry task 003 or duplicate Parent work.
 - Preserve BLE/P1, ESP32-C3, OTA, localization, data, signing/release and physical-safety constraints.
 - End every response with `PROMPT n/10 — STATUS`.
 ~~~
@@ -65,7 +65,7 @@ CONTINUE:
 - Resolve the current base and target blobs from live GitHub state. Do not ask Diskusi or the owner to republish historical SHA/tree values after unrelated metadata changes; reconcile live in-scope content and stop only for material source, scope, authorization or safety conflicts.
 - Write only exact authorized paths and operations. Inspect callers, data flow, dependencies, tests, configuration, workflows, product requirements and safety constraints. Preserve existing behavior and add focused regression tests.
 - Run required source-level validation on the exact final SHA; report each run/job/step and skipped gate accurately. Never initiate a Build App issue/dispatch or package an APK from Code Full.
-- Under the current DEC-BRAIN-023 takeover, the existing Parent Eksekusi is the sole executor for the named JE/LOGOS package; do not concurrently modify or trigger the same task from this Child conversation.
+- OWNER OVERRIDE 2026-12-07: consume the READY Child task `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001`; this narrow JE successor is assigned to Child Code Full. Parent DEC-BRAIN-023 Stage A remains completed history and task 003 remains blocked; do not retry task 003 or touch issues #52/#53/#54. Do not trigger Build App. LOGOS remains read-only.
 - Keep this Code Full counter independent from Diskusi, Build App and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request.
 - Persist execution state to the authorized checkpoint/status/task evidence paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
 - End every response with `PROMPT n/10 — STATUS`.
