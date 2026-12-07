@@ -13,8 +13,8 @@ The intended simple JE delivery sequence requires Code Full to validate every ap
 
 ## Expected versus observed
 
-- Expected: repository workflow-test changes and approved Android native/config changes can trigger read-only Source Validation. The signed Build App workflow accepts a unique task ID and expected source SHA and independently verifies terminal Source Validation SUCCESS plus its successful job on that exact SHA before signing/building/releasing.
-- Observed: `.github/workflows/jexfyz-app-validation.yml` excludes `tests/repository/**` and `app/android/**` from `push.paths`. The owner-issue guard in `.github/workflows/jexfyz-app-build-trigger.yml` checks the title and marker token but does not require one task ID, one expected source SHA or an exact-SHA Source Validation run/job API proof.
+- Expected: repository workflow-test changes, task-slot checker scripts and approved Android native/config changes can trigger read-only Source Validation. The signed Build App workflow accepts a unique task ID and expected source SHA and independently verifies terminal Source Validation SUCCESS plus its successful job on that exact SHA before signing/building/releasing.
+- Observed: `.github/workflows/jexfyz-app-validation.yml` excludes `tests/repository/**`, `scripts/**` and `app/android/**` from `push.paths`. The owner-issue guard in `.github/workflows/jexfyz-app-build-trigger.yml` checks the title and marker token but does not require one task ID, one expected source SHA or an exact-SHA Source Validation run/job API proof.
 - Impact: a Code Full repository-only regression can pass Documentation Validation but fail to trigger Flutter Source Validation. The release workflow cannot independently prove from its trigger that it is building the exact source SHA whose Source Validation passed.
 
 ## Reproduction/evidence
@@ -26,14 +26,14 @@ The intended simple JE delivery sequence requires Code Full to validate every ap
 
 ## Root cause
 
-- Confirmed: Source Validation `push.paths` is narrower than the project validation scope and omits repository workflow tests and native Android source/configuration.
+- Confirmed: Source Validation `push.paths` is narrower than the project validation scope and omits repository workflow tests, task-slot checker scripts and native Android source/configuration.
 - Confirmed: the signed release workflow trigger contract is event-gated, but it is not yet task/SHA-bound and does not verify the exact Source Validation run/job before production packaging.
 - Not a demonstrated App source failure: current App Dart source/tests and Android code are identical to the last fully validated App baseline. This record is about delivery-integrity coverage, not evidence that all App source is broken.
 
 ## Approved repair route
 
 - Active CODE_WORK_PACKAGE: `JE-APP-FULL-REBUILD-001` under owner decision DEC-BRAIN-024.
-- Exact implementation paths: `.github/workflows/jexfyz-app-validation.yml`; `.github/workflows/jexfyz-app-build-trigger.yml`; `tests/repository/test_je_app_workflow_contract.py`; related scoped App source/test/Android audit paths.
+- Exact implementation paths: `.github/workflows/jexfyz-app-validation.yml`; `.github/workflows/jexfyz-app-build-trigger.yml`; `tests/repository/test_je_app_workflow_contract.py`; `scripts/check_task_slots.py`; `tests/repository/test_check_task_slots.py`; `docs/templates/BUILD_APP_TASK_TEMPLATE.md`; related scoped App source/test/Android audit paths.
 - Required correction: add the missing Source Validation path coverage for repository tests, task-slot scripts and approved Android paths; extend the task-slot checker/template to support the DEC-BRAIN-024 signed-release continuous repair mode while preserving legacy finite-cycle and run-only contracts; add task ID and expected SHA to the owner-authored Build App issue schema; verify the expected current main SHA and exact-SHA terminal-success Source Validation run/job via GitHub API before signing/build/release; test that normal push/PR cannot release and all original signer/artifact gates remain.
 - Acceptance: Documentation Validation and Flutter Source Validation terminal SUCCESS on the same final Code Full SHA; focused workflow contract tests; exact diff/path/readback; release workflow source/SHA preflight test. No Release trigger from Code Full.
 - Follow-on: after Code Full exact-SHA closeout, create linked Build App task `JE-APP-REPAIR-TO-RELEASE-001`; Build App repairs evidence-backed App source/build failures, revalidates each new SHA, and uses a fresh owner issue for each attempt until the existing GitHub Release is fully verified or a concrete blocker remains.
