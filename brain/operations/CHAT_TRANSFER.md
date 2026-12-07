@@ -6,7 +6,8 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-REPAIR-TO-RELEASE-001`; the linked signed-release task is recorded below. No issue trigger or Build App workflow has been created by Code Full.
+- **Current BUILD_APP_TASK slot:** COMPLETED — `JE-APP-REPAIR-TO-RELEASE-001`; owner issue #61 and signed workflow run `47885089634` completed successfully. The existing `jexfyz-latest` Release and both downloaded assets were verified. Preserve the attempt history below; never reuse issues #55–#61.
+- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-ICON-QUALITY-001`; inspect and refine the Home icon family, with priority on the compact Voltage bolt's apparent soft/doubled edge. The new problem record and exact paths/acceptance are appended at the end of this checkpoint.
 
 
 ### CODE FULL exact-SHA closeout — 2026-12-07
@@ -26,7 +27,7 @@
 
 ### BUILD_APP_TASK — JE-APP-REPAIR-TO-RELEASE-001 — signed GitHub Release with continuous evidence-backed App repair
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: COMPLETED — existing signed GitHub Release and both downloaded assets verified by owner issue #61 / workflow run `47885089634`.
 - Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
