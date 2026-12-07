@@ -391,6 +391,7 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
     build_mode = _field(packet, "Build mode:")
     repair_mode = _field(packet, "Repair mode:")
     owner_authorization = _field(packet, "Owner authorization:")
+    domain_activation_state = _field(packet, "Repair domain activation state:")
     cycles_raw = _field(packet, "MAX_REPAIR_CYCLES:")
     cycles_used_raw = _field(packet, "REPAIR_CYCLES_USED:")
 
@@ -461,6 +462,8 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         if cycles_used_raw and cycles_used != 0:
             errors.append("BUILD_APP_TASK: run-only task requires REPAIR_CYCLES_USED=0.")
     elif scope == APP_REPAIR_DOMAIN_V2_TOKEN:
+        if domain_activation_state != "ACTIVE":
+            errors.append("BUILD_APP_TASK: APP_REPAIR_DOMAIN_V2 requires Repair domain activation state=ACTIVE.")
         if not continuous_mode or cycles_raw != "UNBOUNDED":
             errors.append(
                 "BUILD_APP_TASK: APP_REPAIR_DOMAIN_V2 is permitted only for the DEC-BRAIN-024 "
@@ -475,8 +478,13 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         elif task_id not in marker:
             errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must contain the exact active task ID.")
     else:
-        if continuous_mode:
-            errors.append("BUILD_APP_TASK: DEC-BRAIN-024 continuous signed Release repair requires WRITE_SCOPE=APP_REPAIR_DOMAIN_V2.")
+        if continuous_mode and domain_activation_state != "PENDING":
+            errors.append(
+                "BUILD_APP_TASK: legacy exact WRITE_SCOPE is accepted only while "
+                "Repair domain activation state=PENDING."
+            )
+        elif not continuous_mode and domain_activation_state:
+            errors.append("BUILD_APP_TASK: Repair domain activation state is reserved for DEC-BRAIN-024 continuous signed Release tasks.")
         if objective.upper() == "NONE":
             errors.append("BUILD_APP_TASK: non-empty WRITE_SCOPE requires a specific WRITE_OBJECTIVE.")
         errors.extend(_scope_errors(scope))
