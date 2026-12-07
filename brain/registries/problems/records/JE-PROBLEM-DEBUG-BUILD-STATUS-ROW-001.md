@@ -1,6 +1,6 @@
 # JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 — Debug Build preflight rejects the valid BUILD_APP_TASK row
 
-- Status: BLOCKED — task 002 Debug Build is blocked by absent Android Gradle wrapper files; parser/CI gates pass, but repair cap 3/3 is exhausted.
+- Status: BLOCKED — the latest owner-triggered task 003 failed the Debug Build preflight status-row guard at step 3. Its trigger is consumed and its zero-repair / no-retry contract prohibits another attempt.
 - Category: CI-WORKFLOW / BUILD.
 - First reported: 2026-12-04 (Asia/Jakarta).
 - Last updated: 2026-12-07 (Asia/Jakarta).
@@ -19,7 +19,7 @@ This record is the durable recovery entry for the first failed attempt. A new Di
 - Expected: The owner-authored Build App trigger for the exact READY task is accepted. The workflow validates the task packet, source SHA/tree and Source Validation run/job before continuing to Flutter/Android checks and Debug APK QC.
 - Observed: Issue #52 opened the non-publishing Debug Build workflow, but run #47294833623 failed in the preflight task-slot guard before the task packet or Source Validation API provenance was checked.
 - User impact: A valid READY Build App task could not reach the build/QC stages.
-- Frequency / recurrence: Two confirmed owner-triggered preflight failures with distinct parser causes; the first status-row defect was fixed, and the second task-heading extractor defect is now being repaired.
+- Frequency / recurrence: Three confirmed owner-triggered preflight failures across task 001, task 002 and task 003. Earlier parser and Android wrapper incidents are preserved below; the latest task-003 failure is a fresh status-row formatting rejection.
 
 ## Affected system and environment
 
@@ -132,3 +132,16 @@ Evidence links:
 - Owner-triggered Debug Build [run 47683021824](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47683021824) / job `146188191395`, attempt 1: owner/task/source/repair/validation preflight passed; step 4 `Verify complete Flutter project` failed before Java/Flutter. The exact tree contains `app/pubspec.yaml` and `app/pubspec.lock` but does not contain `app/android/gradlew`, `app/android/gradlew.bat` or `app/android/gradle/wrapper/gradle-wrapper.jar`. API lookups for each missing path returned 404. All Java, Flutter, dependency, formatter, analyzer, tests, APK build, signing-metadata, upload/download and artifact-round-trip steps were SKIPPED; artifact list is empty.
 - Disposition: BLOCKED — `ANDROID_WRAPPER_FILES_MISSING` and `MAX_REPAIR_CYCLES_REACHED (3/3)`. Retry flag is NO. Do not commit a fourth repair or add these project files under this task's workflow/test-only WRITE_SCOPE. A separately authorized task/package must supply/restore the Android wrapper baseline before a fresh Debug build attempt.
 - Existing signed Release is NOT STARTED; no Release issue, tag update, signing secret access or asset mutation occurred because Debug APK/artifact acceptance failed. No App source/dependency/lockfile change, Firmware compile/flash, device/serial/GPIO or physical action occurred.
+
+
+## Update — DEC-BRAIN-023 task 003 preflight status-row failure — 2026-12-07
+
+- Verified against live GitHub Actions API after the active checkpoint was re-fetched. Owner-authored issue [#54](https://github.com/TenzoNkz/JEXFYZ-App/issues/54) remains OPEN and contains the exact task-003 trigger token and expected source SHA; its issue-open event has already been consumed.
+- Active task: `JE-DEBUG-APK-LATEST-003`; source SHA `7e465596a302efa6aec4720732558ed425cbd1b5`; source tree `3ca00bc4fb382c478dbc3d0faf681ea52a75b391`. The authoritative task packet is in the active section of `brain/operations/CHAT_TRANSFER.md`.
+- Debug run [47701429020](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47701429020) / job `146246137307`, attempt 1, completed FAILURE on main at head SHA `53c6efb3313460d0e0b6e716c444153eab8c1150`. Step 3, “Verify owner trigger, task contract, repair ancestry, source tree and Source Validation provenance”, failed because the BUILD_APP_TASK status row did not contain the required backticked task ID.
+- Steps 4–17, including Java/Flutter/Gradle setup, project verification, locked Pub, formatter, analyzer, Flutter tests, APK build, metadata/certificate checks, artifact upload/download and round-trip verification, were SKIPPED. The run produced zero artifacts.
+- Task contract remains `WRITE_OBJECTIVE=NONE`, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`, `REPAIR_RETRY_ENABLED=NO`, cycles `0/0`. The consumed issue #54 must not be reopened, edited or reused; do not rerun the workflow, create a duplicate trigger or attempt a metadata repair within task 003.
+- Stage A remains COMPLETED: Documentation Validation run/job `47700300551 / 146242574406` and Flutter Source Validation `47700300623 / 146242611317` both reached SUCCESS on exact SHA `7e465596a302efa6aec4720732558ed425cbd1b5`. These source validations do not imply a Debug APK build.
+- Existing signed Release remains NOT ELIGIBLE. No APK, AAB, artifact, signing, Release, Firmware, BLE/P1, OTA, device, GPIO, flashing or physical operation occurred.
+- Routing: Parent Eksekusi is the sole executor for Parent package `BRAIN-JE-LOGOS-CLEAR-001` Amendment 1 / Phase 2. This Diskusi record does not authorize a Child implementation task or a new Build App trigger. Any later Debug attempt requires a separate owner-approved package and fresh task.
+- Current disposition: BLOCKED — task 003 is terminal under its zero-repair/no-retry contract. Preserve all earlier occurrences as historical evidence.
