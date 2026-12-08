@@ -1,28 +1,33 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** The Voltage peer-size source correction is COMPLETED and passed same-SHA Code Full validation, but the new APK has not been built. Previous Build App issue #64 failed preflight on an out-of-domain post-validation metadata descendant. Current READY Code WP `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004` revalidates complete current main and creates a fresh Build App task; issue #64 remains immutable blocked history.
+> **Current disposition:** The previous Voltage peer-size correction and its linked signed Release are complete. The current owner-approved task is `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005`: restore a classic angular Voltage bolt silhouette and animate energy inside the bolt body. This is not another size adjustment. Build App remains NONE until Code Full closes exact-SHA Docs + Source Validation.
 
 ## Current checkpoint
 
 | Topic | Current record |
 |---|---|
-| Owner decision | DEC-BRAIN-024 plus owner-approved DEC-JE-025 (2026-12-08): one initial owner command completes the selected lane through all authorized work and evidence-backed in-scope repairs. Code Full closes with exact-SHA Documentation/Source Validation; Build App owns continuous V2 signed repair-to-release, including its own signed workflow, until verified assets or a genuine blocker. |
-| Active Code task | `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004` — revalidate current `main` exact SHA, protect the existing six-peer raster test with a repository contract test, then hand off a fresh Build App task. Existing Voltage implementation must remain unchanged. |
-| Build App task | No active task. Prior `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` / issue #64 is BLOCKED and immutable; no build or APK was produced. New `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001` is created only after the recertification Code task passes same-SHA Docs + Source Validation. |
-| Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → guarded official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
-| Repair policy | For the DEC-BRAIN-024 signed task, V2 is a fixed independently enforced domain covering approved App/native/build files, evidenced dependency/toolchain corrections, Source Validation and signed Build App workflows, repository scripts/tests, Build App documentation and tightly scoped task metadata. Every repair requires concrete failure evidence, exact task markers/cycle accounting, full diff enforcement, regression coverage, terminal exact-SHA Source Validation and a fresh owner-authored issue. No fixable V2 failure is returned to Code Full or Diskusi. |
-| Firmware problem | `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` remains FIX_APPLIED_NOT_VERIFIED. V7.3 source/CI evidence is retained, but physical touch/EMI reduction awaits owner A/B and instrumented waveform evidence. |
-| Security and product blockers | BLE App identity authorization remains NOT IMPLEMENTED; OTA certificate verification/Secure Boot/eFuse/anti-rollback remain unresolved or unverified. Whole-App/OEM/native overlay visual evidence remains VISUAL NOT VERIFIED. Actual BLE/cooler, Firmware and physical bench remain WAITING_OWNER. |
-| Exclusions | No dependency/lockfile/toolchain change by this process task; no App identity, approved binary assets, Firebase config/secrets, signing material, BLE/P1 security/protocol, OTA, Firmware, physical, Play Store/AAB/Firebase publication or workflow permission escalation change. Existing signer and release path are preserved. |
+| Owner decision | 2026-12-08: classic, recognizable lightning-bolt shape with an internal travelling energy pulse. This supersedes only the earlier outer-contour pulse presentation; connection, known-value, color, reduced-motion and lifecycle contracts stay unchanged. |
+| Active Code task | `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` — READY_FOR_EXECUTION_COMMAND; exact five-path App allowlist and acceptance are in `brain/operations/CHAT_TRANSFER.md`. |
+| Build App task | NONE. Code Full creates a linked Build App task only after same-SHA Documentation + Flutter Source Validation SUCCESS. No issue trigger, Android build, signing or Release is authorized now. |
+| Previous signed Release | Issue #65 / run `48082947610` COMPLETED. Existing `jexfyz-latest` Release ID `403010611` targets source `1cc6bad74bc72f44734c874c0f62c67848adfd93`; APK and corresponding source ZIP were verified. Issue #64 remains blocked immutable history. |
+| Visual evidence | Latest screenshot shows disconnected / unknown Voltage. Static animation is expected in that state; connected-state motion and installed APK lineage are NOT VERIFIED. |
+| Product/security boundary | BLE App identity authorization and OTA security remain separate unresolved items. Firmware, BLE hardware, OTA and physical acceptance are not part of this task. |
 
 ## Immediate handoff rule
 
-- The completed source correction is present in `app/lib/jex_animated_icon.dart`; App test `Voltage rendered bounds match the six-peer Home icon median` measures Voltage 20×21 dp vs peer median 20.5×20 dp, ratios 0.9756×1.0500 in dark/light; 26 dp / 38 dp retained. Do not change this geometry again without a new failing peer-raster result.
-- Previous signed Build App task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` / issue #64 is BLOCKED because preflight rejected post-validation `brain/memory/CHANGELOG.md` and other metadata descendants. No Android build/APK/sign/publish occurred; preserve immutable history.
-- Code Full consumes `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004` once. Its repository regression under `tests/repository/**` triggers both Documentation and Flutter Source Validation on a fresh identical implementation SHA.
-- After terminal same-SHA SUCCESS, Code Full may change only `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md`, then create new task `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001` with exact source/tree/run/job provenance and V2 ACTIVE. No other memory/problem/changelog/test path may change after validation.
-- Separate Build App creates a fresh owner issue for the new task with EXPECTED_SOURCE_SHA equal to live main HEAD and runs signed APK/source ZIP publication and integrity verification. Never reuse issue #64.
+- Code Full consumes only `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` and writes only the five exact App paths enumerated in its package.
+- Preserve the 26 dp glyph, 38 dp tile, existing peer-raster contract, 5V/9V/12V colors, connected/known-value gate, reduced-motion behavior, disconnect reset and controller lifecycle.
+- Replace the outer-contour pulse with a clipped internal energy flow and redraw only the Voltage glyph in the dark/light Home goldens. Add deterministic phase/wrap and visual regressions.
+- Code Full must reach terminal Documentation Validation and Flutter Source Validation SUCCESS on the same final implementation SHA. After validation, it may update only `CHAT_TRANSFER.md` and `00_WORK_STATUS.md` to record the closeout and create the linked Build App task.
+- Build App remains a separate later lane. No issue trigger or build is run from Diskusi/Code Full.
 
+## Latest Diskusi handover — Voltage bolt silhouette and internal energy flow — PROMPT 8/10 — 2026-12-08
+
+- Owner clarified that the Voltage complaint concerns the bolt's shape and animation, not its size; the owner approved a classic lightning-bolt silhouette with internal electrical energy flow.
+- New problem: `JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002` — READY_FOR_REPAIR. Its diagnosis distinguishes source design mismatch from an unproven connected-runtime animation failure.
+- New Code Work Package: `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` — READY_FOR_EXECUTION_COMMAND. Five exact App paths only; no Home caller, BLE/P1, Firmware, OTA, dependency, release or hardware path is authorized.
+- The previous peer-size fix and signed Release are historical completed work; latest signed Release issue #65 / run `48082947610` verified the APK and matching source archive. The screenshot itself does not identify installed package lineage.
+- Diskusi updated documentation/memory/task records only. No App source, App-owned test/golden, Build App issue, APK build, signing, Release, device or physical operation was performed.
 
 ## Code Full progress — Voltage peer-size comparison — 2026-12-08
 
