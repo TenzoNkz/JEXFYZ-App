@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -15,7 +13,10 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: true));
     await tester.pump();
-    await _expectHomeIconGolden(tester, dark: true);
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile('goldens/home_status_icons_dark.png'),
+    );
   });
 
   testWidgets('Home status icon family matches the light theme golden', (
@@ -23,7 +24,10 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: false));
     await tester.pump();
-    await _expectHomeIconGolden(tester, dark: false);
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile('goldens/home_status_icons_light.png'),
+    );
   });
 
   testWidgets('Home metric and action icons fit compact and standard sizes', (
@@ -139,48 +143,6 @@ void main() {
   );
 }
 
-
-Uri _homeIconTestUri() =>
-    Uri.file('${Directory.current.path}/test/jex_animated_icon_test.dart');
-
-Future<void> _expectHomeIconGolden(
-  WidgetTester tester, {
-  required bool dark,
-}) async {
-  final previousComparator = goldenFileComparator;
-  goldenFileComparator = _ExportingGoldenFileComparator(
-    _homeIconTestUri(),
-    theme: dark ? 'DARK' : 'LIGHT',
-  );
-  try {
-    await expectLater(
-      find.byKey(const ValueKey<String>('home-status-icon-family')),
-      matchesGoldenFile(
-        dark
-            ? 'goldens/home_status_icons_dark.png'
-            : 'goldens/home_status_icons_light.png',
-      ),
-    );
-  } finally {
-    goldenFileComparator = previousComparator;
-  }
-}
-
-class _ExportingGoldenFileComparator extends LocalFileComparator {
-  _ExportingGoldenFileComparator(
-    super.testFile, {
-    required this.theme,
-  });
-
-  final String theme;
-
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    // ignore: avoid_print
-    print('JE_GOLDEN_${theme}_BASE64:${base64Encode(imageBytes)}:JE_GOLDEN_END');
-    return super.compare(imageBytes, golden);
-  }
-}
 
 class _VoltageOccupancyComparator extends LocalFileComparator {
   _VoltageOccupancyComparator(super.testFile);
