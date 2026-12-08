@@ -52,117 +52,120 @@ void main() {
     }
   });
 
-  testWidgets(
-    'Voltage rendered bounds match the six-peer Home icon median',
-    (tester) async {
-      final previousComparator = goldenFileComparator;
-      const metricKinds = <JexAnimatedIconKind>[
-        JexAnimatedIconKind.battery,
-        JexAnimatedIconKind.hotside,
-        JexAnimatedIconKind.voltage,
-        JexAnimatedIconKind.adaptive,
-        JexAnimatedIconKind.peltier,
-        JexAnimatedIconKind.fan,
-        JexAnimatedIconKind.speed,
-      ];
-      const peerKinds = <JexAnimatedIconKind>[
-        JexAnimatedIconKind.battery,
-        JexAnimatedIconKind.hotside,
-        JexAnimatedIconKind.adaptive,
-        JexAnimatedIconKind.peltier,
-        JexAnimatedIconKind.fan,
-        JexAnimatedIconKind.speed,
-      ];
+  testWidgets('Voltage rendered bounds match the six-peer Home icon median', (
+    tester,
+  ) async {
+    final previousComparator = goldenFileComparator;
+    const metricKinds = <JexAnimatedIconKind>[
+      JexAnimatedIconKind.battery,
+      JexAnimatedIconKind.hotside,
+      JexAnimatedIconKind.voltage,
+      JexAnimatedIconKind.adaptive,
+      JexAnimatedIconKind.peltier,
+      JexAnimatedIconKind.fan,
+      JexAnimatedIconKind.speed,
+    ];
+    const peerKinds = <JexAnimatedIconKind>[
+      JexAnimatedIconKind.battery,
+      JexAnimatedIconKind.hotside,
+      JexAnimatedIconKind.adaptive,
+      JexAnimatedIconKind.peltier,
+      JexAnimatedIconKind.fan,
+      JexAnimatedIconKind.speed,
+    ];
 
-      try {
-        for (final dark in <bool>[true, false]) {
-          final boundsByKind = <JexAnimatedIconKind, Rect>{};
-          for (final kind in metricKinds) {
-            await tester.pumpWidget(
-              _homeMetricRasterSurface(kind: kind, dark: dark),
-            );
-            await tester.pump();
-
-            goldenFileComparator = _HomeMetricRasterComparator(
-              Uri.parse('file:///jex_animated_icon_test.dart'),
-              kind: kind,
-              dark: dark,
-              boundsByKind: boundsByKind,
-            );
-            await expectLater(
-              find.byKey(const ValueKey<String>('home-metric-raster-boundary')),
-              matchesGoldenFile(Uri.parse('je-home-metric://${kind.name}')),
-            );
-          }
-
-          final voltageBounds = boundsByKind[JexAnimatedIconKind.voltage]!;
-          final peerWidths = peerKinds
-              .map((kind) => boundsByKind[kind]!.width)
-              .toList(growable: false);
-          final peerHeights = peerKinds
-              .map((kind) => boundsByKind[kind]!.height)
-              .toList(growable: false);
-          final medianWidth = _medianMetric(peerWidths);
-          final medianHeight = _medianMetric(peerHeights);
-          final widthRatio = voltageBounds.width / medianWidth;
-          final heightRatio = voltageBounds.height / medianHeight;
-
-          debugPrint(
-            'HOME_PEER_RASTER_SUMMARY theme=${dark ? 'dark' : 'light'} '
-            'dpr=1.0 voltage=${voltageBounds.width.toStringAsFixed(2)}x'
-            '${voltageBounds.height.toStringAsFixed(2)}dp '
-            'peer_median=${medianWidth.toStringAsFixed(2)}x'
-            '${medianHeight.toStringAsFixed(2)}dp '
-            'ratio=${widthRatio.toStringAsFixed(4)}x'
-            '${heightRatio.toStringAsFixed(4)}',
+    try {
+      for (final dark in <bool>[true, false]) {
+        final boundsByKind = <JexAnimatedIconKind, Rect>{};
+        for (final kind in metricKinds) {
+          await tester.pumpWidget(
+            _homeMetricRasterSurface(kind: kind, dark: dark),
           );
-          for (final kind in <JexAnimatedIconKind>[
-            JexAnimatedIconKind.adaptive,
-            JexAnimatedIconKind.peltier,
-            JexAnimatedIconKind.fan,
-          ]) {
-            final peer = boundsByKind[kind]!;
-            debugPrint(
-              'HOME_PEER_RASTER_DETAIL theme=${dark ? 'dark' : 'light'} '
-              'peer=${kind.name} '
-              'bounds=${peer.width.toStringAsFixed(2)}x'
-              '${peer.height.toStringAsFixed(2)}dp '
-              'voltage_ratio=${(voltageBounds.width / peer.width).toStringAsFixed(4)}x'
-              '${(voltageBounds.height / peer.height).toStringAsFixed(4)}',
-            );
-          }
+          await tester.pump();
 
-          expect(
-            voltageBounds.center.dx,
-            closeTo(13.0, .5),
-            reason: 'Voltage must remain optically centred in its 26 dp glyph box.',
+          goldenFileComparator = _HomeMetricRasterComparator(
+            Uri.parse('file:///jex_animated_icon_test.dart'),
+            kind: kind,
+            dark: dark,
+            boundsByKind: boundsByKind,
           );
-          expect(
-            voltageBounds.center.dy,
-            closeTo(13.0, .5),
-            reason: 'Voltage must remain optically centred in its 26 dp glyph box.',
-          );
-          expect(voltageBounds.left, greaterThan(0));
-          expect(voltageBounds.top, greaterThan(0));
-          expect(voltageBounds.right, lessThan(26));
-          expect(voltageBounds.bottom, lessThan(26));
-          expect(
-            widthRatio,
-            inInclusiveRange(.95, 1.05),
-            reason: 'Voltage width must match the six-peer median in ${dark ? 'dark' : 'light'} mode.',
-          );
-          expect(
-            heightRatio,
-            inInclusiveRange(.95, 1.05),
-            reason: 'Voltage height must match the six-peer median in ${dark ? 'dark' : 'light'} mode.',
+          await expectLater(
+            find.byKey(const ValueKey<String>('home-metric-raster-boundary')),
+            matchesGoldenFile(Uri.parse('je-home-metric://${kind.name}')),
           );
         }
-      } finally {
-        goldenFileComparator = previousComparator;
+
+        final voltageBounds = boundsByKind[JexAnimatedIconKind.voltage]!;
+        final peerWidths = peerKinds
+            .map((kind) => boundsByKind[kind]!.width)
+            .toList(growable: false);
+        final peerHeights = peerKinds
+            .map((kind) => boundsByKind[kind]!.height)
+            .toList(growable: false);
+        final medianWidth = _medianMetric(peerWidths);
+        final medianHeight = _medianMetric(peerHeights);
+        final widthRatio = voltageBounds.width / medianWidth;
+        final heightRatio = voltageBounds.height / medianHeight;
+
+        debugPrint(
+          'HOME_PEER_RASTER_SUMMARY theme=${dark ? 'dark' : 'light'} '
+          'dpr=1.0 voltage=${voltageBounds.width.toStringAsFixed(2)}x'
+          '${voltageBounds.height.toStringAsFixed(2)}dp '
+          'peer_median=${medianWidth.toStringAsFixed(2)}x'
+          '${medianHeight.toStringAsFixed(2)}dp '
+          'ratio=${widthRatio.toStringAsFixed(4)}x'
+          '${heightRatio.toStringAsFixed(4)}',
+        );
+        for (final kind in <JexAnimatedIconKind>[
+          JexAnimatedIconKind.adaptive,
+          JexAnimatedIconKind.peltier,
+          JexAnimatedIconKind.fan,
+        ]) {
+          final peer = boundsByKind[kind]!;
+          debugPrint(
+            'HOME_PEER_RASTER_DETAIL theme=${dark ? 'dark' : 'light'} '
+            'peer=${kind.name} '
+            'bounds=${peer.width.toStringAsFixed(2)}x'
+            '${peer.height.toStringAsFixed(2)}dp '
+            'voltage_ratio=${(voltageBounds.width / peer.width).toStringAsFixed(4)}x'
+            '${(voltageBounds.height / peer.height).toStringAsFixed(4)}',
+          );
+        }
+
+        expect(
+          voltageBounds.center.dx,
+          closeTo(13.0, .5),
+          reason:
+              'Voltage must remain optically centred in its 26 dp glyph box.',
+        );
+        expect(
+          voltageBounds.center.dy,
+          closeTo(13.0, .5),
+          reason:
+              'Voltage must remain optically centred in its 26 dp glyph box.',
+        );
+        expect(voltageBounds.left, greaterThan(0));
+        expect(voltageBounds.top, greaterThan(0));
+        expect(voltageBounds.right, lessThan(26));
+        expect(voltageBounds.bottom, lessThan(26));
+        expect(
+          widthRatio,
+          inInclusiveRange(.95, 1.05),
+          reason:
+              'Voltage width must match the six-peer median in ${dark ? 'dark' : 'light'} mode.',
+        );
+        expect(
+          heightRatio,
+          inInclusiveRange(.95, 1.05),
+          reason:
+              'Voltage height must match the six-peer median in ${dark ? 'dark' : 'light'} mode.',
+        );
       }
-      expect(tester.takeException(), isNull);
-    },
-  );
+    } finally {
+      goldenFileComparator = previousComparator;
+    }
+    expect(tester.takeException(), isNull);
+  });
 
   test('Voltage accent mapping and unknown-value level remain unchanged', () {
     expect(jexVoltageIndicatorColor('5V'), const Color(0xFFFF4D5A));
@@ -357,7 +360,6 @@ JexAnimatedIcon _homeMetricRasterGlyph({
   required JexAnimatedIconKind kind,
   required bool dark,
 }) {
-  const backgroundDark = Color(0xFF101319);
   const backgroundLight = Color(0xFFF4F6F9);
   Color accent;
   double level = 1;
@@ -407,9 +409,7 @@ JexAnimatedIcon _homeMetricRasterGlyph({
     voltageLevel: 12,
     lightTheme: !dark,
     lightSurfaceColor: backgroundLight,
-    lightOutlineColor: dark
-        ? const Color(0xFF737986)
-        : const Color(0xFF40444D),
+    lightOutlineColor: dark ? const Color(0xFF737986) : const Color(0xFF40444D),
   );
 }
 
