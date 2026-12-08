@@ -1,3 +1,14 @@
+## 2026-12-08 — Voltage rendered peer-size correction — Code Full PROMPT 5/10
+
+- Executed `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` against the live peer-size task. The initial peer-raster test reproduced the previous contour mismatch: Voltage 22×24 dp vs six-peer median 20.5×20 dp (dark/light), so the old isolated >=0.76-width check was insufficient.
+- Adjusted only the Voltage bolt contour in `app/lib/jex_animated_icon.dart`, preserving its 26 dp widget, 38 dp tile, colour mapping, unknown/disconnected handling, animation gating and controller lifecycle.
+- Replaced the Voltage-only raster threshold with same-DPR rendered foreground-pixel bounds for Battery, Hotside, Voltage, Adaptive, Peltier, Fan and Fan Speed. Corrected Voltage is 20×21 dp against median 20.5×20 dp (0.9756×1.0500) in dark and light; centre offset <=0.5 dp and no clipping.
+- Adaptive/Peltier/Fan direct comparisons are logged. Dark and light Home icon goldens were refreshed from actual Flutter-generated PNG captures; temporary capture instrumentation was removed.
+- Latest Source Validation run `48055018342` / job `147438204259` SUCCESS on exact SHA `1ec71c9edaff312dc202b1f58bd5266b29898462` (374/374 tests, formatter and analyzer pass). The final candidate includes an additional explicit 38 dp / 26 dp fixture-size assertion and must receive its own same-SHA Docs + Source results.
+- Source-level acceptance does not establish installed-device visual parity: screenshot APK identity is unknown; physical/OEM confirmation remains NOT VERIFIED. No APK, signing, Build App trigger or Release action was performed in Code Full.
+
+---
+
 ## 2026-12-08 — Home Voltage peer-size parity recurrence — Diskusi PROMPT 4/10
 
 - Owner supplied a fourth Home screenshot (phone status-bar time 18:12) and explicitly asked that the Voltage icon be the same size as the other Home icons.

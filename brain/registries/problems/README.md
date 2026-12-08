@@ -8,7 +8,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
-| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | READY_FOR_REPAIR | Fourth screenshot confirms Voltage remains smaller than peer icons after the 0.80 contour Release; new task compares actual rendered bounds to the six Home peers. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
+| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | IN_PROGRESS | Peer-raster repair now measures Voltage at 20×21 dp against six-peer medians 20.5×20 dp; 26 dp glyph / 38 dp tile retained. Final exact-SHA validation and installed-device confirmation remain pending. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
 | JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 | FIRMWARE / HARDWARE-SAFETY | FIX_APPLIED_NOT_VERIFIED | V7.3 source uses a bounded 12s / 47ms average-duty slew and source/host CI is passing; ghost-touch/EMI reduction still awaits physical A/B and waveform evidence. | [Open record](records/JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001.md) |
 
 

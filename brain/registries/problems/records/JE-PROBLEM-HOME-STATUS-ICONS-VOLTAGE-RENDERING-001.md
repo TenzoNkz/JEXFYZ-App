@@ -1,6 +1,6 @@
 # JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 — Home status icon clarity and motion quality
 
-- Status: READY_FOR_REPAIR.
+- Status: IN_PROGRESS.
 - Category: UI-UX / APP.
 - First reported: 2026-12-08 (Asia/Jakarta).
 - Last updated: 2026-12-08 (Asia/Jakarta).
@@ -15,9 +15,9 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 ## Expected versus observed behavior
 
 - Expected: The Voltage bolt is clean, sharp and visually singular at the compact Home size; other Home icons remain legible, balanced and smooth in all supported states and themes.
-- Observed: The first owner screenshot showed a soft/doubled or over-highlighted blue Voltage bolt. A second owner screenshot showed a narrow/undersized blue bolt while the `12V` readout, selected control and notification were consistent. A third owner screenshot (current Diskusi handoff, 2026-12-08) now shows the bolt still visually small in red; the device notification says it is disconnected and the value is `--`. The third screenshot does not identify the installed APK hash/version. These are glyph-rendering observations, not evidence of a voltage-selection or telemetry defect. No other individual icon defect is confirmed.
+- Observed: The first owner screenshot showed a soft/doubled or over-highlighted blue Voltage bolt. A second owner screenshot showed a narrow/undersized blue bolt while the `12V` readout, selected control and notification were consistent. A third owner screenshot (current Diskusi handoff, 2026-12-08) now shows the bolt still visually small in red; the device notification says it is disconnected and the value is `--`. The fourth screenshot (phone status-bar time 18:12) also does not identify the installed APK hash/version. These are glyph-rendering observations, not evidence of a voltage-selection or telemetry defect. No other individual icon defect is confirmed.
 - User impact: Small but prominent visual-quality defect on the primary Home telemetry panel; inconsistent polish across the icon family would reduce perceived App quality.
-- Frequency / recurrence: Four owner-supplied screenshots across follow-up requests; the peer-size discrepancy persists after the 0.80-contour signed Release. Repeatability across other densities, themes and device models is not yet verified.
+- Frequency / recurrence: Four owner-supplied screenshots across follow-up requests; controlled Flutter peer-raster comparison now quantifies the rendered bounds, while installed-device confirmation remains outstanding. Repeatability across other densities, themes and device models is not yet verified.
 
 ## Affected system and environment
 
@@ -44,9 +44,9 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 
 ## Diagnosis
 
-- Root cause: HYPOTHESIS.
-- Explanation: the 0.80 contour correction is present in the latest signed Release and its isolated raster test passes because it only requires >=0.76 horizontal occupancy. That acceptance criterion does not compare Voltage to peer icons. The latest screenshot and approximate pixel bounds show the bolt remains smaller relative to central peers. The confirmed process/test gap is missing peer-relative visual acceptance; the precise contour/paint adjustment remains for Code Full to determine from deterministic same-raster comparison.
-- Supporting evidence: signed Release source uses a normalized 0.80-wide contour and keeps 26 dp / 38 dp layout. The isolated comparator scans the rendered Voltage surface for alpha bounds and asserts only >=0.76 width, centring, no clipping and a vertical range; it never captures peer bounds. The latest screenshot shows Voltage narrower than Adaptive/Peltier/Fan even though all four share the same nominal size.
+- Root cause: CONFIRMED_PEER_SIZE_MISMATCH_AND_PRIOR_TEST_COVERAGE_GAP.
+- Explanation: the prior 0.80 contour and isolated >=0.76 test did not enforce peer parity. Actual Flutter raster comparison proved the baseline Voltage silhouette measured 22×24 dp against a six-peer median of 20.5×20 dp (dark/light), so the prior shape exceeded the peer median, especially vertically, despite the owner screenshot appearing small. The new contour was therefore balanced on both axes rather than blindly enlarged. With the corrected contour, Voltage measures 20×21 dp in both themes, ratios 0.9756×1.0500 to the six-peer median, centred within 0.5 dp and unclipped. The source-level raster criteria now pass; the installed package/version behind the owner screenshot is still unknown.
+- Supporting evidence: baseline peer test on the original 0.80 contour measured Voltage 22×24 dp vs peer median 20.5×20 dp, failing the 95–105% width/height contract. After contour adjustment, the measured values are Battery 23×16, Hotside 10×25, Adaptive 18×18, Peltier 20×26, Fan 22×22 and Fan Speed 21×13 dp; Voltage 20×21 dp. Dark/light results are identical. Individual diagnostic ratios are Adaptive 1.1111×1.1667, Peltier 1.0000×0.8077, and Fan 0.9091×0.9545. The specified family-median acceptance is met; icons retain their individual silhouettes.
 - Alternative causes ruled out: None conclusively. Device scaling, screenshot resampling, display density and runtime frame capture remain possible contributors.
 - Unknowns / limitations: Other icon defects, frame pacing on physical devices, reduced-motion behavior on the owner's device, and light-theme appearance remain to be assessed.
 
@@ -55,8 +55,8 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 - Previous matching CODE_WORK_PACKAGE: `JE-APP-HOME-ICON-QUALITY-001` — COMPLETED.
 - Previous matching CODE_WORK_PACKAGE: `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` — COMPLETED.
 - Previous linked Build App task: `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` — COMPLETED (issue #63).
-- Current matching CODE_WORK_PACKAGE: `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — READY_FOR_EXECUTION_COMMAND.
-- Authorized paths for the current task: MODIFY `app/lib/jex_animated_icon.dart`; MODIFY `app/test/jex_animated_icon_test.dart`; MODIFY `app/test/goldens/home_status_icons_dark.png`; MODIFY `app/test/goldens/home_status_icons_light.png`; MODIFY `brain/operations/CHAT_TRANSFER.md`; MODIFY `brain/operations/00_WORK_STATUS.md`. `dashboard_home_tab.dart` is excluded because the 26 dp glyph and 38 dp tile are intentionally held constant.
+- Current matching CODE_WORK_PACKAGE: `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — IN_PROGRESS; source/test/golden correction is applied and exact-SHA closeout is being completed.
+- Exact authorized paths: MODIFY `app/lib/jex_animated_icon.dart`; `app/test/jex_animated_icon_test.dart`; `app/test/goldens/home_status_icons_dark.png`; `app/test/goldens/home_status_icons_light.png`; `brain/operations/CHAT_TRANSFER.md`; `brain/operations/00_WORK_STATUS.md`; `brain/registries/problems/records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md`; `brain/registries/problems/README.md`; `brain/memory/PROJECT_STATE.md`; `brain/memory/HANDOVER.md`; `brain/memory/CHANGELOG.md`. `dashboard_home_tab.dart` is excluded because the 26 dp glyph and 38 dp tile are intentionally held constant.
 - Explicit exclusions / protected invariants: Do not change BLE/GATT/P1/session/ACK logic, telemetry truth, device commands, persisted schemas, app identity/version, approved product artwork, Firebase, permissions, OTA, Firmware, signing, release workflows or hardware behavior. Do not add icon packages or dependencies.
 - Proposed minimum repair: render all Home metrics at the same 26 dp size, 38 dp tile, DPR and theme surface, then compare foreground pixel bounds. Use the median width/height of the six non-Voltage metrics as family reference; separately report Adaptive/Peltier/Fan. Adjust only Voltage contour/paint geometry until its width and height each fall within 95%–105% of peer median. Preserve the bolt silhouette, accents, cached geometry and animation/state; do not enlarge widget or tile.
 - Acceptance criteria: dark/light peer-raster comparison proves Voltage rendered width and height each match 95%–105% of the six-peer median at 26 dp / 38 dp; centroid stays within 0.5 dp of tile centre; no clipping; goldens show parity against Adaptive/Peltier/Fan. Preserve 5V/9V/12V accents, unknown/disconnected behavior, cached geometry, motion/reduced-motion handling, controller disposal and accessibility.
@@ -64,13 +64,15 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 
 ## Resolution evidence
 
-- Prior source-level correction: commit/source SHA `9c7bdf8ae6dc7838319b2d19952cc9e195c2edee`; Documentation Validation run/job `47990645653 / 147221811081` and Flutter Source Validation run/job `47990645596 / 147221810726` both SUCCESS on that exact SHA; 372/372 Flutter tests PASS. The later signed Release source `f2700b186031313cdd156f2fb88030db14e54803` was published by issue #62 / run `48015147061` with APK/source ZIP integrity checks passed.
-- Current recurrence repair commit / exact SHA: NOT YET APPLIED.
-- Current Diskusi changed paths: task/problem/status/memory documentation only; no App source, App-owned tests or goldens changed.
-- Current peer-relative raster tests and recurrence Source/Documentation Validation: NOT RUN; awaiting `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` in Code Full.
-- Installed APK/package hash for the latest screenshot: UNKNOWN; visual source-to-device lineage is not established.
-- Final disposition: OPEN — recurrent owner-reported visual-size defect after prior source fix and signed Release.
-- Date verified: NOT VERIFIED.
+- Baseline proof: the new peer-relative raster test failed against the original 0.80 contour, measuring Voltage 22×24 dp against the six-peer median 20.5×20 dp. The failure confirms the previous isolated >=0.76 test did not prove peer parity.
+- Corrected vector contour: normalized x bounds 0.12–0.88 and y bounds 0.12855–0.8676; production widget remains 26 dp inside the existing 38 dp tile. Geometry is adjusted around its centre; no layout, tile or neighbouring glyph change.
+- Corrected dark/light raster result: Voltage 20×21 dp; six-peer median 20.5×20 dp; ratios 0.9756×1.0500. Centroid is (13.0,12.5) dp within the allowed 0.5 dp; all Voltage extents remain inside the 26 dp boundary. The actual peer bounds and Adaptive/Peltier/Fan detail ratios are recorded in CI log markers `HOME_PEER_RASTER`, `HOME_PEER_RASTER_SUMMARY` and `HOME_PEER_RASTER_DETAIL`.
+- Dark and light Home icon-family golden PNGs were regenerated from actual Flutter-rendered Home fixtures. Both are 104×381 px; original peer icons and action icons remain included.
+- Focused source validation before the current metadata candidate: run `48055018342`, job `147438204259`, exact SHA `1ec71c9edaff312dc202b1f58bd5266b29898462`, terminal SUCCESS; dependency resolution, read-only formatter, analyzer and all 374 Flutter tests passed. A further test-only assertion now explicitly checks the raster tile is 38×38 dp and capture boundary is 26×26 dp; same-SHA candidate validation is pending.
+- Current candidate commit / tree / final same-SHA Documentation + Flutter Source Validation: pending final commit and terminal runs.
+- Installed APK/package hash for the latest owner screenshot: UNKNOWN. The source raster criteria are met, but owner-device/OEM visual parity and installed-binary lineage are not yet verified.
+- Final disposition: FIX_APPLIED_NOT_VERIFIED until the new signed Build App output is installed and owner-device visual acceptance is confirmed.
+- Date verified: source-level geometry measured in hosted Flutter tests on 2026-12-08; physical/device acceptance NOT VERIFIED.
 
 ## Occurrence and handoff history
 
@@ -82,7 +84,7 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 ## Resume without the original chat
 
 - Search terms / recognizable symptom: Voltage bolt looks blurred/doubled at compact Home size; Home status icons not smooth.
-- Current exact problem status: READY_FOR_REPAIR under `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`. The prior acceptance gap (isolated absolute threshold, no peer comparison) is confirmed; the precise contour/paint adjustment remains for Code Full.
+- Current exact problem status: IN_PROGRESS under `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`. Peer-raster geometry and goldens have been corrected; final same-SHA Docs/Source validation and the linked signed Build App remain pending.
 - Files and evidence to re-fetch: app/lib/jex_animated_icon.dart; app/lib/jex_animated_glyph.dart; app/lib/dashboard_home_tab.dart; app/test/widget_test.dart; the new icon-specific golden/widget tests.
 - Task packet to consume: `brain/operations/CHAT_TRANSFER.md` — `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`.
 - One precise next action: run `Eksekusi Code Full!` once for `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`; first prove the current 0.80 contour fails peer-relative raster parity, then correct Voltage until rendered width/height are 95%–105% of the six-peer median and reach same-SHA Documentation + Flutter Source Validation SUCCESS. Only then create a new linked Build App task.
@@ -102,5 +104,5 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 - Owner supplied a screenshot with phone status-bar time 18:12 and explicitly requested that the Voltage bolt be the same size as the other icons.
 - The prior signed Release includes a 0.80-wide Voltage contour. Its completed raster test only checked Voltage alone against a >=0.76 horizontal threshold; this does not establish parity with peers.
 - Approximate screenshot foreground bounds: Voltage 37×39 px; Adaptive 45×47 px; Peltier 45×50 px; Fan 46×42 px. These are screenshot estimates; controlled peer-raster comparison is the new acceptance authority.
-- Active task: `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`. Target: actual Voltage bounds within 95%–105% of median width and height of the other six Home metric glyphs at 26 dp / 38 dp, with dark/light coverage and no clipping.
+- Active task: `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`. Corrected peer-raster measurements are within the 95%–105% median width/height target, centred and unclipped; exact-SHA closeout and device visual confirmation remain outstanding.
 - Diskusi did not modify App source/tests/goldens or trigger a build. Previous Code and Build App tasks remain immutable completed evidence.

@@ -1,14 +1,14 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** DEC-BRAIN-024 and DEC-JE-025 govern the JE three-lane delivery model. The prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` Code WP and signed Release task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` (issue #63) are COMPLETED history. The new READY Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` addresses the missing peer-comparison acceptance; it must pass same-SHA Docs + Source Validation before a new Build App task is created.
+> **Current disposition:** DEC-BRAIN-024 and DEC-JE-025 govern the JE three-lane delivery model. The prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` Code WP and signed Release task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` (issue #63) are COMPLETED history. The active Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` is IN_PROGRESS; its raster comparison now meets the peer-median target in dark/light, and final same-SHA Docs + Source Validation must pass before a new Build App task is created.
 
 ## Current checkpoint
 
 | Topic | Current record |
 |---|---|
 | Owner decision | DEC-BRAIN-024 plus owner-approved DEC-JE-025 (2026-12-08): one initial owner command completes the selected lane through all authorized work and evidence-backed in-scope repairs. Code Full closes with exact-SHA Documentation/Source Validation; Build App owns continuous V2 signed repair-to-release, including its own signed workflow, until verified assets or a genuine blocker. |
-| Active Code task | `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — match actual Voltage raster width/height to the six other Home metrics at unchanged 26 dp / 38 dp; exact paths and acceptance are in the current checkpoint. |
-| Build App task | No Build App task is currently active. Prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` is COMPLETED with verified `jexfyz-latest` assets under issue #63; retain it as history. Code Full creates a new linked task after this peer-size recurrence's exact-SHA validation. |
+| Active Code task | `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — geometry adjusted; Voltage raster 20×21 dp vs six-peer median 20.5×20 dp (dark/light), ratios 0.9756×1.0500; final same-SHA CI closeout pending. |
+| Build App task | NONE until final same-SHA Docs + Source Validation SUCCESS; prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` / issue #63 remains immutable completed history. |
 | Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → guarded official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
 | Repair policy | For the DEC-BRAIN-024 signed task, V2 is a fixed independently enforced domain covering approved App/native/build files, evidenced dependency/toolchain corrections, Source Validation and signed Build App workflows, repository scripts/tests, Build App documentation and tightly scoped task metadata. Every repair requires concrete failure evidence, exact task markers/cycle accounting, full diff enforcement, regression coverage, terminal exact-SHA Source Validation and a fresh owner-authored issue. No fixable V2 failure is returned to Code Full or Diskusi. |
 | Firmware problem | `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` remains FIX_APPLIED_NOT_VERIFIED. V7.3 source/CI evidence is retained, but physical touch/EMI reduction awaits owner A/B and instrumented waveform evidence. |
@@ -17,10 +17,17 @@
 
 ## Immediate handoff rule
 
-- Code Full consumes `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` once, stays inside the exact 11-path allowlist and compares Voltage's actual rendered pixel bounds against the other six Home metric icons at 26 dp / 38 dp.
-- It must prove the current 0.80 contour fails peer-relative raster parity, correct the actual glyph size until width and height are each 95%–105% of the six-peer median, refresh dark/light goldens, and reach same-SHA Documentation + Flutter Source Validation SUCCESS or a genuine blocker.
-- After validation, Code Full creates a **new** linked Build App task for the new source/tree and exact run/job provenance. The completed task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` / issue #63 remains immutable and must not be reactivated or reused.
+- Code Full consumes `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` once within the exact 11-path allowlist. The actual raster comparison has measured all seven metric icons at 26 dp inside 38 dp tiles in both themes.
+- Baseline 0.80 contour was measured at 22×24 dp vs median 20.5×20 dp; corrected Voltage is 20×21 dp vs median 20.5×20 dp (ratios 0.9756×1.0500), centred and unclipped; dark/light goldens were regenerated from Flutter render output. Final same-SHA Documentation + Flutter Source Validation is pending.
+- After validation, Code Full creates a **new** linked Build App task for the final source/tree and exact run/job provenance. The completed task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` / issue #63 remains immutable and must not be reactivated or reused.
 - The separate Build App lane starts only after that new task is ready. It uses one initial owner command, its own fresh owner-authored trigger and the fixed V2 repair/release loop. No issue trigger, APK, signing or Release occurs in Code Full.
+
+## Code Full progress — Voltage peer-size comparison — 2026-12-08
+
+- Source correction retains the 26 dp glyph and 38 dp tile; baseline 0.80 contour measured 22×24 dp vs median 20.5×20 dp.
+- Corrected Voltage measures 20×21 dp in dark/light, ratio 0.9756×1.0500 to the six-peer medians. Six peer measurements, centroid, clipping, dark/light golden outputs and original Voltage colour/state tests are covered by the raster regression.
+- Flutter Source Validation run `48055018342` / job `147438204259` passed on the pre-candidate source SHA `1ec71c9edaff312dc202b1f58bd5266b29898462`; final test now also asserts 38 dp tile and 26 dp raster boundary. Final same-SHA candidate validation is pending.
+- Build App task remains NONE; the previous signed task/issue #63 is immutable completion history.
 
 ## Latest Diskusi revalidation — 2026-12-07
 

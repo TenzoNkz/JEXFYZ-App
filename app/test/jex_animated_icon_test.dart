@@ -83,6 +83,17 @@ void main() {
           );
           await tester.pump();
 
+          final rasterTile = find.byKey(
+            const ValueKey<String>('home-metric-raster-tile'),
+          );
+          final rasterBoundary = find.byKey(
+            const ValueKey<String>('home-metric-raster-boundary'),
+          );
+          expect(rasterTile, findsOneWidget);
+          expect(tester.getSize(rasterTile), const Size(38, 38));
+          expect(rasterBoundary, findsOneWidget);
+          expect(tester.getSize(rasterBoundary), const Size(26, 26));
+
           goldenFileComparator = _HomeMetricRasterComparator(
             Uri.parse('file:///jex_animated_icon_test.dart'),
             kind: kind,
@@ -341,6 +352,7 @@ Widget _homeMetricRasterSurface({
         color: background,
         child: Center(
           child: SizedBox(
+            key: const ValueKey<String>('home-metric-raster-tile'),
             width: 38,
             height: 38,
             child: Center(
