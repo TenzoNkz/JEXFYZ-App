@@ -358,6 +358,11 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 completed_packet,
                 "The historical Release packet must retain its owner authorization.",
             )
+            self.assertIn(
+                "- Build mode: SIGNED_GITHUB_RELEASE",
+                completed_packet,
+                "The completed packet must retain the signed Release mode.",
+            )
             return
 
         live_row = re.fullmatch(

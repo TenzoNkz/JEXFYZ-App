@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,27 +6,28 @@ import 'package:jexfyz_cooler/jex_animated_icon.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 void main() {
-  testWidgets('captures deterministic compact Home icon-family baselines', (
+  testWidgets('Home status icon family matches the dark theme golden', (
     tester,
   ) async {
-    final originalComparator = goldenFileComparator;
-    addTearDown(() => goldenFileComparator = originalComparator);
+    await tester.pumpWidget(_homeIconFixture(dark: true));
+    await tester.pump();
 
-    Future<void> capture({required bool dark, required String label}) async {
-      goldenFileComparator = _CaptureGoldenComparator(label);
-      await tester.pumpWidget(_homeIconFixture(dark: dark));
-      await tester.pump();
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile('goldens/home_status_icons_dark.png'),
+    );
+  });
 
-      await expectLater(
-        find.byKey(const ValueKey<String>('home-status-icon-family')),
-        matchesGoldenFile(
-          'goldens/home_status_icons_${label.toLowerCase()}.png',
-        ),
-      );
-    }
+  testWidgets('Home status icon family matches the light theme golden', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_homeIconFixture(dark: false));
+    await tester.pump();
 
-    await capture(dark: true, label: 'DARK');
-    await capture(dark: false, label: 'LIGHT');
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile('goldens/home_status_icons_light.png'),
+    );
   });
 
   testWidgets('Home metric and action icons fit compact and standard sizes', (
@@ -110,39 +108,6 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
-}
-
-class _CaptureGoldenComparator extends GoldenFileComparator {
-  _CaptureGoldenComparator(this.label);
-
-  final String label;
-
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final encoded = base64Encode(imageBytes);
-    stdout.writeln('HOME_ICON_GOLDEN_${label}_BEGIN');
-    for (
-      var offset = 0, chunk = 0;
-      offset < encoded.length;
-      offset += 3000, chunk++
-    ) {
-      final end = offset + 3000 < encoded.length
-          ? offset + 3000
-          : encoded.length;
-      stdout.writeln(
-        'HOME_ICON_GOLDEN_${label}_${chunk.toString().padLeft(3, '0')}:'
-        '${encoded.substring(offset, end)}',
-      );
-    }
-    stdout.writeln('HOME_ICON_GOLDEN_${label}_END');
-    return true;
-  }
-
-  @override
-  Future<void> update(Uri golden, Uint8List imageBytes) async {}
-
-  @override
-  Uri getTestUri(Uri key, int? version) => key;
 }
 
 Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
