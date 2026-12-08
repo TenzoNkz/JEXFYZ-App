@@ -65,6 +65,12 @@
 - **Superseded CI attempts:** earlier runs were cancelled when a later commit superseded their SHA; they are not counted as test failures. The run on `ec40074` had the first read-only formatter discrepancy; its test phase was cancelled. The run on `61bab1f` completed tests with `372 passed, 2 failed` solely because both goldens still contained the pre-correction artwork; those Flutter-rendered PNGs supplied the refreshed goldens.
 - **Remaining acceptance:** repeat formatter, analyzer and all 374 Flutter tests on the finalized code/checkpoint SHA; require same-SHA terminal SUCCESS for Documentation Validation and Flutter Source Validation. The task remains IN_PROGRESS; Build App remains NONE until this acceptance is complete.
 
+### Formatter/CI correction — 2026-12-08 — Code Full PROMPT 4/10
+
+- The exact-SHA Source Validation run `48036918259` / job `147375929771` on `c2ef69c8d780cb63cc43fd422c1803a8b3fb7790` reached all checks but failed formatter/analyzer/tests because the canonical formatter log's terminal summary line was accidentally copied after the final Dart brace in `app/test/jex_animated_icon_test.dart`. The diagnostic points to lines 449–450; all preceding Dart tests ran and `368` passed before the parse error.
+- Root cause is confirmed from live file read-back: the tail contained the non-Dart strings `Formatted 1 file (1 changed) in 0.01 seconds.` and `===== `. Both are removed; the source file again ends with the closing brace of `_homeIconFixture`.
+- Documentation Validation on the preceding SHA succeeded, but this correction will be combined with the checkpoint update so both Documentation and Source Validation run on the same new exact SHA. No gate is weakened; task remains IN_PROGRESS and Build App remains NONE.
+
 ### CODE_WORK_PACKAGE — JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001 — Harden one-prompt autonomous Code Full and Build App execution
 
 - **Status:** COMPLETED.

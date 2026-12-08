@@ -446,5 +446,3 @@ Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
     ),
   );
 }
-Formatted 1 file (1 changed) in 0.01 seconds.
-===== 
