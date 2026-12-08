@@ -13,7 +13,7 @@ Last reconciled: 2026-12-08 (Asia/Jakarta). Authority: JE Master Policy / DEC-BR
 - **Protected App/security posture:** preserve App identity/version, signer/certificate identity and all release guards; BLE App identity authorization remains NOT IMPLEMENTED; OTA certificate verification/Secure Boot/eFuse/anti-rollback remain unresolved or unverified. Do not conflate Source Validation or Release with device/security acceptance.
 - **Firmware V7.3:** sole active sketch is `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`. PWM remains 20 kHz / 8-bit; the nominal 12-second ramp limits average commanded-duty slew to at most one count per 47 ms and does not measure current/VBUS. Physical touch A/B, waveform, ArduinoDroid compile and BIN identity remain owner-side and NOT VERIFIED.
 - **Product validation limits:** whole-App Android/OEM/native Floating Monitor visual acceptance remains VISUAL NOT VERIFIED. Real BLE/cooler, electrical/thermal, Firmware and physical bench validation remain WAITING_OWNER / NOT TESTED.
-- **Historical tasks:** Firmware V7.3 closeout, `JE-APP-HOME-ICON-QUALITY-001`, `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`, `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` and successful issue #63 Release remain immutable completed evidence. Issue #64 remains consumed blocked history; never reopen or reuse.
+- **Historical tasks:** Firmware V7.3 closeout, `JE-APP-HOME-ICON-QUALITY-001`, `JE-APP-HOME-ICON-QUALITY-RELEASE-001`, `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`, `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` and successful issue #63 Release remain immutable completed evidence. Issue #64 remains consumed blocked history; never reopen or reuse.
 - **Project boundary:** LOGOS S10 is a separate project and remains unaffected by JE work.
 
 ## Product and safety disposition
