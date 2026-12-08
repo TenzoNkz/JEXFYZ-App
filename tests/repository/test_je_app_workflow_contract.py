@@ -330,6 +330,20 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 len(placeholders),
                 "A completed Release task must leave one explicit NONE placeholder in the active checkpoint.",
             )
+            completed_packet_start = checkpoint_content.find(
+                "### BUILD_APP_TASK — JE-APP-REPAIR-TO-RELEASE-001"
+            )
+            self.assertNotEqual(
+                -1,
+                completed_packet_start,
+                "The completed signed Release task must remain in immutable checkpoint history.",
+            )
+            completed_packet = checkpoint_content[completed_packet_start : completed_packet_start + 8000]
+            self.assertRegex(
+                completed_packet,
+                r"(?m)^- Status: COMPLETED\b",
+                "The historical signed Release task must remain terminally completed.",
+            )
             return
 
         live_row = re.fullmatch(
