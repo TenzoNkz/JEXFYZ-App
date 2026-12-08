@@ -419,7 +419,7 @@ jobs:
               test -s "$base_step" && test -s "$current_step"
               cmp -s "$base_step" "$current_step"
             done <<'PROTECTED_STEPS'
-          Verify owner trigger, task state and exact-SHA Source Validation
+          Verify successful unified validation and active task
           Reconfirm validated source is still current main
           Reconfirm current main before production signing
           JE X FYZ security and architecture audit
