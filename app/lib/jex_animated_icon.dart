@@ -405,12 +405,12 @@ Path? jexVoltageEdgePulsePath({
 }
 
 Path _jexVoltageBoltPath(double size) => Path()
-  ..moveTo(size * .61, size * .07)
-  ..lineTo(size * .18, size * .52)
-  ..lineTo(size * .46, size * .52)
-  ..lineTo(size * .38, size * .925)
-  ..lineTo(size * .82, size * .37)
-  ..lineTo(size * .545, size * .37)
+  ..moveTo(size * .6375, size * .07)
+  ..lineTo(size * .10, size * .52)
+  ..lineTo(size * .45, size * .52)
+  ..lineTo(size * .35, size * .925)
+  ..lineTo(size * .90, size * .37)
+  ..lineTo(size * .55625, size * .37)
   ..close();
 
 class _JexVoltageBoltGeometry {

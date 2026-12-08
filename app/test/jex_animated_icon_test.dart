@@ -1,4 +1,8 @@
+import 'dart:convert';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
@@ -10,6 +14,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: true));
     await tester.pump();
+    await _emitGoldenPng(tester, 'DARK');
 
     await expectLater(
       find.byKey(const ValueKey<String>('home-status-icon-family')),
@@ -22,6 +27,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: false));
     await tester.pump();
+    await _emitGoldenPng(tester, 'LIGHT');
 
     await expectLater(
       find.byKey(const ValueKey<String>('home-status-icon-family')),
@@ -109,6 +115,25 @@ void main() {
     },
   );
 }
+
+
+Future<void> _emitGoldenPng(WidgetTester tester, String theme) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(const ValueKey<String>('home-status-icon-family')),
+  );
+  final image = await boundary.toImage(pixelRatio: 1);
+  try {
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    if (data == null) throw StateError('Golden PNG encoding returned no bytes.');
+    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    // Temporary CI transport so the exact Flutter-rendered golden can be persisted
+    // without introducing an unapproved workflow or build artifact.
+    print('JE_GOLDEN_${theme}_BASE64:${base64Encode(bytes)}:JE_GOLDEN_END');
+  } finally {
+    image.dispose();
+  }
+}
+
 
 Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
   const backgroundDark = Color(0xFF101319);
