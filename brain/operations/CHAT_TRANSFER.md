@@ -7,7 +7,10 @@
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
 - **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001`; terminal same-SHA Documentation and Source Validation evidence is recorded in its closeout below.
-- **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-ICON-QUALITY-RELEASE-001`, migrated to source SHA `b49634277cb565654cfdcfb8a64dd39dcd13f4f6`, tree `c430695688f9fdb1842f1a17b6b4f487614a167f`, with terminal same-SHA Source/Documentation run-job provenance and `REPAIR_BASE_SHA` recorded in the task packet below. Preserve V2 ACTIVE, zero repair commits, retry NO, failing step NONE and all exclusions; only Build App creates a fresh owner-authored trigger.
+- **Current BUILD_APP_TASK slot:** NONE — `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is COMPLETED after verified publication of `jexfyz-latest` and successful downloaded-asset integrity checks. The final issue/run/job, source SHA, tag target and APK/source ZIP checksums are retained in the completed packet below; no Build App task remains dispatchable.
+
+### BUILD_APP_TASK — NONE
+- Status: `NONE`
 
 ## DEC-JE-025 — One-prompt autonomous completion for Code Full and Build App — 2026-12-08
 
@@ -980,16 +983,16 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Ordinary-push Debug run `47693685199` was SKIPPED by the workflow's no-build guard, as expected. No Build App issue, dispatch, APK, artifact or Release was created by this transfer update.
 - Historical Parent DEC-BRAIN-023 routing: Stage A remains COMPLETED; task 002 remains BLOCKED at 3/3 with retry NO; task 003 is now terminal BLOCKED. The owner subsequently transferred only the new JE parser successor package to Child Eksekusi Code Full.
 
-### BUILD_APP_TASK — JE-APP-HOME-ICON-QUALITY-RELEASE-001 — signed GitHub Release for the validated Home icon quality update
+### COMPLETED BUILD_APP_TASK — JE-APP-HOME-ICON-QUALITY-RELEASE-001 — signed GitHub Release verified
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: COMPLETED — signed GitHub Release and both downloaded assets verified.
 - Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
 - Repair domain activation state: ACTIVE
 - REPAIR_CYCLES_USED: 0
-- Exact source SHA: b49634277cb565654cfdcfb8a64dd39dcd13f4f6
-- Exact recursive source tree SHA: c430695688f9fdb1842f1a17b6b4f487614a167f
+- Validated Source Validation SHA (initial REPAIR_BASE_SHA): b49634277cb565654cfdcfb8a64dd39dcd13f4f6
+- Validated recursive source tree SHA: c430695688f9fdb1842f1a17b6b4f487614a167f
 - Source Validation run/job/result: 48012307209 / 147293026428 / SUCCESS
 - Source Validation exact SHA: b49634277cb565654cfdcfb8a64dd39dcd13f4f6
 - Documentation Validation run/job/result: 48012307344 / 147292920938 / SUCCESS
@@ -1001,7 +1004,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - REPAIR_RETRY_ENABLED: NO
 - REPAIR_COMMIT_MARKER: JE-APP-HOME-ICON-QUALITY-RELEASE-001-REPAIR
 - Failing step record: NONE
-- Task/status invariant: the `BUILD_APP_TASK` status row must identify this exact task ID with `READY_FOR_BUILD_COMMAND`; the packet, status row and fresh owner issue must remain in parity.
+- Task/status lifecycle: while dispatchable, the status row and packet state must match. After terminal Release verification, the active slot is `NONE`, exactly one matching NONE placeholder remains, and this packet is retained as `COMPLETED` history.
 - Trigger workflow: `.github/workflows/jexfyz-app-build-trigger.yml`; create one fresh owner-authored issue only after reading the live `main` HEAD. `EXPECTED_SOURCE_SHA` must equal that live HEAD. The signed preflight verifies the recursive tree, active task, exact task/source identity, exact-SHA Source Validation and Documentation Validation, V2 scope, both frozen domain definitions and immutable protected Release contracts.
 - Trigger title: `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`.
 - Fresh issue body (one new owner-authored issue for this attempt; do not reuse consumed issues #52, #53, #54, #55, #56, #57, #58, #59, #60 or #61):
@@ -1017,7 +1020,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Dependency/toolchain changes require a recorded failing log demonstrating necessity, the smallest viable correction, reproducible locked resolution and full compatibility/security validation. No package changes by default.
 - Preserve official production signer identity and certificate, Java 17 / Flutter 3.47.2 / Gradle 9.3.1, application ID `com.horizontalzzz.jexfyz`, Flutter version `1.0.0+3`, Android version name `Telegram @horizontalzzz`, V1/V2/V3 signatures, source archive parity, existing `jexfyz-latest` Release/tag, exactly two expected assets and downloaded byte/hash verification. Do not weaken gates, reveal secrets, publish an AAB/store artifact or bypass owner/task/source-validation checks.
 - Continue evidence-backed repairs and fresh issue attempts until the existing signed Release and both downloaded assets are verified, or a concrete protected/external/credential/permission/service/owner blocker remains. Do not reuse any consumed issue #52–#61. No Debug APK stage is required by DEC-BRAIN-024.
-- Build App has fixed the Source Validation API continuations, added safe preflight diagnostics, corrected task-marker variable shadowing, corrected source archiving from GITHUB_WORKSPACE, and made all checkout-free publisher/round-trip gh release calls target GITHUB_REPOSITORY explicitly. The source archive and publisher integration regressions remain part of the validated signed-release lineage. The Home icon implementation and dark/light goldens are included in this new validated source baseline; the task remains READY with zero repair commits since this new baseline.
+- Build App has fixed the Source Validation API continuations, added safe preflight diagnostics, corrected task-marker variable shadowing, corrected source archiving from GITHUB_WORKSPACE, and made all checkout-free publisher/round-trip gh release calls target GITHUB_REPOSITORY explicitly. The Home icon implementation and dark/light goldens are part of the validated source. This task was completed by the first signed Build App attempt below; no implementation repair commit was required.
 
 
 
@@ -1028,6 +1031,18 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - **Consumed history:** issue #55 is consumed. Do not reopen, edit or reuse #55; preserve issues #52/#53/#54 and Debug tasks 001/002/003 unchanged.
 - **Build App containment:** existing `JE-APP-REPAIR-TO-RELEASE-001` remains READY_FOR_BUILD_COMMAND but paused, with zero repair cycles and retry disabled. Its old App-only WRITE_SCOPE remains in force until Code Full implements and validates the fixed `APP_REPAIR_DOMAIN_V2` contract, then migrates this same task after same-SHA Docs + Source Validation SUCCESS. Do not trigger while #55's parser defect remains.
 - **Source-validation delivery finding:** `JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001` is now `RESOLVED_VERIFIED` by the prior Code Full exact-SHA closeout. This new parser defect has its own record: `JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001`.
+
+
+- **Final dispatch source / recursive tree:** `f2700b186031313cdd156f2fb88030db14e54803` / `8236d318d4dbdce281ce940de89f14535ac570f0` (362 entries; `truncated=false`). The post-validation descendant from the original source validation SHA contains only the two permitted task/status metadata files; the frozen V2 checker/workflow definitions remained byte-identical to `REPAIR_BASE_SHA`.
+- **Owner trigger consumed:** issue [#62](https://github.com/TenzoNkz/JEXFYZ-App/issues/62), authored by `TenzoNkz`, title `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`; exact body token `JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1`, this task ID, and `EXPECTED_SOURCE_SHA=f2700b186031313cdd156f2fb88030db14e54803`.
+- **Signed Build App workflow:** run [`48015147061`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/48015147061), event `issues`, head SHA `f2700b186031313cdd156f2fb88030db14e54803`, terminal `SUCCESS`. Preflight job `147302285649` SUCCESS; build job `147302370090` SUCCESS; publisher job `147305747506` SUCCESS. No failing run/job/step occurred; no repair commit was made; `REPAIR_CYCLES_USED=0`, original `REPAIR_BASE_SHA` remains unchanged, retry remains `NO`.
+- **Build/QC evidence:** Flutter `3.47.2` / Dart `3.13.2`, Java 17, Gradle `9.3.1`; dependency resolution passed. Dart analyzer completed with 158 info-level diagnostics and zero warnings/errors. Flutter tests: `372/372 PASS`. Android Gradle `:app:testDebugUnitTest` gate: `BUILD SUCCESSFUL`, 162 actionable tasks; native Android unit-test tasks reported `NO-SOURCE` (no native unit-test cases executed). Release APK command completed and produced `JEXFYZ-release.apk` (`56,213,595` bytes).
+- **Signing/source provenance:** APK V1, V2 and V3 signature checks all returned `true`; exactly one signer matched the workflow's pinned official JE X FYZ certificate identity. No signing secret, private key or certificate material was changed or disclosed. Corresponding source ZIP was generated from the same source SHA; ZIP integrity passed and its README records the exact App source commit above.
+- **Published Release:** existing Release [`jexfyz-latest`](https://github.com/TenzoNkz/JEXFYZ-App/releases/tag/jexfyz-latest), Release ID `403010611`, version `1.0.0+3`, updated by run `48015147061`. Git tag `refs/tags/jexfyz-latest` was read back and points exactly to `f2700b186031313cdd156f2fb88030db14e54803`. Exactly two assets exist:
+  - `JEXFYZ-release.apk` — asset `849426829`, `56,213,595` bytes; SHA-256 `f2059c69c087d6c3bbe86544c5263897168ad7e76d076b1f30bd096ec1574652`.
+  - `JEXFYZ-corresponding-source.zip` — asset `849426830`, `3,367,732` bytes; SHA-256 `197287bf47dcd523a76d75abdd7f950ee1d60714ddb6158cabd8afd0f9808e26`.
+- **Downloaded asset verification:** publisher downloaded both assets from the Release, asserted local-vs-downloaded SHA-256 equality for each, checked source ZIP integrity and exact embedded source SHA, and re-verified the downloaded APK's V1/V2/V3 signatures and pinned signer identity. The workflow's final message was `Published GitHub Release asset re-download verification passed.`; its downloaded hashes match both Release API asset digests above.
+- **Independent acceptance boundary:** successful CI signing/publication does not prove whole-App visual/OEM/native Floating Monitor acceptance, real BLE/cooler behavior, OTA/security acceptance, Firmware runtime, or physical/thermal/electrical tests. Those remain `NOT VERIFIED` / `WAITING_OWNER` and are not part of this Build App result.
 
 ### CODE_WORK_PACKAGE — JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001 — Fix signed Release preflight and establish autonomous Build App repair domain
 
