@@ -910,7 +910,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 
 ### BUILD_APP_TASK — JE-APP-HOME-ICON-QUALITY-RELEASE-001 — signed GitHub Release for the validated Home icon quality update
 
-- Status: READY_FOR_BUILD_COMMAND — Code Full source implementation and exact-SHA Documentation + Source Validation closeout are verified; no Build App trigger issue has been created.
+- Status: READY_FOR_BUILD_COMMAND
 - Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
