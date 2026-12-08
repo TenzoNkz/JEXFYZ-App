@@ -10,7 +10,7 @@ Last updated: 2026-12-08 Asia/Jakarta
 | Workspace | EKSEKUSI_CODE — corrected Voltage bolt contour; added dark/light peer-raster comparison and fixture-size assertions; refreshed Flutter-rendered goldens; same-SHA Docs + Source passed. No App build, signing or Release operation performed |
 | Diskusi prompt budget | 4/10 — current owner-provided Diskusi counter; separately submitted owner messages count, assistant/tool activity does not. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| Code Full prompt budget | 5/10 — independent owner-message counter for this dedicated Code Full conversation; owner messages count, assistant/tool activity does not. |
+| Code Full prompt budget | 9/10 — transfer warning; this dedicated Code Full conversation has one owner-message slot remaining. |
 | Build App prompt budget | 3/10 — independent owner-message counter for this dedicated Build App conversation; owner messages count, assistant/tool activity does not. |
 | Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): JE App uses Diskusi → Code Full exact-SHA Source Validation → Build App signed Release/self-repair. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
 | Build App source-validation baseline (internal provenance) | New task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001`: source SHA `6bc6b76129ee1255d9ca56e43e804797b4c0b17a`; tree `3198414c3867b39d70d8ab523ba2e403300c93ff` (362 entries, truncated=false); Source Validation `48038233809/147380439896` SUCCESS and Documentation Validation `48038233779/147380436534` SUCCESS on the identical SHA; REPAIR_BASE_SHA `6bc6b76129ee1255d9ca56e43e804797b4c0b17a`; V2 ACTIVE, cycles 0, retry NO, failure NONE. |
