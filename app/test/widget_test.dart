@@ -1543,7 +1543,9 @@ void main() {
       contains('quiet thermal emblem completes the unknown-state battery'),
     );
     expect(battery, isNot(contains('final breath')));
-    expect(homeSource, contains('size: 26,'));
+    expect(homeSource, contains('double iconSize = 26,'));
+    expect(homeSource, contains('size: iconSize,'));
+    expect(homeSource, contains('iconSize: 32,'));
   });
 
   test('Thermal icons use oval ember bursts, Voltage uses internal energy pulses, and other icons keep their signatures', () {

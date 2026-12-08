@@ -1,3 +1,17 @@
+## Owner-approved Home Voltage 32 dp optical-fit correction — 2026-12-09
+
+**Status: OWNER-APPROVED / IMPLEMENTATION IN PROGRESS.** This narrow Home glyph-fit decision supersedes the earlier Voltage 26 dp viewport lock; it does not authorize a Home layout redesign.
+
+- **Owner-reported result:** the Voltage glyph remained visibly too small in the supplied Home screenshot after repeated corrections. The owner approved a dedicated 32 dp Voltage viewport as the decisive correction.
+- **New size contract:** Home Voltage uses a 32 × 32 dp JexAnimatedIcon viewport centered inside the existing 38 × 38 dp indicator tile. The 45 dp metric row, surrounding layout and Home canvas remain unchanged. The other six Home metric glyphs remain at 26 × 26 dp.
+- **Why this implementation point:** give Voltage an explicit per-metric optical viewport in the existing Home metric builder and override it only at the Voltage call site. This changes the actual CustomPaint viewport, not a decorative scale transform or only its enclosing widget. The tile keeps a 3 dp edge inset around the 32 dp viewport.
+- **Alternatives considered:** scaling the cached painter geometry would couple bolt/energy path metrics to a second scale transform; enlarging the whole tile would change row alignment and neighboring spacing. The explicit viewport preserves the tile and painter geometry contract while making the actual glyph larger.
+- **Preserved contracts:** classic filled angular bolt, stationary outer silhouette, clipped internal energy pulse, existing 1000 ms connected/known-value gate, 5V red / 9V green / 12V blue mapping, unknown/disconnected --, reduced-motion stop, disconnect reset, controller disposal, light/dark theme contrast and all non-Voltage icon behavior.
+- **Regression evidence:** compare rendered foreground pixels for all seven Home metrics under identical DPR/theme conditions. Measure Voltage at its 32 dp viewport and each peer at 26 dp, all centered in the same 38 dp tile. Verify Voltage has the approved larger optical bounds, remains centered in the tile and is not clipped; verify Adaptive, Peltier and Fan separately in both themes.
+- **Acceptance boundary:** update the actual dark/light Home icon-family Flutter goldens. Formatter, analyzer, complete Flutter suite and unified repository validation must pass on the exact source. The actual installed Android/OEM screenshot remains a separate visual gate; without a current capture from the resulting APK, report VISUAL NOT VERIFIED.
+
+---
+
 ## Owner-approved Voltage bolt shape and internal energy motion — 2026-12-08
 
 **Status: APPROVED DESIGN / READY FOR CODE FULL.** This is a new shape-and-motion objective, not another size adjustment.
@@ -6,7 +20,7 @@
 - **New design contract:** use one crisp filled zig-zag bolt as the stable outer silhouette. Animate a restrained internal energy filament/pulse that travels through the bolt's interior and is clipped to the inner body. Keep the outer contour stationary during the pulse.
 - **Do not preserve the current edge-pulse treatment:** the current painter moves two phase-offset highlights along the closed outer bolt contour while the face/core remain static. This is the behavior the new direction replaces. Avoid a perimeter tracer, doubled outline, broad blurred halo or stacked ripple.
 - **This decision supersedes only the Voltage-specific visual direction approved on 2026-12-02** (two outer-contour pulses and no central/internal energy cue). It does not supersede the existing connected/known-value gate, 1000 ms duration, 5V/9V/12V colors, reduced-motion handling, disconnect stop/reset, controller disposal or cached-geometry lifecycle.
-- **Size/layout are frozen:** retain the existing 26 dp glyph in its 38 dp tile and keep the completed peer-raster acceptance. Do not enlarge the icon or change any Home metric geometry.
+- **Size/layout:** this earlier 26 dp glyph/38 dp tile lock is superseded only by the owner-approved 2026-12-09 32 dp Home Voltage optical-fit decision above. The 38 dp tile, 45 dp row and other six 26 dp glyphs remain unchanged.
 - **Disconnected screenshot qualification:** the current owner screenshot shows `Perangkat terputus.` and Voltage `--`. The existing gate intentionally stops phase motion in that state; the still image is not evidence of a connected-state animation failure.
 - **Implementation route:** `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` in `brain/operations/CHAT_TRANSFER.md`; exact five-path allowlist includes Voltage painter, focused tests, source-contract tests and dark/light Home icon-family goldens. Build App remains NONE until Code Full's same-SHA closeout creates a linked task.
 - **Visual evidence boundary:** Flutter goldens/tests can verify deterministic painter output and phase progression, but actual Android/OEM animation acceptance remains NOT VERIFIED until a connected Home capture/recording is reviewed.

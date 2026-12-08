@@ -7,8 +7,8 @@
 - One Validation Only workflow/job covers Flutter dependencies, formatter, analyzer, all Flutter tests, repository Python tests, task-slot checks and Markdown references. Documentation Validation is optional/manual only.
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
-- The Voltage feature task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 is COMPLETED on exact source SHA 0dac5ece44f21ad65a922cc13e168a06418245c5; its five feature paths and one approved workflow-contract test passed the unified Validation Only gate. The connected Android/OEM animation and installed-package visual evidence remain NOT VERIFIED.
-- Signed-release task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 remains BLOCKED as immutable history; it is not reopened. The owner approved exactly one V2 protected-step manifest name reconciliation, and the one-line correction is committed and passed unified Validation Only. New task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-002 uses that validated commit as its fixed REPAIR_BASE_SHA and is the active BUILD_APP_TASK. This handoff deliberately changes this checkpoint and 00_WORK_STATUS.md in the same commit; only its successful Validation Only workflow_run may start the signed pipeline. No APK, signing or Release publication has occurred yet.
+- The Voltage internal-energy feature task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 remains completed; RELEASE-001 remains blocked history and RELEASE-002 is superseded by the owner-approved 32 dp optical-fit task. Do not reuse any of those task packets.
+- The current Code task is JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006; BUILD_APP_TASK stays NONE until its new source and tests pass unified Validation Only. A deliberate post-validation update to both task metadata files will activate the linked V2 signed-release task. No stale task, issue or old source SHA may be dispatched.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
 
@@ -18,8 +18,8 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** NONE — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` is completed and retained as immutable verified history.
-- **Historical blocked task:** `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001` remains BLOCKED evidence below and must not be reopened. **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-002`, with the owner-approved single-name manifest correction frozen into its validated source baseline.
+- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006. The prior Voltage internal-energy package remains completed history.
+- **Historical signed tasks:** RELEASE-001 remains BLOCKED and RELEASE-002 is SUPERSEDED; neither may be reused. **Current BUILD_APP_TASK slot:** NONE until the new optical-fit source completes unified Validation Only.
 
 
 ### COMPLETED CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow
@@ -102,8 +102,39 @@ All six Code Work Package paths were read back and remain the complete implement
 The original signed-release task RELEASE-001 remains blocked historical evidence. The owner-approved one-line V2 manifest-name reconciliation is now committed and passed unified Validation Only on the exact source/tree recorded below. The new linked task RELEASE-002 uses that commit and its same unified run/job as its immutable repair baseline. This checkpoint and the matching status snapshot are the only deliberate metadata handoff; their successful Validation Only workflow_run will automatically enter the existing guarded signed pipeline. No manual issue, lane switch or owner-copied SHA is used.
 
 
-### CODE_WORK_PACKAGE — NONE
+### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 — Home Voltage 32 dp optical-fit correction
+
+- Status: IN_PROGRESS — owner-approved implementation and delivery request.
+- Owner authorization: Direct approval in this conversation on 2026-12-09 — use the 32 dp Voltage viewport as the decisive correction and continue through Code validation and Build App delivery.
+- Objective: Correct the still-undersized Home Voltage lightning icon by giving only that metric a real 32 × 32 dp rendered viewport, centered in the existing 38 × 38 dp tile. Do not change the Home composition or compensate by enlarging the tile/row.
+- Execution baseline: re-fetch live main and exact target files immediately before implementation. Intake main SHA: e34c46a42f7f3e6e30c26ff32b151ba646d4da1d; recursive tree SHA: 80c2debdc4b3466b978c076a0a38ae94bd8dbab7.
+- Exact allowed paths:
+  - MODIFY `app/lib/dashboard_home_tab.dart` — add a per-metric `iconSize` parameter defaulting to 26 dp; pass 32 dp only from the Home Voltage caller; use it for the actual JexAnimatedIcon/JexAnimatedGlyph viewport. Keep the 38 dp tile, 45 dp metric row and all other callers unchanged.
+  - MODIFY `app/test/jex_animated_icon_test.dart` — render all seven Home metrics at their production viewports (Voltage 32 dp; all six peers 26 dp) inside identical 38 dp tiles; compare raw foreground pixel bounds in Dark/Light; assert Voltage is clearly larger, tile-centered and unclipped; update fixture to the actual Home sizes. Preserve existing painter-phase, internal-energy geometry, color and lifecycle tests.
+  - MODIFY `app/test/widget_test.dart` — update the Home source contract to protect the unique 32 dp Voltage override and 26 dp default without weakening the existing icon/animation invariants.
+  - MODIFY `app/test/goldens/home_status_icons_dark.png` and `app/test/goldens/home_status_icons_light.png` — update only from the actual Flutter-rendered Home fixture with Voltage 32 dp.
+  - MODIFY `docs/design/DESIGN_NOTES.md` — record the owner-approved viewport exception and explicitly supersede the prior Voltage 26 dp size lock; retain the 38 dp tile/45 dp row and 26 dp siblings.
+  - MODIFY `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` — maintain task slots and evidence, then create the dependent signed Build App task only after exact-source unified Validation Only SUCCESS.
+- Implementation invariants: preserve Voltage painter geometry/inner energy pulse/1000 ms connected-known animation gate; 5V/9V/12V colors; unknown/disconnected state; reduced-motion, disconnect and controller lifecycle behavior; Battery, Hotside, Adaptive, Peltier, Fan, Fan Speed, Bluetooth and Settings icons; App identity/version, localization, theme, telemetry truth, BLE/P1, Firmware, OTA, security, signing and Release gates.
+- Acceptance:
+  1. Home Voltage alone uses a real 32 × 32 dp viewport; sibling metrics stay 26 × 26 dp.
+  2. The 38 × 38 dp tile, 45 dp row, Home canvas and all surrounding Home layout remain unchanged.
+  3. Flutter raw-pixel tests measure Voltage at 32 dp and the six peers at 26 dp on identical dark/light surfaces and DPR; Voltage visibly exceeds peer median, remains centered in the 38 dp tile and is not clipped.
+  4. Adaptive, Peltier and Fan comparisons are reported individually; all other icon signatures stay intact.
+  5. Dark and light Home icon-family goldens are regenerated from actual Flutter output, not manually redrawn or scaled.
+  6. Existing bolt silhouette, internal energy pulse, voltage colors, disconnected/unknown behavior, reduced-motion gates and controller disposal tests continue to pass unchanged.
+  7. Unified Validation Only reaches terminal SUCCESS: locked dependencies, formatter, analyzer, complete Flutter suite, repository/task-slot checks and Markdown links.
+  8. After exact-SHA closeout, create a new linked signed-release task for this exact implementation SHA; never reuse or dispatch an older Voltage release packet. Successful metadata-handoff validation automatically starts the existing guarded signed Build App pipeline.
+  9. Build App verifies the signed APK, corresponding source ZIP, tag/source parity and downloaded asset digests. Actual owner-device/OEM screenshot acceptance remains a separate gate and must not be inferred from CI.
+- Exclusions: no changes to `app/lib/jex_animated_icon.dart`, painter/animation/voltage logic, tile size, row height, other icons, main.dart, BLE/P1, telemetry, Firmware, OTA, security, identity, dependencies, Android permissions, signing identity, workflows, or physical/device/serial/GPIO operations. No manual issue or user-supplied SHA/task token.
+- Validation model: use the current unified `JE X FYZ — Validation Only` workflow. Keep BUILD_APP_TASK=NONE during source implementation so no stale release can trigger. Only a deliberate post-validation update to CHAT_TRANSFER + 00_WORK_STATUS with the new V2 signed-release packet may start the guarded build.
+- Current evidence: prior source measured Voltage at 20 × 21 dp against a six-peer median of 20.5 × 20 dp in 26 dp viewport. This new owner-approved 32 dp viewport is an intentional size exception, not a claim of strict parity.
+- Visual disposition at closeout must remain `VISUAL NOT VERIFIED` until an actual screenshot from the resulting installed Android package is provided and reviewed.
+
+### BUILD_APP_TASK — NONE
 - Status: `NONE`
+
+
 
 ### BLOCKED BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 — Signed Release for Voltage internal-energy correction
 
@@ -140,9 +171,9 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 - Owner disposition: the owner approved the single protected-step manifest name reconciliation on 2026-12-09. The one-line correction is committed and validated. This RELEASE-001 packet remains BLOCKED as immutable history; the replacement RELEASE-002 task below starts from the post-correction frozen V2 baseline.
 - Previous release history: issue #65 / run 48082947610 and all earlier consumed Build App issues/runs remain immutable history. Never reopen or reuse a consumed trigger issue.
 
-### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-002 — Signed GitHub Release for Voltage internal-energy correction
+### SUPERSEDED BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-002 — Signed GitHub Release for Voltage internal-energy correction
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: SUPERSEDED — retained as history; the owner has authorized the new 32 dp optical-fit implementation, so this source-specific release packet must not be dispatched.
 - Autonomous completion: perform the guarded signed Build/Release, evidence-led in-domain V2 repairs, exact-SHA unified revalidation and existing Release/downloaded-asset verification until verified success or a genuine external/owner/protected blocker. Do not ask for another owner prompt for a fixable in-domain failure.
 - Owner authorization: DEC-BRAIN-024
 - Owner-approved baseline correction: On 2026-12-09, the owner approved exactly one protected-step manifest name reconciliation: `Verify owner trigger, task state and exact-SHA Source Validation` was replaced with `Verify successful unified validation and active task`. Only that manifest entry changed. All other protected step names and bodies, workflow/job names, action pins, least-privilege permissions, application/signer identity, V2 exclusions and artifact-integrity checks remain intact. This correction is frozen in the source commit recorded as REPAIR_BASE_SHA.

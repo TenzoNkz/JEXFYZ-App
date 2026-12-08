@@ -186,6 +186,7 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                 color: jexVoltageIndicatorColor(voltageValue),
                                 icon: PhosphorIconsRegular.lightning,
                                 animatedKind: JexAnimatedIconKind.voltage,
+                                iconSize: 32,
                                 continuousLoop: true,
                                 level: jexVoltageEnergyLevel(voltageValue),
                                 voltageLevel: jexVoltageAnimationLevel(
@@ -276,6 +277,7 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
     required Color color,
     required IconData icon,
     JexAnimatedIconKind? animatedKind,
+    double iconSize = 26,
     double level = 1,
     bool warning = false,
     bool? animationActive,
@@ -348,12 +350,12 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                         child: animatedKind == null
                             ? JexAnimatedGlyph(
                                 icon: icon,
-                                size: 26,
+                                size: iconSize,
                                 color: indicatorColor,
                               )
                             : JexAnimatedIcon(
                                 kind: animatedKind,
-                                size: 26,
+                                size: iconSize,
                                 color: indicatorColor,
                                 lightTheme: !homeDark,
                                 lightSurfaceColor: theme.colorScheme.jexSurface,
