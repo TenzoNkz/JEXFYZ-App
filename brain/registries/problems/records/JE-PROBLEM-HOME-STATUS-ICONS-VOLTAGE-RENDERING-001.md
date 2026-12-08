@@ -1,6 +1,6 @@
 # JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 — Home status icon clarity and motion quality
 
-- Status: DEFERRED.
+- Status: READY_FOR_REPAIR.
 - Category: UI-UX / APP.
 - First reported: 2026-12-08 (Asia/Jakarta).
 - Last updated: 2026-12-08 (Asia/Jakarta).
@@ -25,7 +25,7 @@ The owner reports that the latest JE X FYZ App installed successfully, but the H
 - Repository / branch: TenzoNkz/JEXFYZ-App / main.
 - Relevant source SHA / tree SHA: 1e382be01dbbd7b928bf124b49bf13932b46481e / complete recursive tree, 352 entries, truncated=false.
 - App / Firmware / Android / OS / dependency versions: The owner identifies the installed app as the latest release. Exact device model, Android version, display density and installed package hash are not provided in this report.
-- Exact affected paths: app/lib/jex_animated_icon.dart; app/lib/jex_animated_glyph.dart (static Home action glyph audit); new icon-specific widget/golden tests under app/test/.
+- Exact affected paths: `app/lib/jex_animated_icon.dart`; `app/lib/jex_animated_glyph.dart` (static Home action-glyph wrapper only if an issue is confirmed); `app/lib/dashboard_home_tab.dart` (icon sizing/composition only if needed); `app/test/jex_animated_icon_test.dart`; `app/test/goldens/home_status_icons_dark.png`; `app/test/goldens/home_status_icons_light.png`; and `tests/repository/test_je_app_workflow_contract.py` for the canonical completed-task/NONE-slot regression only.
 - Related issue / task / decision IDs: New CODE_WORK_PACKAGE JE-APP-HOME-ICON-QUALITY-001; owner routing DEC-BRAIN-024.
 
 ## Reproduction and evidence
@@ -68,13 +68,14 @@ The owner reports that the latest JE X FYZ App installed successfully, but the H
 ## Occurrence and handoff history
 
 - 2026-12-08: Owner supplied a screenshot showing a soft/over-highlighted Voltage bolt and requested an audit of all Home icons. Diskusi inspected the live painter and Home call site. The layered-paint explanation remains a hypothesis pending a reproducible visual test.
-- 2026-12-08: Owner redirected immediate execution to Firmware-side Peltier soft-start EMI mitigation. App icon task is DEFERRED; no App implementation was started.
+- 2026-12-08: Owner temporarily prioritized Firmware-side Peltier soft-start mitigation; the icon package was deferred without implementation.
+- 2026-12-08 (Diskusi PROMPT 2/10): Owner raised the missing icon handoff again. The existing package was reactivated as READY_FOR_EXECUTION_COMMAND for Code Full; no implementation is yet claimed.
 
 ## Resume without the original chat
 
 - Search terms / recognizable symptom: Voltage bolt looks blurred/doubled at compact Home size; Home status icons not smooth.
-- Current exact problem status: DEFERRED. Preserve the screenshot diagnosis and resume as a separate App Code Work Package after the Firmware task is closed or the owner reprioritizes it.
+- Current exact problem status: READY_FOR_REPAIR under `JE-APP-HOME-ICON-QUALITY-001`, reactivated by the owner on 2026-12-08. Root cause remains HYPOTHESIS; Code Full must reproduce via deterministic dark/light golden tests before altering painter geometry.
 - Files and evidence to re-fetch: app/lib/jex_animated_icon.dart; app/lib/jex_animated_glyph.dart; app/lib/dashboard_home_tab.dart; app/test/widget_test.dart; the new icon-specific golden/widget tests.
 - Task packet to consume: brain/operations/CHAT_TRANSFER.md — JE-APP-HOME-ICON-QUALITY-001.
-- One precise next action: Leave unchanged while Firmware task `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` is active; later restore as a distinct App Code Work Package and verify with dark/light icon goldens.
+- One precise next action: Eksekusi Code Full! consumes the READY package in `brain/operations/CHAT_TRANSFER.md`, implements only the exact path/operation allowlist, and reaches same-SHA Documentation + Flutter Source Validation SUCCESS. After closeout it creates the linked BUILD_APP_TASK; this problem does not enter Build App directly.
 - Owner input required: NONE for the scoped implementation.

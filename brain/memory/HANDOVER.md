@@ -1,13 +1,13 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** Firmware Code Work Package `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` implementation and exact-SHA source/Docs validation are complete on `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77` (final Source Validation terminal evidence is recorded in the current status/checkpoint). Linked problem `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` is FIX_APPLIED_NOT_VERIFIED pending owner ArduinoDroid compile/BIN identity and physical A/B/waveform acceptance. `BUILD_APP_TASK = NONE`; no App build/release task was created for this Firmware-only work. The App icon task remains deferred, not cancelled.
+> **Current disposition:** App Code Work Package `JE-APP-HOME-ICON-QUALITY-001` is READY_FOR_EXECUTION_COMMAND for Eksekusi Code Full!. The owner resumed the existing task on 2026-12-08. The previous Firmware package `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` remains completed at source/CI level on `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; physical ghost-touch acceptance remains pending. `BUILD_APP_TASK = NONE` until the icon implementation and exact-SHA Source Validation close successfully.
 
 ## Current checkpoint
 
 | Topic | Current record |
 |---|---|
 | Owner decision | DEC-BRAIN-024 plus owner clarification (2026-12-07): after Code Full handoff, Build App receives Code Full-equivalent self-repair across the fixed App-delivery domain `APP_REPAIR_DOMAIN_V2`, including its own build/validation workflow, tests, Android config and evidenced dependency/toolchain causes. Exact-SHA validation, fresh owner issue, release/security guards and protected exclusions remain mandatory. |
-| Active Code task | `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` — COMPLETED at source/Docs CI level on `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`. V7.3 uses a nominal 12 s, max one duty count/47 ms average-duty slew; host C++ helper and Flutter source contracts pass. No ArduinoDroid compile, BIN, OTA, flash or physical operation is claimed. Owner manual compile and physical A/B/waveform acceptance remain outstanding. |
+| Active Code task | `JE-APP-HOME-ICON-QUALITY-001` — READY_FOR_EXECUTION_COMMAND. Reproduces and refines the compact Home Voltage bolt only after a deterministic golden confirms the defect; audits the full Home icon family; adds dark/light goldens and widget/motion/reduced-motion tests. Previous Firmware task `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` remains COMPLETED and retained in checkpoint history. |
 | Build App task | Active slot: `NONE`. Historical task `JE-APP-REPAIR-TO-RELEASE-001` — COMPLETED. Owner issue #61 / signed workflow run `47885089634`; preflight/build/publish jobs `146859907094`, `146860137112`, `146866947071` all SUCCESS. Existing `jexfyz-latest` and downloaded APK/source ZIP were verified. Do not reuse issues #55–#61. No App Build task is linked to the Firmware-only work. |
 | Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
 | Repair policy | For the DEC-BRAIN-024 signed-release task only, Build App will use `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2`: a fixed, independently enforced domain covering App code/tests, Android/native build, evidence-backed dependencies/toolchain, signed Build App + Source Validation workflows, repository scripts/tests, Build App docs and limited task metadata. Each fix needs real failed-step evidence, task marker, monotonic count, full domain-diff validation, exact-SHA Source Validation SUCCESS and a fresh owner-authored issue. Continue to verified Release/assets or genuine protected/external blocker; no blind retries. `WRITE_SCOPE=NONE` and historical task scopes remain unchanged. |
@@ -35,10 +35,10 @@
 
 ## Immediate next action — current Diskusi handoff (2026-12-08)
 
-- The current Diskusi starter contains repository bootstrap instructions only; no new App/Firmware change objective was submitted. Do not create a speculative package or reopen completed history.
-- `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` is COMPLETED at source/CI level on `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; owner-only ArduinoDroid compile, BIN/source identity, touch A/B and VBUS/Peltier-current waveform evidence remain pending.
-- `BUILD_APP_TASK = NONE`. The existing signed Release task `JE-APP-REPAIR-TO-RELEASE-001` is COMPLETED under DEC-BRAIN-024; issue #61 / run `47885089634` and its three jobs completed successfully. Do not reuse issues #55–#61 or #52/#53/#54.
-- Next software work begins only after the owner supplies a concrete change request. Its source/test paths, acceptance and exclusions will then be scoped into one new CODE_WORK_PACKAGE.
+- `JE-APP-HOME-ICON-QUALITY-001` is the active READY_FOR_EXECUTION_COMMAND Code Work Package. The complete path allowlist, design invariants, acceptance criteria, tests and stop conditions remain in `brain/operations/CHAT_TRANSFER.md`.
+- Start `Eksekusi Code Full!` using the canonical starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Code Full owns the icon source and App-owned widget/golden tests, then runs Documentation Validation and Flutter Source Validation until terminal SUCCESS on the same SHA.
+- No `BUILD_APP_TASK` exists yet. After exact-SHA Code Full closeout, Code Full creates/updates the linked Build App task; only then may `Eksekusi Build App!` run the guarded signed Build-and-Release lane under DEC-BRAIN-024.
+- Previous Firmware task and signed Release are completed history; do not reopen them or reuse issues #52–#61. Firmware owner-side hardware acceptance remains separate.
 
 ## Historical records
 
@@ -65,7 +65,7 @@
 - Code Work Package `JE-APP-HOME-ICON-QUALITY-001` is SUPERSEDED/deferred by the owner on 2026-12-08; no App implementation started. Preserve the existing exact path/acceptance record for later resumption.
 - Protected: no dashboard BLE/GATT/P1/session/ACK/telemetry state owner, persisted schemas, Firmware, OTA/security, dependencies, app identity/version, signing or release workflow changes. No device or physical actions.
 - The signed Build App task is already COMPLETED under issue #61/run `47885089634`. The new icon refinement has not yet been implemented or built.
-- Immediate next action at that time: defer App icon work; owner now directs Code Full to consume the Firmware task `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` instead.
+- Immediate next action at that time: defer App icon work while the Firmware task was prioritized. This is superseded by the owner's 2026-12-08 PROMPT 2 request, which resumes `JE-APP-HOME-ICON-QUALITY-001`.
 
 ## Latest Diskusi handover — Firmware Peltier soft-start mitigation — 2026-12-08
 

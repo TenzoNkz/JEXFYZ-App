@@ -8,6 +8,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
+| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | READY_FOR_REPAIR | Owner resumed the compact Home Voltage bolt and full Home icon-family audit; layered-paint cause remains a hypothesis pending deterministic goldens. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
 | JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 | FIRMWARE / HARDWARE-SAFETY | FIX_APPLIED_NOT_VERIFIED | V7.3 source uses a bounded 12s / 47ms average-duty slew and source/host CI is passing; ghost-touch/EMI reduction still awaits physical A/B and waveform evidence. | [Open record](records/JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001.md) |
 
 
@@ -15,7 +16,6 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
-| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | DEFERRED | Home Voltage icon defect retained for later App polish; owner has prioritized Firmware Peltier soft-start mitigation. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
 
 ## Superseded problems
 
