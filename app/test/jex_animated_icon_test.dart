@@ -58,6 +58,86 @@ void main() {
   });
 
   testWidgets(
+    'Voltage bolt raster meets compact optical occupancy without clipping',
+    (tester) async {
+      await tester.pumpWidget(_voltageGlyphRasterSurface());
+      await tester.pump();
+
+      const rasterScale = 4.0;
+      final boundary = tester.renderObject<RenderRepaintBoundary>(
+        find.byKey(const ValueKey<String>('voltage-glyph-raster-boundary')),
+      );
+      final image = await boundary.toImage(pixelRatio: rasterScale);
+      try {
+        final data = await image.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        );
+        expect(data, isNotNull);
+        final bytes = data!.buffer.asUint8List(
+          data.offsetInBytes,
+          data.lengthInBytes,
+        );
+        var minX = image.width;
+        var minY = image.height;
+        var maxX = -1;
+        var maxY = -1;
+        for (var y = 0; y < image.height; y++) {
+          for (var x = 0; x < image.width; x++) {
+            final alpha = bytes[(y * image.width + x) * 4 + 3];
+            if (alpha <= 12) continue;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+
+        expect(maxX, greaterThanOrEqualTo(minX));
+        expect(maxY, greaterThanOrEqualTo(minY));
+        final left = minX / rasterScale;
+        final right = (maxX + 1) / rasterScale;
+        final top = minY / rasterScale;
+        final bottom = (maxY + 1) / rasterScale;
+        final horizontalOccupancy = (right - left) / 26.0;
+        final verticalOccupancy = (bottom - top) / 26.0;
+
+        expect(
+          horizontalOccupancy,
+          greaterThanOrEqualTo(.76),
+          reason: 'The painted bolt must visibly occupy at least 19.76 dp.',
+        );
+        expect(
+          ((left + right) / 2 - 13).abs(),
+          lessThanOrEqualTo(.5),
+          reason: 'The visible bolt must remain optically centered.',
+        );
+        expect(left, greaterThan(0), reason: 'The left edge must not clip.');
+        expect(right, lessThan(26), reason: 'The right edge must not clip.');
+        expect(top, greaterThan(0), reason: 'The top edge must not clip.');
+        expect(bottom, lessThan(26), reason: 'The bottom edge must not clip.');
+        expect(
+          verticalOccupancy,
+          inInclusiveRange(.80, .93),
+          reason: 'The bolt must retain its existing vertical proportion.',
+        );
+      } finally {
+        image.dispose();
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  test(
+    'Voltage accent mapping and unknown-value level remain unchanged',
+    () {
+      expect(jexVoltageIndicatorColor('5V'), const Color(0xFFFF4D5A));
+      expect(jexVoltageIndicatorColor('9V'), const Color(0xFF52E6A2));
+      expect(jexVoltageIndicatorColor('12V'), const Color(0xFF4D8CFF));
+      expect(jexVoltageEnergyLevel('--'), 0);
+    },
+  );
+
+  testWidgets(
     'Voltage phase loop remains state-gated at the compact Home size',
     (tester) async {
       Widget surface({
@@ -132,6 +212,34 @@ Future<void> _emitGoldenPng(WidgetTester tester, String theme) async {
   } finally {
     image.dispose();
   }
+}
+
+
+
+Widget _voltageGlyphRasterSurface() {
+  return Directionality(
+    textDirection: TextDirection.ltr,
+    child: MediaQuery(
+      data: const MediaQueryData(
+        size: Size(100, 100),
+        disableAnimations: true,
+      ),
+      child: Center(
+        child: RepaintBoundary(
+          key: const ValueKey<String>('voltage-glyph-raster-boundary'),
+          child: const JexAnimatedIcon(
+            kind: JexAnimatedIconKind.voltage,
+            color: Color(0xFFFF4D5A),
+            size: 26,
+            connected: false,
+            active: false,
+            continuousLoop: true,
+            valueKnown: false,
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 
