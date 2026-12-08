@@ -22,7 +22,9 @@ void main() {
 
       await expectLater(
         find.byKey(const ValueKey<String>('home-status-icon-family')),
-        matchesGoldenFile('goldens/home_status_icons_${label.toLowerCase()}.png'),
+        matchesGoldenFile(
+          'goldens/home_status_icons_${label.toLowerCase()}.png',
+        ),
       );
     }
 
@@ -96,6 +98,8 @@ void main() {
       expect(tester.binding.transientCallbackCount, 0);
 
       await tester.pumpWidget(surface(connected: true, known: false));
+      // A reconnect may finish its one-shot state settle; the loop must stay stopped.
+      await tester.pump(const Duration(milliseconds: 300));
       expect(tester.binding.transientCallbackCount, 0);
 
       await tester.pumpWidget(
@@ -106,7 +110,6 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
-
 }
 
 class _CaptureGoldenComparator extends GoldenFileComparator {

@@ -353,6 +353,11 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 r"(?m)^- Status: COMPLETED(?:\s+— .+)?$",
                 "The historical signed Release task must remain terminally completed.",
             )
+            self.assertRegex(
+                completed_packet,
+                r"(?m)^- Owner authorization: DEC-BRAIN-024\\s*$",
+                "The historical Release packet must retain its owner authorization.",
+            )
             return
 
         live_row = re.fullmatch(
