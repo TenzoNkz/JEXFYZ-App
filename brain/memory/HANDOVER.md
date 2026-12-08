@@ -1,14 +1,14 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** DEC-BRAIN-024 and DEC-JE-025 govern the JE three-lane delivery model. One initial owner command completes the selected lane through authorized work, in-scope fixes and verification. The live checkpoint/status own Code Full's exact source-closeout state and Build App's task/provenance. The existing `JE-APP-HOME-ICON-QUALITY-RELEASE-001` remains the only linked signed-release task; do not create a duplicate or trigger its issue from Code Full.
+> **Current disposition:** DEC-BRAIN-024 and DEC-JE-025 govern the JE three-lane delivery model. The earlier `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is COMPLETED history and the active Build App slot is NONE. The new READY Code WP `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` addresses the recurring undersized compact Voltage bolt; it must pass exact-SHA Docs + Source Validation before a new Build App task is created.
 
 ## Current checkpoint
 
 | Topic | Current record |
 |---|---|
 | Owner decision | DEC-BRAIN-024 plus owner-approved DEC-JE-025 (2026-12-08): one initial owner command completes the selected lane through all authorized work and evidence-backed in-scope repairs. Code Full closes with exact-SHA Documentation/Source Validation; Build App owns continuous V2 signed repair-to-release, including its own signed workflow, until verified assets or a genuine blocker. |
-| Active Code task | `JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001` — canonical policy, starter, template, Build App notes and regression-contract alignment. The active task packet and status file are the live status/evidence authority. |
-| Build App task | Existing task `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is retained. Its live READY state, `APP_REPAIR_DOMAIN_V2` activation, source SHA/tree, exact Docs/Source run/job provenance, and `REPAIR_BASE_SHA` must be read from the active packet; do not create a duplicate or trigger until Code Full closeout is complete. |
+| Active Code task | `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` — measure and correct compact rendered Voltage bolt occupancy at unchanged 26 dp / 38 dp; exact paths and acceptance are in the current checkpoint. |
+| Build App task | `BUILD_APP_TASK = NONE`. Prior task `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is COMPLETED with verified `jexfyz-latest` assets; retain it as history. Code Full creates a new linked task after this recurrence's exact-SHA validation. |
 | Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → guarded official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
 | Repair policy | For the DEC-BRAIN-024 signed task, V2 is a fixed independently enforced domain covering approved App/native/build files, evidenced dependency/toolchain corrections, Source Validation and signed Build App workflows, repository scripts/tests, Build App documentation and tightly scoped task metadata. Every repair requires concrete failure evidence, exact task markers/cycle accounting, full diff enforcement, regression coverage, terminal exact-SHA Source Validation and a fresh owner-authored issue. No fixable V2 failure is returned to Code Full or Diskusi. |
 | Firmware problem | `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` remains FIX_APPLIED_NOT_VERIFIED. V7.3 source/CI evidence is retained, but physical touch/EMI reduction awaits owner A/B and instrumented waveform evidence. |
@@ -17,9 +17,9 @@
 
 ## Immediate handoff rule
 
-- Code Full consumes exactly the one READY package and continues within its exact allowlist until focused checks plus same-SHA Documentation and Flutter Source Validation reach terminal SUCCESS or a genuine blocker is documented.
-- After validation, Code Full updates the same Build App task's source/tree, exact run/job provenance and `REPAIR_BASE_SHA`; preserve V2 ACTIVE, READY_FOR_BUILD_COMMAND, repair count 0, retry NO, failure NONE and the task marker.
-- The Build App lane then starts from one initial owner command, issues a fresh owner-authored trigger only after re-reading the fully migrated task and current main, and autonomously repairs failures inside V2. No issue trigger, APK, signing or Release occurs in Code Full.
+- Code Full consumes `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` once, stays inside its six exact allowed paths and continues evidence-backed fixes until focused checks plus same-SHA Documentation and Flutter Source Validation reach terminal SUCCESS or a genuine blocker is documented.
+- After validation, Code Full creates a **new** linked Build App task for the new source/tree and exact run/job provenance. The completed `JE-APP-HOME-ICON-QUALITY-RELEASE-001` must remain immutable and must not be reactivated or reused.
+- The separate Build App lane starts only after that new task is ready. It uses one initial owner command, its own fresh owner-authored trigger and the fixed V2 repair/release loop. No issue trigger, APK, signing or Release occurs in Code Full.
 
 ## Latest Diskusi revalidation — 2026-12-07
 
@@ -36,12 +36,12 @@
 - Expanded Code WP `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001` authorizes only its nine exact MODIFY paths in the active checkpoint. It implements and tests identical domain semantics in `scripts/check_task_slots.py` and the signed workflow, while preserving all owner/source-validation/least-privilege/signing/release gates.
 - After Documentation Validation and Source Validation reach terminal SUCCESS on the same final SHA, Code Full updates the existing Build App task (no duplicate): refresh SHA/tree/run/job provenance and REPAIR_BASE_SHA; migrate WRITE_SCOPE to `APP_REPAIR_DOMAIN_V2`; retain repair count 0, retry NO and failure NONE. Only Build App chat may create the fresh trigger issue. Never reuse #55 or #52/#53/#54.
 
-## Immediate next action — current Diskusi handoff (2026-12-08)
+## Immediate next action — current Diskusi handoff — PROMPT 3/10 — 2026-12-08
 
-- `JE-APP-HOME-ICON-QUALITY-001` is the active READY_FOR_EXECUTION_COMMAND Code Work Package. The complete path allowlist, design invariants, acceptance criteria, tests and stop conditions remain in `brain/operations/CHAT_TRANSFER.md`.
-- Start `Eksekusi Code Full!` using the canonical starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Code Full owns the icon source and App-owned widget/golden tests, then runs Documentation Validation and Flutter Source Validation until terminal SUCCESS on the same SHA.
-- No `BUILD_APP_TASK` exists yet. After exact-SHA Code Full closeout, Code Full creates/updates the linked Build App task; only then may `Eksekusi Build App!` run the guarded signed Build-and-Release lane under DEC-BRAIN-024.
-- Previous Firmware task and signed Release are completed history; do not reopen them or reuse issues #52–#61. Firmware owner-side hardware acceptance remains separate.
+- The active READY Code Work Package is `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`; it addresses the recurring small Voltage bolt after the previous source fix and signed Release.
+- Start `Eksekusi Code Full!` once using the canonical starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Code Full must directly measure actual rendered-pixel occupancy at 26 dp inside the unchanged 38 dp tile, correct the vector/painter only within its exact allowlist, refresh the dark/light goldens and pass Documentation Validation + Flutter Source Validation on the same SHA.
+- `BUILD_APP_TASK = NONE`: the previous signed-release task is COMPLETED. Code Full creates a new linked Build App task only after exact-SHA closeout; the separate Build App lane then owns the new signed Release.
+- Do not infer voltage telemetry from the disconnected screenshot, reopen prior tasks or reuse consumed issues #52–#62. Firmware/hardware acceptance remains separate.
 
 ## Latest Diskusi continuation — Voltage bolt optical scale — PROMPT 3/10 — 2026-12-08
 
@@ -100,3 +100,12 @@
 - **Documentation Validation — final source reference SHA:** run `47916003918` / job `146965942489`, SUCCESS on `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; 124/124 repository Python tests PASS, 149 tracked Markdown files checked with no broken local links or heading fragments.
 - **Final Source Validation:** pending terminal result for run `47916004237` on exact SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`. Do not close the task until its run and job are terminal SUCCESS.
 - **Residual limits:** no Arduino-ESP32 Core 3.3.7 ArduinoDroid compile, BIN-to-source identity, OTA, flash, MCU runtime, oscilloscope/current/VBUS measurements, physical touch A/B or cooler safety/thermal test is established. The ghost-touch correlation and EMI mechanism remain unverified. Owner hardware acceptance is still required.
+
+## Latest Diskusi handover — recurring Voltage glyph scale — PROMPT 3/10 — 2026-12-08
+
+- Owner supplied a third screenshot of the Home status panel. The Voltage bolt remains visually too small inside the icon tile; the device notification reads disconnected and the value shows `--`. The screenshot provides no installed App version or package hash.
+- The previous icon Code WP and signed Release both passed their source/CI/release checks. The previous correction widened the bolt path to 0.64 of its canvas width; that visual result is still insufficient according to the latest screenshot. This is a new recurrence/refinement, not an attempt to reopen the completed task.
+- The current source's 26 dp glyph lives inside a 38 dp tile. The new package requires >=0.76 actual horizontal visible occupancy, centered bounds and no clipping, with the tile/widget size unchanged and the existing accent/state/motion contracts preserved.
+- Problem record: `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001`; current Code WP: `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`. The task's exact allowlist and acceptance criteria are in the active checkpoint.
+- Diskusi changed only problem/task/status/handover/memory records. No App source/test/golden, build, signing, Release, device or physical operation was performed.
+- Next: one initial `Eksekusi Code Full!` command; after exact-SHA Docs + Source success, create a new linked Build App task. The earlier Release task and issue #62 remain completed/consumed history.

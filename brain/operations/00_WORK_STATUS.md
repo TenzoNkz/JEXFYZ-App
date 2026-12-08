@@ -5,10 +5,10 @@ Last updated: 2026-12-08 Asia/Jakarta
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | EKSEKUSI_APP / COMPLETED — `JE-APP-HOME-ICON-QUALITY-RELEASE-001` signed Release, tag, APK/source ZIP and downloaded-asset integrity all verified under DEC-BRAIN-024 |
-| Work status | `CODE_WORK_PACKAGE` and linked `BUILD_APP_TASK` COMPLETED. Signed Build App run `48015147061` published verified Release `jexfyz-latest` from source SHA `f2700b186031313cdd156f2fb88030db14e54803`; no repair commit was needed. Firmware V7.3 physical ghost-touch acceptance remains pending |
-| Workspace | EKSEKUSI_APP — signed Build App, official signing, GitHub Release publication and downloaded APK/source ZIP integrity verification completed. No code repair or protected product/physical action was needed |
-| Diskusi prompt budget | 2/10 — current owner-provided Diskusi counter; separately submitted owner messages count, assistant/tool activity does not. |
+| Session status | DISKUSI / HANDOFF_READY — new `CODE_WORK_PACKAGE` `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` READY for Code Full; prior signed Release remains completed history |
+| Work status | `CODE_WORK_PACKAGE` READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`; `BUILD_APP_TASK = NONE`. This is a new recurrence after the earlier source fix and Release. Firmware V7.3 physical ghost-touch acceptance remains pending |
+| Workspace | DISKUSI — reviewed the owner screenshot, source geometry and prior Release evidence; saved a narrow Code Full package. No App source/tests, build, signing, Release or physical operation performed |
+| Diskusi prompt budget | 3/10 — current owner-provided Diskusi counter; separately submitted owner messages count, assistant/tool activity does not. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Code Full prompt budget | 1/10 — independent owner-message counter for this dedicated Code Full conversation; assistant/tool activity does not count. |
 | Build App prompt budget | 1/10 — independent owner-message counter for this dedicated Build App conversation; assistant/tool activity does not count. |
@@ -19,7 +19,7 @@ Last updated: 2026-12-08 Asia/Jakarta
 | Documentation Validation — final V7.3 SHA | SUCCESS — [run `47916003918`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47916003918), job `146965942489`, exact SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; 124/124 repository Python tests PASS, including extracted-helper host C++ test; 149 tracked Markdown files have no broken local links or heading fragments. Source Validation succeeded on the identical SHA. Prior failed attempt `47913565628` remains historical. |
 | Documentation Validation — Parent reset closeout | SUCCESS — [run `47211446885`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47211446885), job `144629617343`, exact Parent reset main SHA `4e32037e8e5e0d6b7f50cd29012e4fe4b10354a0`; 49 repository tests PASS; 137 Markdown files scanned with no broken local links/fragments. |
 | Documentation Validation — parser-fix exact SHA | SUCCESS — [run `47677941977`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47677941977), job `146171998140`, exact source SHA `0697991672d0fad8aa86fc3f3bab486c5c70858f`; checker tests and Markdown references passed. |
-| CODE_WORK_PACKAGE | COMPLETED — `JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001`; exact SHA `b49634277cb565654cfdcfb8a64dd39dcd13f4f6`; Docs run/job `48012307344 / 147292920938` and Source run/job `48012307209 / 147293026428` both terminal SUCCESS on the same SHA. |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`; exact 6-path source/test/golden/checkpoint/status allowlist; objective is rendered Voltage glyph occupancy >=0.76 at unchanged 26 dp / 38 dp. |
 | BUILD_APP_TASK | NONE |
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual/native OEM evidence remains VISUAL NOT VERIFIED; BLE/App identity authorization and OTA security remain distinct unresolved blockers. V7.3 Firmware has no Arduino compile/BIN/flash or physical touch/VBUS/thermal acceptance evidence; owner hardware tests remain pending. |
@@ -28,14 +28,14 @@ Last updated: 2026-12-08 Asia/Jakarta
 | GitHub Release / tag | SUCCESS — [jexfyz-latest](https://github.com/TenzoNkz/JEXFYZ-App/releases/tag/jexfyz-latest), Release `403010611`, version `1.0.0+3`; tag points to exact build source SHA `f2700b186031313cdd156f2fb88030db14e54803`. |
 | Release assets — exactly 2 | APK `JEXFYZ-release.apk`, 56,213,595 bytes, SHA-256 `f2059c69c087d6c3bbe86544c5263897168ad7e76d076b1f30bd096ec1574652`; source ZIP `JEXFYZ-corresponding-source.zip`, 3,367,732 bytes, SHA-256 `197287bf47dcd523a76d75abdd7f950ee1d60714ddb6158cabd8afd0f9808e26`. Publisher re-downloaded both; each downloaded digest matched the build-local file and Release API digest; source ZIP integrity and APK signatures passed. |
 | External operation | Consumed owner trigger issue #62 and signed run `48015147061`; preflight/build/publisher jobs terminal SUCCESS, existing Release/tag and exactly two downloaded-verified assets updated. No App repair commit or signer/secret change occurred. Historical issues #52–#61 remain consumed and untouched. |
-| Current request | Home Voltage bolt optical/edge corrections and dark/light icon-family goldens are included in the signed App release source. CI and Release are verified; installed/OEM visual acceptance remains NOT VERIFIED. BLE/cooler, OTA, Firmware runtime and physical electrical/thermal acceptance are separate and remain NOT VERIFIED. |
-| Interaction phase | EKSEKUSI_APP_COMPLETED — DEC-BRAIN-024 task `JE-APP-HOME-ICON-QUALITY-RELEASE-001`; verified signed APK and matching source ZIP published to existing `jexfyz-latest`; active Build App slot cleared. |
+| Current request | Third owner screenshot shows the Voltage bolt still too small after the prior 0.64-width source correction and verified signed Release. Displayed value is `--` / device disconnected; this is glyph rendering, not a reported telemetry or voltage-selection fault. |
+| Interaction phase | DISKUSI_HANDOFF_READY — `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` is READY for one-prompt Code Full execution; a new Build App task will be created only after same-SHA Docs + Source Validation SUCCESS. |
 | Documentation Validation — cleared Build App slot contract | SUCCESS — run `47895998974`, job `146898596789`, exact SHA `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`; all 123 repository tests and Markdown references passed after setting the active slot to NONE and updating the live status lifecycle test. |
 | Source Validation — cleared Build App slot contract | SUCCESS — run `47895999004`, job `146898596029`, same exact SHA `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`; locked dependencies, formatter, analyzer and all Flutter tests passed. This does not compile Firmware. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
 | Documentation Validation — latest Diskusi handoff | SUCCESS — run `47898041438`, job `146905819338`, exact SHA `7d991d1bc230a30d49eccb9f3291fe27cba1441e`; all repository tests and tracked Markdown link/heading checks passed for the Firmware task, problem index, handover and Code Full starter update. |
 | Last verified implementation checkpoint | Home icon source/test SHA `9c7bdf8ae6dc7838319b2d19952cc9e195c2edee`; recursive tree `e0ea2be24a50450c8bb57161744238a664576671` (362 entries, `truncated=false`); Source Validation `47990645596 / 147221810726` and Documentation Validation `47990645653 / 147221811081` SUCCESS on the identical SHA. Code diff: `app/lib/jex_animated_icon.dart`, `app/test/jex_animated_icon_test.dart`, dark/light golden PNGs and `tests/repository/test_je_app_workflow_contract.py`. |
-| Next action | Owner-side install and visual/OEM, BLE/cooler, OTA and hardware acceptance remain separate from this verified signed Release. No Build App task remains active; future work requires a new Diskusi task packet. |
+| Next action | Transfer once to `Eksekusi Code Full!` using its canonical starter. Code Full must prove the compact rendered bolt reaches >=0.76 horizontal occupancy without changing the 26 dp glyph or 38 dp tile, then pass Documentation and Flutter Source Validation on the same SHA. A new Build App task follows its closeout. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
@@ -105,3 +105,12 @@ Last updated: 2026-12-08 Asia/Jakarta
 - Problem record: `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` — READY_FOR_REPAIR, root cause remains HYPOTHESIS.
 - Code Work Package: `JE-APP-HOME-ICON-QUALITY-001` — READY_FOR_EXECUTION_COMMAND. Exact implementation/test paths and visual + animation acceptance criteria are in the active checkpoint.
 - Source/Docs workflows, APK build, issue trigger, signed Release and device tests have NOT been run for this new icon request. Diskusi changed no App source, App tests or build files.
+
+## Latest owner request — persistent Voltage glyph scale — PROMPT 3/10 — 2026-12-08
+
+- Live JE main at intake: `d9b06d53f95ad5367f52d9ba8f369494dda02dca`; prior signed Release source: `f2700b186031313cdd156f2fb88030db14e54803` (Release task issue #62 / run `48015147061`, terminal SUCCESS).
+- New screenshot: Home Voltage lightning glyph remains visually undersized within the status tile; device notification shows disconnected and the value reads `--`. Screenshot does not identify the installed APK hash/version.
+- Current source renders a 26 dp glyph in a 38 dp tile. The current vector's x-bounds are 0.18–0.82 (0.64 canvas width); the prior repair and goldens passed CI, but this occurrence shows the 0.64-width result is not visually sufficient for the owner.
+- New Code Work Package: `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` — READY_FOR_EXECUTION_COMMAND. It requires direct rendered-pixel occupancy coverage with >=0.76 horizontal occupancy, optical centering, no clipping and no tile/widget enlargement. Exact paths and invariants are in `brain/operations/CHAT_TRANSFER.md`.
+- `BUILD_APP_TASK = NONE`. The previous release task is COMPLETED and must not be reopened; after Code Full's exact-SHA closeout, create a new linked Build App task for the new source.
+- No App source, App-owned test/golden, workflow, build, signer, Release, device or physical operation was performed by Diskusi.

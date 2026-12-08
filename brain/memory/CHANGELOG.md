@@ -1,3 +1,11 @@
+## 2026-12-08 — Recurring Home Voltage glyph scale — Diskusi intake
+
+- Owner supplied a third screenshot showing the compact Home Voltage bolt still visibly undersized after the earlier source-level correction and signed jexfyz-latest Release. The screenshot shows the device disconnected and the displayed value as `--`; no voltage reading or selection fault is inferred. Installed APK identity is not visible.
+- Reviewed the live source lineage: the previous vector widened the path to normalized x=0.18–0.82 (0.64 canvas width) at the unchanged 26 dp glyph size inside a 38 dp tile. The new recurrence is recorded in `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001`.
+- Created READY Code Work Package `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`: require measured rendered-pixel horizontal occupancy >=0.76, optical centering, no clipping, dark/light golden updates and preserved 5V/9V/12V semantic colors. The widget/tile dimensions and all BLE/P1/state/motion contracts stay unchanged.
+- Diskusi modified only checkpoint/status/problem-index/problem-record/handover/project-memory documentation. No App code, App-owned test/golden, Build App trigger, APK, signing, Release, device or physical operation was performed.
+
+---
 ## 2026-12-08 — Adopt DEC-JE-025 one-prompt autonomous executor completion
 
 - Owner-approved process change: one initial Code Full command carries the selected READY package through complete implementation, in-scope root-cause repair, regression coverage and same-SHA Documentation/Source Validation; one initial Build App command carries the linked V2 signed-release task through evidence-led repairs, fresh exact-SHA triggers and Release asset verification or a genuine blocker.
