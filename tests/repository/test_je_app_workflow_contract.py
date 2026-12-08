@@ -339,7 +339,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 "The completed signed Release task must remain in immutable checkpoint history.",
             )
             completed_packet_headings = re.findall(
-                r"(?m)^### BUILD_APP_TASK — JE-APP-REPAIR-TO-RELEASE-001$",
+                r"(?m)^### BUILD_APP_TASK — JE-APP-REPAIR-TO-RELEASE-001(?: — .+)?$",
                 checkpoint_content,
             )
             self.assertEqual(
