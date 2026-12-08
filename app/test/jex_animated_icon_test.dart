@@ -1,9 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
@@ -13,25 +13,39 @@ void main() {
   testWidgets('Home status icon family matches the dark theme golden', (
     tester,
   ) async {
-    await tester.pumpWidget(_homeIconFixture(dark: true));
-    await tester.pump();
-    await _printHomeGoldenCapture(tester, 'DARK');
-    await expectLater(
-      find.byKey(const ValueKey<String>('home-status-icon-family')),
-      matchesGoldenFile('goldens/home_status_icons_dark.png'),
+    final previousComparator = goldenFileComparator;
+    goldenFileComparator = _HomeGoldenCaptureComparator(
+      Uri.file('${Directory.current.path}/test/jex_animated_icon_test.dart'),
     );
+    try {
+      await tester.pumpWidget(_homeIconFixture(dark: true));
+      await tester.pump();
+      await expectLater(
+        find.byKey(const ValueKey<String>('home-status-icon-family')),
+        matchesGoldenFile('goldens/home_status_icons_dark.png'),
+      );
+    } finally {
+      goldenFileComparator = previousComparator;
+    }
   });
 
   testWidgets('Home status icon family matches the light theme golden', (
     tester,
   ) async {
-    await tester.pumpWidget(_homeIconFixture(dark: false));
-    await tester.pump();
-    await _printHomeGoldenCapture(tester, 'LIGHT');
-    await expectLater(
-      find.byKey(const ValueKey<String>('home-status-icon-family')),
-      matchesGoldenFile('goldens/home_status_icons_light.png'),
+    final previousComparator = goldenFileComparator;
+    goldenFileComparator = _HomeGoldenCaptureComparator(
+      Uri.file('${Directory.current.path}/test/jex_animated_icon_test.dart'),
     );
+    try {
+      await tester.pumpWidget(_homeIconFixture(dark: false));
+      await tester.pump();
+      await expectLater(
+        find.byKey(const ValueKey<String>('home-status-icon-family')),
+        matchesGoldenFile('goldens/home_status_icons_light.png'),
+      );
+    } finally {
+      goldenFileComparator = previousComparator;
+    }
   });
 
   testWidgets('Home metric and action icons fit compact and standard sizes', (
@@ -342,24 +356,26 @@ void main() {
 }
 
 
-Future<void> _printHomeGoldenCapture(WidgetTester tester, String theme) async {
-  final boundary = tester.renderObject<RenderRepaintBoundary>(
-    find.byKey(const ValueKey<String>('home-status-icon-family')),
-  );
-  final image = await boundary.toImage(pixelRatio: 1);
-  try {
-    final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    if (data == null) {
-      throw StateError('Home $theme golden capture returned no PNG bytes.');
+class _HomeGoldenCaptureComparator extends LocalFileComparator {
+  _HomeGoldenCaptureComparator(super.testFile);
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final fileName = golden.path.split('/').last;
+    final theme = switch (fileName) {
+      'home_status_icons_dark.png' => 'DARK',
+      'home_status_icons_light.png' => 'LIGHT',
+      _ => null,
+    };
+    if (theme != null) {
+      print('VOLTAGE_HOME_GOLDEN_${theme}_BASE64_BEGIN');
+      print(base64Encode(imageBytes));
+      print('VOLTAGE_HOME_GOLDEN_${theme}_BASE64_END');
     }
-    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-    print('VOLTAGE_HOME_GOLDEN_${theme}_BASE64_BEGIN');
-    print(base64Encode(bytes));
-    print('VOLTAGE_HOME_GOLDEN_${theme}_BASE64_END');
-  } finally {
-    image.dispose();
+    return super.compare(imageBytes, golden);
   }
 }
+
 
 class _HomeMetricRasterComparator extends LocalFileComparator {
   _HomeMetricRasterComparator(
