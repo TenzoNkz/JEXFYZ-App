@@ -5,10 +5,10 @@ Last updated: 2026-12-08 Asia/Jakarta
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | EKSEKUSI_CODE / COMPLETED — `JE-APP-HOME-ICON-QUALITY-001` closed on exact-SHA Documentation + Source Validation SUCCESS; linked Build App task is READY and remains untriggered |
+| Session status | DISKUSI / HANDOFF_READY — `JE-APP-HOME-ICON-QUALITY-001` is COMPLETED on exact-SHA Docs + Source Validation SUCCESS; linked `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is READY and untriggered |
 | Work status | CODE_WORK_PACKAGE_COMPLETED — `JE-APP-HOME-ICON-QUALITY-001`; `BUILD_APP_TASK` READY_FOR_BUILD_COMMAND — `JE-APP-HOME-ICON-QUALITY-RELEASE-001`. Firmware V7.3 remains completed at source/CI level; physical ghost-touch acceptance remains pending |
-| Workspace | EKSEKUSI_CODE — implemented and validated Home icon rendering/test scope only; no Build App trigger, Android package, signing or release operation |
-| Diskusi prompt budget | 3/10 — this dedicated JE Child Diskusi conversation; separately submitted owner messages count, assistant/tool activity does not. |
+| Workspace | DISKUSI — checkpoint/status reconciliation only; no App/Firmware implementation, App-owned tests, Source Validation, Build App trigger, package, signing or Release action |
+| Diskusi prompt budget | 1/10 — current owner-provided Diskusi counter; separately submitted owner messages count, assistant/tool activity does not. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Code Full prompt budget | 2/10 — independent owner-message counter for this dedicated Code Full conversation |
 | Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): JE App uses Diskusi → Code Full exact-SHA Source Validation → Build App signed Release/self-repair. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
