@@ -1,3 +1,18 @@
+## Owner-approved Voltage bolt shape and internal energy motion — 2026-12-08
+
+**Status: APPROVED DESIGN / READY FOR CODE FULL.** This is a new shape-and-motion objective, not another size adjustment.
+
+- **Owner clarification:** the complaint is about the Voltage lightning-bolt shape and its animation, not its dimensions. The owner approved a classic, clearly recognizable angular lightning-bolt silhouette with electrical energy visibly flowing inside the bolt body.
+- **New design contract:** use one crisp filled zig-zag bolt as the stable outer silhouette. Animate a restrained internal energy filament/pulse that travels through the bolt's interior and is clipped to the inner body. Keep the outer contour stationary during the pulse.
+- **Do not preserve the current edge-pulse treatment:** the current painter moves two phase-offset highlights along the closed outer bolt contour while the face/core remain static. This is the behavior the new direction replaces. Avoid a perimeter tracer, doubled outline, broad blurred halo or stacked ripple.
+- **This decision supersedes only the Voltage-specific visual direction approved on 2026-12-02** (two outer-contour pulses and no central/internal energy cue). It does not supersede the existing connected/known-value gate, 1000 ms duration, 5V/9V/12V colors, reduced-motion handling, disconnect stop/reset, controller disposal or cached-geometry lifecycle.
+- **Size/layout are frozen:** retain the existing 26 dp glyph in its 38 dp tile and keep the completed peer-raster acceptance. Do not enlarge the icon or change any Home metric geometry.
+- **Disconnected screenshot qualification:** the current owner screenshot shows `Perangkat terputus.` and Voltage `--`. The existing gate intentionally stops phase motion in that state; the still image is not evidence of a connected-state animation failure.
+- **Implementation route:** `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` in `brain/operations/CHAT_TRANSFER.md`; exact five-path allowlist includes Voltage painter, focused tests, source-contract tests and dark/light Home icon-family goldens. Build App remains NONE until Code Full's same-SHA closeout creates a linked task.
+- **Visual evidence boundary:** Flutter goldens/tests can verify deterministic painter output and phase progression, but actual Android/OEM animation acceptance remains NOT VERIFIED until a connected Home capture/recording is reviewed.
+
+---
+
 ## Current visual evidence status — 2026-11-29 — WP10 Final Closure
 
 - The changed Home locked-card presentation is **SCREENSHOT REVIEWED** from the owner-provided 691 × 1536 px capture (English / Light / disconnected). The lock card is informational, with no Connect/Hubungkan CTA, and the Home top-left Bluetooth entry point remains visible. The owner identifies the capture as the latest App; no embedded source/APK identifier is present, so exact package provenance remains owner-attributed.
