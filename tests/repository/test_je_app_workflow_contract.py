@@ -368,6 +368,11 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 completed_packet,
                 "The historical task must retain its continuous repair mode.",
             )
+            self.assertIn(
+                "- MAX_REPAIR_CYCLES: UNBOUNDED",
+                completed_packet,
+                "The historical signed Release packet must preserve its unbounded repair authority.",
+            )
             return
 
         live_row = re.fullmatch(
