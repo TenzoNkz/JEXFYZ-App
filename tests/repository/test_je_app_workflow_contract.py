@@ -363,6 +363,11 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 completed_packet,
                 "The completed packet must retain the signed Release mode.",
             )
+            self.assertIn(
+                "- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER",
+                completed_packet,
+                "The historical task must retain its continuous repair mode.",
+            )
             return
 
         live_row = re.fullmatch(

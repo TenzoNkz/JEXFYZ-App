@@ -51,6 +51,7 @@ void main() {
       );
     }
   });
+
   testWidgets(
     'Voltage phase loop remains state-gated at the compact Home size',
     (tester) async {
