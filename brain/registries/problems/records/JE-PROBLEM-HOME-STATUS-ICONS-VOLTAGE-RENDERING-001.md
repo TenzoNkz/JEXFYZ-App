@@ -10,7 +10,7 @@
 
 ## Owner-reported problem
 
-The owner initially reported a small Home Voltage icon and repeatedly requested peer-size parity. The source correction now passes the controlled Flutter peer-raster test and same-SHA Source/Documentation Validation, but no APK containing it has yet been published: Build App issue #64 failed at preflight before the build. The installed APK identity is unknown, so the device may still show the previous Release.
+The owner initially reported a small Home Voltage icon and requested peer-size parity. The source correction passes the controlled Flutter peer-raster test and same-SHA Source/Documentation Validation. The linked signed Build App task was subsequently completed by owner issue #65 / run `48082947610`; `jexfyz-latest` now targets build source SHA `1cc6bad74bc72f44734c874c0f62c67848adfd93`, with the APK and matching source archive downloaded and verified. The owner's latest screenshot does not identify its installed package hash, so device-level peer-size acceptance remains unverified. The newly clarified shape/animation complaint is tracked separately in `JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002`.
 
 ## Expected versus observed behavior
 
@@ -128,3 +128,10 @@ The owner initially reported a small Home Voltage icon and repeatedly requested 
 - The correction has not reached a new APK. Build task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` issue #64 failed preflight on an unapproved post-validation `brain/memory/CHANGELOG.md` descendant; no Android build/sign/publish ran. Current `jexfyz-latest` is the earlier #63 release.
 - Current revalidation Code WP `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004` adds a repository-level regression guarding the existing App six-peer raster test, then reruns Docs + Source Validation on current main. It does not alter the passing Voltage painter or goldens.
 - After fresh exact-SHA validation, Code Full creates `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`; the separate Build App lane uses a fresh issue and verifies signed APK/source ZIP. Issue #64 is consumed and must not be reused.
+
+
+### Latest status reconciliation — signed Release completed — 2026-12-08
+
+- The earlier statement that issue #64 failed before build and no new APK existed was accurate at the time, but is superseded by the separate re-certification task: owner issue #65 / run `48082947610` completed preflight, build and publish successfully.
+- Existing Release `jexfyz-latest` / Release ID `403010611` now targets source SHA `1cc6bad74bc72f44734c874c0f62c67848adfd93`; exactly one APK and one matching source archive were verified. Issue #64 remains blocked immutable history; issue #65 is completed immutable history.
+- This record remains `FIX_APPLIED_NOT_VERIFIED` only for owner-device peer-size acceptance because the latest screenshot does not expose its installed package hash. The current shape/internal-energy concern is a distinct issue in `JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002`.
