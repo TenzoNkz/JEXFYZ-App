@@ -7,8 +7,8 @@
 - One Validation Only workflow/job covers Flutter dependencies, formatter, analyzer, all Flutter tests, repository Python tests, task-slot checks and Markdown references. Documentation Validation is optional/manual only.
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
-- The active Voltage task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 remains the current internal work order. The painter/tests/goldens are already present on main and Source Validation passed on their implementation SHA; complete the remaining unified validation/closeout under this one conversation without rebuilding the already-present patch.
-- Build App remains NONE until the active task is moved to a valid signed-release task after source acceptance. A successful unified validation then starts delivery automatically; no issue trigger is created.
+- The Voltage feature task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 is COMPLETED on exact source SHA 0dac5ece44f21ad65a922cc13e168a06418245c5; its five feature paths and one approved workflow-contract test passed the unified Validation Only gate. The connected Android/OEM animation and installed-package visual evidence remain NOT VERIFIED.
+- Linked signed-release task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 is now READY_FOR_BUILD_COMMAND with V2 ACTIVE, zero repair cycles and source baseline 0dac5ece44f21ad65a922cc13e168a06418245c5. The successful Validation Only workflow on the two-file task handoff will automatically start the guarded signed Build/Release; no owner issue or copied SHA is required.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
 
@@ -22,9 +22,9 @@
 - **Current BUILD_APP_TASK slot:** NONE — the prior signed task `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001` completed under issue #65 / run `48082947610`. The linked build-task slot remains an internal automation record and will be activated after the current task passes the unified Validation Only gate.
 
 
-### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow
+### COMPLETED CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow
 
-- Status: READY_FOR_EXECUTION_COMMAND.
+- Status: COMPLETED — implementation and all unified Validation Only checks passed on exact source SHA 0dac5ece44f21ad65a922cc13e168a06418245c5.
 - Owner / Parent authorization reference: Owner-approved Diskusi decision on 2026-12-08; DEC-BRAIN-024 / DEC-JE-025.
 - Objective: Replace the current Voltage icon's bespoke bolt appearance and outer-contour animation with a crisp, classic angular lightning-bolt silhouette and a clearly visible electrical-energy pulse that travels inside the bolt body. This is a shape/motion task, not a size task.
 - Execution baseline: use the latest live `main` and current target-file contents automatically. Do not request or require owner-supplied Base SHA, Tree SHA or target blob identifiers.
@@ -95,11 +95,48 @@
 - Rollback/containment: keep the patch limited to the Voltage painter and its direct tests/goldens; revert only this bounded patch if its focused acceptance fails.
 - Cross-repository findings: NOT APPLICABLE.
 
-After unified Validation Only SUCCESS, update only `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` together to close this package and create the linked internal Build App task. The next successful unified validation automatically starts the signed workflow. Do not create a manual trigger issue or ask the owner for SHA/run/job values.
+**Code task closeout — verified.** Unified Validation Only run 48150427208 / job 147775765462 completed SUCCESS on exact source SHA 0dac5ece44f21ad65a922cc13e168a06418245c5; source tree 4894d1be03d05bbd29d24b886caee62dc6b350b4, 364 entries, `truncated=false`. Flutter dependencies, formatter, analyzer, full Flutter tests, all repository tests, task-slot checks and Markdown links passed. The repository suite recorded 131/131 tests and 151 tracked Markdown files without broken local links or heading fragments. App Debug Build was skipped. No APK, Android package, signing, Release, device or physical operation occurred in this Code closeout.
+
+All six Code Work Package paths were read back and remain the complete implementation/support diff. The Voltage bolt retains the 26 dp glyph / 38 dp tile, classic stationary silhouette, internal clipped pulse, 5V/9V/12V semantics and connected/known-value/reduced-motion gates. Connected Android/OEM animation capture and installed APK lineage remain NOT VERIFIED.
+
+The linked signed-release task below uses this same validated source/tree and unified run/job as its provenance baseline. Only this checkpoint and the matching status snapshot are updated to activate that task. The next successful Validation Only workflow_run will automatically enter the existing guarded signed pipeline. No manual issue or owner-copied SHA is used.
 
 
-### BUILD_APP_TASK — NONE
+### CODE_WORK_PACKAGE — NONE
 - Status: `NONE`
+
+### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 — Signed Release for Voltage internal-energy correction
+
+- Status: READY_FOR_BUILD_COMMAND — linked to the completed Voltage implementation and awaiting the successful unified Validation Only event for this two-file task handoff.
+- Autonomous completion: perform the full guarded signed Build/Release, evidence-led in-domain V2 repairs, exact-SHA unified revalidation and existing Release/downloaded-asset verification until verified success or a genuine external/owner/protected blocker. Do not ask for another owner prompt for a fixable in-domain failure.
+- Owner authorization: DEC-BRAIN-024 — automatic progression to the existing GitHub Release after every build, QC, production-signing and asset-integrity gate passes.
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: 0dac5ece44f21ad65a922cc13e168a06418245c5
+- Exact recursive source tree SHA: 4894d1be03d05bbd29d24b886caee62dc6b350b4
+- Source Validation run/job/result: 48150427208 / 147775765462 / SUCCESS
+- Source Validation exact SHA: 0dac5ece44f21ad65a922cc13e168a06418245c5
+- Documentation Validation run/job/result: 48150427208 / 147775765462 / SUCCESS — internal alias for the same unified Validation Only run/job.
+- Documentation Validation exact SHA: 0dac5ece44f21ad65a922cc13e168a06418245c5
+- REPAIR_BASE_SHA: 0dac5ece44f21ad65a922cc13e168a06418245c5
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — correct only evidence-backed App build, QC, source/native-build, validation-workflow, signed Build App workflow or delivery failures without changing product requirements or weakening gates.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001-REPAIR
+- Failing step record: NONE
+- Task/status invariant: the active BUILD_APP_TASK status row and this exact packet heading use JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001; their task state is READY_FOR_BUILD_COMMAND. GitHub Actions resolves all source, event and task provenance internally.
+- V2 authorization: the fixed APP_REPAIR_DOMAIN_V2 classifier remains independently enforced by scripts/check_task_slots.py and the signed Build App workflow. It permits minimum evidence-backed App Dart/native source and tests, Android/Gradle build configuration and wrapper, only evidenced necessary dependency/toolchain corrections, guarded signed Build App and read-only Validation Only workflows, repository build scripts and contract tests, Build App template/notes and the two permitted task/status handoff records. The signed Build App workflow itself is repairable only around the frozen classifier and protected release contracts.
+- V2 protected exclusions: Firmware/hardware; BLE/P1 protocol/security and the central app/lib/main.dart command/session owner; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permission/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device, serial, GPIO, flashing and physical operations; unrelated paths; all DELETE operations. Metadata is MODIFY-only and does not consume a repair cycle.
+- Automatic trigger: .github/workflows/jexfyz-app-build-trigger.yml listens only to a successful workflow_run from JE X FYZ — Validation Only on main. It requires the repository-owner push event and both task metadata files to be deliberately updated in the same validation commit. The workflow reads this task/source internally; no issue, expected SHA body or manual workflow dispatch is used.
+- Repair protocol: inspect actual failing run/job/step logs; retain this task and original REPAIR_BASE_SHA; record the exact failure; set IN_PROGRESS and retry YES only after a real failed attempt; repair the minimum V2-authorized root cause; add regression coverage; use the exact task marker in every implementation repair commit; preserve monotonic REPAIR_CYCLES_USED; rerun unified Validation Only to terminal SUCCESS on the corrected source SHA; and let the next successful workflow_run continue this task. Never make blind or unchanged retries and never hand a fixable V2 failure back to another workstream.
+- Release acceptance: use the existing jexfyz-latest GitHub Release/tag only after Java 17, Flutter 3.47.2, Gradle 9.3.1, locked dependencies, formatter, analyzer, all Flutter tests, Android unit/build checks, official signing certificate V1/V2/V3, application ID/version identity, exact source archive, tag/source SHA parity, exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip, downloaded counts/sizes/SHA-256 and byte-for-byte equality all pass. No AAB, Play Store, Firebase App Distribution or alternate publication channel.
+- Genuine blockers only: unavailable owner-controlled signing secret/certificate/permission; actual external runner, network or GitHub service outage; a protected BLE/P1/OTA/Firmware/security/physical change; requested modification of frozen V2, signer identity, task authority or Release-integrity contracts; out-of-domain product requirement; missing essential owner decision; or no evidence-backed safe correction. A signed workflow defect by itself is not a blocker when its minimum correction remains inside V2.
+- Initial dispatch provenance: Source Validation and Documentation Validation both refer to unified Validation Only run/job 48150427208/147775765462, SUCCESS, on exact source 0dac5ece44f21ad65a922cc13e168a06418245c5; REPAIR_BASE_SHA is fixed to that same source commit. Initial state: READY_FOR_BUILD_COMMAND, V2 ACTIVE, cycles 0, retry NO, failing step NONE.
+- Previous release history: issue #65 / run 48082947610 and all earlier consumed Build App issues/runs remain immutable history. Never reopen or reuse a consumed trigger issue.
+
 ### BLOCKED BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001 — preflight rejected unvalidated documentation descendants
 
 - Status: BLOCKED — preflight provenance blocker; no Android build, signing, APK, or Release action occurred.
