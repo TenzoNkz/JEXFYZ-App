@@ -25,7 +25,7 @@
 
 ### CODE_WORK_PACKAGE — JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001 — Harden one-prompt autonomous Code Full and Build App execution
 
-- **Status:** READY_FOR_EXECUTION_COMMAND.
+- **Status:** IN_PROGRESS.
 - **Owner authorization:** DEC-JE-025 — owner request in Diskusi PROMPT 2/10.
 - **Objective:** Make each canonical Eksekusi Code Full! and Eksekusi Build App! command execute its entire authorized lane from one initial prompt through all in-scope fixes, regression checks and required validation/build/release evidence. Eliminate repeat-command and avoidable Diskusi-return loops while preserving exact scope, lane ownership, protected boundaries and fail-closed stopping.
 - **Exact allowed paths and operations:**
