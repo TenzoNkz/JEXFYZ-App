@@ -1,3 +1,14 @@
+## 2026-12-08 — Voltage bolt shape and internal energy motion — Diskusi PROMPT 8/10
+
+- Owner clarified that the current Voltage complaint is about the bolt's shape and animation, not its size, and approved a classic angular lightning-bolt silhouette with electrical energy flowing inside the bolt.
+- Current source inspection confirms that the painter moves two phase-offset pulses along the outer bolt contour and keeps the face/core static. The existing Home caller already enables the 1000 ms loop and gates it on connected/known state; the screenshot is disconnected with Voltage `--`, so its static frame is expected and does not prove connected-state animation failure.
+- This new owner decision supersedes the 2026-12-02 Voltage-specific outer-contour-only visual direction. It preserves the 26 dp glyph / 38 dp tile, 5V/9V/12V colors, connection/known-value gate, reduced-motion handling, disconnect lifecycle and all non-Voltage icon behavior.
+- Created problem `JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002` and READY Code WP `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` with five exact App source/test/golden paths. Acceptance focuses on classic silhouette clarity, clipped internal energy motion, deterministic phase/wrap tests and dark/light Home goldens; it does not reopen size work.
+- Latest signed App Release issue #65 / run `48082947610` is completed and the existing APK/source ZIP were verified. Build App remains NONE for this new task until Code Full passes same-SHA Documentation + Source Validation.
+- Diskusi changed documentation, status and durable-memory records only. No App/Firmware source, App-owned tests/goldens, build trigger, APK, signing, Release, device or physical operation was performed.
+
+---
+
 ## 2026-12-08 — Voltage peer-size release provenance recovery — Diskusi PROMPT 6/10
 
 - Owner again requested the Voltage icon fix. Confirmed implementation at `6087a5633e541d2bf5166b85e440b566a5ae36cf`, peer-raster test/goldens at `08427b0c530bbb158d7cac16bcb8682c5b3f09b4`.
