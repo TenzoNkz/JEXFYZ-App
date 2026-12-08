@@ -1611,6 +1611,22 @@ echo 'Gradle 9.3.1'
         self.assertIn("fresh owner-authored issue", build)
 
 
+    def test_current_project_memory_points_to_dec_je_025_and_the_existing_build_task(self):
+        root = Path(__file__).resolve().parents[2]
+        memory = (root / "brain/memory/MEMORY_INDEX.md").read_text(encoding="utf-8")
+        state = (root / "brain/memory/PROJECT_STATE.md").read_text(encoding="utf-8")
+        handover = (root / "brain/memory/HANDOVER.md").read_text(encoding="utf-8")
+        changelog = (root / "brain/memory/CHANGELOG.md").read_text(encoding="utf-8")
+
+        self.assertIn("DEC-BRAIN-024 / DEC-JE-025", memory)
+        self.assertIn("JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001", state)
+        self.assertIn("JE-APP-HOME-ICON-QUALITY-RELEASE-001", state)
+        self.assertIn("APP_REPAIR_DOMAIN_V2", state)
+        self.assertIn("one initial owner command", changelog.lower())
+        self.assertIn("No fixable V2 failure is returned to Code Full or Diskusi.", handover)
+        self.assertNotIn("BUILD_APP_TASK = NONE", handover.split("## Latest Diskusi revalidation", 1)[0])
+
+
 
 if __name__ == "__main__":
     unittest.main()

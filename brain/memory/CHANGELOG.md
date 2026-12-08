@@ -1,3 +1,10 @@
+## 2026-12-08 — Adopt DEC-JE-025 one-prompt autonomous executor completion
+
+- Owner-approved process change: one initial Code Full command carries the selected READY package through complete implementation, in-scope root-cause repair, regression coverage and same-SHA Documentation/Source Validation; one initial Build App command carries the linked V2 signed-release task through evidence-led repairs, fresh exact-SHA triggers and Release asset verification or a genuine blocker.
+- Code Full retains exact enumerated MODIFY/ADD/DELETE authority and never packages, signs or publishes. Its successful closeout and handoff to Build App are the only deliberate cross-lane transition; fixable failures are not returned to Diskusi or another lane.
+- Build App retains the fixed independently enforced `APP_REPAIR_DOMAIN_V2`, including its own signed Build App workflow and permitted Source Validation workflow paths. Every repair still requires real failing-step evidence, minimum root-cause change, task markers/cycle accounting, full diff enforcement, regression coverage, terminal exact-SHA Source Validation SUCCESS and a fresh owner-authored issue.
+- Existing tests, owner/source-validation/least-privilege/signing/release gates, finite historical scopes, `WRITE_SCOPE=NONE` run-only semantics, App identity, BLE/P1, OTA, Firmware and physical-safety boundaries remain unchanged. Exact implementation and validation provenance are maintained in the active checkpoint/status.
+
 ## 2026-12-07 — Adopt DEC-BRAIN-024 simple JE three-lane delivery and repair-to-release
 
 - Owner clarified the desired JE workflow: Diskusi discusses and records a complete CODE_WORK_PACKAGE; Eksekusi Code Full implements App source/tests and runs read-only Source Validation until exact-SHA clean; Eksekusi Build App owns signed Build App, evidence-led App repairs, exact-SHA revalidation and release completion.
