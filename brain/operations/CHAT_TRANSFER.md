@@ -107,9 +107,9 @@ The linked signed-release task below uses this same validated source/tree and un
 
 ### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 — Signed Release for Voltage internal-energy correction
 
-- Status: READY_FOR_BUILD_COMMAND — linked to the completed Voltage implementation and awaiting the successful unified Validation Only event for this two-file task handoff.
+- Status: READY_FOR_BUILD_COMMAND
 - Autonomous completion: perform the full guarded signed Build/Release, evidence-led in-domain V2 repairs, exact-SHA unified revalidation and existing Release/downloaded-asset verification until verified success or a genuine external/owner/protected blocker. Do not ask for another owner prompt for a fixable in-domain failure.
-- Owner authorization: DEC-BRAIN-024 — automatic progression to the existing GitHub Release after every build, QC, production-signing and asset-integrity gate passes.
+- Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
 - Repair domain activation state: ACTIVE
@@ -118,7 +118,7 @@ The linked signed-release task below uses this same validated source/tree and un
 - Exact recursive source tree SHA: 4894d1be03d05bbd29d24b886caee62dc6b350b4
 - Source Validation run/job/result: 48150427208 / 147775765462 / SUCCESS
 - Source Validation exact SHA: 0dac5ece44f21ad65a922cc13e168a06418245c5
-- Documentation Validation run/job/result: 48150427208 / 147775765462 / SUCCESS — internal alias for the same unified Validation Only run/job.
+- Documentation Validation run/job/result: 48150427208 / 147775765462 / SUCCESS
 - Documentation Validation exact SHA: 0dac5ece44f21ad65a922cc13e168a06418245c5
 - REPAIR_BASE_SHA: 0dac5ece44f21ad65a922cc13e168a06418245c5
 - WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — correct only evidence-backed App build, QC, source/native-build, validation-workflow, signed Build App workflow or delivery failures without changing product requirements or weakening gates.
