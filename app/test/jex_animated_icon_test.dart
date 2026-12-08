@@ -53,22 +53,110 @@ void main() {
   });
 
   testWidgets(
-    'Voltage bolt raster meets compact optical occupancy without clipping',
+    'Voltage rendered bounds match the six-peer Home icon median',
     (tester) async {
-      await tester.pumpWidget(_voltageGlyphRasterSurface());
-      await tester.pump();
-
       final previousComparator = goldenFileComparator;
-      goldenFileComparator = _VoltageOccupancyComparator(
-        Uri.parse('file:///jex_animated_icon_test.dart'),
-      );
+      const metricKinds = <JexAnimatedIconKind>[
+        JexAnimatedIconKind.battery,
+        JexAnimatedIconKind.hotside,
+        JexAnimatedIconKind.voltage,
+        JexAnimatedIconKind.adaptive,
+        JexAnimatedIconKind.peltier,
+        JexAnimatedIconKind.fan,
+        JexAnimatedIconKind.speed,
+      ];
+      const peerKinds = <JexAnimatedIconKind>[
+        JexAnimatedIconKind.battery,
+        JexAnimatedIconKind.hotside,
+        JexAnimatedIconKind.adaptive,
+        JexAnimatedIconKind.peltier,
+        JexAnimatedIconKind.fan,
+        JexAnimatedIconKind.speed,
+      ];
+
       try {
-        // This custom comparator measures the real 38 dp tile raster; the
-        // separate Home icon tests continue to use pixel-perfect reference goldens.
-        await expectLater(
-          find.byKey(const ValueKey<String>('voltage-glyph-raster-boundary')),
-          matchesGoldenFile(Uri.parse('je-voltage-raster://compact-home-tile')),
-        );
+        for (final dark in <bool>[true, false]) {
+          final boundsByKind = <JexAnimatedIconKind, Rect>{};
+          for (final kind in metricKinds) {
+            await tester.pumpWidget(
+              _homeMetricRasterSurface(kind: kind, dark: dark),
+            );
+            await tester.pump();
+
+            goldenFileComparator = _HomeMetricRasterComparator(
+              Uri.parse('file:///jex_animated_icon_test.dart'),
+              kind: kind,
+              dark: dark,
+              boundsByKind: boundsByKind,
+            );
+            await expectLater(
+              find.byKey(const ValueKey<String>('home-metric-raster-boundary')),
+              matchesGoldenFile(Uri.parse('je-home-metric://${kind.name}')),
+            );
+          }
+
+          final voltageBounds = boundsByKind[JexAnimatedIconKind.voltage]!;
+          final peerWidths = peerKinds
+              .map((kind) => boundsByKind[kind]!.width)
+              .toList(growable: false);
+          final peerHeights = peerKinds
+              .map((kind) => boundsByKind[kind]!.height)
+              .toList(growable: false);
+          final medianWidth = _medianMetric(peerWidths);
+          final medianHeight = _medianMetric(peerHeights);
+          final widthRatio = voltageBounds.width / medianWidth;
+          final heightRatio = voltageBounds.height / medianHeight;
+
+          debugPrint(
+            'HOME_PEER_RASTER_SUMMARY theme=${dark ? 'dark' : 'light'} '
+            'dpr=1.0 voltage=${voltageBounds.width.toStringAsFixed(2)}x'
+            '${voltageBounds.height.toStringAsFixed(2)}dp '
+            'peer_median=${medianWidth.toStringAsFixed(2)}x'
+            '${medianHeight.toStringAsFixed(2)}dp '
+            'ratio=${widthRatio.toStringAsFixed(4)}x'
+            '${heightRatio.toStringAsFixed(4)}',
+          );
+          for (final kind in <JexAnimatedIconKind>[
+            JexAnimatedIconKind.adaptive,
+            JexAnimatedIconKind.peltier,
+            JexAnimatedIconKind.fan,
+          ]) {
+            final peer = boundsByKind[kind]!;
+            debugPrint(
+              'HOME_PEER_RASTER_DETAIL theme=${dark ? 'dark' : 'light'} '
+              'peer=${kind.name} '
+              'bounds=${peer.width.toStringAsFixed(2)}x'
+              '${peer.height.toStringAsFixed(2)}dp '
+              'voltage_ratio=${(voltageBounds.width / peer.width).toStringAsFixed(4)}x'
+              '${(voltageBounds.height / peer.height).toStringAsFixed(4)}',
+            );
+          }
+
+          expect(
+            voltageBounds.center.dx,
+            closeTo(13.0, .5),
+            reason: 'Voltage must remain optically centred in its 26 dp glyph box.',
+          );
+          expect(
+            voltageBounds.center.dy,
+            closeTo(13.0, .5),
+            reason: 'Voltage must remain optically centred in its 26 dp glyph box.',
+          );
+          expect(voltageBounds.left, greaterThan(0));
+          expect(voltageBounds.top, greaterThan(0));
+          expect(voltageBounds.right, lessThan(26));
+          expect(voltageBounds.bottom, lessThan(26));
+          expect(
+            widthRatio,
+            inInclusiveRange(.95, 1.05),
+            reason: 'Voltage width must match the six-peer median in ${dark ? 'dark' : 'light'} mode.',
+          );
+          expect(
+            heightRatio,
+            inInclusiveRange(.95, 1.05),
+            reason: 'Voltage height must match the six-peer median in ${dark ? 'dark' : 'light'} mode.',
+          );
+        }
       } finally {
         goldenFileComparator = previousComparator;
       }
@@ -142,13 +230,23 @@ void main() {
   );
 }
 
-class _VoltageOccupancyComparator extends LocalFileComparator {
-  _VoltageOccupancyComparator(super.testFile);
+class _HomeMetricRasterComparator extends LocalFileComparator {
+  _HomeMetricRasterComparator(
+    super.testFile, {
+    required this.kind,
+    required this.dark,
+    required this.boundsByKind,
+  });
+
+  final JexAnimatedIconKind kind;
+  final bool dark;
+  final Map<JexAnimatedIconKind, Rect> boundsByKind;
 
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    // GoldenFileComparator runs inside the test binding's real async zone. Reuse
-    // its Flutter-rendered PNG bytes rather than starting a second manual toImage.
+    // This comparator consumes the actual Flutter-rendered boundary PNG. Each
+    // icon is captured alone, so tile borders and tile background cannot inflate
+    // the foreground glyph's measured bounds.
     final codec = await ui.instantiateImageCodec(imageBytes);
     try {
       final frame = await codec.getNextFrame();
@@ -158,7 +256,7 @@ class _VoltageOccupancyComparator extends LocalFileComparator {
           format: ui.ImageByteFormat.rawRgba,
         );
         if (data == null) {
-          throw StateError('Voltage raster pixel decoding returned no bytes.');
+          throw StateError('Home metric raster decoding returned no bytes.');
         }
         final bytes = data.buffer.asUint8List(
           data.offsetInBytes,
@@ -181,43 +279,21 @@ class _VoltageOccupancyComparator extends LocalFileComparator {
 
         expect(maxX, greaterThanOrEqualTo(minX));
         expect(maxY, greaterThanOrEqualTo(minY));
-        expect(raster.width, raster.height);
-        const glyphLogicalSize = 26.0;
-        const tileLogicalSize = 38.0;
-        final pixelsPerDp = raster.width / tileLogicalSize;
-        final left = minX / pixelsPerDp;
-        final right = (maxX + 1) / pixelsPerDp;
-        final top = minY / pixelsPerDp;
-        final bottom = (maxY + 1) / pixelsPerDp;
-        final horizontalOccupancy = (right - left) / glyphLogicalSize;
-        final verticalOccupancy = (bottom - top) / glyphLogicalSize;
-
-        expect(
-          horizontalOccupancy,
-          greaterThanOrEqualTo(.76),
-          reason: 'The painted bolt must visibly occupy at least 19.76 dp.',
+        final pixelsPerDp = raster.width / 26.0;
+        final bounds = Rect.fromLTRB(
+          minX / pixelsPerDp,
+          minY / pixelsPerDp,
+          (maxX + 1) / pixelsPerDp,
+          (maxY + 1) / pixelsPerDp,
         );
-        expect(
-          ((left + right) / 2 - tileLogicalSize / 2).abs(),
-          lessThanOrEqualTo(.5),
-          reason: 'The visible bolt must remain centered in the 38 dp tile.',
-        );
-        expect(left, greaterThan(0), reason: 'The left edge must not clip.');
-        expect(
-          right,
-          lessThan(tileLogicalSize),
-          reason: 'The right edge must not clip.',
-        );
-        expect(top, greaterThan(0), reason: 'The top edge must not clip.');
-        expect(
-          bottom,
-          lessThan(tileLogicalSize),
-          reason: 'The bottom edge must not clip.',
-        );
-        expect(
-          verticalOccupancy,
-          inInclusiveRange(.80, .93),
-          reason: 'The bolt must retain its existing vertical proportion.',
+        boundsByKind[kind] = bounds;
+        debugPrint(
+          'HOME_PEER_RASTER theme=${dark ? 'dark' : 'light'} dpr=1.0 '
+          'kind=${kind.name} pixels=${raster.width}x${raster.height} '
+          'bounds=${bounds.width.toStringAsFixed(2)}x'
+          '${bounds.height.toStringAsFixed(2)}dp '
+          'center=${bounds.center.dx.toStringAsFixed(2)},'
+          '${bounds.center.dy.toStringAsFixed(2)}',
         );
       } finally {
         raster.dispose();
@@ -229,7 +305,22 @@ class _VoltageOccupancyComparator extends LocalFileComparator {
   }
 }
 
-Widget _voltageGlyphRasterSurface() {
+double _medianMetric(List<double> values) {
+  final sorted = List<double>.of(values)..sort();
+  if (sorted.length.isOdd) return sorted[sorted.length ~/ 2];
+  final upper = sorted.length ~/ 2;
+  return (sorted[upper - 1] + sorted[upper]) / 2;
+}
+
+Widget _homeMetricRasterSurface({
+  required JexAnimatedIconKind kind,
+  required bool dark,
+}) {
+  const backgroundDark = Color(0xFF101319);
+  const backgroundLight = Color(0xFFF4F6F9);
+  final background = dark ? backgroundDark : backgroundLight;
+  final glyph = _homeMetricRasterGlyph(kind: kind, dark: dark);
+
   return Directionality(
     textDirection: TextDirection.ltr,
     child: MediaQuery(
@@ -238,35 +329,82 @@ Widget _voltageGlyphRasterSurface() {
         devicePixelRatio: 1,
         disableAnimations: true,
       ),
-      child: Center(
-        child: SizedBox(
-          width: 38,
-          height: 38,
-          child: RepaintBoundary(
-            key: const ValueKey<String>('voltage-glyph-raster-boundary'),
-            child: SizedBox(
-              width: 38,
-              height: 38,
-              child: Center(
-                child: SizedBox(
-                  width: 26,
-                  height: 26,
-                  child: const JexAnimatedIcon(
-                    kind: JexAnimatedIconKind.voltage,
-                    color: Color(0xFFFF4D5A),
-                    size: 26,
-                    connected: false,
-                    active: false,
-                    continuousLoop: true,
-                    valueKnown: false,
-                  ),
-                ),
+      child: ColoredBox(
+        color: background,
+        child: Center(
+          child: SizedBox(
+            width: 38,
+            height: 38,
+            child: Center(
+              child: RepaintBoundary(
+                key: const ValueKey<String>('home-metric-raster-boundary'),
+                child: SizedBox(width: 26, height: 26, child: glyph),
               ),
             ),
           ),
         ),
       ),
     ),
+  );
+}
+
+JexAnimatedIcon _homeMetricRasterGlyph({
+  required JexAnimatedIconKind kind,
+  required bool dark,
+}) {
+  const backgroundDark = Color(0xFF101319);
+  const backgroundLight = Color(0xFFF4F6F9);
+  Color accent;
+  double level = 1;
+  bool continuousLoop = true;
+
+  switch (kind) {
+    case JexAnimatedIconKind.battery:
+      accent = jexThermalBatteryColor('35°C');
+      level = jexThermalBatteryLevel('35°C');
+      continuousLoop = false;
+    case JexAnimatedIconKind.hotside:
+      accent = jexHotsideTemperatureColor('38°C', hotLimit: 55);
+      level = jexTemperatureIndicatorLevel(
+        '38°C',
+        minC: 30,
+        maxC: 55,
+        fallback: 0,
+      );
+      continuousLoop = false;
+    case JexAnimatedIconKind.voltage:
+      accent = jexVoltageIndicatorColor('12V');
+      level = jexVoltageEnergyLevel('12V');
+    case JexAnimatedIconKind.adaptive:
+      accent = const Color(0xFFC05BFF);
+    case JexAnimatedIconKind.peltier:
+      accent = const Color(0xFF18DFFF);
+    case JexAnimatedIconKind.fan:
+      accent = const Color(0xFF38E3AD);
+      level = .72;
+    case JexAnimatedIconKind.speed:
+      accent = const Color(0xFFFFCD38);
+      level = .72;
+    case JexAnimatedIconKind.led:
+    case JexAnimatedIconKind.bluetooth:
+    case JexAnimatedIconKind.generic:
+      throw ArgumentError.value(kind, 'kind', 'Not a Home metric icon.');
+  }
+
+  return JexAnimatedIcon(
+    kind: kind,
+    color: accent,
+    size: 26,
+    connected: true,
+    active: true,
+    continuousLoop: continuousLoop,
+    level: level,
+    voltageLevel: 12,
+    lightTheme: !dark,
+    lightSurfaceColor: backgroundLight,
+    lightOutlineColor: dark
+        ? const Color(0xFF737986)
+        : const Color(0xFF40444D),
   );
 }
 
