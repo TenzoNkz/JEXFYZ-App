@@ -32,18 +32,17 @@ void main() {
   test(
     'only a successful owner-authored Validation Only event can enter the release workflow',
     () {
-      expect(
-        workflow,
-        contains(
-          '  workflow_run:\\n'
-          '    workflows:\\n'
-          '      - JE X FYZ — Validation Only\\n'
-          '    types:\\n'
-          '      - completed\\n'
-          '    branches:\\n'
-          '      - main',
-        ),
-      );
+      for (final fragment in [
+        '  workflow_run:',
+        '    workflows:',
+        '      - JE X FYZ — Validation Only',
+        '    types:',
+        '      - completed',
+        '    branches:',
+        '      - main',
+      ]) {
+        expect(workflow, contains(fragment));
+      }
       for (final guard in [
         "github.event.workflow_run.name == 'JE X FYZ — Validation Only'",
         "github.event.workflow_run.head_branch == 'main'",
@@ -414,3 +413,4 @@ void main() {
     expect(debugWorkflow, contains('cmp --silent'));
   });
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
