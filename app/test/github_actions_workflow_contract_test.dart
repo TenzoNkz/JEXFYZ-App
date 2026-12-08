@@ -29,53 +29,50 @@ void main() {
     ).readAsStringSync();
   });
 
-  test(
-    'only a successful owner-authored Validation Only event can enter the release workflow',
-    () {
-      for (final fragment in [
-        '  workflow_run:',
-        '    workflows:',
-        '      - JE X FYZ — Validation Only',
-        '    types:',
-        '      - completed',
-        '    branches:',
-        '      - main',
-      ]) {
-        expect(workflow, contains(fragment));
-      }
-      for (final guard in [
-        "github.event.workflow_run.name == 'JE X FYZ — Validation Only'",
-        "github.event.workflow_run.head_branch == 'main'",
-        "github.event.workflow_run.event == 'push'",
-        "github.event.workflow_run.conclusion == 'success'",
-        'github.event.workflow_run.actor.login == github.repository_owner',
-      ]) {
-        expect(workflow, contains(guard));
-      }
-      expect(
-        workflow,
-        contains('No active signed-release task. Automatic build is a no-op.'),
-      );
-      expect(
-        workflow,
-        contains(
-          'This validation commit did not update both task records. Automatic build is a no-op.',
-        ),
-      );
-      expect(
-        RegExp(
-          r'^  (?:issues|push|pull_request|workflow_dispatch):',
-          multiLine: true,
-        ).hasMatch(workflow),
-        isFalse,
-      );
-      expect(workflow, isNot(contains('github.event.issue.')));
-      expect(workflow, isNot(contains('JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1')));
-      expect(workflow, contains('group: jexfyz-cooler-build'));
-      expect(workflow, contains('cancel-in-progress: false'));
-      expect(workflow, contains('queue: max'));
-    },
-  );
+  test('only a successful owner-authored Validation Only event can enter the release workflow', () {
+    for (final fragment in [
+      '  workflow_run:',
+      '    workflows:',
+      '      - JE X FYZ — Validation Only',
+      '    types:',
+      '      - completed',
+      '    branches:',
+      '      - main',
+    ]) {
+      expect(workflow, contains(fragment));
+    }
+    for (final guard in [
+      "github.event.workflow_run.name == 'JE X FYZ — Validation Only'",
+      "github.event.workflow_run.head_branch == 'main'",
+      "github.event.workflow_run.event == 'push'",
+      "github.event.workflow_run.conclusion == 'success'",
+      'github.event.workflow_run.actor.login == github.repository_owner',
+    ]) {
+      expect(workflow, contains(guard));
+    }
+    expect(
+      workflow,
+      contains('No active signed-release task. Automatic build is a no-op.'),
+    );
+    expect(
+      workflow,
+      contains(
+        'This validation commit did not update both task records. Automatic build is a no-op.',
+      ),
+    );
+    expect(
+      RegExp(
+        r'^  (?:issues|push|pull_request|workflow_dispatch):',
+        multiLine: true,
+      ).hasMatch(workflow),
+      isFalse,
+    );
+    expect(workflow, isNot(contains('github.event.issue.')));
+    expect(workflow, isNot(contains('JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1')));
+    expect(workflow, contains('group: jexfyz-cooler-build'));
+    expect(workflow, contains('cancel-in-progress: false'));
+    expect(workflow, contains('queue: max'));
+  });
 
   test(
     'every direct third-party action is pinned to its verified full commit SHA',
