@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -14,19 +13,10 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: true));
     await tester.pump();
-    final previousComparator = goldenFileComparator;
-    goldenFileComparator = _HomeGoldenCaptureComparator(
-      Uri.parse('file:///jex_animated_icon_test.dart'),
-      label: 'home-status-icons-dark',
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile('goldens/home_status_icons_dark.png'),
     );
-    try {
-      await expectLater(
-        find.byKey(const ValueKey<String>('home-status-icon-family')),
-        matchesGoldenFile('goldens/home_status_icons_dark.png'),
-      );
-    } finally {
-      goldenFileComparator = previousComparator;
-    }
   });
 
   testWidgets('Home status icon family matches the light theme golden', (
@@ -34,19 +24,10 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: false));
     await tester.pump();
-    final previousComparator = goldenFileComparator;
-    goldenFileComparator = _HomeGoldenCaptureComparator(
-      Uri.parse('file:///jex_animated_icon_test.dart'),
-      label: 'home-status-icons-light',
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile('goldens/home_status_icons_light.png'),
     );
-    try {
-      await expectLater(
-        find.byKey(const ValueKey<String>('home-status-icon-family')),
-        matchesGoldenFile('goldens/home_status_icons_light.png'),
-      );
-    } finally {
-      goldenFileComparator = previousComparator;
-    }
   });
 
   testWidgets('Home metric and action icons fit compact and standard sizes', (
@@ -249,35 +230,6 @@ void main() {
   );
 }
 
-class _HomeGoldenCaptureComparator extends LocalFileComparator {
-  _HomeGoldenCaptureComparator(
-    super.testFile, {
-    required this.label,
-  });
-
-  final String label;
-
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final encoded = base64Encode(imageBytes);
-    const chunkSize = 1800;
-    final totalChunks = (encoded.length / chunkSize).ceil();
-    debugPrint(
-      'JE_GOLDEN_CAPTURE_BEGIN label=$label bytes=${imageBytes.length} '
-      'base64_chars=${encoded.length} chunks=$totalChunks',
-    );
-    for (var index = 0; index < totalChunks; index++) {
-      final start = index * chunkSize;
-      final end = (start + chunkSize).clamp(0, encoded.length);
-      debugPrint(
-        'JE_GOLDEN_CAPTURE_CHUNK label=$label index=$index data=${encoded.substring(start, end)}',
-      );
-    }
-    debugPrint('JE_GOLDEN_CAPTURE_END label=$label');
-    return super.compare(imageBytes, golden);
-  }
-}
-
 class _HomeMetricRasterComparator extends LocalFileComparator {
   _HomeMetricRasterComparator(
     super.testFile, {
@@ -325,6 +277,8 @@ class _HomeMetricRasterComparator extends LocalFileComparator {
           }
         }
 
+        expect(raster.width, 26);
+        expect(raster.height, 26);
         expect(maxX, greaterThanOrEqualTo(minX));
         expect(maxY, greaterThanOrEqualTo(minY));
         final pixelsPerDp = raster.width / 26.0;
@@ -334,6 +288,10 @@ class _HomeMetricRasterComparator extends LocalFileComparator {
           (maxX + 1) / pixelsPerDp,
           (maxY + 1) / pixelsPerDp,
         );
+        expect(bounds.left, greaterThan(0));
+        expect(bounds.top, greaterThan(0));
+        expect(bounds.right, lessThan(26));
+        expect(bounds.bottom, lessThan(26));
         boundsByKind[kind] = bounds;
         debugPrint(
           'HOME_PEER_RASTER theme=${dark ? 'dark' : 'light'} dpr=1.0 '

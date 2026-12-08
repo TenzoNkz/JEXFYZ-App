@@ -2065,7 +2065,7 @@ class _JexIconPainter extends CustomPainter {
 
       case JexAnimatedIconKind.voltage:
         final bolt = voltageBoltGeometry?.path ?? Path();
-        // Keep the dark inset edge static and aligned with the widened bolt;
+        // Keep the dark inset edge static and aligned with the adjusted bolt contour;
         // unlike the former translated shadow, it cannot create a doubled silhouette.
         canvas.drawPath(
           bolt,
