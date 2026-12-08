@@ -59,7 +59,9 @@ void main() {
       await tester.pump();
 
       final previousComparator = goldenFileComparator;
-      goldenFileComparator = _VoltageOccupancyComparator(Uri.parse('file:///jex_animated_icon_test.dart'));
+      goldenFileComparator = _VoltageOccupancyComparator(
+        Uri.parse('file:///jex_animated_icon_test.dart'),
+      );
       try {
         // This custom comparator measures the real 38 dp tile raster; the
         // separate Home icon tests continue to use pixel-perfect reference goldens.
@@ -74,15 +76,12 @@ void main() {
     },
   );
 
-  test(
-    'Voltage accent mapping and unknown-value level remain unchanged',
-    () {
-      expect(jexVoltageIndicatorColor('5V'), const Color(0xFFFF4D5A));
-      expect(jexVoltageIndicatorColor('9V'), const Color(0xFF52E6A2));
-      expect(jexVoltageIndicatorColor('12V'), const Color(0xFF4D8CFF));
-      expect(jexVoltageEnergyLevel('--'), 0);
-    },
-  );
+  test('Voltage accent mapping and unknown-value level remain unchanged', () {
+    expect(jexVoltageIndicatorColor('5V'), const Color(0xFFFF4D5A));
+    expect(jexVoltageIndicatorColor('9V'), const Color(0xFF52E6A2));
+    expect(jexVoltageIndicatorColor('12V'), const Color(0xFF4D8CFF));
+    expect(jexVoltageEnergyLevel('--'), 0);
+  });
 
   testWidgets(
     'Voltage phase loop remains state-gated at the compact Home size',
@@ -143,7 +142,6 @@ void main() {
   );
 }
 
-
 class _VoltageOccupancyComparator extends LocalFileComparator {
   _VoltageOccupancyComparator(super.testFile);
 
@@ -184,13 +182,15 @@ class _VoltageOccupancyComparator extends LocalFileComparator {
         expect(maxX, greaterThanOrEqualTo(minX));
         expect(maxY, greaterThanOrEqualTo(minY));
         expect(raster.width, raster.height);
-        final pixelsPerDp = raster.width / 38.0;
+        const glyphLogicalSize = 26.0;
+        const tileLogicalSize = 38.0;
+        final pixelsPerDp = raster.width / tileLogicalSize;
         final left = minX / pixelsPerDp;
         final right = (maxX + 1) / pixelsPerDp;
         final top = minY / pixelsPerDp;
         final bottom = (maxY + 1) / pixelsPerDp;
-        final horizontalOccupancy = (right - left) / 26.0;
-        final verticalOccupancy = (bottom - top) / 26.0;
+        final horizontalOccupancy = (right - left) / glyphLogicalSize;
+        final verticalOccupancy = (bottom - top) / glyphLogicalSize;
 
         expect(
           horizontalOccupancy,
@@ -198,14 +198,14 @@ class _VoltageOccupancyComparator extends LocalFileComparator {
           reason: 'The painted bolt must visibly occupy at least 19.76 dp.',
         );
         expect(
-          ((left + right) / 2 - 19).abs(),
+          ((left + right) / 2 - tileLogicalSize / 2).abs(),
           lessThanOrEqualTo(.5),
           reason: 'The visible bolt must remain centered in the 38 dp tile.',
         );
         expect(left, greaterThan(0), reason: 'The left edge must not clip.');
-        expect(right, lessThan(38), reason: 'The right edge must not clip.');
+        expect(right, lessThan(tileLogicalSize), reason: 'The right edge must not clip.');
         expect(top, greaterThan(0), reason: 'The top edge must not clip.');
-        expect(bottom, lessThan(38), reason: 'The bottom edge must not clip.');
+        expect(bottom, lessThan(tileLogicalSize), reason: 'The bottom edge must not clip.');
         expect(
           verticalOccupancy,
           inInclusiveRange(.80, .93),
@@ -220,8 +220,6 @@ class _VoltageOccupancyComparator extends LocalFileComparator {
     return true;
   }
 }
-
-
 
 Widget _voltageGlyphRasterSurface() {
   return Directionality(
@@ -263,7 +261,6 @@ Widget _voltageGlyphRasterSurface() {
     ),
   );
 }
-
 
 Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
   const backgroundDark = Color(0xFF101319);
@@ -449,3 +446,5 @@ Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
     ),
   );
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
+===== 
