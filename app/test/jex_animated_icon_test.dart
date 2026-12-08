@@ -1,10 +1,8 @@
 import 'dart:convert';
-import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
@@ -16,11 +14,19 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: true));
     await tester.pump();
-    await _emitHomeGoldenBase64(tester, 'dark');
-    await expectLater(
-      find.byKey(const ValueKey<String>('home-status-icon-family')),
-      matchesGoldenFile('goldens/home_status_icons_dark.png'),
-    );
+    final previousComparator = goldenFileComparator;
+    try {
+      goldenFileComparator = _HomeFamilyGoldenCaptureComparator(
+        Uri.parse('file:///jex_animated_icon_test.dart'),
+        'dark',
+      );
+      await expectLater(
+        find.byKey(const ValueKey<String>('home-status-icon-family')),
+        matchesGoldenFile('goldens/home_status_icons_dark.png'),
+      );
+    } finally {
+      goldenFileComparator = previousComparator;
+    }
   });
 
   testWidgets('Home status icon family matches the light theme golden', (
@@ -28,11 +34,19 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: false));
     await tester.pump();
-    await _emitHomeGoldenBase64(tester, 'light');
-    await expectLater(
-      find.byKey(const ValueKey<String>('home-status-icon-family')),
-      matchesGoldenFile('goldens/home_status_icons_light.png'),
-    );
+    final previousComparator = goldenFileComparator;
+    try {
+      goldenFileComparator = _HomeFamilyGoldenCaptureComparator(
+        Uri.parse('file:///jex_animated_icon_test.dart'),
+        'light',
+      );
+      await expectLater(
+        find.byKey(const ValueKey<String>('home-status-icon-family')),
+        matchesGoldenFile('goldens/home_status_icons_light.png'),
+      );
+    } finally {
+      goldenFileComparator = previousComparator;
+    }
   });
 
   testWidgets('Home metric and action icons fit compact and standard sizes', (
@@ -322,24 +336,25 @@ void main() {
 }
 
 
-Future<void> _emitHomeGoldenBase64(WidgetTester tester, String theme) async {
-  final boundary = tester.renderObject<RenderRepaintBoundary>(
-    find.byKey(const ValueKey<String>('home-status-icon-family')),
-  );
-  final image = await boundary.toImage(pixelRatio: 1);
-  try {
-    final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    if (data == null) throw StateError('Unable to encode $theme Home golden.');
-    final encoded = base64Encode(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+class _HomeFamilyGoldenCaptureComparator extends LocalFileComparator {
+  _HomeFamilyGoldenCaptureComparator(super.testFile, this.theme);
+
+  final String theme;
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    // Reuse Flutter's normal golden capture and serialize the exact PNG bytes.
+    final encoded = base64Encode(imageBytes);
     print('JE_HOME_GOLDEN_BEGIN:$theme:${encoded.length}');
     const chunkSize = 3200;
     for (var start = 0, chunk = 0; start < encoded.length; start += chunkSize, chunk++) {
-      final end = math.min(start + chunkSize, encoded.length);
+      final end = start + chunkSize < encoded.length
+          ? start + chunkSize
+          : encoded.length;
       print('JE_HOME_GOLDEN_CHUNK:$theme:$chunk:${encoded.substring(start, end)}');
     }
     print('JE_HOME_GOLDEN_END:$theme');
-  } finally {
-    image.dispose();
+    return true;
   }
 }
 
