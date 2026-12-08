@@ -4,8 +4,8 @@
 - Adjusted only the Voltage bolt contour in `app/lib/jex_animated_icon.dart`, preserving its 26 dp widget, 38 dp tile, colour mapping, unknown/disconnected handling, animation gating and controller lifecycle.
 - Replaced the Voltage-only raster threshold with same-DPR rendered foreground-pixel bounds for Battery, Hotside, Voltage, Adaptive, Peltier, Fan and Fan Speed. Corrected Voltage is 20×21 dp against median 20.5×20 dp (0.9756×1.0500) in dark and light; centre offset <=0.5 dp and no clipping.
 - Adaptive/Peltier/Fan direct comparisons are logged. Dark and light Home icon goldens were refreshed from actual Flutter-generated PNG captures; temporary capture instrumentation was removed.
-- Latest Source Validation run `48055018342` / job `147438204259` SUCCESS on exact SHA `1ec71c9edaff312dc202b1f58bd5266b29898462` (374/374 tests, formatter and analyzer pass). The final candidate includes an additional explicit 38 dp / 26 dp fixture-size assertion and must receive its own same-SHA Docs + Source results.
-- Source-level acceptance does not establish installed-device visual parity: screenshot APK identity is unknown; physical/OEM confirmation remains NOT VERIFIED. No APK, signing, Build App trigger or Release action was performed in Code Full.
+- Final same-SHA Documentation Validation run `48055876266` / job `147441126869` and Flutter Source Validation run `48055876251` / job `147441127042` are terminal SUCCESS on exact SHA `e12daecae48de7c61d6e11bde968dc35f7558457` (tree `5a924563002cd211651e6596c7126de2a33d0b5a`). Flutter Source Validation passed formatter, analyzer and 374/374 tests; Docs passed 129/129 repository tests and 149 Markdown checks.
+- Code Work Package `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` is COMPLETED and linked Build App task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` is READY_FOR_BUILD_COMMAND. Source-level acceptance does not establish installed-device visual parity: screenshot APK identity is unknown; physical/OEM confirmation remains NOT VERIFIED. No APK, signing, Build App trigger or Release action was performed in Code Full.
 
 ---
 

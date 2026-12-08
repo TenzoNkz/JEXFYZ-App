@@ -1,14 +1,14 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** DEC-BRAIN-024 and DEC-JE-025 govern the JE three-lane delivery model. The prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` Code WP and signed Release task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` (issue #63) are COMPLETED history. The active Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` is IN_PROGRESS; its raster comparison now meets the peer-median target in dark/light, and final same-SHA Docs + Source Validation must pass before a new Build App task is created.
+> **Current disposition:** DEC-BRAIN-024 and DEC-JE-025 govern the JE three-lane delivery model. Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` is COMPLETED with same-SHA Source + Docs SUCCESS. New linked Build App task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` is READY_FOR_BUILD_COMMAND. Prior Voltage task / issue #63 remains immutable completed history.
 
 ## Current checkpoint
 
 | Topic | Current record |
 |---|---|
 | Owner decision | DEC-BRAIN-024 plus owner-approved DEC-JE-025 (2026-12-08): one initial owner command completes the selected lane through all authorized work and evidence-backed in-scope repairs. Code Full closes with exact-SHA Documentation/Source Validation; Build App owns continuous V2 signed repair-to-release, including its own signed workflow, until verified assets or a genuine blocker. |
-| Active Code task | `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — geometry adjusted; Voltage raster 20×21 dp vs six-peer median 20.5×20 dp (dark/light), ratios 0.9756×1.0500; final same-SHA CI closeout pending. |
-| Build App task | NONE until final same-SHA Docs + Source Validation SUCCESS; prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` / issue #63 remains immutable completed history. |
+| Active Code task | `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — COMPLETED; source SHA `e12daecae48de7c61d6e11bde968dc35f7558457`, tree `5a924563002cd211651e6596c7126de2a33d0b5a`; paired Docs/Source SUCCESS. Voltage 20×21 dp vs median 20.5×20 dp in both themes. |
+| Build App task | `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` — READY_FOR_BUILD_COMMAND; V2 ACTIVE, cycles 0, retry NO, issue NOT CREATED. Prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` / issue #63 remains immutable completed history. |
 | Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → guarded official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
 | Repair policy | For the DEC-BRAIN-024 signed task, V2 is a fixed independently enforced domain covering approved App/native/build files, evidenced dependency/toolchain corrections, Source Validation and signed Build App workflows, repository scripts/tests, Build App documentation and tightly scoped task metadata. Every repair requires concrete failure evidence, exact task markers/cycle accounting, full diff enforcement, regression coverage, terminal exact-SHA Source Validation and a fresh owner-authored issue. No fixable V2 failure is returned to Code Full or Diskusi. |
 | Firmware problem | `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` remains FIX_APPLIED_NOT_VERIFIED. V7.3 source/CI evidence is retained, but physical touch/EMI reduction awaits owner A/B and instrumented waveform evidence. |
@@ -17,9 +17,9 @@
 
 ## Immediate handoff rule
 
-- Code Full consumes `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` once within the exact 11-path allowlist. The actual raster comparison has measured all seven metric icons at 26 dp inside 38 dp tiles in both themes.
-- Baseline 0.80 contour was measured at 22×24 dp vs median 20.5×20 dp; corrected Voltage is 20×21 dp vs median 20.5×20 dp (ratios 0.9756×1.0500), centred and unclipped; dark/light goldens were regenerated from Flutter render output. Final same-SHA Documentation + Flutter Source Validation is pending.
-- After validation, Code Full creates a **new** linked Build App task for the final source/tree and exact run/job provenance. The completed task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` / issue #63 remains immutable and must not be reactivated or reused.
+- Code Full consumed `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` within the exact 11-path allowlist. Baseline 0.80 contour measured 22×24 dp vs median 20.5×20 dp; corrected Voltage is 20×21 dp vs median 20.5×20 dp (0.9756×1.0500), centred and unclipped. The 26 dp glyph and 38 dp tile remain unchanged; dark/light goldens came from Flutter render output.
+- Source Validation `48055876251/147441127042` and Documentation Validation `48055876266/147441126869` are terminal SUCCESS on exact source SHA `e12daecae48de7c61d6e11bde968dc35f7558457`, tree `5a924563002cd211651e6596c7126de2a33d0b5a`.
+- Code Full created new linked task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` with V2 ACTIVE, cycles 0, retry NO and failure NONE. Previous signed task / issue #63 remains immutable completed history.
 - The separate Build App lane starts only after that new task is ready. It uses one initial owner command, its own fresh owner-authored trigger and the fixed V2 repair/release loop. No issue trigger, APK, signing or Release occurs in Code Full.
 
 ## Code Full progress — Voltage peer-size comparison — 2026-12-08
@@ -28,6 +28,14 @@
 - Corrected Voltage measures 20×21 dp in dark/light, ratio 0.9756×1.0500 to the six-peer medians. Six peer measurements, centroid, clipping, dark/light golden outputs and original Voltage colour/state tests are covered by the raster regression.
 - Flutter Source Validation run `48055018342` / job `147438204259` passed on the pre-candidate source SHA `1ec71c9edaff312dc202b1f58bd5266b29898462`; final test now also asserts 38 dp tile and 26 dp raster boundary. Final same-SHA candidate validation is pending.
 - Build App task remains NONE; the previous signed task/issue #63 is immutable completion history.
+
+## Code Full closeout — Voltage peer-size parity — PROMPT 5/10 — 2026-12-08
+
+- Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` completed on exact source SHA `e12daecae48de7c61d6e11bde968dc35f7558457`, tree `5a924563002cd211651e6596c7126de2a33d0b5a` (362 entries, `truncated=false`).
+- Flutter Source Validation `48055876251/147441127042` SUCCESS; formatter and analyzer passed, all 374 Flutter tests passed.
+- Documentation Validation `48055876266/147441126869` SUCCESS on the same SHA; 129/129 repository tests and 149 Markdown checks passed.
+- Voltage measures 20×21 dp vs six-peer median 20.5×20 dp in dark/light (0.9756×1.0500), centred and unclipped; 26 dp glyph and 38 dp tile retained.
+- New Build App task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` is READY for its separate lane. No trigger issue/APK/signing/Release was performed here. Installed-device/OEM visual confirmation remains outstanding.
 
 ## Latest Diskusi revalidation — 2026-12-07
 
