@@ -1631,5 +1631,101 @@ echo 'Gradle 9.3.1'
 
 
 
+
+
+class VoltagePeerRasterContractTests(unittest.TestCase):
+    def test_voltage_peer_raster_regression_remains_complete_and_guarded(self):
+        """Protect the actual Flutter peer-raster acceptance and both CI entry paths."""
+        root = Path(__file__).resolve().parents[2]
+        app_test_path = root / "app" / "test" / "jex_animated_icon_test.dart"
+        app_test = app_test_path.read_text(encoding="utf-8")
+
+        test_title = (
+            "  testWidgets('Voltage rendered bounds match the six-peer Home icon median'"
+        )
+        self.assertIn(
+            test_title,
+            app_test,
+            "The App-owned peer-relative rendered-bounds regression must remain present.",
+        )
+        test_body = app_test.split(test_title, 1)[1].split(
+            "\n  test('Voltage accent mapping", 1
+        )[0]
+
+        def icon_kinds(variable):
+            match = re.search(
+                rf"const {variable} = <JexAnimatedIconKind>\[(.*?)\];",
+                test_body,
+                re.DOTALL,
+            )
+            self.assertIsNotNone(match, f"{variable} must enumerate its peer set.")
+            return set(re.findall(r"JexAnimatedIconKind\.(\w+)", match.group(1)))
+
+        expected_metrics = {
+            "battery", "hotside", "voltage", "adaptive", "peltier", "fan", "speed"
+        }
+        self.assertSetEqual(expected_metrics, icon_kinds("metricKinds"))
+        self.assertSetEqual(
+            expected_metrics - {"voltage"},
+            icon_kinds("peerKinds"),
+        )
+
+        self.assertIn("for (final dark in <bool>[true, false])", test_body)
+        self.assertIn("const Size(38, 38)", test_body)
+        self.assertIn("const Size(26, 26)", test_body)
+        self.assertIn("final medianWidth = _medianMetric(peerWidths);", test_body)
+        self.assertIn("final medianHeight = _medianMetric(peerHeights);", test_body)
+        self.assertIn("boundsByKind[kind]", test_body)
+        for boundary in (
+            "voltageBounds.left",
+            "voltageBounds.top",
+            "voltageBounds.right",
+            "voltageBounds.bottom",
+            "voltageBounds.center.dx",
+            "voltageBounds.center.dy",
+        ):
+            self.assertIn(boundary, test_body)
+        self.assertEqual(2, test_body.count("inInclusiveRange(.95, 1.05)"))
+
+        comparator = app_test.split(
+            "class _HomeMetricRasterComparator", 1
+        )[1].split("\ndouble _medianMetric(", 1)[0]
+        self.assertIn("ui.ImageByteFormat.rawRgba", comparator)
+        self.assertIn("if (alpha <= 12) continue;", comparator)
+        self.assertIn("boundsByKind[kind] = bounds;", comparator)
+
+        median_helper = app_test.split(
+            "double _medianMetric(", 1
+        )[1].split("\nWidget _homeMetricRasterSurface", 1)[0]
+        self.assertIn("..sort()", median_helper)
+        self.assertIn("return (sorted[upper - 1] + sorted[upper]) / 2;", median_helper)
+
+        surface = app_test.split(
+            "Widget _homeMetricRasterSurface({", 1
+        )[1].split("\nJexAnimatedIcon _homeMetricRasterGlyph", 1)[0]
+        self.assertIn("devicePixelRatio: 1", surface)
+        self.assertIn("disableAnimations: true", surface)
+        self.assertRegex(surface, r"width:\s*38,\s*height:\s*38")
+        self.assertRegex(surface, r"width:\s*26,\s*height:\s*26")
+        self.assertIn("dark ? backgroundDark : backgroundLight", surface)
+
+        for theme in ("dark", "light"):
+            golden = f"home_status_icons_{theme}.png"
+            self.assertIn(f"matchesGoldenFile('goldens/{golden}')", app_test)
+            self.assertTrue(
+                (root / "app" / "test" / "goldens" / golden).is_file(),
+                f"The {theme} Home icon-family golden must remain checked in.",
+            )
+
+        source_workflow = (
+            root / ".github" / "workflows" / "jexfyz-app-validation.yml"
+        ).read_text(encoding="utf-8")
+        docs_workflow = (
+            root / ".github" / "workflows" / "documentation-validation.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn('"tests/repository/**"', source_workflow)
+        self.assertIn('"tests/repository/**"', docs_workflow)
+
+
 if __name__ == "__main__":
     unittest.main()
