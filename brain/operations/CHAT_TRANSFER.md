@@ -104,7 +104,7 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 — Home Voltage 32 dp optical-fit correction
 
-- Status: IN_PROGRESS — owner-approved implementation and delivery request.
+- Status: IN_PROGRESS — owner-approved implementation and delivery request; one supporting repository regression contract was added after the first unified test run exposed its retired 26 dp test-title assumptions.
 - Owner authorization: Direct approval in this conversation on 2026-12-09 — use the 32 dp Voltage viewport as the decisive correction and continue through Code validation and Build App delivery.
 - Objective: Correct the still-undersized Home Voltage lightning icon by giving only that metric a real 32 × 32 dp rendered viewport, centered in the existing 38 × 38 dp tile. Do not change the Home composition or compensate by enlarging the tile/row.
 - Execution baseline: re-fetch live main and exact target files immediately before implementation. Intake main SHA: e34c46a42f7f3e6e30c26ff32b151ba646d4da1d; recursive tree SHA: 80c2debdc4b3466b978c076a0a38ae94bd8dbab7.
@@ -112,6 +112,7 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
   - MODIFY `app/lib/dashboard_home_tab.dart` — add a per-metric `iconSize` parameter defaulting to 26 dp; pass 32 dp only from the Home Voltage caller; use it for the actual JexAnimatedIcon/JexAnimatedGlyph viewport. Keep the 38 dp tile, 45 dp metric row and all other callers unchanged.
   - MODIFY `app/test/jex_animated_icon_test.dart` — render all seven Home metrics at their production viewports (Voltage 32 dp; all six peers 26 dp) inside identical 38 dp tiles; compare raw foreground pixel bounds in Dark/Light; assert Voltage is clearly larger, tile-centered and unclipped; update fixture to the actual Home sizes. Preserve existing painter-phase, internal-energy geometry, color and lifecycle tests.
   - MODIFY `app/test/widget_test.dart` — update the Home source contract to protect the unique 32 dp Voltage override and 26 dp default without weakening the existing icon/animation invariants.
+  - MODIFY `tests/repository/test_je_app_workflow_contract.py` — update the repository-owned assertion for the new Voltage 32 dp raster regression, viewport geometry, tile centering and 1.10–1.32 peer-relative ratio so the unified repository suite protects the approved contract instead of requiring the retired 26 dp parity test.
   - MODIFY `app/test/goldens/home_status_icons_dark.png` and `app/test/goldens/home_status_icons_light.png` — update only from the actual Flutter-rendered Home fixture with Voltage 32 dp.
   - MODIFY `docs/design/DESIGN_NOTES.md` — record the owner-approved viewport exception and explicitly supersede the prior Voltage 26 dp size lock; retain the 38 dp tile/45 dp row and 26 dp siblings.
   - MODIFY `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` — maintain task slots and evidence, then create the dependent signed Build App task only after exact-source unified Validation Only SUCCESS.

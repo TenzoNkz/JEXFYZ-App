@@ -1560,7 +1560,8 @@ class VoltagePeerRasterContractTests(unittest.TestCase):
         app_test = app_test_path.read_text(encoding="utf-8")
 
         test_title = (
-            "  testWidgets('Voltage rendered bounds match the six-peer Home icon median'"
+            "  testWidgets(\n"
+            "    'Voltage 32 dp rendered bounds are centered and larger than six Home peers',"
         )
         self.assertIn(
             test_title,
@@ -1568,7 +1569,7 @@ class VoltagePeerRasterContractTests(unittest.TestCase):
             "The App-owned peer-relative rendered-bounds regression must remain present.",
         )
         test_body = app_test.split(test_title, 1)[1].split(
-            "\n  test('Voltage accent mapping", 1
+            "\n  test('Voltage internal energy pulse advances", 1
         )[0]
 
         def icon_kinds(variable):
@@ -1591,7 +1592,12 @@ class VoltagePeerRasterContractTests(unittest.TestCase):
 
         self.assertIn("for (final dark in <bool>[true, false])", test_body)
         self.assertIn("const Size(38, 38)", test_body)
-        self.assertIn("const Size(26, 26)", test_body)
+        self.assertIn(
+            "final viewportSize = kind == JexAnimatedIconKind.voltage",
+            test_body,
+        )
+        self.assertIn("? 32.0", test_body)
+        self.assertIn(": 26.0", test_body)
         self.assertIn("final medianWidth = _medianMetric(peerWidths);", test_body)
         self.assertIn("final medianHeight = _medianMetric(peerHeights);", test_body)
         self.assertIn("boundsByKind[kind]", test_body)
@@ -1600,11 +1606,11 @@ class VoltagePeerRasterContractTests(unittest.TestCase):
             "voltageBounds.top",
             "voltageBounds.right",
             "voltageBounds.bottom",
-            "voltageBounds.center.dx",
-            "voltageBounds.center.dy",
+            "voltageTileBounds.center.dx",
+            "voltageTileBounds.center.dy",
         ):
             self.assertIn(boundary, test_body)
-        self.assertEqual(2, test_body.count("inInclusiveRange(.95, 1.05)"))
+        self.assertEqual(2, test_body.count("inInclusiveRange(1.10, 1.32)"))
 
         comparator = app_test.split(
             "class _HomeMetricRasterComparator", 1
@@ -1625,7 +1631,10 @@ class VoltagePeerRasterContractTests(unittest.TestCase):
         self.assertIn("devicePixelRatio: 1", surface)
         self.assertIn("disableAnimations: true", surface)
         self.assertRegex(surface, r"width:\s*38,\s*height:\s*38")
-        self.assertRegex(surface, r"width:\s*26,\s*height:\s*26")
+        self.assertIn(
+            "kind == JexAnimatedIconKind.voltage ? 32 : 26",
+            surface,
+        )
         self.assertIn("dark ? backgroundDark : backgroundLight", surface)
 
         for theme in ("dark", "light"):

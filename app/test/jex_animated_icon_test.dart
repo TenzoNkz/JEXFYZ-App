@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -14,19 +13,10 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: true));
     await tester.pump();
-    final previousComparator = goldenFileComparator;
-    try {
-      goldenFileComparator = _HomeFamilyGoldenCaptureComparator(
-        Uri.parse('file:///jex_animated_icon_test.dart'),
-        'dark',
-      );
-      await expectLater(
-        find.byKey(const ValueKey<String>('home-status-icon-family')),
-        matchesGoldenFile('goldens/home_status_icons_dark.png'),
-      );
-    } finally {
-      goldenFileComparator = previousComparator;
-    }
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile('goldens/home_status_icons_dark.png'),
+    );
   });
 
   testWidgets('Home status icon family matches the light theme golden', (
@@ -34,19 +24,10 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: false));
     await tester.pump();
-    final previousComparator = goldenFileComparator;
-    try {
-      goldenFileComparator = _HomeFamilyGoldenCaptureComparator(
-        Uri.parse('file:///jex_animated_icon_test.dart'),
-        'light',
-      );
-      await expectLater(
-        find.byKey(const ValueKey<String>('home-status-icon-family')),
-        matchesGoldenFile('goldens/home_status_icons_light.png'),
-      );
-    } finally {
-      goldenFileComparator = previousComparator;
-    }
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile('goldens/home_status_icons_light.png'),
+    );
   });
 
   testWidgets('Home metric and action icons fit compact and standard sizes', (
@@ -60,7 +41,9 @@ void main() {
       expect(find.byType(JexAnimatedGlyph), findsOneWidget);
       final voltageWidget = tester.widget<JexAnimatedIcon>(
         find.byWidgetPredicate(
-          (widget) => widget is JexAnimatedIcon && widget.kind == JexAnimatedIconKind.voltage,
+          (widget) =>
+              widget is JexAnimatedIcon &&
+              widget.kind == JexAnimatedIconKind.voltage,
         ),
       );
       expect(voltageWidget.size, 32);
@@ -77,115 +60,136 @@ void main() {
     }
   });
 
-  testWidgets('Voltage 32 dp rendered bounds are centered and larger than six Home peers', (
-    tester,
-  ) async {
-    final previousComparator = goldenFileComparator;
-    const metricKinds = <JexAnimatedIconKind>[
-      JexAnimatedIconKind.battery,
-      JexAnimatedIconKind.hotside,
-      JexAnimatedIconKind.voltage,
-      JexAnimatedIconKind.adaptive,
-      JexAnimatedIconKind.peltier,
-      JexAnimatedIconKind.fan,
-      JexAnimatedIconKind.speed,
-    ];
-    const peerKinds = <JexAnimatedIconKind>[
-      JexAnimatedIconKind.battery,
-      JexAnimatedIconKind.hotside,
-      JexAnimatedIconKind.adaptive,
-      JexAnimatedIconKind.peltier,
-      JexAnimatedIconKind.fan,
-      JexAnimatedIconKind.speed,
-    ];
+  testWidgets(
+    'Voltage 32 dp rendered bounds are centered and larger than six Home peers',
+    (tester) async {
+      final previousComparator = goldenFileComparator;
+      const metricKinds = <JexAnimatedIconKind>[
+        JexAnimatedIconKind.battery,
+        JexAnimatedIconKind.hotside,
+        JexAnimatedIconKind.voltage,
+        JexAnimatedIconKind.adaptive,
+        JexAnimatedIconKind.peltier,
+        JexAnimatedIconKind.fan,
+        JexAnimatedIconKind.speed,
+      ];
+      const peerKinds = <JexAnimatedIconKind>[
+        JexAnimatedIconKind.battery,
+        JexAnimatedIconKind.hotside,
+        JexAnimatedIconKind.adaptive,
+        JexAnimatedIconKind.peltier,
+        JexAnimatedIconKind.fan,
+        JexAnimatedIconKind.speed,
+      ];
 
-    try {
-      for (final dark in <bool>[true, false]) {
-        final boundsByKind = <JexAnimatedIconKind, Rect>{};
-        for (final kind in metricKinds) {
-          await tester.pumpWidget(
-            _homeMetricRasterSurface(kind: kind, dark: dark),
-          );
-          await tester.pump();
+      try {
+        for (final dark in <bool>[true, false]) {
+          final boundsByKind = <JexAnimatedIconKind, Rect>{};
+          for (final kind in metricKinds) {
+            await tester.pumpWidget(
+              _homeMetricRasterSurface(kind: kind, dark: dark),
+            );
+            await tester.pump();
 
-          final rasterTile = find.byKey(
-            const ValueKey<String>('home-metric-raster-tile'),
-          );
-          final rasterBoundary = find.byKey(
-            const ValueKey<String>('home-metric-raster-boundary'),
-          );
-          final viewportSize = kind == JexAnimatedIconKind.voltage ? 32.0 : 26.0;
-          expect(rasterTile, findsOneWidget);
-          expect(tester.getSize(rasterTile), const Size(38, 38));
-          expect(rasterBoundary, findsOneWidget);
-          expect(tester.getSize(rasterBoundary), Size.square(viewportSize));
+            final rasterTile = find.byKey(
+              const ValueKey<String>('home-metric-raster-tile'),
+            );
+            final rasterBoundary = find.byKey(
+              const ValueKey<String>('home-metric-raster-boundary'),
+            );
+            final viewportSize = kind == JexAnimatedIconKind.voltage
+                ? 32.0
+                : 26.0;
+            expect(rasterTile, findsOneWidget);
+            expect(tester.getSize(rasterTile), const Size(38, 38));
+            expect(rasterBoundary, findsOneWidget);
+            expect(tester.getSize(rasterBoundary), Size.square(viewportSize));
 
-          goldenFileComparator = _HomeMetricRasterComparator(
-            Uri.parse('file:///jex_animated_icon_test.dart'),
-            kind: kind,
-            dark: dark,
-            viewportSize: viewportSize,
-            boundsByKind: boundsByKind,
-          );
-          await expectLater(
-            find.byKey(const ValueKey<String>('home-metric-raster-boundary')),
-            matchesGoldenFile(Uri.parse('je-home-metric://${kind.name}')),
-          );
-        }
+            goldenFileComparator = _HomeMetricRasterComparator(
+              Uri.parse('file:///jex_animated_icon_test.dart'),
+              kind: kind,
+              dark: dark,
+              viewportSize: viewportSize,
+              boundsByKind: boundsByKind,
+            );
+            await expectLater(
+              find.byKey(const ValueKey<String>('home-metric-raster-boundary')),
+              matchesGoldenFile(Uri.parse('je-home-metric://${kind.name}')),
+            );
+          }
 
-        final voltageBounds = boundsByKind[JexAnimatedIconKind.voltage]!;
-        final peerWidths = peerKinds
-            .map((kind) => boundsByKind[kind]!.width)
-            .toList(growable: false);
-        final peerHeights = peerKinds
-            .map((kind) => boundsByKind[kind]!.height)
-            .toList(growable: false);
-        final medianWidth = _medianMetric(peerWidths);
-        final medianHeight = _medianMetric(peerHeights);
-        final widthRatio = voltageBounds.width / medianWidth;
-        final heightRatio = voltageBounds.height / medianHeight;
+          final voltageBounds = boundsByKind[JexAnimatedIconKind.voltage]!;
+          final peerWidths = peerKinds
+              .map((kind) => boundsByKind[kind]!.width)
+              .toList(growable: false);
+          final peerHeights = peerKinds
+              .map((kind) => boundsByKind[kind]!.height)
+              .toList(growable: false);
+          final medianWidth = _medianMetric(peerWidths);
+          final medianHeight = _medianMetric(peerHeights);
+          final widthRatio = voltageBounds.width / medianWidth;
+          final heightRatio = voltageBounds.height / medianHeight;
 
-        debugPrint(
-          'HOME_PEER_RASTER_SUMMARY theme=${dark ? 'dark' : 'light'} '
-          'dpr=1.0 voltage_viewport=32dp '
-          'voltage=${voltageBounds.width.toStringAsFixed(2)}x'
-          '${voltageBounds.height.toStringAsFixed(2)}dp '
-          'peer_median=${medianWidth.toStringAsFixed(2)}x'
-          '${medianHeight.toStringAsFixed(2)}dp '
-          'ratio=${widthRatio.toStringAsFixed(4)}x'
-          '${heightRatio.toStringAsFixed(4)}',
-        );
-        for (final kind in <JexAnimatedIconKind>[
-          JexAnimatedIconKind.adaptive,
-          JexAnimatedIconKind.peltier,
-          JexAnimatedIconKind.fan,
-        ]) {
-          final peer = boundsByKind[kind]!;
           debugPrint(
-            'HOME_PEER_RASTER_DETAIL theme=${dark ? 'dark' : 'light'} '
-            'peer=${kind.name} '
-            'bounds=${peer.width.toStringAsFixed(2)}x'
-            '${peer.height.toStringAsFixed(2)}dp '
-            'voltage_ratio=${(voltageBounds.width / peer.width).toStringAsFixed(4)}x'
-            '${(voltageBounds.height / peer.height).toStringAsFixed(4)}',
+            'HOME_PEER_RASTER_SUMMARY theme=${dark ? 'dark' : 'light'} '
+            'dpr=1.0 voltage_viewport=32dp '
+            'voltage=${voltageBounds.width.toStringAsFixed(2)}x'
+            '${voltageBounds.height.toStringAsFixed(2)}dp '
+            'peer_median=${medianWidth.toStringAsFixed(2)}x'
+            '${medianHeight.toStringAsFixed(2)}dp '
+            'ratio=${widthRatio.toStringAsFixed(4)}x'
+            '${heightRatio.toStringAsFixed(4)}',
+          );
+          for (final kind in <JexAnimatedIconKind>[
+            JexAnimatedIconKind.adaptive,
+            JexAnimatedIconKind.peltier,
+            JexAnimatedIconKind.fan,
+          ]) {
+            final peer = boundsByKind[kind]!;
+            debugPrint(
+              'HOME_PEER_RASTER_DETAIL theme=${dark ? 'dark' : 'light'} '
+              'peer=${kind.name} '
+              'bounds=${peer.width.toStringAsFixed(2)}x'
+              '${peer.height.toStringAsFixed(2)}dp '
+              'voltage_ratio=${(voltageBounds.width / peer.width).toStringAsFixed(4)}x'
+              '${(voltageBounds.height / peer.height).toStringAsFixed(4)}',
+            );
+          }
+
+          final voltageTileBounds = voltageBounds.shift(const Offset(3, 3));
+          expect(
+            voltageTileBounds.center.dx,
+            closeTo(19.0, .5),
+            reason: 'Voltage must be centered within the 38 dp tile.',
+          );
+          expect(
+            voltageTileBounds.center.dy,
+            closeTo(19.0, .5),
+            reason: 'Voltage must be centered within the 38 dp tile.',
+          );
+          expect(voltageBounds.left, greaterThan(0));
+          expect(voltageBounds.top, greaterThan(0));
+          expect(voltageBounds.right, lessThan(32));
+          expect(voltageBounds.bottom, lessThan(32));
+          expect(
+            widthRatio,
+            inInclusiveRange(1.10, 1.32),
+            reason:
+                'Voltage must render clearly larger than the six-peer median in ${dark ? 'dark' : 'light'} mode.',
+          );
+          expect(
+            heightRatio,
+            inInclusiveRange(1.10, 1.32),
+            reason:
+                'Voltage height must reflect the approved 32 dp optical viewport in ${dark ? 'dark' : 'light'} mode.',
           );
         }
-
-        final voltageTileBounds = voltageBounds.shift(const Offset(3, 3));
-        expect(voltageTileBounds.center.dx, closeTo(19.0, .5), reason: 'Voltage must be centered within the 38 dp tile.');
-        expect(voltageTileBounds.center.dy, closeTo(19.0, .5), reason: 'Voltage must be centered within the 38 dp tile.');
-        expect(voltageBounds.left, greaterThan(0));
-        expect(voltageBounds.top, greaterThan(0));
-        expect(voltageBounds.right, lessThan(32));
-        expect(voltageBounds.bottom, lessThan(32));
-        expect(widthRatio, inInclusiveRange(1.10, 1.32), reason: 'Voltage must render clearly larger than the six-peer median in ${dark ? 'dark' : 'light'} mode.');
-        expect(heightRatio, inInclusiveRange(1.10, 1.32), reason: 'Voltage height must reflect the approved 32 dp optical viewport in ${dark ? 'dark' : 'light'} mode.');
+      } finally {
+        goldenFileComparator = previousComparator;
       }
-    } finally {
-      goldenFileComparator = previousComparator;
-    }
-    expect(tester.takeException(), isNull);
-  });
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   test('Voltage internal energy pulse advances inside the bolt and wraps continuously', () {
     const size = 26.0;
@@ -333,29 +337,6 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
-}
-
-
-class _HomeFamilyGoldenCaptureComparator extends LocalFileComparator {
-  _HomeFamilyGoldenCaptureComparator(super.testFile, this.theme);
-
-  final String theme;
-
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    // Reuse Flutter's normal golden capture and serialize the exact PNG bytes.
-    final encoded = base64Encode(imageBytes);
-    print('JE_HOME_GOLDEN_BEGIN:$theme:${encoded.length}');
-    const chunkSize = 3200;
-    for (var start = 0, chunk = 0; start < encoded.length; start += chunkSize, chunk++) {
-      final end = start + chunkSize < encoded.length
-          ? start + chunkSize
-          : encoded.length;
-      print('JE_HOME_GOLDEN_CHUNK:$theme:$chunk:${encoded.substring(start, end)}');
-    }
-    print('JE_HOME_GOLDEN_END:$theme');
-    return true;
-  }
 }
 
 class _HomeMetricRasterComparator extends LocalFileComparator {
