@@ -9,9 +9,6 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
 | JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 | FIRMWARE / HARDWARE-SAFETY | FIX_APPLIED_NOT_VERIFIED | V7.3 source uses a bounded 12s / 47ms average-duty slew and source/host CI is passing; ghost-touch/EMI reduction still awaits physical A/B and waveform evidence. | [Open record](records/JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001.md) |
-| JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001 | CI / Build App Release | READY_FOR_REPAIR | Signed Release preflight rejects valid backticked BUILD_APP_TASK row because markdown_tick is over-escaped. | [Open record](records/JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001.md) |
-| JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001 | Process / CI / Build App Release | READY_FOR_REPAIR | Build App's existing repair authorization cannot self-repair the guarded workflow/tooling despite the owner-requested end-to-end recovery role. | [Open record](records/JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001.md) |
-| JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | READY_FOR_REPAIR | Task 003 remains blocked/consumed; owner-approved Code Full successor `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` adds a regression guard for the real status-row/checkpoint contract. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
 
 
 ## Deferred problems
@@ -20,10 +17,18 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 |---|---|---|---|---|
 | JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | DEFERRED | Home Voltage icon defect retained for later App polish; owner has prioritized Firmware Peltier soft-start mitigation. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
 
+## Superseded problems
+
+| Problem ID | Category | Status | Short summary | Canonical record |
+|---|---|---|---|---|
+| JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | SUPERSEDED | Debug-only preflight remediation is no longer on the DEC-BRAIN-024 normal signed-Release route; tasks 001/002/003 and issues #52/#53/#54 remain consumed history. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
+
 ## Resolved problems
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
+| JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001 | CI / Build App Release | RESOLVED_VERIFIED | Signed workflow's Markdown backtick parser fixed and exercised; owner-triggered signed Release preflight subsequently passed. | [Open record](records/JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001.md) |
+| JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001 | Process / CI / Build App Release | RESOLVED_VERIFIED | Fixed APP_REPAIR_DOMAIN_V2 enforcement passed same-SHA CI and was activated on the completed signed-release task. | [Open record](records/JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001.md) |
 | JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001 | CI-WORKFLOW / PROCESS / TEST | RESOLVED_VERIFIED | Completed Build App Release removed from active slot; canonical NONE placeholder and live workflow test verified by Docs + Source CI on exact SHA d9ce9d7. | [Open record](records/JE-PROBLEM-BUILD-APP-TASK-COMPLETION-SLOT-001.md) |
 | JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001 | CI / Release integrity | RESOLVED_VERIFIED | Original Source Validation coverage and signed task/SHA/Source Validation provenance gaps were verified fixed by Code Full; a separate Bash task-row parser defect is tracked independently. | [Open record](records/JE-PROBLEM-APP-DELIVERY-SOURCE-VALIDATION-TRIGGER-001.md) |
 | JE-PROBLEM-DEBUG-GRADLE-BOOTSTRAP-MISMATCH-001 | CI-WORKFLOW / BUILD | RESOLVED_VERIFIED | Debug workflow incorrectly required committed Gradle wrapper binaries instead of using the established Gradle 9.3.1 runtime launcher pattern. | [Open record](records/JE-PROBLEM-DEBUG-GRADLE-BOOTSTRAP-MISMATCH-001.md) |

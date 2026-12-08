@@ -33,9 +33,12 @@
 - Expanded Code WP `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001` authorizes only its nine exact MODIFY paths in the active checkpoint. It implements and tests identical domain semantics in `scripts/check_task_slots.py` and the signed workflow, while preserving all owner/source-validation/least-privilege/signing/release gates.
 - After Documentation Validation and Source Validation reach terminal SUCCESS on the same final SHA, Code Full updates the existing Build App task (no duplicate): refresh SHA/tree/run/job provenance and REPAIR_BASE_SHA; migrate WRITE_SCOPE to `APP_REPAIR_DOMAIN_V2`; retain repair count 0, retry NO and failure NONE. Only Build App chat may create the fresh trigger issue. Never reuse #55 or #52/#53/#54.
 
-## Immediate next action
+## Immediate next action — current Diskusi handoff (2026-12-08)
 
-Start the existing dedicated JE `Eksekusi Code Full!` conversation using the full starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Consume the expanded READY package `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`. Implement parser fix plus checker/workflow V2 contract, run repository tests, and reach same-SHA Documentation + Source Validation SUCCESS; then migrate the existing Build App task and hand off to Build App.
+- The current Diskusi starter contains repository bootstrap instructions only; no new App/Firmware change objective was submitted. Do not create a speculative package or reopen completed history.
+- `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` is COMPLETED at source/CI level on `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; owner-only ArduinoDroid compile, BIN/source identity, touch A/B and VBUS/Peltier-current waveform evidence remain pending.
+- `BUILD_APP_TASK = NONE`. The existing signed Release task `JE-APP-REPAIR-TO-RELEASE-001` is COMPLETED under DEC-BRAIN-024; issue #61 / run `47885089634` and its three jobs completed successfully. Do not reuse issues #55–#61 or #52/#53/#54.
+- Next software work begins only after the owner supplies a concrete change request. Its source/test paths, acceptance and exclusions will then be scoped into one new CODE_WORK_PACKAGE.
 
 ## Historical records
 

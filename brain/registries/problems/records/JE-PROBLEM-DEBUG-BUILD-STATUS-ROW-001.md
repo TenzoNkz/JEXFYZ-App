@@ -1,9 +1,9 @@
 # JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 — Debug Build preflight rejects the valid BUILD_APP_TASK row
 
-- Status: READY_FOR_REPAIR — task 003 itself remains terminal BLOCKED, but the owner has approved a distinct successor Code Full package to harden the Debug Build status-row parser. Issue #54 remains consumed and must not be reused.
+- Status: SUPERSEDED — DEC-BRAIN-024 makes the signed GitHub Release lane the normal Build App route; a standalone Debug APK stage is not mandatory. Tasks 001/002/003 and issues #52/#53/#54 remain consumed history.
 - Category: CI-WORKFLOW / BUILD.
 - First reported: 2026-12-04 (Asia/Jakarta).
-- Last updated: 2026-12-07 (Asia/Jakarta).
+- Last updated: 2026-12-08 (Asia/Jakarta).
 - Reporter / source: USER-REPORTED lane expectation, then SOURCE-INSPECTED and LOG-VERIFIED defect.
 - Severity / priority: MEDIUM.
 - Confidence: HIGH.
@@ -154,4 +154,4 @@ Evidence links:
 - Root-cause scope: the Debug workflow parser requires Markdown backticks around the task ID, while the task-003 canonical status row did not contain them. The successor package adds a test-only guard that runs the live status file through the existing strict Bash parser and verifies that its task ID/state match the active checkpoint packet; the production workflow/parser remains unchanged. The workflow parser itself remains unchanged.
 - Task 003 remains BLOCKED / WRITE_SCOPE=NONE / MAX_REPAIR_CYCLES=0 / retry NO. Issue #54 is still consumed by run 47701429020 / job 146246137307. No retry, metadata repair within task 003, duplicate issue, APK build, artifact, Release or physical operation is authorized.
 - Follow-on: after the Code Full package passes exact-SHA Documentation and Flutter Source Validation, Diskusi will prepare a separate fresh Build App successor task. It will require its own trigger. The previous conditional Release authorization does not carry over.
-- Current disposition: READY_FOR_REPAIR. Do not mark RESOLVED_VERIFIED until the successor task completes and its stated CI acceptance passes; this package does not prove an APK was built.
+- Current disposition: SUPERSEDED by owner decision DEC-BRAIN-024. The Debug-specific failure and all task/issue/run evidence are retained; do not reopen task 003, create a replacement Debug task, or reuse issues #52/#53/#54 unless the owner separately requests a new Debug-only workstream.

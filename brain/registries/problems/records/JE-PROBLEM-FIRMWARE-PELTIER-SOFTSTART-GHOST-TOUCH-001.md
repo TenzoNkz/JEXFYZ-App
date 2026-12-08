@@ -58,14 +58,15 @@ The owner reports that severe VBUS ripple occurs during Peltier soft-start and t
 
 ## Resolution evidence
 
-- Fix commit / exact SHA: NOT YET APPLIED.
-- Changed paths: NONE.
-- Tests and commands actually run: No Firmware implementation test or compile run for this report.
-- CI workflow / run / job / terminal conclusions: New Firmware task validation NOT RUN.
-- Build / artifact / device evidence, if applicable: No BIN, ArduinoDroid compile, OTA, flash or physical test performed.
-- Final disposition: OPEN.
-- Verified by evidence: Pending Code Full source/tests and owner manual hardware acceptance.
-- Date verified: NOT VERIFIED.
+- **Disposition:** FIX_APPLIED_NOT_VERIFIED. V7.3 source implementation and source/host/CI acceptance are complete; the owner-reported physical symptom has not been verified as resolved.
+- **Final source:** `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`, `FW_VERSION="V7.3"`, blob `b891086129888ad79d7c510271dcca1c2c675187`; exactly one active versioned `.ino` remains.
+- **Implementation commits:** `5dbb5c29cccbd7d24f54ef562230e1d5db03b6c1` and final reference/source reconciliation `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`.
+- **Source Validation:** run `47916004237` / job `146965941333`, terminal SUCCESS on exact SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; formatter 63 files / 0 changed, analyzer 158 info / 0 warnings / 0 errors, Flutter tests 368/368 PASS.
+- **Documentation Validation:** run `47916003918` / job `146965942489`, terminal SUCCESS on the identical SHA; 124/124 repository Python tests PASS including actual extracted-helper host C++ coverage, and 149 tracked Markdown files passed link/fragment checks.
+- **Implemented envelope:** Peltier PWM remains 20 kHz / 8-bit; nominal average-duty ramp 12,000 ms, maximum one duty count per 47 ms, wrap-safe elapsed-time gate, no catch-up after loop stall. No current/VBUS feedback or reduction of individual switching-edge amplitude is implemented.
+- **Not performed / not verified:** Arduino-ESP32 Core 3.3.7 ArduinoDroid compilation, BIN-to-source identity, OTA, flashing, runtime operation, oscilloscope/current/VBUS measurement, controlled touch A/B, or cooler safety/thermal testing.
+- **Final disposition:** FIX_APPLIED_NOT_VERIFIED. Physical ghost-touch/EMI reduction remains open pending owner evidence.
+- **Date updated:** 2026-12-08.
 
 ## Occurrence and handoff history
 
@@ -73,12 +74,13 @@ The owner reports that severe VBUS ripple occurs during Peltier soft-start and t
 
 ## Resume without the original chat
 
-- Search terms / recognizable symptom: Ghost touch on phone during Peltier soft-start; VBUS ripple; 20 kHz PWM; five-second ramp.
-- Current exact problem status: READY_FOR_REPAIR under `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`.
-- Files and evidence to re-fetch: Active V7.2 .ino; `FIRMWARE_NOTES.md`; `FIRMWARE_TECHNICAL_REFERENCE.md`; `VOLTAGE_TRANSITION_MEMORY.md`; `firmware_qc_contract_test.dart`; validation workflow.
-- Task packet to consume: `brain/operations/CHAT_TRANSFER.md` — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`.
-- One precise next action: Code Full implements the V7.3 one-count/47ms non-blocking duty-slew profile, adds deterministic host-side and source-contract tests, updates source paths/docs/validation trigger, then runs exact-SHA Documentation + Source Validation.
-- Owner input required: NONE to implement the scoped firmware-only mitigation; ArduinoDroid compile and device A/B/oscilloscope evidence must be supplied by the owner later.
+- Search terms: ghost touch during Peltier soft-start; VBUS ripple; 20 kHz PWM; V7.3 12-second average-duty slew.
+- Current exact problem status: FIX_APPLIED_NOT_VERIFIED. Source implementation and exact-SHA source/Docs validation are complete.
+- Current source/evidence: `firmware/sketches/JEXFYZ-V7.3/JEXFYZ-V7.3.ino`, blob `b891086129888ad79d7c510271dcca1c2c675187`; final source SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; Source run `47916004237` / job `146965941333`; Docs run `47916003918` / job `146965942489`.
+- Completed task: `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`. Do not reopen it or create a duplicate for the same source/CI work.
+- Owner-only next action: compile manually in ArduinoDroid using Arduino-ESP32 Core 3.3.7, record BIN/source identity, and perform controlled touch A/B plus VBUS/Peltier-current waveform measurements when suitable hardware/instrumentation is available.
+- No Firmware compile, BIN generation, OTA, flash, serial/GPIO or physical operation is performed by Diskusi or Code Full without the distinct owner operation path.
+- Do not claim ghost-touch/EMI resolution from source/host/Flutter CI alone.
 
 ## Code Full implementation and CI closeout — 2026-12-08
 

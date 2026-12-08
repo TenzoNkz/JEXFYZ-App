@@ -1,9 +1,9 @@
 # JE-PROBLEM-BUILD-APP-REPAIR-DOMAIN-TOO-NARROW-001 — Build App cannot self-repair its own delivery pipeline
 
-- Status: READY_FOR_REPAIR.
+- Status: RESOLVED_VERIFIED.
 - Category: PROCESS / CI-WORKFLOW / BUILD-RELEASE.
 - First reported: 2026-12-07 (Asia/Jakarta).
-- Last updated: 2026-12-07 (Asia/Jakarta).
+- Last updated: 2026-12-08 (Asia/Jakarta).
 - Reporter / source: OWNER REQUEST / POLICY AND WORKFLOW INSPECTED.
 - Severity / priority: HIGH.
 - Confidence: HIGH.
@@ -59,16 +59,19 @@ The executor must preserve and continuously validate owner-only issue-open trigg
 7. After same-SHA validation closeout, update the existing JE-APP-REPAIR-TO-RELEASE-001 task (do not create a duplicate): migrate its WRITE_SCOPE to APP_REPAIR_DOMAIN_V2, refresh source/tree and run/job provenance plus REPAIR_BASE_SHA, preserve repair count 0, retry NO, failure NONE and the existing task marker.
 8. Only after the implementation and tests above pass may Build App create a fresh owner-authored trigger issue. Never reopen or reuse #55 or issues #52/#53/#54.
 
-## Status and next action
+## Resolution evidence and final disposition
 
-- Policy intent has been updated in the current Diskusi lane; this is not yet effective workflow authorization.
-- The actual checker and signed workflow still need Code Full implementation and exact-SHA CI proof.
-- No workflow was triggered, no App build/signing/release was run, and no trigger issue was created by this Diskusi task.
-- Next action: execute the expanded CODE_WORK_PACKAGE `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001` in the existing Eksekusi Code Full! conversation.
+- **Implementation:** `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001` completed the fixed `APP_REPAIR_DOMAIN_V2` classifier in `scripts/check_task_slots.py` and independently in the signed workflow, including self-repair path classes and protected exclusions. Regression tests cover accepted and rejected domain paths/task modes.
+- **Exact source SHA:** `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`; tree `ed20011894a513f950734448acf26c0d3d0463f7` (352 entries, `truncated=false`).
+- **Documentation Validation:** run `47868947889` / job `146802798019`, SUCCESS on the exact SHA. **Flutter Source Validation:** run `47868947538` / job `146803000913`, SUCCESS on the identical SHA.
+- The existing `JE-APP-REPAIR-TO-RELEASE-001` task was migrated to `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2`, activation ACTIVE, `REPAIR_BASE_SHA` pinned to the validated baseline, repair cycles 0 and retry NO. The task then completed through owner issue #61 / signed run `47885089634`; preflight `146859907094`, build `146860137112`, and publisher `146866947071` succeeded.
+- **Important evidence limit:** `REPAIR_CYCLES_USED=0`; this proves the V2 authorization and guard were validated and active for the completed signed Release task, but does not claim that a production Build App repair cycle exercised every V2 path. Future use remains evidence-led and protected by the same gates.
+- **Final disposition:** RESOLVED_VERIFIED — the former too-narrow authorization contract is corrected and validated under DEC-BRAIN-024.
 
 ## Resume without the original chat
 
 - Search terms: Build App scope, `APP_REPAIR_DOMAIN_V2`, continuous repair, workflow self-repair, issue #55, run 47823795149.
-- Current problem status: READY_FOR_REPAIR.
-- Task owner: Eksekusi Code Full! for checker/workflow enforcement and tests; Build App receives the active domain only after successful exact-SHA validation and existing-task migration.
-- Owner input required: NONE.
+- Current problem status: RESOLVED_VERIFIED.
+- Canonical contract: `brain/policy/OPERATING_MODEL.md`, `brain/policy/MASTER_POLICY.md`, the completed Code Work Package in `brain/operations/CHAT_TRANSFER.md`, `scripts/check_task_slots.py` and `.github/workflows/jexfyz-app-build-trigger.yml`.
+- Build App task `JE-APP-REPAIR-TO-RELEASE-001` is COMPLETED and the active `BUILD_APP_TASK` slot is NONE. Do not reuse issue #55 or issues #52–#54.
+- Residual note: the V2 self-repair loop remains available for evidence-backed future repairs, but no implementation repair cycle was needed in the successful task recorded here.

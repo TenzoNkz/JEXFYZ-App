@@ -1,9 +1,9 @@
 # JE-PROBLEM-APP-SIGNED-RELEASE-BACKTICK-ESCAPE-001 — Signed Build App preflight rejects valid backticked task row
 
-- Status: READY_FOR_REPAIR.
+- Status: RESOLVED_VERIFIED.
 - Category: CI-WORKFLOW / BUILD / RELEASE-INTEGRITY.
 - First reported: 2026-12-07 (Asia/Jakarta).
-- Last updated: 2026-12-07 (Asia/Jakarta).
+- Last updated: 2026-12-08 (Asia/Jakarta).
 - Reporter / source: USER-REQUESTED RECOVERY / VERIFIED CI / SOURCE-INSPECTED.
 - Severity / priority: HIGH.
 - Confidence: HIGH.
@@ -70,13 +70,14 @@ Evidence links:
 
 ## Resolution evidence
 
-- Fix commit / exact SHA: NOT APPLIED.
-- Changed paths: NONE.
-- Tests and CI: pending Code Full execution.
-- Build / artifact / Release: no new APK, signing action, artifact, tag or Release was produced by run 47823795149; previous Release remains untouched.
-- Final disposition: READY_FOR_REPAIR.
-- Verified by evidence: live GitHub Actions run/job/step, exact workflow source, and Bash byte reproduction.
-- Date verified: 2026-12-07.
+- **Code Full fix:** the real signed-workflow Bash parser was corrected to materialize exactly one ASCII backtick byte (`0x60`). The checker/workflow V2 contract and behavioral regression coverage were completed in the same Code Work Package `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`.
+- **Exact source SHA:** `e846aeba0e55edcdf6ce8f3ebbfe68d1a8886e4c`; tree `ed20011894a513f950734448acf26c0d3d0463f7` (352 entries, `truncated=false`). The package's nine exact MODIFY paths and full acceptance are recorded in `brain/operations/CHAT_TRANSFER.md`.
+- **Documentation Validation:** run `47868947889` / job `146802798019`, terminal SUCCESS on the exact SHA above; 119/119 repository tests and 145 tracked Markdown files passed.
+- **Flutter Source Validation:** run `47868947538` / job `146803000913`, terminal SUCCESS on the identical SHA; formatter 63 files / 0 changed, analyzer 158 info / 0 warnings / 0 errors, Flutter tests 368/368 PASS.
+- **End-to-end preflight evidence:** owner issue #61 / signed Release run `47885089634` subsequently passed preflight job `146859907094`; build job `146860137112` and publisher job `146866947071` also succeeded. The existing `jexfyz-latest` Release was published with the expected APK and corresponding source ZIP. Checkpoint records successful downloaded-asset verification; the API metadata reports exactly two assets and their SHA-256 digests.
+- **Consumed failure history:** issue #55 / run `47823795149` remains immutable evidence and must never be reused. Issues #52/#53/#54 and tasks 001/002/003 remain consumed historical records.
+- **Final disposition:** RESOLVED_VERIFIED. This closes the parser defect; it does not claim the Build App repair loop required an implementation repair during the final successful release.
+- **Date verified:** 2026-12-08.
 
 ## Occurrence and handoff history
 
@@ -84,9 +85,8 @@ Evidence links:
 
 ## Resume without the original chat
 
-- Search terms / recognizable symptom: signed Build App step 3; backticked BUILD_APP_TASK row; `markdown_tick`; issue #55; run 47823795149.
-- Current exact problem status: READY_FOR_REPAIR.
-- Files and evidence to re-fetch: active checkpoint/status, `.github/workflows/jexfyz-app-build-trigger.yml`, `tests/repository/test_je_app_workflow_contract.py`, issue #55, run 47823795149 and job 146644760930 logs.
-- Task packet to consume: `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`.
-- One precise next action: start the dedicated Child Eksekusi Code Full! conversation and consume only this new READY package; then update the linked existing Build App task after exact-SHA validations succeed.
-- Owner input required: NONE.
+- Search terms: signed Build App preflight, backticked BUILD_APP_TASK row, `markdown_tick`, issue #55, run 47823795149.
+- Current exact problem status: RESOLVED_VERIFIED.
+- Evidence entrypoints: this record's resolution evidence; `brain/operations/CHAT_TRANSFER.md` completed Code Work Package `JE-APP-BUILD-PREFLIGHT-BACKTICK-ESCAPE-001`; owner issue #61 and signed run `47885089634`.
+- No repair task remains active for this defect. Do not reuse issue #55 or any consumed issue #52–#54.
+- Owner input required: NONE for the completed parser defect.

@@ -9,6 +9,14 @@
 - **Current BUILD_APP_TASK slot:** NONE — `JE-APP-REPAIR-TO-RELEASE-001` is COMPLETED and retained in its historical packet below. Owner issue #61 / signed run `47885089634` verified the existing Release and both downloaded assets. The current Firmware-only work does not require a Build App task; a future App Release task must be linked only if the owner requests an App change and its Code Full closeout is validated. Never reuse issues #55–#61.
 - **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001`; implementation and exact-SHA Docs/Source validation completed. Linked ghost-touch problem remains FIX_APPLIED_NOT_VERIFIED pending owner hardware evidence. The App icon package remains deferred.
 
+## Diskusi intake reconciliation — PROMPT 1/10 — 2026-12-08
+
+- This starter supplied the repository boot/routing contract but did not specify a new product, App, Firmware or CI change objective. No new `CODE_WORK_PACKAGE` is issued and no implementation paths are authorized by this intake.
+- Existing `CODE_WORK_PACKAGE`: `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` remains COMPLETED with Documentation Validation run `47916003918` / job `146965942489` and Source Validation run `47916004237` / job `146965941333` SUCCESS on identical SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`.
+- Existing `BUILD_APP_TASK`: NONE. Historical signed-release task `JE-APP-REPAIR-TO-RELEASE-001` remains COMPLETED; owner issue #61 and signed run `47885089634` remain consumed evidence. Do not trigger or reuse any old issue. Release tag `jexfyz-latest` points to source `1e382be01dbbd7b928bf124b49bf13932b46481e` and contains the expected APK + corresponding source ZIP.
+- Problem memory was reconciled to the evidence: signed-release backtick parser and V2 repair-domain authorization defects are RESOLVED_VERIFIED; the Debug-only status-row issue is SUPERSEDED by DEC-BRAIN-024; Peltier ghost-touch remains FIX_APPLIED_NOT_VERIFIED; Home icon remains DEFERRED. Consumed task 001/002/003 and issues #52/#53/#54 remain untouched historical records.
+- Next owner-side Firmware acceptance remains separate from repository execution: ArduinoDroid compile / Core 3.3.7, matching BIN-to-source identity, controlled touch A/B and instrumented VBUS/Peltier-current waveform evidence. No such physical evidence is asserted here.
+
 
 ### CODE FULL exact-SHA closeout — 2026-12-07
 
