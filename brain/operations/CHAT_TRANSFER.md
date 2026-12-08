@@ -6,11 +6,47 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004`; revalidate the already corrected peer-size icon on complete current `main`, then create a fresh signed Build App task. Do not redraw the already passing Voltage glyph.
-- **Current BUILD_APP_TASK slot:** NONE — prior peer-size Release task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` is BLOCKED after issue #64 failed preflight; issue #64 is consumed and immutable. New Build App task is created only after current-main exact-SHA Source + Docs revalidation.
+- **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004`; exact-SHA Source + Documentation Validation both terminal SUCCESS on `f457549fcd4285b61c7317d1f6aae324d7aef8a3`. The Voltage peer-size painter/goldens were not changed.
+- **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`; V2 ACTIVE, zero repair cycles, retry NO, failure NONE. Prior task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` / issue #64 remains blocked immutable history.
 
-### BUILD_APP_TASK — NONE
-- Status: `NONE`
+### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001 — signed Release of the recertified Home Voltage peer-size icon
+
+- Status: READY_FOR_BUILD_COMMAND
+- Linked Code Work Package: JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004 — COMPLETED.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
+- Exact recursive source tree SHA: fc97f63f133613d1679d561316a6c3533baabf20
+- Recursive source tree inventory: 362 entries; 249 tracked blobs; truncated=false.
+- Source Validation run/job/result: 48079374179 / 147522900179 / SUCCESS
+- Source Validation exact SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
+- Documentation Validation run/job/result: 48079374239 / 147522901057 / SUCCESS
+- Documentation Validation exact SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
+- REPAIR_BASE_SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix evidenced App build/QC/source/native/Gradle or delivery failures without changing product requirements or weakening gates.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001-REPAIR
+- Failing step record: NONE
+- Trigger workflow: .github/workflows/jexfyz-app-build-trigger.yml — owner-authored issue-open event only.
+- Trigger title: JE X FYZ — EKSEKUSI BUILD APP TRIGGER
+- Fresh owner issue body, to be created only by the separate Build App lane after re-fetching live main:
+  ~~~text
+  JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1
+  TASK_ID=JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001
+  EXPECTED_SOURCE_SHA=<live main HEAD fetched immediately before issue creation>
+  ~~~
+- Initial task invariant: READY_FOR_BUILD_COMMAND; V2 ACTIVE; REPAIR_CYCLES_USED=0; REPAIR_RETRY_ENABLED=NO; Failing step record=NONE. Do not create an issue here, reuse issue #64 or trigger any build from Code Full.
+- V2 authority: use the existing frozen APP_REPAIR_DOMAIN_V2 classifier independently enforced in scripts/check_task_slots.py and the signed Build App workflow. Do not alter the classifier, preflight, validation paths, owner/task/SHA gates, immutable action pins, least-privilege permissions or Release-integrity checks.
+- V2 protected exclusions: Firmware/hardware; protected BLE/P1 protocol/security and central app/lib/main.dart command/session owner; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permissions/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device/physical/serial/GPIO/flashing operations; unrelated paths; and every DELETE operation. Metadata writes remain MODIFY-only.
+- Repair protocol: inspect real Build App run/job/step logs; repair only evidence-backed failures inside the fixed V2 domain; retain this REPAIR_BASE_SHA; increment repair cycles only for distinct implementation-bearing commits with this exact task marker; add regression coverage; enforce full base-to-HEAD and per-commit scope; rerun read-only Source Validation on each repair SHA; create a new owner-authored issue only after exact-SHA SUCCESS; continue until the existing jexfyz-latest Release and both downloaded assets verify or a genuine blocker remains. Never hand a fixable V2 failure back to Code Full/Diskusi or retry unchanged failures.
+- Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify official signer/certificate V1/V2/V3, archive/source parity, tag target, asset counts/sizes/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or other channel.
+- Required provenance: same-SHA Source Validation and Documentation Validation above. Source Validation used Flutter 3.47.2 / Dart 3.13.2, locked dependencies, formatter 64 files / 0 changed, analyzer terminal SUCCESS (158 informational diagnostics; zero warnings/errors), and 374/374 Flutter tests PASS. Documentation Validation passed 130/130 repository Python tests and checked 149 Markdown files with no broken local links/heading fragments.
+- Code Full handoff: implementation/source changes limited to the peer-raster repository contract test; the already corrected painter, Home caller, Flutter peer test and dark/light goldens are unchanged. No owner issue, APK build, signing or Release action was performed by Code Full.
 
 ### BLOCKED BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001 — preflight rejected unvalidated documentation descendants
 
@@ -132,7 +168,7 @@
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004 — Re-certify and release the already corrected Voltage peer-size icon
 
-- **Status:** READY_FOR_EXECUTION_COMMAND.
+- **Status:** COMPLETED — repository peer-raster guard added; Documentation Validation and Flutter Source Validation reached terminal SUCCESS on the same exact SHA; linked signed Build App task is READY.
 - **Owner authorization:** Diskusi PROMPT 6/10 — 2026-12-08. The visual correction is already implemented and peer-raster validated; finish delivery rather than repeat speculative size changes.
 - **Objective:** Re-establish clean exact-SHA Documentation + Flutter Source Validation provenance on current `main`, then create a fresh linked DEC-BRAIN-024 Build App task for the already corrected Voltage source so it can be published as a signed APK. Do not redraw, re-scale or modify the Voltage painter unless the existing peer-raster test is absent or fails.
 - **Verified implementation:** `app/lib/jex_animated_icon.dart` commit `6087a5633e541d2bf5166b85e440b566a5ae36cf`; final peer test/goldens commit `08427b0c530bbb158d7cac16bcb8682c5b3f09b4`. Code Full SHA `e12daecae48de7c61d6e11bde968dc35f7558457`; Voltage 20×21 dp vs six-peer median 20.5×20 dp; ratios 0.9756×1.0500 in both themes, centred/unclipped at 26 dp glyph / 38 dp tile.
@@ -145,6 +181,13 @@
 - **Exclusions:** No App implementation/test/golden changes unless live read-back disproves peer-size evidence; no workflow/task-classifier/preflight edits; no extra metadata paths; no APK/build/sign/release in Code Full; no BLE/P1/OTA/Firmware/security/device/physical changes.
 - **Stop conditions:** only a missing/mismatched peer-size source, an in-scope test failure not repairable within the exact repo-test path, unavailable validation services, or a concrete protected/external blocker. A skipped workflow is not SUCCESS.
 - **Execution model:** one remaining initial Code Full owner prompt must complete this package without asking for a second prompt on routine failures. Build App is a separate deliberate lane; never reuse issue #64.
+- **Code Full execution result:** COMPLETED on exact source SHA \`f457549fcd4285b61c7317d1f6aae324d7aef8a3\`; recursive root tree SHA \`fc97f63f133613d1679d561316a6c3533baabf20\`; 362 entries / 249 blobs, \`truncated=false\`.
+- **Implementation diff audit:** source commit \`f457549fcd4285b61c7317d1f6aae324d7aef8a3\` changes exactly one file, \`tests/repository/test_je_app_workflow_contract.py\`; no App painter, Home caller, Flutter test/golden, workflow, Firmware, BLE/P1, OTA, security, or build configuration changed.
+- **New repository regression:** \`VoltagePeerRasterContractTests.test_voltage_peer_raster_regression_remains_complete_and_guarded\` passed in the Documentation Validation suite. It protects seven metric kinds, the six non-Voltage peers, 38×38 dp tile, 26×26 dp raster, both themes, actual raw-RGBA foreground extraction, six-peer width/height median, inclusive 95–105% ratios, optical centering, unclipped bounds, both goldens and both CI path filters.
+- **Flutter Source Validation:** SUCCESS — run \`48079374179\`, job \`147522900179\`, exact SHA \`f457549fcd4285b61c7317d1f6aae324d7aef8a3\`. Flutter \`3.47.2\`, Dart \`3.13.2\`; locked dependency resolution PASS; Dart formatter 64 files / 0 changed; analyzer SUCCESS with 158 informational diagnostics and zero warnings/errors; full Flutter suite 374/374 PASS. Raster readout in both dark/light themes: Voltage 20×21 dp, peer median 20.5×20 dp, ratio 0.9756×1.0500; tile and 26 dp capture unchanged.
+- **Documentation Validation:** SUCCESS — run \`48079374239\`, job \`147522901057\`, same exact SHA \`f457549fcd4285b61c7317d1f6aae324d7aef8a3\`; 130/130 repository Python tests PASS; 149 tracked Markdown files checked with no broken local links or heading fragments.
+- **Validation workflow audit:** all job steps terminal-success for both validation workflows; the separate Debug Build workflow was \`SKIPPED\` by the ordinary source push. Code Full did not create an issue, invoke Android/Gradle packaging, sign or publish a Release.
+- **Post-validation write boundary:** only \`brain/operations/CHAT_TRANSFER.md\` and \`brain/operations/00_WORK_STATUS.md\` are changed after the validated source SHA, both by MODIFY only. Build App must re-fetch live \`main\` immediately before its owner-authored trigger; the issue #64 and prior task remain immutable.
 - **Cross-repository findings:** PROJECT_LOCAL_TO_JE.
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-PEER-SCALE-003 — Match the Voltage glyph to the rendered size of its Home peers
