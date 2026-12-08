@@ -1,5 +1,12 @@
 # JE X FYZ / JE Cooler — Documentation Map & Retention Policy
 
+## Current Home Voltage visual issue — 2026-12-08
+
+- New shape/motion problem: `JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002` — READY_FOR_REPAIR; owner-approved classic angular bolt with internal energy flow. See `brain/registries/problems/records/JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002.md`.
+- Active Code Work Package: `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` in `brain/operations/CHAT_TRANSFER.md`; exact five-path App allowlist, deterministic phase/golden acceptance and same-SHA Docs/Source gates.
+- Previous peer-size source correction and linked signed Release are retained separately; issue #65 / run `48082947610` completed. The screenshot does not establish installed-package lineage or connected-state animation acceptance.
+
+
 Last reconciled: 2026-12-08 (Asia/Jakarta).
 
 
