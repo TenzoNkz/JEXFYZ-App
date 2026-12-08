@@ -341,7 +341,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             completed_packet = checkpoint_content[completed_packet_start : completed_packet_start + 8000]
             self.assertRegex(
                 completed_packet,
-                r"(?m)^- Status: COMPLETED\b",
+                r"(?m)^- Status: COMPLETED(?:\s+— .+)?$",
                 "The historical signed Release task must remain terminally completed.",
             )
             return

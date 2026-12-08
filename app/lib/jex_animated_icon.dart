@@ -405,11 +405,11 @@ Path? jexVoltageEdgePulsePath({
 }
 
 Path _jexVoltageBoltPath(double size) => Path()
-  ..moveTo(size * .57, size * .07)
-  ..lineTo(size * .27, size * .52)
-  ..lineTo(size * .475, size * .52)
-  ..lineTo(size * .405, size * .925)
-  ..lineTo(size * .755, size * .37)
+  ..moveTo(size * .61, size * .07)
+  ..lineTo(size * .18, size * .52)
+  ..lineTo(size * .46, size * .52)
+  ..lineTo(size * .38, size * .925)
+  ..lineTo(size * .82, size * .37)
   ..lineTo(size * .545, size * .37)
   ..close();
 
@@ -1296,14 +1296,10 @@ class _JexIconPainter extends CustomPainter {
 
       final pulseStrength = i == 0 ? 1.0 : .58;
       final alpha = pulseStrength * (.55 + .45 * strength);
-      _drawGlow(canvas, segment, edgeColor, s * .105, s * .030, .34 * alpha);
+      // Keep the phase-driven contour accent crisp; avoid a second blurred edge.
       canvas.drawPath(
         segment,
-        _stroke(s * .046, Colors.white.withValues(alpha: .62 * alpha)),
-      );
-      canvas.drawPath(
-        segment,
-        _stroke(s * .018, edgeColor.withValues(alpha: .96 * alpha)),
+        _stroke(s * .026, Colors.white.withValues(alpha: .72 * alpha)),
       );
     }
   }
@@ -1338,13 +1334,13 @@ class _JexIconPainter extends CustomPainter {
   // Every vertex is inset within the bolt; the drawing code also clips the core
   // to the outer silhouette to prevent any antialiased white pixels escaping.
   Path _boltInnerCore(double s) => Path()
-    ..moveTo(s * .525, s * .165)
-    ..lineTo(s * .365, s * .485)
-    ..lineTo(s * .495, s * .485)
-    ..lineTo(s * .445, s * .805)
-    ..lineTo(s * .685, s * .405)
-    ..lineTo(s * .555, s * .405)
-    ..lineTo(s * .535, s * .285)
+    ..moveTo(s * .575, s * .16)
+    ..lineTo(s * .315, s * .485)
+    ..lineTo(s * .492, s * .485)
+    ..lineTo(s * .43, s * .79)
+    ..lineTo(s * .715, s * .405)
+    ..lineTo(s * .55, s * .405)
+    ..lineTo(s * .56, s * .285)
     ..close();
 
   void _drawAdaptiveArrowHead(
@@ -2067,39 +2063,22 @@ class _JexIconPainter extends CustomPainter {
 
       case JexAnimatedIconKind.voltage:
         final bolt = voltageBoltGeometry?.path ?? Path();
-        canvas.drawPath(
-          bolt.shift(Offset(s * .020, s * .018)),
-          _fill(
-            _depthPaintColor(
-              const Color(0xFF070B12),
-              darkAlpha: .74,
-              lightAlpha: .46,
-            ),
-          ),
-        );
+        // One broader filled silhouette and a single narrow outline stay legible
+        // at Home's 26 dp size without stacking highlights or a blurred halo.
         canvas.drawPath(
           bolt,
           _fill(mainColor.withValues(alpha: .64 + .24 * safeLevel)),
         );
         canvas.drawPath(
           bolt,
-          _stroke(s * .045, Colors.white.withValues(alpha: .18)),
-        );
-        canvas.drawPath(
-          bolt,
-          _stroke(s * .022, mainColor.withValues(alpha: opacity)),
+          _stroke(s * .020, mainColor.withValues(alpha: opacity)),
         );
         final innerCore = _boltInnerCore(s);
         canvas.save();
         canvas.clipPath(bolt);
-        canvas.drawPath(innerCore, _fill(Colors.white.withValues(alpha: .20)));
-        canvas.drawPath(
-          innerCore,
-          _stroke(s * .012, mainColor.withValues(alpha: .74)),
-        );
+        canvas.drawPath(innerCore, _fill(Colors.white.withValues(alpha: .14)));
         canvas.restore();
         if (active) {
-          _drawGlow(canvas, bolt, mainColor, s * .10, s * .035, .18);
           _drawVoltageEdgePulse(
             canvas,
             voltageBoltGeometry?.metric,

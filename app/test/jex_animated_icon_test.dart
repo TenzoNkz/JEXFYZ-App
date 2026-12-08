@@ -22,7 +22,7 @@ void main() {
 
       await expectLater(
         find.byKey(const ValueKey<String>('home-status-icon-family')),
-        matchesGoldenFile('home_status_icons_${label.toLowerCase()}.png'),
+        matchesGoldenFile('goldens/home_status_icons_${label.toLowerCase()}.png'),
       );
     }
 
@@ -51,6 +51,62 @@ void main() {
       );
     }
   });
+  testWidgets(
+    'Voltage phase loop remains state-gated at the compact Home size',
+    (tester) async {
+      Widget surface({
+        required bool connected,
+        required bool known,
+        bool disableAnimations = false,
+      }) {
+        return Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(
+            data: MediaQueryData(
+              size: const Size(100, 100),
+              disableAnimations: disableAnimations,
+            ),
+            child: SizedBox(
+              width: 38,
+              height: 38,
+              child: Center(
+                child: JexAnimatedIcon(
+                  kind: JexAnimatedIconKind.voltage,
+                  color: const Color(0xFF4D8CFF),
+                  size: 26,
+                  connected: connected,
+                  active: connected && known,
+                  valueKnown: known,
+                  continuousLoop: true,
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      await tester.pumpWidget(surface(connected: true, known: true));
+      expect(tester.binding.transientCallbackCount, greaterThan(0));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(tester.binding.transientCallbackCount, greaterThan(0));
+
+      await tester.pumpWidget(surface(connected: false, known: false));
+      expect(tester.binding.transientCallbackCount, 0);
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.binding.transientCallbackCount, 0);
+
+      await tester.pumpWidget(surface(connected: true, known: false));
+      expect(tester.binding.transientCallbackCount, 0);
+
+      await tester.pumpWidget(
+        surface(connected: true, known: true, disableAnimations: true),
+      );
+      expect(tester.binding.transientCallbackCount, 0);
+      await tester.pumpWidget(const SizedBox.shrink());
+      expect(tester.takeException(), isNull);
+    },
+  );
+
 }
 
 class _CaptureGoldenComparator extends GoldenFileComparator {
@@ -62,7 +118,11 @@ class _CaptureGoldenComparator extends GoldenFileComparator {
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
     final encoded = base64Encode(imageBytes);
     stdout.writeln('HOME_ICON_GOLDEN_${label}_BEGIN');
-    for (var offset = 0, chunk = 0; offset < encoded.length; offset += 3000, chunk++) {
+    for (
+      var offset = 0, chunk = 0;
+      offset < encoded.length;
+      offset += 3000, chunk++
+    ) {
       final end = offset + 3000 < encoded.length
           ? offset + 3000
           : encoded.length;
@@ -108,7 +168,9 @@ Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
       voltageLevel: voltageLevel,
       lightTheme: !dark,
       lightSurfaceColor: backgroundLight,
-      lightOutlineColor: dark ? const Color(0xFF737986) : const Color(0xFF40444D),
+      lightOutlineColor: dark
+          ? const Color(0xFF737986)
+          : const Color(0xFF40444D),
     );
   }
 
@@ -195,11 +257,7 @@ Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
     metric(
       6,
       const Color(0xFFFFCD38),
-      animated(
-        JexAnimatedIconKind.speed,
-        const Color(0xFFFFCD38),
-        level: .72,
-      ),
+      animated(JexAnimatedIconKind.speed, const Color(0xFFFFCD38), level: .72),
     ),
   ];
 
@@ -268,3 +326,4 @@ Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
     ),
   );
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
