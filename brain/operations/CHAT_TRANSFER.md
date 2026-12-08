@@ -19,7 +19,8 @@
 - Repair domain activation state: ACTIVE
 - REPAIR_CYCLES_USED: 0
 - Exact source SHA: e12daecae48de7c61d6e11bde968dc35f7558457
-- Exact recursive source tree SHA: 5a924563002cd211651e6596c7126de2a33d0b5a (362 entries, `truncated=false`)
+- Exact recursive source tree SHA: 5a924563002cd211651e6596c7126de2a33d0b5a
+- Recursive source tree inventory: 362 entries; `truncated=false`.
 - Source Validation run/job/result: 48055876251 / 147441127042 / SUCCESS
 - Source Validation exact SHA: e12daecae48de7c61d6e11bde968dc35f7558457
 - Documentation Validation run/job/result: 48055876266 / 147441126869 / SUCCESS
