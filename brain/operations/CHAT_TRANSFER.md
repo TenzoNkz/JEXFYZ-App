@@ -8,7 +8,7 @@
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
 - The Voltage feature task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 is COMPLETED on exact source SHA 0dac5ece44f21ad65a922cc13e168a06418245c5; its five feature paths and one approved workflow-contract test passed the unified Validation Only gate. The connected Android/OEM animation and installed-package visual evidence remain NOT VERIFIED.
-- Linked signed-release task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 is now READY_FOR_BUILD_COMMAND with V2 ACTIVE, zero repair cycles and source baseline 0dac5ece44f21ad65a922cc13e168a06418245c5. The successful Validation Only workflow on the two-file task handoff will automatically start the guarded signed Build/Release; no owner issue or copied SHA is required.
+- Signed-release task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 is BLOCKED before build by a mismatch in the frozen APP_REPAIR_DOMAIN_V2 protected-step manifest. Its evidence packet is retained below, but the active BUILD_APP_TASK slot is NONE to prevent repeated automatic dispatches. No APK, signing or Release publication occurred. Resume requires explicit owner approval to amend that one protected manifest entry while retaining every source, signer, permission and artifact-integrity gate.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
 
@@ -18,8 +18,8 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005`; owner-approved classic Voltage bolt silhouette with internal energy flow plus one exact supporting Flutter release-workflow contract test for DEC-JE-026; see the five Voltage feature paths and the separate supporting test path below.
-- **Current BUILD_APP_TASK slot:** NONE — the prior signed task `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001` completed under issue #65 / run `48082947610`. The linked build-task slot remains an internal automation record and will be activated after the current task passes the unified Validation Only gate.
+- **Current CODE_WORK_PACKAGE slot:** NONE — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` is completed and retained as immutable verified history.
+- **Current BUILD_APP_TASK slot:** NONE — the linked task `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001` is retained as BLOCKED evidence below. Its automatic preflight reached the frozen protected-step manifest mismatch before Android build or publisher execution; do not dispatch again until the owner approves the narrowly scoped V2 manifest correction.
 
 
 ### COMPLETED CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow
@@ -105,9 +105,9 @@ The linked signed-release task below uses this same validated source/tree and un
 ### CODE_WORK_PACKAGE — NONE
 - Status: `NONE`
 
-### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 — Signed Release for Voltage internal-energy correction
+### BLOCKED BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001 — Signed Release for Voltage internal-energy correction
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: BLOCKED — guarded signed preflight failed before the Android build or publisher job; the current frozen V2 protected-step manifest does not match the live workflow step name.
 - Autonomous completion: perform the full guarded signed Build/Release, evidence-led in-domain V2 repairs, exact-SHA unified revalidation and existing Release/downloaded-asset verification until verified success or a genuine external/owner/protected blocker. Do not ask for another owner prompt for a fixable in-domain failure.
 - Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
@@ -126,7 +126,7 @@ The linked signed-release task below uses this same validated source/tree and un
 - MAX_REPAIR_CYCLES: UNBOUNDED
 - REPAIR_RETRY_ENABLED: NO
 - REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001-REPAIR
-- Failing step record: NONE
+- Failing step record: 48152764170 / 147783979599 / Verify successful unified validation and active task — preflight exited 2 before build/publish. The protected-step manifest inside the frozen APP_REPAIR_DOMAIN_V2_CONTRACT requires the exact step name `Verify owner trigger, task state and exact-SHA Source Validation`; the live workflow defines `Verify successful unified validation and active task` instead. `extract_protected_yaml_step()` exits 2 when a required manifest step is absent. This manifest/function is frozen against REPAIR_BASE_SHA, so changing it is outside the current V2 repair authorization.
 - Task/status invariant: the active BUILD_APP_TASK status row and this exact packet heading use JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-001; their task state is READY_FOR_BUILD_COMMAND. GitHub Actions resolves all source, event and task provenance internally.
 - V2 authorization: the fixed APP_REPAIR_DOMAIN_V2 classifier remains independently enforced by scripts/check_task_slots.py and the signed Build App workflow. It permits minimum evidence-backed App Dart/native source and tests, Android/Gradle build configuration and wrapper, only evidenced necessary dependency/toolchain corrections, guarded signed Build App and read-only Validation Only workflows, repository build scripts and contract tests, Build App template/notes and the two permitted task/status handoff records. The signed Build App workflow itself is repairable only around the frozen classifier and protected release contracts.
 - V2 protected exclusions: Firmware/hardware; BLE/P1 protocol/security and the central app/lib/main.dart command/session owner; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permission/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device, serial, GPIO, flashing and physical operations; unrelated paths; all DELETE operations. Metadata is MODIFY-only and does not consume a repair cycle.
@@ -135,7 +135,13 @@ The linked signed-release task below uses this same validated source/tree and un
 - Release acceptance: use the existing jexfyz-latest GitHub Release/tag only after Java 17, Flutter 3.47.2, Gradle 9.3.1, locked dependencies, formatter, analyzer, all Flutter tests, Android unit/build checks, official signing certificate V1/V2/V3, application ID/version identity, exact source archive, tag/source SHA parity, exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip, downloaded counts/sizes/SHA-256 and byte-for-byte equality all pass. No AAB, Play Store, Firebase App Distribution or alternate publication channel.
 - Genuine blockers only: unavailable owner-controlled signing secret/certificate/permission; actual external runner, network or GitHub service outage; a protected BLE/P1/OTA/Firmware/security/physical change; requested modification of frozen V2, signer identity, task authority or Release-integrity contracts; out-of-domain product requirement; missing essential owner decision; or no evidence-backed safe correction. A signed workflow defect by itself is not a blocker when its minimum correction remains inside V2.
 - Initial dispatch provenance: Source Validation and Documentation Validation both refer to unified Validation Only run/job 48150427208/147775765462, SUCCESS, on exact source 0dac5ece44f21ad65a922cc13e168a06418245c5; REPAIR_BASE_SHA is fixed to that same source commit. Initial state: READY_FOR_BUILD_COMMAND, V2 ACTIVE, cycles 0, retry NO, failing step NONE.
+- Verified preflight root cause: the `verify_protected_release_contract()` function extracts every exact name from its `PROTECTED_STEPS` manifest and exits 2 when a required name is missing. That manifest currently requires `Verify owner trigger, task state and exact-SHA Source Validation`, while the actual live workflow step is `Verify successful unified validation and active task`. Both the manifest and extraction function sit inside the frozen `APP_REPAIR_DOMAIN_V2_CONTRACT` equality check against the original `REPAIR_BASE_SHA`. Editing that manifest within this task would alter its frozen contract and fail its own V2 integrity check; no such edit was made.
+- No build/publish job ran. No APK was assembled, no production signing step executed, no artifact was uploaded and the existing GitHub Release/tag was not changed. REPAIR_CYCLES_USED remains 0 and REPAIR_RETRY_ENABLED remains NO.
+- Owner authorization required to resume: approve the single protected-step manifest name reconciliation inside APP_REPAIR_DOMAIN_V2 while keeping its source/job/permission/signing/artifact checks intact. Until approved, keep BUILD_APP_TASK slot NONE.
 - Previous release history: issue #65 / run 48082947610 and all earlier consumed Build App issues/runs remain immutable history. Never reopen or reuse a consumed trigger issue.
+
+### BUILD_APP_TASK — NONE
+- Status: `NONE`
 
 ### BLOCKED BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001 — preflight rejected unvalidated documentation descendants
 
