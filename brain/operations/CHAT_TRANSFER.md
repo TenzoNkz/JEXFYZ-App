@@ -8,17 +8,18 @@
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
 - **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`; same-SHA Documentation and Flutter Source Validation terminal SUCCESS at `6bc6b76129ee1255d9ca56e43e804797b4c0b17a`.
 - **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001`; V2 ACTIVE, zero repair cycles, retry NO and failing step NONE; exact source/tree/run/job provenance is recorded in the task packet above.
-- **Current BUILD_APP_TASK slot:** NONE — `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is COMPLETED after verified publication of `jexfyz-latest` and successful downloaded-asset integrity checks. The final issue/run/job, source SHA, tag target and APK/source ZIP checksums are retained in the completed packet below; no Build App task remains dispatchable.
+- **Completed previous Build App task:** `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is immutable history after verified publication of `jexfyz-latest` and successful downloaded-asset integrity checks. Its final issue/run/job, source SHA, tag target and APK/source ZIP checksums remain in the completed packet below; it is not the current task.
 
 ### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001 — signed GitHub Release for the verified compact Home Voltage glyph correction
 
 - Status: READY_FOR_BUILD_COMMAND
 - Autonomous completion: one initial Build App command runs the full signed build, evidence-led V2 repair, exact-SHA revalidation and Release/assets verification loop through success or a genuine blocker. Do not request another owner prompt for fixable in-domain failures.
-- Owner authorization: DEC-BRAIN-024 — automatic progression to the existing GitHub Release after every guarded build/QC/signing/asset gate passes.
-- Build mode: SIGNED_GITHUB_RELEASE.
-- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER.
-- Repair domain activation state: ACTIVE.
-- REPAIR_CYCLES_USED: 0.
+- Owner authorization: DEC-BRAIN-024
+- Release progression authorization: automatic progression to the existing GitHub Release after every guarded build/QC/signing/asset gate passes.
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
 - Exact source SHA: 6bc6b76129ee1255d9ca56e43e804797b4c0b17a
 - Exact recursive source tree SHA: 3198414c3867b39d70d8ab523ba2e403300c93ff
 - Source Validation run/job/result: 48038233809 / 147380439896 / SUCCESS
