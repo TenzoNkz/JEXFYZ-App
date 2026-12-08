@@ -1,3 +1,12 @@
+## 2026-12-08 — Home Voltage peer-size parity recurrence — Diskusi PROMPT 4/10
+
+- Owner supplied a fourth Home screenshot (phone status-bar time 18:12) and explicitly asked that the Voltage icon be the same size as the other Home icons.
+- The previous peer-independent correction widened the normalized contour to 0.80 and was included in signed `jexfyz-latest` (issue #63 / run `48043565418`, source SHA `9f4966a3917f3e0fb246b0db9d2b24505dfa906c`). The completed raster test only measured Voltage alone and accepted >=0.76 horizontal occupancy; it did not compare peer icons.
+- Approximate screenshot foreground bounds: Voltage 37×39 px, Adaptive 45×47 px, Peltier 45×50 px, Fan 46×42 px. These screenshot estimates motivate a controlled same-DPR peer-raster comparison.
+- Created READY Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`: compare rendered Voltage width/height to the median bounds of the other six Home metric icons at unchanged 26 dp / 38 dp; target 95%–105% of peer median, dark/light goldens, no clipping, no layout enlargement.
+- Diskusi updated only the task/problem/status/index/project-memory/handover/changelog records. No App source, App-owned tests/goldens, Build App trigger, signing, Release, device or physical action was performed.
+
+---
 ## 2026-12-08 — Recurring Home Voltage glyph scale — Diskusi intake
 
 - Owner supplied a third screenshot showing the compact Home Voltage bolt still visibly undersized after the earlier source-level correction and signed jexfyz-latest Release. The screenshot shows the device disconnected and the displayed value as `--`; no voltage reading or selection fault is inferred. Installed APK identity is not visible.

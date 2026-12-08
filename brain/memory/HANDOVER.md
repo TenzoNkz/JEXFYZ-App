@@ -1,14 +1,14 @@
 # JE X FYZ — Handover
 
-> **Current disposition:** DEC-BRAIN-024 and DEC-JE-025 govern the JE three-lane delivery model. The earlier `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is COMPLETED history and the active Build App slot is NONE. The new READY Code WP `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` addresses the recurring undersized compact Voltage bolt; it must pass exact-SHA Docs + Source Validation before a new Build App task is created.
+> **Current disposition:** DEC-BRAIN-024 and DEC-JE-025 govern the JE three-lane delivery model. The prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` Code WP and signed Release task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` (issue #63) are COMPLETED history. The new READY Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` addresses the missing peer-comparison acceptance; it must pass same-SHA Docs + Source Validation before a new Build App task is created.
 
 ## Current checkpoint
 
 | Topic | Current record |
 |---|---|
 | Owner decision | DEC-BRAIN-024 plus owner-approved DEC-JE-025 (2026-12-08): one initial owner command completes the selected lane through all authorized work and evidence-backed in-scope repairs. Code Full closes with exact-SHA Documentation/Source Validation; Build App owns continuous V2 signed repair-to-release, including its own signed workflow, until verified assets or a genuine blocker. |
-| Active Code task | `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` — measure and correct compact rendered Voltage bolt occupancy at unchanged 26 dp / 38 dp; exact paths and acceptance are in the current checkpoint. |
-| Build App task | No Build App task is currently active. Prior task `JE-APP-HOME-ICON-QUALITY-RELEASE-001` is COMPLETED with verified `jexfyz-latest` assets; retain it as history. Code Full creates a new linked task after this recurrence's exact-SHA validation. |
+| Active Code task | `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — match actual Voltage raster width/height to the six other Home metrics at unchanged 26 dp / 38 dp; exact paths and acceptance are in the current checkpoint. |
+| Build App task | No Build App task is currently active. Prior `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` is COMPLETED with verified `jexfyz-latest` assets under issue #63; retain it as history. Code Full creates a new linked task after this peer-size recurrence's exact-SHA validation. |
 | Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → guarded official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
 | Repair policy | For the DEC-BRAIN-024 signed task, V2 is a fixed independently enforced domain covering approved App/native/build files, evidenced dependency/toolchain corrections, Source Validation and signed Build App workflows, repository scripts/tests, Build App documentation and tightly scoped task metadata. Every repair requires concrete failure evidence, exact task markers/cycle accounting, full diff enforcement, regression coverage, terminal exact-SHA Source Validation and a fresh owner-authored issue. No fixable V2 failure is returned to Code Full or Diskusi. |
 | Firmware problem | `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` remains FIX_APPLIED_NOT_VERIFIED. V7.3 source/CI evidence is retained, but physical touch/EMI reduction awaits owner A/B and instrumented waveform evidence. |
@@ -17,8 +17,9 @@
 
 ## Immediate handoff rule
 
-- Code Full consumes `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` once, stays inside its six exact allowed paths and continues evidence-backed fixes until focused checks plus same-SHA Documentation and Flutter Source Validation reach terminal SUCCESS or a genuine blocker is documented.
-- After validation, Code Full creates a **new** linked Build App task for the new source/tree and exact run/job provenance. The completed `JE-APP-HOME-ICON-QUALITY-RELEASE-001` must remain immutable and must not be reactivated or reused.
+- Code Full consumes `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` once, stays inside the exact 11-path allowlist and compares Voltage's actual rendered pixel bounds against the other six Home metric icons at 26 dp / 38 dp.
+- It must prove the current 0.80 contour fails peer-relative raster parity, correct the actual glyph size until width and height are each 95%–105% of the six-peer median, refresh dark/light goldens, and reach same-SHA Documentation + Flutter Source Validation SUCCESS or a genuine blocker.
+- After validation, Code Full creates a **new** linked Build App task for the new source/tree and exact run/job provenance. The completed task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` / issue #63 remains immutable and must not be reactivated or reused.
 - The separate Build App lane starts only after that new task is ready. It uses one initial owner command, its own fresh owner-authored trigger and the fixed V2 repair/release loop. No issue trigger, APK, signing or Release occurs in Code Full.
 
 ## Latest Diskusi revalidation — 2026-12-07
@@ -109,3 +110,13 @@
 - Problem record: `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001`; current Code WP: `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`. The task's exact allowlist and acceptance criteria are in the active checkpoint.
 - Diskusi changed only problem/task/status/handover/memory records. No App source/test/golden, build, signing, Release, device or physical operation was performed.
 - Next: one initial `Eksekusi Code Full!` command; after exact-SHA Docs + Source success, create a new linked Build App task. The earlier Release task and issue #62 remain completed/consumed history.
+
+
+## Latest Diskusi handover — Voltage peer-size parity — PROMPT 4/10 — 2026-12-08
+
+- Owner supplied a fourth Home screenshot and explicitly requests that the Voltage bolt be the same size as the other Home icons.
+- The prior correction widened the normalized bolt contour to 0.80 and a signed APK/source ZIP was published under issue #63 / run `48043565418`. However, the prior raster test only measured Voltage alone against >=0.76 horizontal occupancy; it did not compare the icon's rendered pixel bounds with the other metrics.
+- The latest screenshot still shows the Voltage glyph visibly smaller than Adaptive/Peltier/Fan. Approximate screenshot foreground bounds are Voltage 37×39 px; Adaptive 45×47 px; Peltier 45×50 px; Fan 46×42 px.
+- Current Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` requires identical 26 dp / 38 dp test fixtures and Voltage width/height within 95%–105% of the median of the six other Home metric glyphs, with dark/light peer comparison and no clipping.
+- Diskusi changed only task/problem/status/memory documentation. No App source/tests/goldens, build, signing, Release, device or physical operation was performed.
+- Next: one initial `Eksekusi Code Full!` command; a new linked Build App task follows only after same-SHA Docs + Source Validation SUCCESS.
