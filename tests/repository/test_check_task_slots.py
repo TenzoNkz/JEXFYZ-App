@@ -180,7 +180,7 @@ class TaskSlotContractTests(unittest.TestCase):
     def test_documentation_validation_is_bound_to_the_original_repair_base(self):
         packet = build_packet(doc_validation_sha="c" * 40)
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
-        self.assertTrue(any("Documentation Validation exact SHA must equal the original REPAIR_BASE_SHA" in error for error in errors))
+        self.assertTrue(any("historical finite-scope Documentation Validation exact SHA must equal REPAIR_BASE_SHA" in error for error in errors))
 
     def test_continuous_release_uses_one_unified_validation_run_and_source_sha(self):
         packet = continuous_packet(doc_validation="47796264957 / 146550815841 / SUCCESS")

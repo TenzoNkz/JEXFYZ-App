@@ -113,6 +113,10 @@ jobs:
             fi
             slot_value="$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' <<< "${BASH_REMATCH[1]}")"
             if [[ "$slot_value" == NONE* ]]; then
+              if [ -n "$expected_task_id" ]; then
+                echo "BUILD_APP_TASK is NONE; an exact task ID cannot be supplied for a NONE slot." >&2
+                return 1
+              fi
               printf '%s\n' "NONE"
               return 0
             fi

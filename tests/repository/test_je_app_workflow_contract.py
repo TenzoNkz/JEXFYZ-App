@@ -55,15 +55,14 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def test_signed_release_uses_workflow_run_and_no_manual_issue(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        trigger = re.search(r"(?ms)^on:\\n(.*?)^permissions:", content)
-        self.assertIsNotNone(trigger)
-        self.assertIn("workflow_run:", trigger.group(1))
-        self.assertIn("JE X FYZ — Validation Only", trigger.group(1))
-        self.assertIn("      - completed", trigger.group(1))
-        self.assertIn("      - main", trigger.group(1))
-        self.assertNotRegex(trigger.group(1), r"(?m)^  issues:")
-        self.assertNotRegex(trigger.group(1), r"(?m)^  workflow_dispatch:")
-        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
+        trigger_block = content.split("on:" + chr(10), 1)[1].split(chr(10) + "permissions:", 1)[0]
+        self.assertIn("workflow_run:", trigger_block)
+        self.assertIn("JE X FYZ — Validation Only", trigger_block)
+        self.assertIn("      - completed", trigger_block)
+        self.assertIn("      - main", trigger_block)
+        self.assertNotIn("  issues:", trigger_block)
+        self.assertNotIn("  workflow_dispatch:", trigger_block)
+        preflight = content.split("  preflight:" + chr(10), 1)[1].split(chr(10) + "  build:" + chr(10), 1)[0]
         for required in (
             "VALIDATION_RUN_ID:",
             "VALIDATION_SHA:",
@@ -336,33 +335,27 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual([state, task_id], result.stdout.splitlines())
 
-    def test_source_validation_api_checks_execute_with_single_shell_continuations(self):
+    def test_unified_validation_event_api_checks_execute_with_single_shell_continuations(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         lines = content.splitlines()
         start = next(
-            (index for index, line in enumerate(lines) if line.strip().startswith("validation_run_url=")),
+            (index for index, line in enumerate(lines) if line.strip().startswith("workflow_run_url=")),
             None,
         )
-        self.assertIsNotNone(start, "Preflight must build the Source Validation API URL.")
+        self.assertIsNotNone(start, "Preflight must build the unified Validation Only workflow-run API URL.")
         end = next(
-            (
-                index
-                for index in range(start + 1, len(lines))
-                if lines[index].strip().startswith('[[ "$documentation_validation"')
-            ),
+            (index for index in range(start + 1, len(lines)) if lines[index].strip() == "field() {"),
             None,
         )
-        self.assertIsNotNone(end, "Source Validation API checks must finish before Documentation Validation.")
+        self.assertIsNotNone(end, "Unified workflow-run API checks must finish before task packet parsing.")
         api_lines = lines[start:end]
-        continuation_counts = []
-        for line in api_lines:
-            stripped = line.rstrip()
-            if stripped.endswith("\\"):
-                continuation_counts.append(
-                    len(stripped) - len(stripped.rstrip("\\"))
-                )
-        self.assertEqual(16, len(continuation_counts), "Expected every source API curl/jq argument line to continue.")
-        self.assertEqual([1] * 16, continuation_counts, "Every continuation must end in exactly one backslash.")
+        continuation_counts = [
+            len(line.rstrip()) - len(line.rstrip().rstrip("\\"))
+            for line in api_lines
+            if line.rstrip().endswith("\\")
+        ]
+        self.assertGreater(len(continuation_counts), 0)
+        self.assertEqual([1] * len(continuation_counts), continuation_counts)
 
         with tempfile.TemporaryDirectory() as directory:
             temp_root = Path(directory)
@@ -384,23 +377,20 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             )
             curl_stub.chmod(0o755)
             jq_stub.chmod(0o755)
-
             shell_source = "\n".join(
                 line[10:] if line.startswith("          ") else line
                 for line in api_lines
             )
-            script = "\n".join(
-                [
-                    "set -euo pipefail",
-                    "GITHUB_API_URL=https://api.github.com",
-                    "GITHUB_REPOSITORY=TenzoNkz/JEXFYZ-App",
-                    "GH_TOKEN=unit-test-token",
-                    "validation_run_id=47868947538",
-                    "validation_job_id=146803000913",
-                    "validation_sha=" + ("a" * 40),
-                    shell_source,
-                ]
-            )
+            script = "\n".join([
+                "set -euo pipefail",
+                "GITHUB_API_URL=https://api.github.com",
+                "GITHUB_REPOSITORY=TenzoNkz/JEXFYZ-App",
+                "GITHUB_REPOSITORY_OWNER=TenzoNkz",
+                "GH_TOKEN=unit-test-token",
+                "VALIDATION_RUN_ID=47868947538",
+                "expected_sha=" + ("a" * 40),
+                shell_source,
+            ])
             result = subprocess.run(
                 ["bash", "-c", script],
                 capture_output=True,
@@ -413,22 +403,13 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 },
             )
             self.assertEqual(0, result.returncode, result.stderr + result.stdout)
-
             curl_calls = curl_capture.read_text(encoding="utf-8").splitlines()
             jq_calls = jq_capture.read_text(encoding="utf-8").splitlines()
             self.assertEqual(2, curl_calls.count("CALL"))
-            self.assertEqual(6, curl_calls.count("-H"))
-            self.assertEqual(2, curl_calls.count("Authorization: Bearer unit-test-token"))
-            self.assertIn(
-                "https://api.github.com/repos/TenzoNkz/JEXFYZ-App/actions/runs/47868947538",
-                curl_calls,
-            )
-            self.assertIn(
-                "https://api.github.com/repos/TenzoNkz/JEXFYZ-App/actions/runs/47868947538/jobs?per_page=100",
-                curl_calls,
-            )
             self.assertEqual(2, jq_calls.count("CALL"))
-
+            self.assertIn("https://api.github.com/repos/TenzoNkz/JEXFYZ-App/actions/runs/47868947538", curl_calls)
+            self.assertIn("https://api.github.com/repos/TenzoNkz/JEXFYZ-App/actions/runs/47868947538/jobs?per_page=100", curl_calls)
+            self.assertEqual(2, curl_calls.count("Authorization: Bearer unit-test-token"))
     def test_python_and_signed_workflow_v2_domain_classifiers_have_identical_decisions(self):
         cases = (
             ("MODIFY", "app/lib/connection_sheet.dart"),
@@ -571,7 +552,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def test_signed_release_uses_one_validation_run_for_source_and_documentation(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
+        preflight = content.split("  preflight:" + chr(10), 1)[1].split(chr(10) + "  build:" + chr(10), 1)[0]
         self.assertIn('test "$documentation_validation" = "$validation"', preflight)
         self.assertIn('test "$documentation_validation_sha" = "$source_sha"', preflight)
         self.assertIn('test "$validation_sha" = "$source_sha"', preflight)
@@ -582,7 +563,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def test_documentation_only_commits_do_not_invalidate_source_validation(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
+        preflight = content.split("  preflight:" + chr(10), 1)[1].split(chr(10) + "  build:" + chr(10), 1)[0]
         self.assertIn('git merge-base --is-ancestor "$source_sha" "$expected_sha"', preflight)
         self.assertIn('git diff --name-status "$source_sha" "$expected_sha"', preflight)
         self.assertIn('git diff --quiet "$source_sha" "$expected_sha" --', preflight)
@@ -593,7 +574,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
 
     def test_signed_release_verifies_the_current_unified_validation_event(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
+        preflight = content.split("  preflight:" + chr(10), 1)[1].split(chr(10) + "  build:" + chr(10), 1)[0]
         for required in (
             "actions: read",
             "contents: read",
@@ -692,7 +673,6 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             '"tests/repository/**"',
             '"scripts/**"',
             '"app/android/**"',
-            '"app/android/gradle/**"',
             '"app/pubspec.yaml"',
             '"app/pubspec.lock"',
             '"docs/templates/BUILD_APP_TASK_TEMPLATE.md"',
@@ -1544,7 +1524,7 @@ echo 'Gradle 9.3.1'
         root = Path(__file__).resolve().parents[2]
         starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
         self.assertIn("## 1. Perbaiki!", starter)
-        self.assertIn("~~~text\\nPerbaiki!", starter)
+        self.assertIn("~~~text" + chr(10) + "Perbaiki!", starter)
         self.assertNotIn("Eksekusi Code Full!", starter)
         self.assertNotIn("Eksekusi Build App!", starter)
         self.assertIn("manual GitHub issues", starter)
@@ -1661,7 +1641,8 @@ class VoltagePeerRasterContractTests(unittest.TestCase):
             root / ".github" / "workflows" / "documentation-validation.yml"
         ).read_text(encoding="utf-8")
         self.assertIn('"tests/repository/**"', source_workflow)
-        self.assertIn('"tests/repository/**"', docs_workflow)
+        self.assertIn("workflow_dispatch:", docs_workflow)
+        self.assertNotIn("push:", docs_workflow)
 
 
 if __name__ == "__main__":

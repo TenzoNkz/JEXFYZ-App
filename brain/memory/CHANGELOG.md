@@ -1,7 +1,7 @@
 ## 2026-12-09 — JE single-workspace execution and automatic delivery — DEC-JE-026
 
 - Owner requested simplification because separate Diskusi/Code Full/Build App conversations, copied SHA/run/job data and manual trigger issues made normal work unnecessarily complicated.
-- Replaced future owner-facing routing with one JE conversation and one owner-message counter. Internal CODE_WORK_PACKAGE / BUILD_APP_TASK remain for scope and audit, not for chat switching.
+- Replaced future owner-facing routing with a single owner-facing conversation and one owner-message counter. Internal CODE_WORK_PACKAGE / BUILD_APP_TASK remain for scope and audit, not for chat switching.
 - Consolidated Flutter dependency/format/analyzer/tests, repository Python/task-slot checks and Markdown links into the single Validation Only workflow. Standalone Documentation Validation becomes manual-only.
 - Changed signed release initiation from a manually authored issue carrying EXPECTED_SOURCE_SHA to a guarded successful Validation Only workflow_run on main plus an intentional update of both task records.
 - Git commit/tree/run/job verification stays internal to Actions for source and artifact integrity. The owner never needs to find or copy those identifiers.
