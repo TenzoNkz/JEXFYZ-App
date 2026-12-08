@@ -22,6 +22,10 @@ A Parent global package is the single cross-repository authorization for its exa
 
 Each dedicated Child conversation has an independent 10-user-message counter. The starter is 1/10. Every assistant response ends with `PROMPT n/10 — STATUS`; prompt 8 warns, 9 prepares transfer and 10 closes the scope. Assistant and tool messages do not count.
 
+## DEC-JE-025 — One-prompt execution and lane ownership
+
+One initial command drives the selected executor through its full authorized task, all evidence-backed fixes inside its exact scope, and every required verification until acceptance or a concrete blocker. Code Full owns source-level implementation and exact-SHA Documentation/Source Validation only; its handoff to Build App after successful closeout is intentional. Build App owns the linked signed-release task and repairs all failures inside active `APP_REPAIR_DOMAIN_V2`, including its own signed workflow, without returning fixable V2 failures to Code Full or Diskusi. Preserve exact allowlists, the fixed V2 classifier, task markers/cycle accounting, every existing test, read-only Source Validation, owner-authored fresh issue events and all security/release/safety gates. `WRITE_SCOPE=NONE` remains run-only and historical finite scopes/cycle limits remain unchanged. See [MASTER_POLICY.md](MASTER_POLICY.md) and [OPERATING_MODEL.md](OPERATING_MODEL.md) for the normative loop.
+
 ## Protected boundaries
 
 - The production signed-release workflow `.github/workflows/jexfyz-app-build-trigger.yml` remains separate from Debug APK validation.

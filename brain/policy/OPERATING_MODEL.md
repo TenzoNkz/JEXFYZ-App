@@ -1,6 +1,6 @@
 # JE X FYZ Child Operating Model
 
-Last reconciled: 2026-12-07 (Asia/Jakarta). Authority: JE Master Policy and owner decision DEC-BRAIN-024.
+Last reconciled: 2026-12-08 (Asia/Jakarta). Authority: JE Master Policy and owner decision DEC-BRAIN-024.
 
 JE uses exactly three independent conversations with separate counters and sequential ownership:
 
@@ -10,13 +10,21 @@ JE uses exactly three independent conversations with separate counters and seque
 | Eksekusi Code Full! | Implements the approved App code and tests, repairs in-scope code failures, and runs read-only GitHub Actions Source Validation / repository checks until the exact final SHA is clean. It never packages or releases the App. | Records exact SHA/tree and successful validation runs/jobs, then creates the linked BUILD_APP_TASK for Eksekusi Build App!. |
 | Eksekusi Build App! | Owns signed App Build/Release, diagnoses real failures, and autonomously repairs App source/tests, Android build configuration, evidenced dependency/toolchain causes and the guarded build/validation workflow pipeline under `APP_REPAIR_DOMAIN_V2`; it revalidates every repair SHA and continues to verified Release/assets or a genuine blocker. | Records each repair's root cause/diff/CI provenance and final Release/tag/APK/source-archive evidence or a concrete blocker. |
 
+## DEC-JE-025 — One-prompt autonomous completion
+
+A single initial owner command starts the selected executor's entire authorized lane. The executor keeps working through inspection, implementation, failure diagnosis, in-scope root-cause correction, regression tests and required verification until the acceptance criteria pass or a concrete blocker remains. Do not require another owner prompt for ordinary continuation, and do not send a fixable failure to Diskusi or another executor.
+
+- **Code Full loop:** consume exactly one READY `CODE_WORK_PACKAGE`; inspect its complete exact path/operation allowlist and relevant callers, state owners, tests, fixtures, validation tools and workflow consumers; implement all approved changes; batch justified in-scope fixes; rerun focused checks, Documentation Validation and Flutter Source Validation until terminal SUCCESS on the same exact implementation SHA. No Build App issue, packaging, signing or publication is part of this lane.
+- **Build App loop:** consume the linked active `BUILD_APP_TASK`; for the DEC-BRAIN-024 continuous signed task verify V2 is ACTIVE, trigger the existing guarded workflow, diagnose actual run/job/step logs, repair every fixable failure inside the fixed V2 domain—including the signed Build App workflow itself—then require exact-SHA Source Validation SUCCESS and a fresh owner-authored issue for each justified retry. Continue through signed Release/tag and downloaded asset integrity checks or a genuine blocker.
+- **True blockers only:** exact path/domain outside authorization, unresolved requirement or owner decision, protected BLE/P1/OTA/authentication/data/signing/Firmware/physical-safety change, unavailable owner-controlled secret/certificate/permission, or an actual runner/network/service dependency. Record the precise evidence and resolver. Never broaden scope or weaken quality gates to avoid a blocker.
+
 ## Normal delivery sequence
 
 1. Diskusi prepares and saves one complete CODE_WORK_PACKAGE. No App/Firmware implementation changes or external triggers occur in Diskusi.
 2. Code Full consumes that package, implements the full approved scope and its regressions, then runs the read-only Source Validation workflow. It fixes in-scope failures and repeats until Documentation Validation and Flutter Source Validation meet the package's exact-SHA acceptance. It does not trigger Android packaging.
 3. After exact-SHA source closeout, Code Full records the linked BUILD_APP_TASK with current source SHA/tree and successful validation run/job provenance. The task must be internally consistent with the active status row and checkpoint packet.
 4. Build App triggers the existing issue-guarded signed Build App workflow. The issue must be owner-authored and contain the exact workflow marker, one task ID and one EXPECTED_SOURCE_SHA. The workflow must verify that the expected SHA is current main and has a terminal-success Source Validation run/job before signing/building or publishing.
-5. If any Build App, Android, App test, dependency/toolchain, repository script/test or guarded-pipeline failure occurs, Build App inspects the actual run/job/step and logs, identifies the root cause, and repairs it inside `APP_REPAIR_DOMAIN_V2` (including the signed workflow itself). It commits only the minimum correction, preserves protected invariants, waits for terminal exact-SHA Source Validation SUCCESS, updates task provenance and creates a fresh owner-authored issue trigger. It does not hand a fixable in-domain issue back to Code Full. Never reuse a consumed issue or repeat an unchanged failing run.
+5. If any Build App, Android, App test, dependency/toolchain, repository script/test or guarded-pipeline failure occurs, Build App inspects the actual run/job/step and logs, identifies the root cause, and repairs it inside `APP_REPAIR_DOMAIN_V2` (including the signed workflow itself). It commits only the minimum correction, preserves protected invariants, waits for terminal exact-SHA Source Validation SUCCESS, updates task provenance and creates a fresh owner-authored issue trigger. A fixable V2 failure is never handed back to Code Full or Diskusi. Never reuse a consumed issue or repeat an unchanged failing run.
 6. Continue evidence-led repair/revalidation/build attempts until the existing GitHub Release/tag `jexfyz-latest` is successfully published and both the APK and matching source archive have been downloaded and verified byte-for-byte, or a genuine external/owner/protected-boundary blocker remains. No arbitrary repair-cycle cap applies to this DEC-BRAIN-024 signed-release flow; blind/no-change retries are prohibited.
 
 ## Build App repair envelope
