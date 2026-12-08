@@ -102,9 +102,9 @@ All six Code Work Package paths were read back and remain the complete implement
 The original signed-release task RELEASE-001 remains blocked historical evidence. The owner-approved one-line V2 manifest-name reconciliation is now committed and passed unified Validation Only on the exact source/tree recorded below. The new linked task RELEASE-002 uses that commit and its same unified run/job as its immutable repair baseline. This checkpoint and the matching status snapshot are the only deliberate metadata handoff; their successful Validation Only workflow_run will automatically enter the existing guarded signed pipeline. No manual issue, lane switch or owner-copied SHA is used.
 
 
-### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 — Home Voltage 32 dp optical-fit correction
+### COMPLETED CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 — Home Voltage 32 dp optical-fit correction
 
-- Status: IN_PROGRESS — owner-approved implementation and delivery request; one supporting repository regression contract was added after the first unified test run exposed its retired 26 dp test-title assumptions.
+- Status: COMPLETED — implementation, raster regressions, rendered Dark/Light goldens and supporting repository contract passed the unified Validation Only gate on exact source SHA 977e306bd0e934c260961b7a4bc5a7798c7a6a52.
 - Owner authorization: Direct approval in this conversation on 2026-12-09 — use the 32 dp Voltage viewport as the decisive correction and continue through Code validation and Build App delivery.
 - Objective: Correct the still-undersized Home Voltage lightning icon by giving only that metric a real 32 × 32 dp rendered viewport, centered in the existing 38 × 38 dp tile. Do not change the Home composition or compensate by enlarging the tile/row.
 - Execution baseline: re-fetch live main and exact target files immediately before implementation. Intake main SHA: e34c46a42f7f3e6e30c26ff32b151ba646d4da1d; recursive tree SHA: 80c2debdc4b3466b978c076a0a38ae94bd8dbab7.
@@ -132,7 +132,39 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 - Current evidence: prior source measured Voltage at 20 × 21 dp against a six-peer median of 20.5 × 20 dp in 26 dp viewport. This new owner-approved 32 dp viewport is an intentional size exception, not a claim of strict parity.
 - Visual disposition at closeout must remain `VISUAL NOT VERIFIED` until an actual screenshot from the resulting installed Android package is provided and reviewed.
 
-### BUILD_APP_TASK — NONE
+**Code task closeout — verified.** Unified Validation Only run 48164102854 / job 147824167339 completed SUCCESS on exact source SHA 977e306bd0e934c260961b7a4bc5a7798c7a6a52; recursive source tree 17740c4ccdc7218c7cb74df66437ec044c291349. Flutter toolchain, locked dependencies, read-only Dart formatter, analyzer, complete Flutter test suite, repository/task-slot tests and Markdown checks all passed. The two Home icon-family goldens were captured from Flutter test rendering and are checked in. Voltage foreground bounds: 26×26 dp in Dark and 26×25 dp in Light; the six-peer median is 20.5×20 dp; width/height ratios are 1.2683×1.3000 Dark and 1.2683×1.2500 Light. Voltage is centered and not clipped. No APK, signing, Release publication, device/OEM visual capture or hardware operation occurred during source validation.
+
+### CODE_WORK_PACKAGE — NONE
+- Status: `NONE`
+
+### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 — Signed GitHub Release for Home Voltage 32 dp optical-fit correction
+
+- Status: READY_FOR_BUILD_COMMAND
+- Autonomous completion: run the complete guarded signed Build/Release and V2 evidence-led repair loop through verified existing Release assets or a genuine blocker; do not ask the owner for another prompt for a fixable in-domain failure.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: 977e306bd0e934c260961b7a4bc5a7798c7a6a52
+- Exact recursive source tree SHA: 17740c4ccdc7218c7cb74df66437ec044c291349
+- Source Validation run/job/result: 48164102854 / 147824167339 / SUCCESS
+- Source Validation exact SHA: 977e306bd0e934c260961b7a4bc5a7798c7a6a52
+- Documentation Validation run/job/result: 48164102854 / 147824167339 / SUCCESS
+- Documentation Validation exact SHA: 977e306bd0e934c260961b7a4bc5a7798c7a6a52
+- REPAIR_BASE_SHA: 977e306bd0e934c260961b7a4bc5a7798c7a6a52
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — correct evidence-backed App source/test/native-build, validation-workflow, signed Build App workflow or delivery/QC failures without changing product requirements or weakening quality gates.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001-REPAIR
+- Failing step record: NONE
+- Task/status invariant: active status row and this task packet both identify JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 with READY_FOR_BUILD_COMMAND. The source validation and documentation validation entries are aliases for the same successful unified Validation Only run/job and exact source SHA. The metadata handoff commit is not the implementation source baseline.
+- Owner-approved build objective: deliver the existing JE X FYZ Android application with the Home Voltage 32 dp optical-fit correction. Build from the exact validated source SHA/tree above; verify signed APK, matching source ZIP, identity/version, signer certificate, source archive parity, existing jexfyz-latest tag and downloaded asset byte/digest integrity. Retain all protected BLE/P1, OTA, Firmware, identity/security, permissions, signer and physical-operation exclusions.
+- Required delivery assets: exactly one `JEXFYZ-release.apk` and one matching `JEXFYZ-corresponding-source.zip` on the existing `jexfyz-latest` GitHub Release. No AAB, Play Store, Firebase App Distribution or alternate publication channel.
+- Residual verification: installed Android/OEM screenshot of Home Voltage remains `VISUAL NOT VERIFIED` until a real device capture is reviewed. CI goldens do not establish OEM/device visual acceptance.
+
+### SUPERSEDED BUILD_APP_TASK — NONE
 - Status: `NONE`
 
 
