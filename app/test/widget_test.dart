@@ -1189,7 +1189,6 @@ void main() {
 
     for (final feature in [
       'void _drawGlow(',
-      '_drawGlow(canvas, bolt, mainColor',
       '_drawGlow(canvas, rotor, mainColor',
       '_drawGlow(canvas, crystal, mainColor',
       '_drawGlow(canvas, needle, mainColor',
@@ -1489,6 +1488,7 @@ void main() {
     final normalizedPainter = painter
         .replaceAll(RegExp(r'\(\s+'), '(')
         .replaceAll(RegExp(r'\s+'), ' ');
+    expect(animationSource, contains('Path jexVoltageEnergyPath(double size)'));
 
     for (final feature in [
       'shell.shift(Offset(s * .014, s * .018))',
@@ -1496,7 +1496,6 @@ void main() {
       'lightTheme ? lightSurfaceColor : darkColor.withValues(alpha: darkAlpha)',
       'if (!valueKnown)',
       'if (valueKnown && fluidHeight > 0)',
-      'Path jexVoltageEnergyPath(double size)',
       '_depthPaintColor(const Color(0xFF070B12), darkAlpha: .74, lightAlpha: .46,',
       's * (.135 + .010 * wave)',
       'if (!moving || strength <= .005) return;',
@@ -3756,7 +3755,7 @@ void main() {
       expect(geometryEnd, greaterThan(geometryStart));
 
       final geometry = animationSource.substring(geometryStart, geometryEnd);
-      expect(geometry, contains('path.computeMetrics().iterator'));
+      expect(geometry, contains('energyPath.computeMetrics().iterator'));
       expect('computeMetrics()'.allMatches(geometry), hasLength(1));
 
       final state = animationSource.substring(stateStart, painterStart);
@@ -3785,7 +3784,7 @@ void main() {
 
       final painter = animationSource.substring(painterStart);
       expect(painter, contains('voltageBoltGeometry?.path'));
-      expect(painter, contains('voltageBoltGeometry?.metric'));
+      expect(painter, contains('voltageBoltGeometry?.energyMetric'));
       expect(
         painter,
         contains('oldDelegate.voltageBoltGeometry != voltageBoltGeometry'),

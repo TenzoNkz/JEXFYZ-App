@@ -195,7 +195,7 @@ void main() {
     );
     expect(metric.length, greaterThan(0));
 
-    PathMetric pulseMetric(double phase) {
+    ui.PathMetric pulseMetric(double phase) {
       final pulse = jexVoltageEnergyPulsePath(
         metric: metric,
         progress: phase,
