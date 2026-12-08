@@ -1,34 +1,31 @@
 # JE X FYZ — Agent Entry
 
-Load the complete recursive tree from live `main` (`truncated=false`). Read `brain/maps/REPOSITORY_LOAD_MANIFEST.md`, then the Master Policy, Operating Model, Chat Rules, current status/checkpoint, starters, memory index, project state, handover, Parent integration and skills index.
+Load the complete recursive tree from live main and require truncated=false. Read brain/maps/REPOSITORY_LOAD_MANIFEST.md, the Master Policy, Operating Model, Chat Rules, current status/checkpoint, one owner starter, memory index, project state, handover, Parent integration and relevant skills. Always inspect matching unresolved problem records before diagnosing or resuming a short request.
 
-Diskusi must consult `brain/registries/problems/README.md` at every start, match short owner requests to unresolved problem records, and preserve each distinct problem in its own record. Never ask the owner to repeat information already stored in the repository.
+## Current owner route — DEC-JE-026
 
-## Three dedicated conversations
+- There is one owner-facing JE conversation. It owns discussion, requirements, task scope, implementation, tests, workflow repair, validation, signed build/release and result reporting.
+- The owner can say Perbaiki!, Diskusi!, Lanjutkan! or describe the requested outcome naturally in the same conversation. These are not separate chat/workspace switches.
+- Do not ask the owner to paste or reconcile commit/tree/blob SHA, Actions run/job ID, issue number, task marker, status field or build trigger. Resolve all identifiers and provenance directly from live GitHub.
+- Internal CODE_WORK_PACKAGE and BUILD_APP_TASK records remain for clear scope, automation and audit. They do not require separate owner-facing executor chats.
+- The unified Validation Only workflow runs Flutter dependencies, formatter, analyzer, complete Flutter tests, repository Python tests, task-slot checks and Markdown reference checks in one run/job. A successful validated task-record commit automatically starts the guarded signed release; no manually created issue is required.
+- The signed pipeline autonomously verifies current main, the successful validation event, active task, source ancestry and fixed V2 repair scope before build/sign/publish. Any fixable in-scope failure is repaired in this same owner conversation and automatically revalidated.
 
-- **Diskusi!** — full-repository read; decision, discussion and durable memory/task-packet writes only. Maintain approved task packets, decisions, checkpoints, status and memory. Do not perform implementation or build operations.
-- **Eksekusi Code Full!** — full-repository read; task-scoped implementation writes across any repository area explicitly included in its CODE_WORK_PACKAGE or global Parent work order.
-- **Eksekusi Build App!** — Child-local owner of end-to-end signed App Build/Release completion for one READY BUILD_APP_TASK. Under DEC-BRAIN-024 it may autonomously repair evidence-backed App source/tests, Android/native build configuration, dependency/toolchain causes, App validation/build workflows, repository build tooling/tests and its own task metadata through the versioned APP_REPAIR_DOMAIN_V2. WRITE_SCOPE=NONE remains run-only for other task modes. It does not own Firmware or physical/device work; the Parent Eksekusi lane never runs App builds.
+## Implementation and protection
 
-All three roles read the complete repository. Role capabilities are task-authorized. Under DEC-BRAIN-024, a signed-release BUILD_APP_TASK may use `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2`, a fixed, versioned App-delivery repair domain enforced by both the task-slot checker and signed workflow; this grants broad self-repair across App code/tests, Android build/configuration, evidenced dependency/toolchain repairs, App validation/build/release workflow code, repository build tooling/tests and task execution metadata. This authorization is not operational until the active task explicitly carries the V2 token and the checker/workflow implementation has passed exact-SHA validation. Every repair still requires a concrete failing run/job/step, minimum root-cause correction, task marker, monotonic repair count, exact complete-diff domain check, exact-SHA Source Validation SUCCESS and a fresh owner-authored issue. `WRITE_SCOPE=NONE` remains run-only outside that mode. Firmware, physical/device work, secrets/private signing material, application identity, privileged permissions, BLE/P1 security, protected OTA and signer/release-integrity invariants remain protected. Every write requires exact live-main and target-blob verification, full diff review, read-back and evidence. Parent authorization for enumerated JE paths is the single cross-repository work order; no duplicate Child approval is required.
+- The one conversation may implement approved App/Firmware source and tests, repository tooling, scripts, workflows, docs and memory within the explicit task scope. Inspect current callers, contracts, tests and safety requirements first.
+- Preserve App identity/version, official signer/certificate, protected permissions, production Firebase configuration, data, BLE/P1 identity/protocol/security, OTA security and Firmware safe-output/thermal/timing invariants.
+- APP_REPAIR_DOMAIN_V2 remains the fixed, fail-closed signed App-delivery repair domain. It is not an unrestricted wildcard. Preserve the frozen classifier and all protected release checks.
+- Never access or alter secret values/private signing keys or rotate the signer. Do not weaken or skip tests, validation, current-main/source provenance, workflow permissions, pinned actions, architecture/security checks, APK signing, source archive parity, tag identity or downloaded-byte verification.
+- No device/serial/GPIO access, flashing, OTA execution, actuator operation, energized load or physical test is authorized by software-fix requests.
+- A CI result does not prove ArduinoDroid compilation, Firmware BIN identity, installed Android/OEM visual behavior, BLE, OTA or physical acceptance. Mark these as unverified until the specific evidence exists.
 
-Preserve JE product, BLE/P1, OTA, Firmware, release/signing, security and physical-safety invariants. The production workflow `.github/workflows/jexfyz-app-build-trigger.yml` remains release-only and must never be used for routine Debug APK validation. No device, flashing, serial, GPIO, actuator or physical operation is implied by a CI result.
+## Git and evidence controls
 
-## DEC-BRAIN-021 — Child App delivery lifecycle
+- Preserve append-only main history. Before each write, re-fetch live main and target blobs; use expected-head protection. Review the full diff and read back every changed path after commit.
+- The assistant resolves all Git identifiers. They are audit/CI provenance, never owner inputs.
+- Keep one owner-message counter for this conversation. Retire separate Diskusi, Code Full and Build App owner counters and handoff prompts for future JE tasks.
+- Preserve historical task/issue/run records. Never reopen or reuse consumed issue #52/#53/#54 or any other consumed event.
+- Report real tests and CI only when evidence exists. Do not promote CI evidence into device/OEM/Firmware acceptance.
 
-
-## DEC-BRAIN-021 — Child App delivery lifecycle, bounded self-repair and separate Release
-
-- Keep exactly three independent Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, each with its own 10-owner-prompt counter. Do not create a fourth Release chat.
-- Preserve the sequence: approved Code Full implementation → source-quality CI only → terminal exact-SHA Source Validation SUCCESS → owner-triggered Child Build App → task-scoped self-repair when explicitly authorized → complete QC and one verified non-publishing APK artifact → a later, separately owner-authorized Release.
-- Code Full pushes and Source Validation success never initiate Android packaging. Initial Build App entry remains the exact owner-authored issue or owner-only workflow_dispatch in the Child Build App lane. Ordinary pushes must be a no-op.
-- A Build App repair continuation is accepted only for the same unique active BUILD_APP_TASK in IN_PROGRESS, REPAIR_RETRY_ENABLED=YES, a real failing run/job/step record, a task-specific commit marker, a remaining 1–3 cycle budget, and an exact complete-diff match to the task's MODIFY/ADD/DELETE WRITE_SCOPE. No wildcards, implicit directories, unlisted metadata or workflow self-writes are allowed. WRITE_SCOPE=NONE requires WRITE_OBJECTIVE=NONE and MAX_REPAIR_CYCLES=0.
-- Before any Android packaging on a repair commit, the workflow must find and verify a terminal-success Source Validation run and successful job from .github/workflows/jexfyz-app-validation.yml for the exact pushed commit SHA; run/job provenance must not be inferred from the base-source packet. Initial owner-triggered runs must verify the task's exact source-validation run/job through the Actions API as well.
-- Repair continuation must preserve the exact source ancestry/tree, current task identity, owner/branch restrictions, read-only token permissions, pinned actions, dependency/secret/signing boundaries, APK identity/QC and exactly-one artifact SHA/size/byte-for-byte round trip. No automatic retry loop or permission escalation.
-- Release is a later stage in this same Child Build App conversation and needs separate explicit owner authorization bound to the completed task/source/artifact, version/tag, notes/channel and signing gates. The JE production signed Release workflow remains separate and unchanged. No Debug Build or Code Full event may publish a Release.
-- Exclude dependency/lockfile and toolchain upgrades, secrets/signing, production publication, Firmware, BLE/P1, OTA, device/serial/GPIO, flashing and physical operations unless a separate owner decision explicitly authorizes them.
-
-
-## DEC-BRAIN-024 — Current JE App routing override
-
-Future JE X FYZ App work follows the canonical three Child lanes: Diskusi! owns requirements/decisions/task packets; Eksekusi Code Full! owns approved App source/tests and read-only Source Validation until exact-SHA success; Eksekusi Build App! owns signed Build App, evidence-led App repairs, exact-SHA revalidation and existing GitHub Release completion. Use the active `CODE_WORK_PACKAGE` / `BUILD_APP_TASK` in `brain/operations/CHAT_TRANSFER.md` and the complete role starters in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. DEC-BRAIN-024 supersedes the earlier Parent Eksekusi takeover for future JE App work only; keep old Parent/task/issue/run history immutable. LOGOS is unaffected. No Release workflow modification or trigger is allowed until Code Full completes its exact approved package.
+Historical DEC-BRAIN-021 / DEC-BRAIN-024 / DEC-JE-025 chat-lane instructions are superseded for future JE owner interaction by DEC-JE-026. The existing DEC-BRAIN-024 signed-release authority and V2 technical controls remain in force. LOGOS S10 is unrelated and unaffected.

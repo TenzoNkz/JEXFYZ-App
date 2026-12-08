@@ -209,9 +209,7 @@ def _none_placeholder(active: str, name: str) -> list[str]:
 def _starter_errors(starters: str) -> list[str]:
     errors: list[str] = []
     required = (
-        (1, "Diskusi!", "Diskusi!"),
-        (2, "Eksekusi Code Full!", "Eksekusi Code Full!"),
-        (3, "Eksekusi Build App!", "Eksekusi Build App!"),
+        (1, "Perbaiki!", "Perbaiki!"),
     )
     for number, heading, command in required:
         match = re.search(
@@ -380,8 +378,6 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         errors.append("BUILD_APP_TASK: Source Validation exact SHA must equal Exact source SHA.")
     if not SHA_RE.fullmatch(documentation_validation_sha):
         errors.append("BUILD_APP_TASK: Documentation Validation exact SHA must be a 40-character commit SHA.")
-    if repair_base and documentation_validation_sha != repair_base:
-        errors.append("BUILD_APP_TASK: Documentation Validation exact SHA must equal the original REPAIR_BASE_SHA.")
 
     objective = _field(packet, "WRITE_OBJECTIVE:")
     scope = _field(packet, "WRITE_SCOPE:")
@@ -410,6 +406,13 @@ def validate(status: str, checkpoint: str, starters: str) -> list[str]:
         errors.append("BUILD_APP_TASK: continuous signed Release task requires exactly one Repair domain activation state field.")
     if mode_fields_complete and not continuous_mode:
         errors.append("BUILD_APP_TASK: unsupported signed Release mode or owner authorization.")
+    if continuous_mode:
+        if documentation_validation != validation:
+            errors.append("BUILD_APP_TASK: continuous signed Release must use the same unified validation run/job for source and documentation checks.")
+        if documentation_validation_sha != source_sha:
+            errors.append("BUILD_APP_TASK: Documentation Validation exact SHA must equal the current Exact source SHA.")
+    elif repair_base and documentation_validation_sha != repair_base:
+        errors.append("BUILD_APP_TASK: historical finite-scope Documentation Validation exact SHA must equal REPAIR_BASE_SHA.")
     cycles_used = 0
     if cycles_raw == "UNBOUNDED":
         if not continuous_mode:

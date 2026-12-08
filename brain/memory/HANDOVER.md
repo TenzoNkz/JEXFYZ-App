@@ -1,5 +1,22 @@
 # JE X FYZ — Handover
 
+## Latest owner handover — DEC-JE-026 — one conversation / automatic delivery — PROMPT 4/10 — 2026-12-09
+
+- Owner identified that the JE workflow had become needlessly complicated, especially owner-facing SHA matching and separate chat lanes.
+- Current instruction: one JE conversation carries each request through discussion, implementation, unified validation, automatic signed Build/Release and any in-scope repair. No user switching between Diskusi / Code Full / Build App.
+- New unified gate: .github/workflows/jexfyz-app-validation.yml runs Flutter dependency resolution, formatter, analyzer, full Flutter tests, repository Python/task-slot tests and Markdown link checks in one run/job. documentation-validation.yml is manual-only, not a second required gate.
+- Signed Build/Release starts from successful Validation Only workflow_run on main only when the validated commit deliberately updates both task metadata records. The workflow reads task ID/source internally and verifies current main, event/run/job, ancestry and V2/protected controls. No owner-created issue or copied SHA.
+- Git/Actions SHA, tree, run and job IDs remain internal evidence. Preserve their integrity checks; never present them as an owner checklist.
+- DEC-BRAIN-024 signing authorization, APP_REPAIR_DOMAIN_V2, signer/certificate, App identity, BLE/P1, OTA, Firmware, data, security and physical-safety constraints remain in force. LOGOS S10 is unaffected.
+- Current active feature remains Voltage task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005. Its implementation was already pushed and source validation passed on prior SHA; the unified process validation must pass before internal closeout or signed-build activation.
+- No App/Firmware source or test files, APK, signing, Release, device or physical action is part of this workflow-governance refactor until the unified validation gate passes and the active feature task is correctly closed.
+
+### Previous routing history
+
+Keep all prior three-lane handovers and run/issue records immutable for audit. Do not reuse consumed trigger issues #52/#53/#54, #64 or any other consumed issue. Future work follows DEC-JE-026 in one owner-facing conversation.
+
+# JE X FYZ — Handover
+
 > **Current disposition:** The previous Voltage peer-size correction and its linked signed Release are complete. The current owner-approved task is `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005`: restore a classic angular Voltage bolt silhouette and animate energy inside the bolt body. This is not another size adjustment. Build App remains NONE until Code Full closes exact-SHA Docs + Source Validation.
 
 ## Current checkpoint

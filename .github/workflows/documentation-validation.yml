@@ -1,34 +1,19 @@
-# Read-only repository documentation checks. This workflow never builds or releases the App.
+# Standalone manual rerun only. Normal project changes use the unified Validation Only workflow.
 name: JE X FYZ — Documentation Validation
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - ".gitignore"
-      - "*.md"
-      - "**/*.md"
-      - "*.markdown"
-      - "**/*.markdown"
-      - "scripts/check_markdown_links.py"
-      - "tests/repository/test_check_markdown_links.py"
-      - "scripts/check_repository_layout.py"
-      - "tests/repository/**"
-      - ".github/workflows/documentation-validation.yml"
-      # The per-interaction status marker must not start a recursive CI loop.
-      - "!00_WORK_STATUS.md"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: documentation-validation-${{ github.ref }}
+  group: documentation-validation-manual
   cancel-in-progress: true
 
 jobs:
   validate:
-    name: Markdown references and checker tests
+    name: Manual documentation checks
     runs-on: ubuntu-24.04
     timeout-minutes: 5
 
@@ -44,7 +29,7 @@ jobs:
           set -euo pipefail
           python3 --version
 
-      - name: Run Markdown checker unit tests
+      - name: Run repository tests
         shell: bash
         run: |
           set -euo pipefail

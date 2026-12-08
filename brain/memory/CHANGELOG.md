@@ -1,3 +1,15 @@
+## 2026-12-09 — JE single-workspace execution and automatic delivery — DEC-JE-026
+
+- Owner requested simplification because separate Diskusi/Code Full/Build App conversations, copied SHA/run/job data and manual trigger issues made normal work unnecessarily complicated.
+- Replaced future owner-facing routing with one JE conversation and one owner-message counter. Internal CODE_WORK_PACKAGE / BUILD_APP_TASK remain for scope and audit, not for chat switching.
+- Consolidated Flutter dependency/format/analyzer/tests, repository Python/task-slot checks and Markdown links into the single Validation Only workflow. Standalone Documentation Validation becomes manual-only.
+- Changed signed release initiation from a manually authored issue carrying EXPECTED_SOURCE_SHA to a guarded successful Validation Only workflow_run on main plus an intentional update of both task records.
+- Git commit/tree/run/job verification stays internal to Actions for source and artifact integrity. The owner never needs to find or copy those identifiers.
+- Preserved DEC-BRAIN-024 signed-release authorization, APP_REPAIR_DOMAIN_V2 restrictions, signing identity, App/BLE/P1/OTA/Firmware/security/data and physical-safety boundaries.
+- Process change remains pending the unified Documentation/repository/Flutter regression gate; no APK, signing or Release was performed as part of this governance refactor.
+
+---
+
 ## 2026-12-08 — Voltage bolt shape and internal energy motion — Diskusi PROMPT 8/10
 
 - Owner clarified that the current Voltage complaint is about the bolt's shape and animation, not its size, and approved a classic angular lightning-bolt silhouette with electrical energy flowing inside the bolt.

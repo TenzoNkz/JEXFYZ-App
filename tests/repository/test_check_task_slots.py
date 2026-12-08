@@ -11,7 +11,7 @@ from check_task_slots import APP_REPAIR_DOMAIN_V2_TOKEN, app_repair_domain_v2_cl
 SHA = "a" * 40
 TREE = "b" * 40
 RUNS = "47096590590 / 144219080147 / SUCCESS"
-DOC_RUNS = "47796264957 / 146550815841 / SUCCESS"
+DOC_RUNS = RUNS
 ALLOWED = (
     "MODIFY app/lib/main.dart; "
     "MODIFY app/test/widget_test.dart; "
@@ -97,15 +97,9 @@ def build_packet(
 """
 
 
-STARTERS = """## 1. Diskusi!
+STARTERS = """## 1. Perbaiki!
 ~~~text
-Diskusi!
-## 2. Eksekusi Code Full!
-~~~text
-Eksekusi Code Full!
-## 3. Eksekusi Build App!
-~~~text
-Eksekusi Build App!
+Perbaiki!
 """
 
 
@@ -149,11 +143,11 @@ class TaskSlotContractTests(unittest.TestCase):
         errors = validate(status(), none_packets(include_code=False), STARTERS)
         self.assertTrue(any("CODE_WORK_PACKAGE: NONE requires exactly one" in error for error in errors))
 
-    def test_all_three_pointer_only_starters_are_accepted(self):
+    def test_single_owner_starter_is_accepted(self):
         self.assertEqual(validate(status(), none_packets(), STARTERS), [])
 
     def test_starter_with_added_prefix_is_rejected(self):
-        starters = STARTERS.replace("Eksekusi Build App!\n", "@Thinking Eksekusi Build App!\n")
+        starters = STARTERS.replace("Perbaiki!\n", "@Thinking Perbaiki!\n")
         errors = validate(status(), none_packets(), starters)
         self.assertTrue(any("exact bare command" in error for error in errors))
 
@@ -187,6 +181,28 @@ class TaskSlotContractTests(unittest.TestCase):
         packet = build_packet(doc_validation_sha="c" * 40)
         errors = validate(status(build="DRAFT — JE-APP-DEBUG-BUILD-001"), packet, STARTERS)
         self.assertTrue(any("Documentation Validation exact SHA must equal the original REPAIR_BASE_SHA" in error for error in errors))
+
+    def test_continuous_release_uses_one_unified_validation_run_and_source_sha(self):
+        packet = continuous_packet(doc_validation="47796264957 / 146550815841 / SUCCESS")
+        errors = validate(
+            status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
+            packet,
+            STARTERS,
+        )
+        self.assertTrue(any("same unified validation run/job" in error for error in errors))
+
+    def test_continuous_release_documentation_sha_matches_current_source_not_base(self):
+        packet = continuous_packet(
+            source_sha="c" * 40,
+            validation_sha="c" * 40,
+            doc_validation_sha=SHA,
+        )
+        errors = validate(
+            status(build=f"READY_FOR_BUILD_COMMAND — {TASK_ID}"),
+            packet,
+            STARTERS,
+        )
+        self.assertTrue(any("Documentation Validation exact SHA must equal the current Exact source SHA" in error for error in errors))
 
     def test_legacy_repair_allowlist_is_rejected(self):
         packet = insert_before_end(

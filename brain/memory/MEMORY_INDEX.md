@@ -1,3 +1,11 @@
+## Current JE execution model — DEC-JE-026 — 2026-12-09
+
+- One owner-facing JE conversation covers requirements, implementation, tests, workflow repair, unified validation, signed Release and follow-up. Future requests do not switch between Diskusi / Code Full / Build App chats.
+- Unified Validation Only runs Flutter dependencies, formatter, analyzer, all Flutter tests, repository Python/task-slot tests and Markdown links in one run/job. Documentation Validation is optional/manual only.
+- A successful workflow_run on main automatically starts the guarded signed Release when the validated commit deliberately updates both task records. No owner-created issue, copied SHA or manual workflow handoff.
+- Git/Actions identifiers remain internal system provenance. Keep source ancestry/current-main checks, APP_REPAIR_DOMAIN_V2 and signing/release gates intact.
+- Previous three-lane prompts/counters remain immutable history only. LOGOS S10 is unrelated.
+
 # JE X FYZ / JE Cooler — Documentation Map & Retention Policy
 
 ## Current Home Voltage visual issue — 2026-12-08
@@ -18,13 +26,13 @@ Last reconciled: 2026-12-09 (Asia/Jakarta).
 - Current references: `firmware/README.md`, `docs/architecture/FIRMWARE_NOTES.md`, `docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md`, `docs/safety/OTA_PROTECTION.md`, `docs/interfaces/BLE_APP_AUTH.md`, and `evidence/firmware/regressions/VOLTAGE_TRANSITION_MEMORY.md`. OTA and BLE security/protocol contracts are preserved.
 - Current linked problem: `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` — FIX_APPLIED_NOT_VERIFIED; hardware/physical symptom reduction awaits owner measurements.
 
-## Current JE execution lanes — DEC-BRAIN-024 / DEC-JE-025 — 2026-12-08
+## Current JE execution model — DEC-BRAIN-024 / DEC-JE-026 — 2026-12-09
 
-Brain-Memory remains the Parent authority for enumerated cross-repository work orders; JE retains its three independent child conversations and local product authority. Diskusi owns requirements, decisions and complete task packets. Code Full consumes one exact READY `CODE_WORK_PACKAGE` and, from one initial owner command, completes its approved implementation, in-scope corrections and same-SHA Documentation/Source Validation without prompting for routine continuation. Only after exact-SHA closeout does it hand the linked task to Build App; Code Full never packages, signs or publishes. Build App owns the signed-release `BUILD_APP_TASK` and, under the active DEC-BRAIN-024 `APP_REPAIR_DOMAIN_V2`, repairs evidence-backed failures across the fixed App-delivery domain—including its own signed workflow—until the existing Release and downloaded assets verify or a genuine external/owner/protected blocker remains. Every repair retains exact task markers, cycle accounting, full diff enforcement, regression coverage, exact-SHA Source Validation and a fresh owner-authored issue. Historical finite scopes and `WRITE_SCOPE=NONE` run-only semantics remain unchanged. Preserve JE product, BLE/P1, OTA, Firmware, release/security and physical-safety contracts.
+Brain-Memory remains the Parent authority for enumerated cross-repository work orders; under DEC-JE-026, JE owner interaction now uses one conversation and local product authority. Diskusi owns requirements, decisions and complete task packets. Code Full consumes one exact READY `CODE_WORK_PACKAGE` and, from one initial owner command, completes its approved implementation, in-scope corrections and same-SHA Documentation/Source Validation without prompting for routine continuation. Only after exact-SHA closeout does it hand the linked task to Build App; Code Full never packages, signs or publishes. Build App owns the signed-release `BUILD_APP_TASK` and, under the active DEC-BRAIN-024 `APP_REPAIR_DOMAIN_V2`, repairs evidence-backed failures across the fixed App-delivery domain—including its own signed workflow—until the existing Release and downloaded assets verify or a genuine external/owner/protected blocker remains. Every repair retains exact task markers, cycle accounting, full diff enforcement, regression coverage, exact-SHA Source Validation and a fresh owner-authored issue. Historical finite scopes and `WRITE_SCOPE=NONE` run-only semantics remain unchanged. Preserve JE product, BLE/P1, OTA, Firmware, release/security and physical-safety contracts.
 
 ## Shared Brain integration — owner decision — 2026-11-30
 
-**TenzoNkz/Brain-Memory is the global shared brain; this repository is the canonical JE X FYZ project body.** JE uses three independent subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Brain-Memory's one-chat/two-mode design is Parent-local and does not apply to JE. GitHub is durable memory, but global reusable standards and project-specific product truth have separate canonical owners.
+**TenzoNkz/Brain-Memory is the global shared brain; this repository is the canonical JE X FYZ project body.** Earlier JE routing used `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`; DEC-JE-026 supersedes those owner-facing lane switches in favor of one JE conversation. Brain-Memory's wider Parent routing remains separate. GitHub is durable memory, but global reusable standards and project-specific product truth have separate canonical owners.
 
 - Brain-Memory owns shared standards, bug/tool registries and reusable cross-project findings.
 - JE X FYZ owns JE App/Firmware implementation, BLE/P1, OTA, product requirements/design, tests, release evidence and device validation.
@@ -106,7 +114,7 @@ The Problem Memory index is the discovery authority for JE-local incidents; each
 | README.md | Project entrypoint and navigation; links directly to the current work marker | Active index | KEEP; no duplicated build history |
 | MASTER_PROMPT.md | Local authority for Diskusi!, Eksekusi Code Full! and Eksekusi Build App! subchats, scope, safety, loading, memory cadence, evidence and JE-specific protected contracts | Active operating policy | KEEP; global reusable rules are pinned through BRAIN_MEMORY.md |
 | CHAT_RULES.md | Compatibility pointer to MASTER_PROMPT.md | Active pointer | KEEP while legacy links refer to it; do not duplicate rules |
-| CHAT_TRANSFER_PROMPTS.md | Three copy-ready LOAD + CONTINUE prompts for the separate Diskusi!, Eksekusi Code Full! and Eksekusi Build App! subchats | Active template set | KEEP three role-specific starters; MASTER_PROMPT and BRAIN_MEMORY remain the authority |
+| CHAT_TRANSFER_PROMPTS.md | One copy-ready Perbaiki! entrypoint for the single JE conversation; former three-lane prompts are historical | Active template set | KEEP one owner starter; MASTER_PROMPT and BRAIN_MEMORY remain the authority |
 | CHAT_TRANSFER.md | One shared local checkpoint with independent CODE_WORK_PACKAGE and BUILD_APP_TASK dispatch slots for the matching subchats | Active checkpoint | KEEP concise/current; at most one READY task per lane; linked tasks when work crosses both lanes |
 | REPOSITORY_UPGRADE_PLAN.md | Complete tracked-file inventory and rolling one-file-at-a-time upgrade/disposition register | Active governance register | KEEP; every tracked blob must have one row; update only after live tree refresh; do not turn it into session status/build history |
 | MEMORY_INDEX.md | This authority map, file classification and retention policy | Active index | KEEP; update whenever Markdown structure changes |
@@ -139,7 +147,7 @@ The Problem Memory index is the discovery authority for JE-local incidents; each
 
 ## Reconciliation — 2026-11-24
 
-- **Current three-subchat routing — owner decision 2026-11-30:** JE has separate Diskusi!, Eksekusi Code Full! and Eksekusi Build App! subchats; Code Full owns CODE_WORK_PACKAGE and Build App owns BUILD_APP_TASK. The earlier one-conversation/two-mode model was an incorrect consolidation and is superseded.
+- **Historical three-subchat routing — superseded by DEC-JE-026 on 2026-12-09:** earlier JE records used separate Diskusi!, Eksekusi Code Full! and Eksekusi Build App! conversations. Future JE owner work uses one project conversation; CODE_WORK_PACKAGE and BUILD_APP_TASK remain internal task records.
 - **Workspace status routing:** current workspace values are `DISKUSI`, `EKSEKUSI_CODE` and `EKSEKUSI_APP`. Code and App use separate checkpoint slots; App build/QC belongs to the App lane when explicitly authorized.
 - **Comment policy:** comments should explain non-obvious intent, invariants, units, ownership, ordering, safety gates and side effects. Do not mechanically comment every syntax line; stale/wrong comments must be corrected and kept synchronized with source.
 - **Repository audit:** the live recursive tree has 140 entries, `truncated=false`, and 53 Markdown files (12 canonical skills, 12 Copilot mirrors, active root/subject docs, one Firmware technical reference and four immutable archives). All 12 canonical/mirror skill pairs were fetched and compared byte-for-byte; every pair matches. Active document relative links were checked; no actionable broken repository path was confirmed. Archive references remain immutable and may preserve their historical paths.
@@ -222,4 +230,4 @@ The Problem Memory index is the discovery authority for JE-local incidents; each
 - On future changes, update this index in the same documentation task and verify all new paths.
 
 ## DEC-BRAIN-019 — Parent-led reset and task-scoped Child Build App
-Parent Diskusi is global Child-Diskusi equivalent with role-relevant cross-repository READ/WRITE; Parent Eksekusi is global Child Code Full for exact Parent package paths and never runs App builds. JE retains three local conversations. Child Build App is Child-local and may repair only minimum evidence-led blockers through exact BUILD_APP_TASK WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only.
+Parent Diskusi is global coordination for exact Parent package paths; Parent Eksekusi handles enumerated cross-repository implementation and does not perform App builds. Under DEC-JE-026, JE owner interaction is one conversation; internal App delivery still uses BUILD_APP_TASK and the fixed V2 repair domain. WRITE_SCOPE=NONE remains run-only.

@@ -1,13 +1,25 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## Current owner direction — DEC-BRAIN-024 — simple three-lane repair-to-release — 2026-12-07
+## CURRENT OWNER ROUTE — DEC-JE-026 — ONE CONVERSATION / AUTOMATED DELIVERY — 2026-12-09
+
+- The owner stays in one JE conversation from request through implementation, validation, signed build/release and repair. The old Diskusi → Code Full → Build App chat switches and per-lane counters are superseded for future work.
+- CODE_WORK_PACKAGE and BUILD_APP_TASK remain internal task/authorization records only. No manual handoff chat, owner-authored build issue, pasted SHA/tree/blob/run/job ID or manual two-workflow comparison is required.
+- One Validation Only workflow/job covers Flutter dependencies, formatter, analyzer, all Flutter tests, repository Python tests, task-slot checks and Markdown references. Documentation Validation is optional/manual only.
+- The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
+- Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
+- The active Voltage task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 remains the current internal work order. The painter/tests/goldens are already present on main and Source Validation passed on their implementation SHA; complete the remaining unified validation/closeout under this one conversation without rebuilding the already-present patch.
+- Build App remains NONE until the active task is moved to a valid signed-release task after source acceptance. A successful unified validation then starts delivery automatically; no issue trigger is created.
+- Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
+
+
+## Historical routing context — DEC-BRAIN-024 three-lane process (superseded by DEC-JE-026)
 
 - **Current routing:** future JE App work runs through the three Child conversations: Diskusi! → Eksekusi Code Full! → Eksekusi Build App!. The latest owner decision supersedes the Parent Eksekusi takeover for future JE work only. Parent DEC-BRAIN-023 remains immutable history for its named package; LOGOS remains unaffected.
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005`; owner-approved classic Voltage bolt silhouette with internal energy flow; exact five-path App allowlist and same-SHA Docs/Source gates are defined below.
-- **Current BUILD_APP_TASK slot:** NONE — the prior signed task `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001` completed under issue #65 / run `48082947610`. A new Build App task will be created only after the current Code WP passes exact-SHA Documentation + Flutter Source Validation.
+- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005`; owner-approved classic Voltage bolt silhouette with internal energy flow; exact five-path App allowlist and unified Validation Only acceptance is defined below.
+- **Current BUILD_APP_TASK slot:** NONE — the prior signed task `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001` completed under issue #65 / run `48082947610`. The linked build-task slot remains an internal automation record and will be activated after the current task passes the unified Validation Only gate.
 
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow
@@ -16,7 +28,7 @@
 - Owner / Parent authorization reference: Owner-approved Diskusi decision on 2026-12-08; DEC-BRAIN-024 / DEC-JE-025.
 - Objective: Replace the current Voltage icon's bespoke bolt appearance and outer-contour animation with a crisp, classic angular lightning-bolt silhouette and a clearly visible electrical-energy pulse that travels inside the bolt body. This is a shape/motion task, not a size task.
 - Execution baseline: use the latest live `main` and current target-file contents automatically. Do not request or require owner-supplied Base SHA, Tree SHA or target blob identifiers.
-- Autonomous completion: one initial Code Full command completes all five-path implementation, focused regressions, in-scope corrections and same-SHA Documentation + Flutter Source Validation until SUCCESS or a concrete path/safety/authorization/external blocker.
+- Autonomous completion: the single owner-facing request completes the five-path implementation, focused regressions and unified Validation Only gate through SUCCESS or a concrete path/safety/authorization/external blocker. The code and signed-build stages are internal to the same conversation.
 - Exact allowed paths and operations:
   - MODIFY `app/lib/jex_animated_icon.dart`
   - MODIFY `app/test/jex_animated_icon_test.dart`
@@ -73,7 +85,7 @@
 - Rollback/containment: keep the patch limited to the Voltage painter and its direct tests/goldens; revert only this bounded patch if its focused acceptance fails.
 - Cross-repository findings: NOT APPLICABLE.
 
-After exact-SHA Documentation + Source Validation SUCCESS, Code Full updates only `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` to close this package and create the linked Build App task. Do not edit additional documentation/memory/problem paths after validation; this preserves the signed Build App preflight's metadata-descendant contract. Code Full does not create the Build App trigger issue or run a build.
+After unified Validation Only SUCCESS, update only `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` together to close this package and create the linked internal Build App task. The next successful unified validation automatically starts the signed workflow. Do not create a manual trigger issue or ask the owner for SHA/run/job values.
 
 
 ### BUILD_APP_TASK — NONE

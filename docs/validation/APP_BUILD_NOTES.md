@@ -1,7 +1,34 @@
 # JE X FYZ / JE Cooler — Current App Build Procedure
 
-Last reconciled: 2026-12-08 (Asia/Jakarta). Authority: [MASTER_POLICY.md](../../brain/policy/MASTER_POLICY.md).
-## DEC-BRAIN-024 — Simple JE three-lane repair-to-release delivery — 2026-12-07
+Last reconciled: 2026-12-09 (Asia/Jakarta). Authority: JE Master Policy and owner decision DEC-JE-026; preserve existing DEC-BRAIN-024 signed-release authority.
+
+## Current operating path — one owner conversation
+
+The owner makes one request in the current JE conversation. The assistant handles implementation, regression tests, validation, build, repair and reporting; no separate Code Full or Build App conversation is required.
+
+- Unified gate: .github/workflows/jexfyz-app-validation.yml runs Flutter dependency resolution, read-only formatter, analyzer, all Flutter tests, repository Python tests, task-slot checks and Markdown link validation in one job.
+- documentation-validation.yml remains an optional manual-only rerun. It is not a second normal gate and does not require another SHA/run/job match.
+- Automatic delivery: after the internal BUILD_APP_TASK and status record are updated together, a successful Validation Only workflow_run on main automatically starts .github/workflows/jexfyz-app-build-trigger.yml. Preflight reads task/source data from GitHub and verifies the event, main head, successful job, active task, ancestry and V2 controls.
+- No manual issue: the owner never creates a release trigger issue or pastes EXPECTED_SOURCE_SHA. A validation event without an active task handoff is a no-op.
+- Unified evidence: active continuous signed-release tasks store the same Validation Only run/job and source SHA in source/documentation evidence fields. The assistant fills these internal values automatically.
+- Build App pipeline: Java 17, Flutter 3.47.2, Gradle 9.3.1, architecture/security checks, dependencies, analyzer/tests, signed Android APK, official certificate checks, matching source archive, existing jexfyz-latest GitHub Release, and downloaded-asset identity/integrity verification.
+- Publication remains limited to the owner-authorized existing jexfyz-latest Release/tag. No AAB, Play Store, Firebase App Distribution or other channel.
+- V2 repair: evidence-led fixes remain inside the frozen APP_REPAIR_DOMAIN_V2 classifier. A fixable build, App, test or workflow failure is repaired in the same conversation; a corrected push and successful unified validation automatically continue the task. Never weaken tests, signing, permissions or release gates.
+- SHA/run/job identifiers stay in system and CI provenance only. The assistant resolves and compares them; the owner is not asked to find or reconcile them.
+
+## Security and acceptance boundaries
+
+Preserve the existing signer/certificate, App ID/version, BLE/P1 security, protected OTA, permissions, persisted data, localization, Firmware safe-output/thermal/timing behavior and pinned workflow actions. Do not access private signing secrets or rotate the signer.
+
+No device/serial/GPIO, flashing, OTA execution, actuator, energized load or physical operation is implied. CI success does not prove ArduinoDroid compilation, Firmware BIN identity, installed Android/OEM visual behavior, BLE, OTA or physical safety. Record these separately as NOT VERIFIED until their actual evidence exists.
+
+Only a genuine missing owner decision/authorization, protected security/safety dependency, unavailable owner-controlled secret/certificate/permission, or actual runner/network/service outage is a blocker. Ordinary fixable failures are not blockers.
+
+## Historical three-lane delivery mechanics (superseded by DEC-JE-026)
+
+The following records are retained as historical audit context only. They describe the former Diskusi → Code Full → Build App routing, separate owner counters, separate Documentation/Source Validation workflows and owner-authored issue trigger. Do not use those owner-facing mechanics for future work.
+
+### Historical DEC-BRAIN-024 lane notes — archived for traceability (do not follow as current routing)
 
 JE's normal App delivery path is now Diskusi → Code Full → Build App → existing signed GitHub Release:
 

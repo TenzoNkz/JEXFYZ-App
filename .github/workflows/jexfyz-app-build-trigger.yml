@@ -1,7 +1,7 @@
 # AI CI MEMORY:
-# JE X FYZ Eksekusi Build App — active single explicit issue-triggered release workflow.
-# Based directly on the proven Release workflow that completed workflow run #2.
-# Normal push/PR events do not trigger this workflow.
+# JE X FYZ signed Build/Release starts after the unified Validation Only workflow
+# succeeds on main and an authorized BUILD_APP_TASK handoff marker is present.
+# The owner never copies a SHA or creates a manual trigger issue.
 # Firmware source is intentionally stored in this App repository under firmware/.
 # The App repository owns all editable source and memory; the dedicated firmware repository is BIN-only. This workflow builds the App only.
 # CI success proves App build validation only; it does not prove BLE/OTA/hardware runtime.
@@ -10,9 +10,13 @@
 name: JE X FYZ Eksekusi Build App
 
 on:
-  issues:
+  workflow_run:
+    workflows:
+      - JE X FYZ — Validation Only
     types:
-      - opened
+      - completed
+    branches:
+      - main
 
 # Deny all token scopes by default. The guarded release job opts into contents: write only.
 permissions: {}
@@ -31,9 +35,11 @@ jobs:
   preflight:
     # APP_RELEASE_PREFLIGHT_AUTHORITY_V1_START
     if: >-
-      github.event.issue.user.login == github.repository_owner
-      && github.event.issue.title == 'JE X FYZ — EKSEKUSI BUILD APP TRIGGER'
-      && contains(github.event.issue.body, 'JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1')
+      github.event.workflow_run.name == 'JE X FYZ — Validation Only'
+      && github.event.workflow_run.head_branch == 'main'
+      && github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.actor.login == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -52,53 +58,33 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Verify owner trigger, task state and exact-SHA Source Validation
+      - name: Verify successful unified validation and active task
         id: verify
         shell: bash
         env:
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
+          VALIDATION_RUN_ID: ${{ github.event.workflow_run.id }}
+          VALIDATION_SHA: ${{ github.event.workflow_run.head_sha }}
+          VALIDATION_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          VALIDATION_EVENT: ${{ github.event.workflow_run.event }}
+          VALIDATION_NAME: ${{ github.event.workflow_run.name }}
+          VALIDATION_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          VALIDATION_ACTOR: ${{ github.event.workflow_run.actor.login }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           trap 'failure_code=$?; printf "PRE-FLIGHT FAILURE exit=%s line=%s command=%q\n" "$failure_code" "$LINENO" "$BASH_COMMAND" >&2' ERR
           test "$GITHUB_REF" = "refs/heads/main"
-          test "$ISSUE_AUTHOR" = "$GITHUB_REPOSITORY_OWNER"
-          test "$ISSUE_TITLE" = "JE X FYZ — EKSEKUSI BUILD APP TRIGGER"
-
-          parse_issue_trigger() {
-            local issue_body="$1"
-            local marker_count task_line_count source_line_count task_id expected_sha
-
-            marker_count="$(grep -Fxc 'JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1' <<< "$issue_body" || true)"
-            task_line_count="$(grep -Ec '^TASK_ID=' <<< "$issue_body" || true)"
-            source_line_count="$(grep -Ec '^EXPECTED_SOURCE_SHA=' <<< "$issue_body" || true)"
-            if [ "$marker_count" != "1" ] || [ "$task_line_count" != "1" ] || [ "$source_line_count" != "1" ]; then
-              echo "Trigger body must contain exactly one marker, TASK_ID and EXPECTED_SOURCE_SHA line." >&2
-              return 1
-            fi
-
-            task_id="$(sed -n 's/^TASK_ID=//p' <<< "$issue_body")"
-            expected_sha="$(sed -n 's/^EXPECTED_SOURCE_SHA=//p' <<< "$issue_body")"
-            if [[ ! "$task_id" =~ ^[A-Z][A-Z0-9]+(-[A-Z0-9]+)+$ ]]; then
-              echo "Trigger TASK_ID has an invalid format." >&2
-              return 1
-            fi
-            if [[ ! "$expected_sha" =~ ^[0-9a-f]{40}$ ]]; then
-              echo "Trigger EXPECTED_SOURCE_SHA must be a lowercase 40-character commit SHA." >&2
-              return 1
-            fi
-            printf '%s\n%s\n' "$task_id" "$expected_sha"
-          }
-
-          trigger_values="$(parse_issue_trigger "$ISSUE_BODY")"
-          task_id="$(head -n 1 <<< "$trigger_values")"
-          expected_sha="$(tail -n 1 <<< "$trigger_values")"
+          test "$VALIDATION_BRANCH" = "main"
+          test "$VALIDATION_EVENT" = "push"
+          test "$VALIDATION_NAME" = "JE X FYZ — Validation Only"
+          test "$VALIDATION_CONCLUSION" = "success"
+          test "$VALIDATION_ACTOR" = "$GITHUB_REPOSITORY_OWNER"
+          [[ "$VALIDATION_RUN_ID" =~ ^[0-9]{8,}$ ]]
+          [[ "$VALIDATION_SHA" =~ ^[0-9a-f]{40}$ ]]
 
           git fetch --no-tags origin main
-          current_main_sha="$(git rev-parse refs/remotes/origin/main)"
-          test "$expected_sha" = "$current_main_sha"
+          expected_sha="$(git rev-parse refs/remotes/origin/main)"
+          test "$VALIDATION_SHA" = "$expected_sha"
           git cat-file -e "$expected_sha^{commit}"
           git checkout --detach "$expected_sha"
           test "$(git rev-parse HEAD)" = "$expected_sha"
@@ -112,9 +98,9 @@ jobs:
 
           parse_build_app_task_row() {
             local status_file="$1"
-            local expected_task_id="$2"
+            local expected_task_id="${2:-}"
             local -a rows=()
-            local row slot_value slot_pattern markdown_tick slot_state slot_task_id
+            local row slot_value markdown_tick slot_pattern slot_state slot_task_id
             mapfile -t rows < <(grep -E '^[[:space:]]*\|[[:space:]]*BUILD_APP_TASK[[:space:]]*\|' "$status_file" || true)
             if [ "${#rows[@]}" -ne 1 ]; then
               echo "Expected exactly one BUILD_APP_TASK status row; found ${#rows[@]}." >&2
@@ -126,30 +112,44 @@ jobs:
               return 1
             fi
             slot_value="$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' <<< "${BASH_REMATCH[1]}")"
-            printf -v markdown_tick '\x60'
-            if [ "${#markdown_tick}" -ne 1 ] || [[ "$markdown_tick" != $'\x60' ]]; then
-              echo "Internal parser error: markdown_tick must be exactly one ASCII backtick byte." >&2
-              return 1
+            if [[ "$slot_value" == NONE* ]]; then
+              printf '%s\n' "NONE"
+              return 0
             fi
+            printf -v markdown_tick '\140'
             slot_pattern="^(READY_FOR_BUILD_COMMAND|IN_PROGRESS)[[:space:]]+—[[:space:]]+${markdown_tick}([A-Z][A-Z0-9]+(-[A-Z0-9]+)+)${markdown_tick}([[:space:]]*;[[:space:]]*[^|]+)?$"
             if [[ ! "$slot_value" =~ $slot_pattern ]]; then
-              echo "BUILD_APP_TASK status row must contain READY_FOR_BUILD_COMMAND or IN_PROGRESS, one backticked task ID and an optional semicolon suffix." >&2
+              echo "BUILD_APP_TASK status row must contain READY_FOR_BUILD_COMMAND or IN_PROGRESS with one backticked task ID." >&2
               return 1
             fi
             slot_state="${BASH_REMATCH[1]}"
             slot_task_id="${BASH_REMATCH[2]}"
-            if [ "$slot_task_id" != "$expected_task_id" ]; then
+            if [ -n "$expected_task_id" ] && [ "$slot_task_id" != "$expected_task_id" ]; then
               echo "BUILD_APP_TASK task ID mismatch: expected $expected_task_id, found $slot_task_id." >&2
               return 1
             fi
             printf '%s\n%s\n' "$slot_state" "$slot_task_id"
           }
 
-          slot_values="$(parse_build_app_task_row "$status_file" "$task_id")"
+          slot_values="$(parse_build_app_task_row "$status_file")"
           mapfile -t slot_values_array <<< "$slot_values"
+          if [ "${slot_values_array[0]}" = "NONE" ]; then
+            echo "No active signed-release task. Automatic build is a no-op."
+            echo "task_id=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           test "${#slot_values_array[@]}" = "2"
           slot_state="${slot_values_array[0]}"
-          test "${slot_values_array[1]}" = "$task_id"
+          task_id="${slot_values_array[1]}"
+
+          # Only an intentional task handoff/update starts a signed build.
+          changed_paths="$(git diff-tree --no-commit-id --name-only -r "$expected_sha")"
+          if ! grep -Fxq "brain/operations/CHAT_TRANSFER.md" <<< "$changed_paths" \
+            || ! grep -Fxq "brain/operations/00_WORK_STATUS.md" <<< "$changed_paths"; then
+            echo "This validation commit did not update both task records. Automatic build is a no-op."
+            echo "task_id=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           extract_build_app_task_packet() {
             local file="$1"
@@ -163,6 +163,28 @@ jobs:
           }
           packet="$(extract_build_app_task_packet "$checkpoint_file" "$task_id")"
           test -n "$packet"
+
+          workflow_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$VALIDATION_RUN_ID"
+          workflow_run_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$workflow_run_url")"
+          jq -e \
+            --argjson expected_run_id "$VALIDATION_RUN_ID" \
+            --arg expected_sha "$expected_sha" \
+            --arg repository_owner "$GITHUB_REPOSITORY_OWNER" \
+            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/jexfyz-app-validation.yml" and .name == "JE X FYZ — Validation Only" and .head_branch == "main" and .head_sha == $expected_sha and .event == "push" and .actor.login == $repository_owner' \
+            <<< "$workflow_run_json" >/dev/null
+          workflow_jobs_json="$(curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$workflow_run_url/jobs?per_page=100")"
+          jq -e \
+            --argjson expected_run_id "$VALIDATION_RUN_ID" \
+            '([.jobs[] | select(.run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Flutter quality checks (non-publishing)")] | length) == 1' \
+            <<< "$workflow_jobs_json" >/dev/null
 
           field() {
             local label="$1"
@@ -470,7 +492,7 @@ jobs:
           verify_app_repair_domain_v2_contract "$repair_base"
           verify_protected_release_contract "$repair_base"
           test "$validation_sha" = "$source_sha"
-          test "$documentation_validation_sha" = "$repair_base"
+          test "$documentation_validation_sha" = "$source_sha"
           [[ "$validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
           validation_run_id="${BASH_REMATCH[1]}"
           validation_job_id="${BASH_REMATCH[2]}"
@@ -498,30 +520,8 @@ jobs:
             '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Flutter quality checks (non-publishing)")] | length) == 1' \
             <<< "$validation_jobs_json" >/dev/null
 
-          [[ "$documentation_validation" =~ ^([0-9]{8,})[[:space:]]*/[[:space:]]*([0-9]{8,})[[:space:]]*/[[:space:]]*SUCCESS$ ]]
-          documentation_run_id="${BASH_REMATCH[1]}"
-          documentation_job_id="${BASH_REMATCH[2]}"
-          documentation_run_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$documentation_run_id"
-          documentation_run_json="$(curl --fail --silent --show-error \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "$documentation_run_url")"
-          jq -e \
-            --argjson expected_run_id "$documentation_run_id" \
-            --arg documentation_sha "$documentation_validation_sha" \
-            '.id == $expected_run_id and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/documentation-validation.yml" and .head_branch == "main" and .head_sha == $documentation_sha and .event == "push"' \
-            <<< "$documentation_run_json" >/dev/null
-          documentation_jobs_json="$(curl --fail --silent --show-error \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "$documentation_run_url/jobs?per_page=100")"
-          jq -e \
-            --argjson expected_run_id "$documentation_run_id" \
-            --argjson expected_job_id "$documentation_job_id" \
-            '([.jobs[] | select(.id == $expected_job_id and .run_id == $expected_run_id and .status == "completed" and .conclusion == "success" and .name == "Markdown references and checker tests")] | length) == 1' \
-            <<< "$documentation_jobs_json" >/dev/null
+          test "$documentation_validation" = "$validation"
+          test "$documentation_validation_sha" = "$source_sha"
 
           if [ "$task_state" = "READY_FOR_BUILD_COMMAND" ]; then
             test "$retry" = "NO"
@@ -629,16 +629,14 @@ jobs:
           echo "source_sha=$expected_sha" >> "$GITHUB_OUTPUT"
           echo "source_tree_sha=$current_source_tree_sha" >> "$GITHUB_OUTPUT"
           echo "task_id=$task_id" >> "$GITHUB_OUTPUT"
-          echo "Validated task $task_id on current main SHA $expected_sha; task source SHA $source_sha passed exact Source Validation run/job $validation_run_id/$validation_job_id with all filtered source paths unchanged, and Documentation Validation run/job $documentation_run_id/$documentation_job_id passed on repair base $repair_base."
+          echo "Validated active task $task_id against successful unified validation on current main SHA $expected_sha. Source and documentation evidence are one combined run/job."
 
   build:
     # APP_RELEASE_BUILD_AUTHORITY_V1_START
     needs: preflight
     if: >-
       needs.preflight.result == 'success'
-      && github.event.issue.user.login == github.repository_owner
-      && github.event.issue.title == 'JE X FYZ — EKSEKUSI BUILD APP TRIGGER'
-      && contains(github.event.issue.body, 'JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1')
+      && needs.preflight.outputs.task_id != ''
     outputs:
       app_version: ${{ steps.release_metadata.outputs.app_version }}
     runs-on: ubuntu-24.04

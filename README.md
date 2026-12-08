@@ -13,12 +13,14 @@ JE X FYZ is the Flutter companion application and ESP32-C3 firmware repository.
 - `.agents/skills/` — canonical skills; matching `.github/skills/` files are byte-identical mirrors.
 - `scripts/` and `tests/` — repository validation and maintainer tooling.
 
-## Shared execution lanes
+## One owner-facing workflow — DEC-JE-026
 
-- All three Child conversations have full-repository read access.
-- **Diskusi!** owns decisions, discussion, approved task packets and durable memory/checkpoint/status writes. It does not implement or run builds.
-- **Eksekusi Code Full!** implements its exact task-scoped repository work package.
-- **Eksekusi Build App!** remains Child-local and runs its own Flutter/Android QC and artifact task. It may make minimum evidence-led repairs only within exact task `WRITE_OBJECTIVE`/`WRITE_SCOPE`; `WRITE_SCOPE=NONE` is run-only and a non-empty scope has a task-declared retry cap (default 3).
+JE uses one project conversation for discussion, implementation, validation, signed build/release and follow-up. The owner makes one request; the assistant handles task scope and internal records, source/tests, workflow diagnosis, automated validation and delivery.
+
+The single Validation Only workflow runs Flutter, repository/task-slot and Markdown checks together. A successful validation event automatically starts the existing guarded signed Release only when the active task handoff is deliberately recorded. No separate executor chat, owner-created issue or copied SHA is required. Git/Actions provenance remains an internal integrity control.
+
+The existing release guards, signing identity, source archive parity, BLE/P1, OTA, Firmware, security and physical-safety limits remain binding. CI does not prove hardware or OEM behavior.
+
 
 The Parent Brain package is the single authorization for its enumerated multi-repository paths; do not request duplicate local approval. Task-scoped writes, product invariants and separate high-impact gates remain mandatory.
 

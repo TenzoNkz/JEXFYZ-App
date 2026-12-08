@@ -43,92 +43,44 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertIn("working-directory: app/android", content)
         self.assertNotIn("working-directory: android", content)
 
-    def test_release_pipeline_remains_owner_issue_gated(self):
+    def test_release_pipeline_runs_only_after_successful_owner_validation(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("github.event.issue.user.login == github.repository_owner", content)
-        self.assertIn("JE X FYZ — EKSEKUSI BUILD APP TRIGGER", content)
+        self.assertIn("workflow_run:", content)
+        self.assertIn("JE X FYZ — Validation Only", content)
+        self.assertIn("github.event.workflow_run.actor.login == github.repository_owner", content)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", content)
         self.assertIn("permissions: {}", content)
         self.assertIn("contents: write", content)
 
 
-    def test_signed_release_trigger_requires_a_fresh_owner_issue_with_task_and_sha(self):
+    def test_signed_release_uses_workflow_run_and_no_manual_issue(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        trigger = re.search(r"(?ms)^on:\n(.*?)^permissions:", content)
+        trigger = re.search(r"(?ms)^on:\\n(.*?)^permissions:", content)
         self.assertIsNotNone(trigger)
-        self.assertRegex(trigger.group(1), r"(?m)^  issues:\n    types:\n      - opened$")
-        self.assertNotRegex(trigger.group(1), r"(?m)^  (?:push|pull_request|workflow_dispatch|workflow_run):")
-        self.assertNotIn("      - reopened", trigger.group(1))
-        preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
-        self.assertIn("trap 'failure_code=$?;", preflight)
-        self.assertIn("PRE-FLIGHT FAILURE exit=%s line=%s command=%q", preflight)
-        self.assertIn('"$LINENO" "$BASH_COMMAND"', preflight)
-        self.assertIn("BUILD_APP_MARKER_DIAGNOSTIC length=%s value=%q task=%q", preflight)
+        self.assertIn("workflow_run:", trigger.group(1))
+        self.assertIn("JE X FYZ — Validation Only", trigger.group(1))
+        self.assertIn("      - completed", trigger.group(1))
+        self.assertIn("      - main", trigger.group(1))
+        self.assertNotRegex(trigger.group(1), r"(?m)^  issues:")
+        self.assertNotRegex(trigger.group(1), r"(?m)^  workflow_dispatch:")
+        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
         for required in (
-            "github.event.issue.user.login == github.repository_owner",
-            "TASK_ID=",
-            "EXPECTED_SOURCE_SHA=",
-            "parse_issue_trigger()",
-            'trigger_values="$(parse_issue_trigger "$ISSUE_BODY")"',
-            "marker_count=",
-            "task_line_count=",
-            "source_line_count=",
-            'test "$expected_sha" = "$current_main_sha"',
+            "VALIDATION_RUN_ID:",
+            "VALIDATION_SHA:",
+            "VALIDATION_CONCLUSION:",
+            "VALIDATION_ACTOR:",
+            'test "$VALIDATION_SHA" = "$expected_sha"',
             'python3 scripts/check_task_slots.py',
-            "fetch-depth: 0",
+            "git diff-tree --no-commit-id --name-only -r",
+            "brain/operations/CHAT_TRANSFER.md",
+            "brain/operations/00_WORK_STATUS.md",
+            "workflow_run_url=",
+            "Flutter quality checks (non-publishing)",
         ):
             self.assertIn(required, preflight)
-
-    def _run_issue_trigger_parser(self, body: str):
-        content = WORKFLOW.read_text(encoding="utf-8")
-        parser_match = re.search(
-            r"(?ms)^          parse_issue_trigger\(\) \{\n.*?^          \}\n",
-            content,
-        )
-        self.assertIsNotNone(parser_match, "Workflow must define the tested issue-body parser.")
-        parser_source = "\n".join(
-            line[10:] if line.startswith("          ") else line
-            for line in parser_match.group(0).splitlines()
-        )
-        command = "set -euo pipefail\n" + parser_source + '\nparse_issue_trigger "$1"'
-        return subprocess.run(
-            ["bash", "-c", command, "issue-trigger-parser-test", body],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-
-    def test_issue_trigger_parser_accepts_exactly_one_task_and_source_sha(self):
-        task_id = "JE-APP-REPAIR-TO-RELEASE-001"
-        source_sha = "a" * 40
-        body = "\n".join(
-            [
-                "JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1",
-                "TASK_ID=" + task_id,
-                "EXPECTED_SOURCE_SHA=" + source_sha,
-            ]
-        )
-        result = self._run_issue_trigger_parser(body)
-        self.assertEqual(0, result.returncode, result.stderr)
-        self.assertEqual([task_id, source_sha], result.stdout.splitlines())
-
-    def test_issue_trigger_parser_rejects_duplicate_or_malformed_fields(self):
-        marker = "JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1"
-        task = "JE-APP-REPAIR-TO-RELEASE-001"
-        sha = "a" * 40
-        invalid_bodies = {
-            "missing marker": "\n".join(["TASK_ID=" + task, "EXPECTED_SOURCE_SHA=" + sha]),
-            "duplicate marker": "\n".join([marker, marker, "TASK_ID=" + task, "EXPECTED_SOURCE_SHA=" + sha]),
-            "missing task": "\n".join([marker, "EXPECTED_SOURCE_SHA=" + sha]),
-            "duplicate task": "\n".join([marker, "TASK_ID=" + task, "TASK_ID=" + task, "EXPECTED_SOURCE_SHA=" + sha]),
-            "missing source SHA": "\n".join([marker, "TASK_ID=" + task]),
-            "duplicate source SHA": "\n".join([marker, "TASK_ID=" + task, "EXPECTED_SOURCE_SHA=" + sha, "EXPECTED_SOURCE_SHA=" + sha]),
-            "malformed task ID": "\n".join([marker, "TASK_ID=bad task", "EXPECTED_SOURCE_SHA=" + sha]),
-            "malformed source SHA": "\n".join([marker, "TASK_ID=" + task, "EXPECTED_SOURCE_SHA=ABC123"]),
-        }
-        for case, body in invalid_bodies.items():
-            with self.subTest(case=case):
-                result = self._run_issue_trigger_parser(body)
-                self.assertNotEqual(0, result.returncode, case)
+        self.assertNotIn("ISSUE_BODY", preflight)
+        self.assertNotIn("EXPECTED_SOURCE_SHA", preflight)
+        self.assertNotIn("parse_issue_trigger", preflight)
 
     def test_release_repair_scope_allows_only_the_active_status_and_checkpoint_records(self):
         content = WORKFLOW.read_text(encoding="utf-8")
@@ -239,9 +191,8 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         )
         self.assertIsNotNone(match)
         parser_source = match.group(1)
-        self.assertIn(r"printf -v markdown_tick '\x60'", parser_source)
-        self.assertIn(chr(36) + '{#markdown_tick}" -ne 1', parser_source)
-        self.assertIn("$'\\x60'", parser_source)
+        self.assertIn("printf -v markdown_tick", parser_source)
+        self.assertIn("slot_pattern=", parser_source)
 
         ready = (
             "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — "
@@ -562,7 +513,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         ):
             self.assertIn(protected_marker, workflow)
         for protected_step in (
-            "Verify owner trigger, task state and exact-SHA Source Validation",
+            "Verify successful unified validation and active task",
             "Prepare production release signing",
             "Build latest release APK",
             "Enforce V1/V2/V3 APK signing",
@@ -607,25 +558,27 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
                 "YAML run-block heredoc content must retain ten spaces of YAML indentation: " + repr(line),
             )
 
-    def test_signed_release_preflight_verifies_documentation_validation_run_and_job(self):
+    def test_unified_validation_runs_flutter_repository_and_markdown_checks_in_one_job(self):
+        validation = VALIDATION_WORKFLOW.read_text(encoding="utf-8")
+        documentation = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "documentation-validation.yml").read_text(encoding="utf-8")
+        self.assertIn("Run repository, task-slot and Markdown checks", validation)
+        self.assertIn("tests/repository", validation)
+        self.assertIn("scripts/check_markdown_links.py", validation)
+        self.assertIn("scripts/check_task_slots.py", validation)
+        self.assertIn("documentation-validation.yml", validation)
+        self.assertIn("workflow_dispatch:", documentation)
+        self.assertNotIn("push:", documentation)
+
+    def test_signed_release_uses_one_validation_run_for_source_and_documentation(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
-        for required in (
-            "Documentation Validation run/job/result",
-            "Documentation Validation exact SHA",
-            'test "$documentation_validation_sha" = "$repair_base"',
-            "/actions/runs/$documentation_run_id",
-            "/jobs?per_page=100",
-            '.path == ".github/workflows/documentation-validation.yml"',
-            '.head_branch == "main"',
-            '.head_sha == $documentation_sha',
-            '.status == "completed"',
-            '.conclusion == "success"',
-            '.event == "push"',
-            '.id == $expected_job_id',
-            '"Markdown references and checker tests"',
-        ):
-            self.assertIn(required, preflight)
+        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
+        self.assertIn('test "$documentation_validation" = "$validation"', preflight)
+        self.assertIn('test "$documentation_validation_sha" = "$source_sha"', preflight)
+        self.assertIn('test "$validation_sha" = "$source_sha"', preflight)
+        self.assertIn("workflow_run_url=", preflight)
+        self.assertIn('.path == ".github/workflows/jexfyz-app-validation.yml"', preflight)
+        self.assertNotIn("documentation_run_id=", preflight)
+        self.assertNotIn(".github/workflows/documentation-validation.yml", preflight)
 
     def test_documentation_only_commits_do_not_invalidate_source_validation(self):
         content = WORKFLOW.read_text(encoding="utf-8")
@@ -638,26 +591,23 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
         self.assertIn('app/lib app/test app/assets', preflight)
         self.assertIn('tests/repository', preflight)
 
-    def test_signed_release_preflight_verifies_exact_sha_source_validation_api(self):
+    def test_signed_release_verifies_the_current_unified_validation_event(self):
         content = WORKFLOW.read_text(encoding="utf-8")
-        preflight = content.split("  preflight:\n", 1)[1].split("\n  build:\n", 1)[0]
+        preflight = content.split("  preflight:\\n", 1)[1].split("\\n  build:\\n", 1)[0]
         for required in (
             "actions: read",
             "contents: read",
-            "Source Validation run/job",
-            'test "$validation_sha" = "$source_sha"',
-            'git merge-base --is-ancestor "$source_sha" "$expected_sha"',
-            'git diff --quiet "$source_sha" "$expected_sha" --',
-            "app/android scripts tests/repository",
-            "/actions/runs/$validation_run_id",
+            "VALIDATION_RUN_ID",
+            "VALIDATION_SHA",
+            'test "$VALIDATION_CONCLUSION" = "success"',
+            'test "$VALIDATION_SHA" = "$expected_sha"',
+            "/actions/runs/$VALIDATION_RUN_ID",
             "/jobs?per_page=100",
-            '.path == ".github/workflows/jexfyz-app-validation.yml"',
+            '.head_sha == $expected_sha',
             '.head_branch == "main"',
-            '.head_sha == $validation_sha',
             '.status == "completed"',
             '.conclusion == "success"',
-            ".event == \"push\"",
-            ".id == $expected_job_id",
+            '.path == ".github/workflows/jexfyz-app-validation.yml"',
         ):
             self.assertIn(required, preflight)
 
@@ -1533,7 +1483,7 @@ echo 'Gradle 9.3.1'
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
 
 
-    def test_code_full_one_prompt_completion_contract_is_consistent(self):
+    def test_single_conversation_owns_the_complete_implementation_to_release_flow(self):
         root = Path(__file__).resolve().parents[2]
         master = (root / "brain/policy/MASTER_POLICY.md").read_text(encoding="utf-8")
         operating = (root / "brain/policy/OPERATING_MODEL.md").read_text(encoding="utf-8")
@@ -1543,49 +1493,43 @@ echo 'Gradle 9.3.1'
         checkpoint = (root / "brain/operations/CHAT_TRANSFER.md").read_text(encoding="utf-8")
         decision_index = (root / "brain/registries/decisions/README.md").read_text(encoding="utf-8")
 
-        code_starter = starter.split("## 2. Eksekusi Code Full!", 1)[1].split("## 3. Eksekusi Build App!", 1)[0]
-        self.assertIn("Eksekusi Code Full!", code_starter)
-        self.assertIn("COUNTER: 1/10.", code_starter)
-        for document in (master, operating, rules, code_starter, template):
-            self.assertIn("one initial", document.lower())
-            self.assertIn("CODE_WORK_PACKAGE", document)
-        self.assertIn("Documentation Validation", code_starter)
-        self.assertIn("Flutter Source Validation", code_starter)
-        self.assertIn("same exact SHA", code_starter)
-        self.assertIn("exact MODIFY/ADD/DELETE allowlist", template)
+        self.assertIn("DEC-JE-026", master)
+        self.assertIn("one owner-facing conversation", master.lower())
+        self.assertIn("Perbaiki!", starter)
+        self.assertNotIn("Eksekusi Code Full!", starter)
+        self.assertNotIn("Eksekusi Build App!", starter)
+        for document in (master, operating, rules, starter):
+            combined = document.lower()
+            self.assertTrue(any(term in combined for term in ("owner does not", "never ask the owner", "do not ask the owner")))
+            self.assertIn("SHA", document)
+        self.assertIn("CODE_WORK_PACKAGE", template)
         self.assertIn("JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001", checkpoint)
-        self.assertIn("#dec-je-025-one-prompt-autonomous-completion-for-code-full-and-build-app-2026-12-08", decision_index)
+        self.assertIn("DEC-JE-026", decision_index)
 
-    def test_build_app_one_prompt_v2_loop_has_no_in_domain_handback(self):
+    def test_automatic_signed_release_keeps_v2_repairs_and_existing_release_guards(self):
         root = Path(__file__).resolve().parents[2]
         master = (root / "brain/policy/MASTER_POLICY.md").read_text(encoding="utf-8")
         operating = (root / "brain/policy/OPERATING_MODEL.md").read_text(encoding="utf-8")
         rules = (root / "brain/policy/CHAT_RULES.md").read_text(encoding="utf-8")
-        starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
         template = (root / "docs/templates/BUILD_APP_TASK_TEMPLATE.md").read_text(encoding="utf-8")
         notes = (root / "docs/validation/APP_BUILD_NOTES.md").read_text(encoding="utf-8")
-
-        build_starter = starter.split("## 3. Eksekusi Build App!", 1)[1]
-        self.assertIn("Eksekusi Build App!", build_starter)
-        self.assertIn("COUNTER: 1/10.", build_starter)
-        for document in (master, operating, rules, build_starter, template, notes):
+        for document in (master, operating, rules, template, notes):
             self.assertIn("APP_REPAIR_DOMAIN_V2", document)
-            self.assertIn("one initial", document.lower())
-        phrases = (
-            "must not be handed back", "never handed back",
-            "without returning fixable v2 failures", "never hand one back",
-            "do not hand a v2 failure", "is not handed back",
-        )
-        for document in (master, operating, rules, build_starter, template, notes):
-            self.assertTrue(any(phrase in document.lower() for phrase in phrases))
-        self.assertIn("signed Build App workflow itself", master)
-        self.assertIn("signed Build App workflow", build_starter)
-        self.assertIn("fresh owner-authored issue", template)
-        self.assertIn("MAX_REPAIR_CYCLES=UNBOUNDED", build_starter)
+            combined = document.lower()
+            self.assertTrue(any(term in combined for term in ("owner never", "owner does not", "never ask the owner", "do not ask the owner")))
+            self.assertTrue(any(term in combined for term in ("no manual issue", "no manual build issue", "no owner issue", "no owner-authored issue")))
+        for document in (master, operating, rules, template, notes):
+            self.assertTrue(any(phrase in document.lower() for phrase in (
+                "must not be handed back", "never handed back",
+                "without returning fixable v2 failures", "never hand one back",
+                "do not hand a v2 failure", "is not handed back",
+            )))
+        self.assertIn("same unified validation run/job", template)
+        self.assertIn("workflow_run", notes)
+        self.assertNotIn("fresh owner-authored issue", template)
+        self.assertIn("MAX_REPAIR_CYCLES=UNBOUNDED", template)
         self.assertIn("WRITE_SCOPE=NONE", template)
-        self.assertIn("historical finite", template.lower())
-        self.assertNotIn("Workflow-definition defects route to Diskusi/Code Full", notes)
-        self.assertNotIn("Build App must not modify its own signed Release workflow", notes)
+        self.assertIn("frozen V2 classifier", template)
 
     def test_build_app_genuine_blocker_rule_does_not_classify_v2_workflow_bugs_as_blockers(self):
         root = Path(__file__).resolve().parents[2]
@@ -1596,36 +1540,29 @@ echo 'Gradle 9.3.1'
             self.assertIn("A workflow defect by itself is not a blocker", document)
             self.assertIn("exact failing run/job/step", document.lower())
 
-    def test_one_prompt_starters_keep_separate_counter_and_lane_boundaries(self):
+    def test_only_one_short_owner_starter_is_published(self):
         root = Path(__file__).resolve().parents[2]
         starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
-        code = starter.split("## 2. Eksekusi Code Full!", 1)[1].split("## 3. Eksekusi Build App!", 1)[0]
-        build = starter.split("## 3. Eksekusi Build App!", 1)[1]
-        self.assertIn("~~~text", code[:60])
-        self.assertIn("Eksekusi Code Full!", code[:80])
-        self.assertIn("~~~text", build[:60])
-        self.assertIn("Eksekusi Build App!", build[:80])
-        self.assertIn("Code Full counter independent", code)
-        self.assertIn("Build App counter independent", build)
-        self.assertIn("must not create the Build App trigger issue", code)
-        self.assertIn("deliberate lane transition", code)
-        self.assertIn("must complete the linked signed-release task", build)
-        self.assertIn("fresh owner-authored issue", build)
+        self.assertIn("## 1. Perbaiki!", starter)
+        self.assertIn("~~~text\\nPerbaiki!", starter)
+        self.assertNotIn("Eksekusi Code Full!", starter)
+        self.assertNotIn("Eksekusi Build App!", starter)
+        self.assertIn("manual GitHub issues", starter)
+        self.assertIn("SHA/tree/blob/run/job IDs", starter)
 
-
-    def test_current_project_memory_points_to_dec_je_025_and_the_existing_build_task(self):
+    def test_current_project_memory_points_to_dec_je_026_single_conversation(self):
         root = Path(__file__).resolve().parents[2]
         memory = (root / "brain/memory/MEMORY_INDEX.md").read_text(encoding="utf-8")
         state = (root / "brain/memory/PROJECT_STATE.md").read_text(encoding="utf-8")
         handover = (root / "brain/memory/HANDOVER.md").read_text(encoding="utf-8")
         changelog = (root / "brain/memory/CHANGELOG.md").read_text(encoding="utf-8")
 
-        self.assertIn("DEC-BRAIN-024 / DEC-JE-025", memory)
-        self.assertIn("JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001", state)
-        self.assertIn("JE-APP-HOME-ICON-QUALITY-RELEASE-001", state)
+        self.assertIn("DEC-BRAIN-024 / DEC-JE-026", memory)
+        self.assertIn("DEC-JE-026", state)
+        self.assertIn("JE-APP-HOME-VOLTAGE-INNER-ENERGY-005", state)
         self.assertIn("APP_REPAIR_DOMAIN_V2", state)
-        self.assertIn("one initial code full command", changelog.lower())
-        self.assertIn("one initial build app command", changelog.lower())
+        self.assertIn("single owner-facing conversation", changelog.lower())
+        self.assertIn("workflow_run", changelog.lower())
         self.assertIn("No fixable V2 failure is returned to Code Full or Diskusi.", handover)
         self.assertNotIn("BUILD_APP_TASK = NONE", handover.split("## Latest Diskusi revalidation", 1)[0])
 

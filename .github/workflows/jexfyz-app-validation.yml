@@ -9,16 +9,23 @@ on:
       - ".github/workflows/jexfyz-app-validation.yml"
       - ".github/workflows/jexfyz-app-build-trigger.yml"
       - ".github/workflows/jexfyz-app-debug-build.yml"
-      # Includes native sources, manifests, Gradle configuration and local wrapper runtime.
-      - "app/android/**"
-      - "app/android/gradle/**"
+      - ".github/workflows/documentation-validation.yml"
+      - ".gitignore"
+      - "*.md"
+      - "**/*.md"
+      - "*.markdown"
+      - "**/*.markdown"
+      - ".agents/**"
+      - ".github/skills/**"
+      - "AGENTS.md"
+      - "brain/**"
+      - "docs/**"
       - "scripts/**"
       - "tests/repository/**"
+      - "app/android/**"
       - "app/analysis_options.yaml"
       - "app/pubspec.yaml"
       - "app/pubspec.lock"
-      - "docs/templates/BUILD_APP_TASK_TEMPLATE.md"
-      - "docs/validation/APP_BUILD_NOTES.md"
       - "app/lib/**"
       - "app/test/**"
       - "app/assets/**"
@@ -124,6 +131,18 @@ jobs:
           set -euo pipefail
           flutter test
 
+      - name: Run repository, task-slot and Markdown checks
+        id: repository_checks
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: .
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts python3 -m unittest discover -s tests/repository -p 'test_*.py' -v
+          python3 scripts/check_markdown_links.py
+          python3 scripts/check_task_slots.py
+
       - name: Summarize validation results
         if: ${{ always() }}
         shell: bash
@@ -133,6 +152,7 @@ jobs:
           FORMATTER_OUTCOME: ${{ steps.formatter.outcome }}
           ANALYZER_OUTCOME: ${{ steps.analyzer.outcome }}
           FLUTTER_TESTS_OUTCOME: ${{ steps.flutter_tests.outcome }}
+          REPOSITORY_OUTCOME: ${{ steps.repository_checks.outcome }}
         run: |
           set -euo pipefail
 
@@ -147,10 +167,11 @@ jobs:
             echo "| Dart formatter (read-only) | $FORMATTER_OUTCOME |"
             echo "| Flutter analyzer | $ANALYZER_OUTCOME |"
             echo "| Flutter tests | $FLUTTER_TESTS_OUTCOME |"
+            echo "| Repository / task-slot / Markdown checks | $REPOSITORY_OUTCOME |"
           } >> "$GITHUB_STEP_SUMMARY"
 
           failed=0
-          for outcome in "$DEPENDENCIES_OUTCOME" "$FORMATTER_OUTCOME" "$ANALYZER_OUTCOME" "$FLUTTER_TESTS_OUTCOME"; do
+          for outcome in "$DEPENDENCIES_OUTCOME" "$FORMATTER_OUTCOME" "$ANALYZER_OUTCOME" "$FLUTTER_TESTS_OUTCOME" "$REPOSITORY_OUTCOME"; do
             if [[ "$outcome" != "success" ]]; then
               failed=1
             fi
