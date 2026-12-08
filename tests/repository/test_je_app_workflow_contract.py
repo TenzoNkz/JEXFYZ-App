@@ -1554,7 +1554,7 @@ echo 'Gradle 9.3.1'
         self.assertIn("same exact SHA", code_starter)
         self.assertIn("exact MODIFY/ADD/DELETE allowlist", template)
         self.assertIn("JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001", checkpoint)
-        self.assertIn("#dec-je-025--one-prompt-autonomous-completion-for-code-full-and-build-app-2026-12-08", decision_index)
+        self.assertIn("#dec-je-025-one-prompt-autonomous-completion-for-code-full-and-build-app-2026-12-08", decision_index)
 
     def test_build_app_one_prompt_v2_loop_has_no_in_domain_handback(self):
         root = Path(__file__).resolve().parents[2]
