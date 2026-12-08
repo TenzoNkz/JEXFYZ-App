@@ -203,9 +203,17 @@ class _VoltageOccupancyComparator extends LocalFileComparator {
           reason: 'The visible bolt must remain centered in the 38 dp tile.',
         );
         expect(left, greaterThan(0), reason: 'The left edge must not clip.');
-        expect(right, lessThan(tileLogicalSize), reason: 'The right edge must not clip.');
+        expect(
+          right,
+          lessThan(tileLogicalSize),
+          reason: 'The right edge must not clip.',
+        );
         expect(top, greaterThan(0), reason: 'The top edge must not clip.');
-        expect(bottom, lessThan(tileLogicalSize), reason: 'The bottom edge must not clip.');
+        expect(
+          bottom,
+          lessThan(tileLogicalSize),
+          reason: 'The bottom edge must not clip.',
+        );
         expect(
           verticalOccupancy,
           inInclusiveRange(.80, .93),

@@ -71,6 +71,12 @@
 - Root cause is confirmed from live file read-back: the tail contained the non-Dart strings `Formatted 1 file (1 changed) in 0.01 seconds.` and `===== `. Both are removed; the source file again ends with the closing brace of `_homeIconFixture`.
 - Documentation Validation on the preceding SHA succeeded, but this correction will be combined with the checkpoint update so both Documentation and Source Validation run on the same new exact SHA. No gate is weakened; task remains IN_PROGRESS and Build App remains NONE.
 
+### Canonical formatter correction — 2026-12-08 — Code Full PROMPT 4/10
+
+- Exact-SHA Source Validation run `48037390833` / job `147377554381` on `68f0c35db7974d800bc021444f2451e8b660f4ac`: locked dependencies SUCCESS; analyzer SUCCESS (only existing info-level diagnostics); Flutter tests `374/374` PASS including both goldens and pixel occupancy. The sole failing gate is read-only Dart formatter, which identifies one final line-wrap change in `app/test/jex_animated_icon_test.dart`.
+- The canonical output from the workflow's `dart format --output=show` diagnostic is being applied with the diagnostic footer explicitly excluded. No assertions, widget sizes, raster thresholds, geometry or semantic checks are changed.
+- Documentation Validation remains SUCCESS on this same source SHA `68f0c35db7974d800bc021444f2451e8b660f4ac`; a new same-SHA pair will run after this canonical formatting correction.
+
 ### CODE_WORK_PACKAGE — JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001 — Harden one-prompt autonomous Code Full and Build App execution
 
 - **Status:** COMPLETED.
