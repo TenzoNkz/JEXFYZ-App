@@ -9,45 +9,8 @@
 - **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004`; exact-SHA Source + Documentation Validation both terminal SUCCESS on `f457549fcd4285b61c7317d1f6aae324d7aef8a3`. The Voltage peer-size painter/goldens were not changed.
 - **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`; V2 ACTIVE, zero repair cycles, retry NO, failure NONE. Prior task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` / issue #64 remains blocked immutable history.
 
-### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001 — signed Release of the recertified Home Voltage peer-size icon
-
-- Status: READY_FOR_BUILD_COMMAND
-- Linked Code Work Package: JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004 — COMPLETED.
-- Owner authorization: DEC-BRAIN-024
-- Build mode: SIGNED_GITHUB_RELEASE
-- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
-- Repair domain activation state: ACTIVE
-- REPAIR_CYCLES_USED: 0
-- Exact source SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
-- Exact recursive source tree SHA: fc97f63f133613d1679d561316a6c3533baabf20
-- Recursive source tree inventory: 362 entries; 249 tracked blobs; truncated=false.
-- Source Validation run/job/result: 48079374179 / 147522900179 / SUCCESS
-- Source Validation exact SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
-- Documentation Validation run/job/result: 48079374239 / 147522901057 / SUCCESS
-- Documentation Validation exact SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
-- REPAIR_BASE_SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
-- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix evidenced App build/QC/source/native/Gradle or delivery failures without changing product requirements or weakening gates.
-- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
-- MAX_REPAIR_CYCLES: UNBOUNDED
-- REPAIR_RETRY_ENABLED: NO
-- REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001-REPAIR
-- Failing step record: NONE
-- Trigger workflow: .github/workflows/jexfyz-app-build-trigger.yml — owner-authored issue-open event only.
-- Trigger title: JE X FYZ — EKSEKUSI BUILD APP TRIGGER
-- Fresh owner issue body, to be created only by the separate Build App lane after re-fetching live main:
-  ~~~text
-  JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1
-  TASK_ID=JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001
-  EXPECTED_SOURCE_SHA=<live main HEAD fetched immediately before issue creation>
-  ~~~
-- Initial task invariant: READY_FOR_BUILD_COMMAND; V2 ACTIVE; REPAIR_CYCLES_USED=0; REPAIR_RETRY_ENABLED=NO; Failing step record=NONE. Do not create an issue here, reuse issue #64 or trigger any build from Code Full.
-- V2 authority: use the existing frozen APP_REPAIR_DOMAIN_V2 classifier independently enforced in scripts/check_task_slots.py and the signed Build App workflow. Do not alter the classifier, preflight, validation paths, owner/task/SHA gates, immutable action pins, least-privilege permissions or Release-integrity checks.
-- V2 protected exclusions: Firmware/hardware; protected BLE/P1 protocol/security and central app/lib/main.dart command/session owner; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permissions/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device/physical/serial/GPIO/flashing operations; unrelated paths; and every DELETE operation. Metadata writes remain MODIFY-only.
-- Repair protocol: inspect real Build App run/job/step logs; repair only evidence-backed failures inside the fixed V2 domain; retain this REPAIR_BASE_SHA; increment repair cycles only for distinct implementation-bearing commits with this exact task marker; add regression coverage; enforce full base-to-HEAD and per-commit scope; rerun read-only Source Validation on each repair SHA; create a new owner-authored issue only after exact-SHA SUCCESS; continue until the existing jexfyz-latest Release and both downloaded assets verify or a genuine blocker remains. Never hand a fixable V2 failure back to Code Full/Diskusi or retry unchanged failures.
-- Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify official signer/certificate V1/V2/V3, archive/source parity, tag target, asset counts/sizes/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or other channel.
-- Required provenance: same-SHA Source Validation and Documentation Validation above. Source Validation used Flutter 3.47.2 / Dart 3.13.2, locked dependencies, formatter 64 files / 0 changed, analyzer terminal SUCCESS (158 informational diagnostics; zero warnings/errors), and 374/374 Flutter tests PASS. Documentation Validation passed 130/130 repository Python tests and checked 149 Markdown files with no broken local links/heading fragments.
-- Code Full handoff: implementation/source changes limited to the peer-raster repository contract test; the already corrected painter, Home caller, Flutter peer test and dark/light goldens are unchanged. No owner issue, APK build, signing or Release action was performed by Code Full.
-
+### BUILD_APP_TASK — NONE
+- Status: `NONE`
 ### BLOCKED BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001 — preflight rejected unvalidated documentation descendants
 
 - Status: BLOCKED — preflight provenance blocker; no Android build, signing, APK, or Release action occurred.
@@ -1589,3 +1552,59 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 ## Conversation prompt-counter handoff rule — Parent policy 2026-12-01
 
 Each Child subchat (Diskusi!, Eksekusi Code Full!, Eksekusi Build App!) has its own 10-user-message counter. Count one per separately submitted owner message; assistant/tool messages are excluded. The starter-paste message is 1/10. Every assistant response must end with `PROMPT n/10 — STATUS`. Warn at 8, prepare a complete transfer at 9 and close/handoff at 10. Transfer records the source count and current task/evidence state; the new subchat starts at 1/10. If the count is not verifiable, mark UNVERIFIED; do not guess. This is a workflow guard, not a platform-enforced guarantee against lag or force-close.
+
+## Completed Build App task record — JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001 — PROMPT 2/10 — 2026-12-08
+
+### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001 — signed Release of the recertified Home Voltage peer-size icon
+
+- Status: COMPLETED
+- Linked Code Work Package: JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004 — COMPLETED.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
+- Exact recursive source tree SHA: fc97f63f133613d1679d561316a6c3533baabf20
+- Recursive source tree inventory: 362 entries; 249 tracked blobs; truncated=false.
+- Source Validation run/job/result: 48079374179 / 147522900179 / SUCCESS
+- Source Validation exact SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
+- Documentation Validation run/job/result: 48079374239 / 147522901057 / SUCCESS
+- Documentation Validation exact SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
+- REPAIR_BASE_SHA: f457549fcd4285b61c7317d1f6aae324d7aef8a3
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix evidenced App build/QC/source/native/Gradle or delivery failures without changing product requirements or weakening gates.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001-REPAIR
+- Failing step record: NONE — all workflow jobs and steps completed successfully.
+- Trigger workflow: .github/workflows/jexfyz-app-build-trigger.yml — owner-authored issue-open event only.
+- Trigger title: JE X FYZ — EKSEKUSI BUILD APP TRIGGER
+- Consumed owner issue #65 body, created by the Build App lane against live main:
+  ~~~text
+  JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1
+  TASK_ID=JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001
+  EXPECTED_SOURCE_SHA=1cc6bad74bc72f44734c874c0f62c67848adfd93
+  ~~~
+- Initial task invariant was satisfied: READY_FOR_BUILD_COMMAND; V2 ACTIVE; REPAIR_CYCLES_USED=0; REPAIR_RETRY_ENABLED=NO; Failing step record=NONE. Final task state is COMPLETED; no repair was needed. Do not create an issue here, reuse issue #64 or trigger any build from Code Full.
+- V2 authority: use the existing frozen APP_REPAIR_DOMAIN_V2 classifier independently enforced in scripts/check_task_slots.py and the signed Build App workflow. Do not alter the classifier, preflight, validation paths, owner/task/SHA gates, immutable action pins, least-privilege permissions or Release-integrity checks.
+- V2 protected exclusions: Firmware/hardware; protected BLE/P1 protocol/security and central app/lib/main.dart command/session owner; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permissions/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device/physical/serial/GPIO/flashing operations; unrelated paths; and every DELETE operation. Metadata writes remain MODIFY-only.
+- Repair protocol: inspect real Build App run/job/step logs; repair only evidence-backed failures inside the fixed V2 domain; retain this REPAIR_BASE_SHA; increment repair cycles only for distinct implementation-bearing commits with this exact task marker; add regression coverage; enforce full base-to-HEAD and per-commit scope; rerun read-only Source Validation on each repair SHA; create a new owner-authored issue only after exact-SHA SUCCESS; continue until the existing jexfyz-latest Release and both downloaded assets verify or a genuine blocker remains. Never hand a fixable V2 failure back to Code Full/Diskusi or retry unchanged failures.
+- Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify official signer/certificate V1/V2/V3, archive/source parity, tag target, asset counts/sizes/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or other channel.
+- Required provenance: same-SHA Source Validation and Documentation Validation above. Source Validation used Flutter 3.47.2 / Dart 3.13.2, locked dependencies, formatter 64 files / 0 changed, analyzer terminal SUCCESS (158 informational diagnostics; zero warnings/errors), and 374/374 Flutter tests PASS. Documentation Validation passed 130/130 repository Python tests and checked 149 Markdown files with no broken local links/heading fragments.
+- Code Full handoff: implementation/source changes limited to the peer-raster repository contract test; the already corrected painter, Home caller, Flutter peer test and dark/light goldens are unchanged. No owner issue, APK build, signing or Release action was performed by Code Full.
+
+### Final Build App execution evidence
+
+- **Owner trigger:** issue #65, authored by repository owner `TenzoNkz`, exact title `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`, marker `JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1`, exact task ID `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`, expected source SHA `1cc6bad74bc72f44734c874c0f62c67848adfd93`. Issue event consumed once; previous issues #52/#53/#54/#55/#64 were not reused.
+- **Workflow:** `.github/workflows/jexfyz-app-build-trigger.yml`; run [48082947610](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/48082947610) — terminal SUCCESS. Preflight job `147535612168`, build job `147535844538`, publisher job `147543018533` all terminal SUCCESS; no failed steps.
+- **V2 preflight proof:** active task and status-row parity passed; task's validated source SHA `f457549fcd4285b61c7317d1f6aae324d7aef8a3` is an ancestor of expected current-main build SHA `1cc6bad74bc72f44734c874c0f62c67848adfd93`; only the two permitted status/checkpoint metadata descendants differ. Source Validation run/job `48079374179/147522900179` and Documentation Validation run/job `48079374239/147522901057` both terminal SUCCESS on exact source SHA `f457549fcd4285b61c7317d1f6aae324d7aef8a3`; original `REPAIR_BASE_SHA` retained. Both run/job identities and exact SHA were read-back verified via GitHub Actions API.
+- **Build gates:** Java 17, Flutter 3.47.2 / Dart 3.13.2, Gradle 9.3.1, toolchain verification, production signing material availability, architecture/security audit, locked dependency resolution, analyzer, Flutter tests `374/374 PASS`, Android `:app:testDebugUnitTest` SUCCESS, Release APK build SUCCESS. The APK was 56.2 MB at build output.
+- **Signing:** official JE X FYZ signer identity accepted; JAR/V1, APK V2 and V3 verification all SUCCESS on the generated APK and the downloaded Release APK. Signing keys, secrets and certificate material were not disclosed or changed.
+- **Release target:** existing Release ID `403010611`, tag `jexfyz-latest`, updated and published at the authorized target. Tag ref was read back as pointing to exact build source commit `1cc6bad74bc72f44734c874c0f62c67848adfd93`. Exactly two Release assets are present: one APK and one matching source archive.
+- **APK asset:** `JEXFYZ-release.apk`, asset ID `850880417`, size `56,213,595` bytes, SHA-256 `8186d1504a8a55403abbb7e66927113d4fc36d1cdaad79a029ba4c0a7b2f8798`.
+- **Source asset:** `JEXFYZ-corresponding-source.zip`, asset ID `850880416`, size `3,370,228` bytes, SHA-256 `9afc3cdc41710beb18d1e084473fc28152b4e4b96d72ea78607a1cd03bd0b41e`. Archive README binds it to exact App source SHA `1cc6bad74bc72f44734c874c0f62c67848adfd93`; ZIP integrity check passed.
+- **Downloaded-asset verification:** publisher downloaded both Release assets again. Downloaded APK SHA-256 matched the signed local APK exactly; downloaded source ZIP SHA-256 matched the packaged source archive exactly. ZIP test, source commit identity, tag target, signer identity and V1/V2/V3 checks all passed. GitHub Release API read-back confirmed asset count 2, exact names, sizes and SHA-256 digests.
+- **Repair accounting:** `REPAIR_CYCLES_USED=0`; no implementation-bearing repair commit, retry or second issue was required. No build/source failure remains open.
+- **Independent acceptance boundary:** repository peer-raster evidence remains Voltage `20×21 dp` versus six-peer median `20.5×20 dp` in both themes, within the specified 95%–105% bounds. Installation onto an owner device and OEM/whole-App visual acceptance are still NOT VERIFIED. BLE/cooler runtime, OTA, Firmware, physical/electrical/thermal testing were not performed and are not implied by the signed Release.
+
