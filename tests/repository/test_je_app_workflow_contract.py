@@ -1609,7 +1609,7 @@ echo 'Gradle 9.3.1'
         self.assertIn("Build App counter independent", build)
         self.assertIn("must not create the Build App trigger issue", code)
         self.assertIn("deliberate lane transition", code)
-        self.assertIn("complete linked signed-release task", build)
+        self.assertIn("must complete the linked signed-release task", build)
         self.assertIn("fresh owner-authored issue", build)
 
 
