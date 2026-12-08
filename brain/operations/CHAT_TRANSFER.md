@@ -908,8 +908,45 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Ordinary-push Debug run `47693685199` was SKIPPED by the workflow's no-build guard, as expected. No Build App issue, dispatch, APK, artifact or Release was created by this transfer update.
 - Historical Parent DEC-BRAIN-023 routing: Stage A remains COMPLETED; task 002 remains BLOCKED at 3/3 with retry NO; task 003 is now terminal BLOCKED. The owner subsequently transferred only the new JE parser successor package to Child Eksekusi Code Full.
 
-### BUILD_APP_TASK — NONE
-- Status: `NONE`
+### BUILD_APP_TASK — JE-APP-HOME-ICON-QUALITY-RELEASE-001 — signed GitHub Release for the validated Home icon quality update
+
+- Status: READY_FOR_BUILD_COMMAND — Code Full source implementation and exact-SHA Documentation + Source Validation closeout are verified; no Build App trigger issue has been created.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: 9c7bdf8ae6dc7838319b2d19952cc9e195c2edee
+- Exact recursive source tree SHA: e0ea2be24a50450c8bb57161744238a664576671
+- Source Validation run/job/result: 47990645596 / 147221810726 / SUCCESS
+- Source Validation exact SHA: 9c7bdf8ae6dc7838319b2d19952cc9e195c2edee
+- Documentation Validation run/job/result: 47990645653 / 147221811081 / SUCCESS
+- Documentation Validation exact SHA: 9c7bdf8ae6dc7838319b2d19952cc9e195c2edee
+- REPAIR_BASE_SHA: 9c7bdf8ae6dc7838319b2d19952cc9e195c2edee
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix concrete evidence-backed App build/QC defects while preserving every existing product, security and signed Release gate.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-HOME-ICON-QUALITY-RELEASE-001-REPAIR
+- Failing step record: NONE
+- Task/status invariant: the `BUILD_APP_TASK` status row must identify this exact task ID with `READY_FOR_BUILD_COMMAND`; the packet, status row and fresh owner issue must remain in parity.
+- Trigger workflow: `.github/workflows/jexfyz-app-build-trigger.yml`; create one fresh owner-authored issue only after reading the live `main` HEAD. `EXPECTED_SOURCE_SHA` must equal that live HEAD. The signed preflight verifies the recursive tree, active task, exact task/source identity, exact-SHA Source Validation and Documentation Validation, V2 scope, both frozen domain definitions and immutable protected Release contracts.
+- Trigger title: `JE X FYZ — EKSEKUSI BUILD APP TRIGGER`.
+- Fresh issue body (one new owner-authored issue for this attempt; do not reuse consumed issues #52, #53, #54, #55, #56, #57, #58, #59, #60 or #61):
+  ~~~text
+  JEXFYZ_EKSEKUSI_BUILD_TRIGGER_V1
+  TASK_ID=JE-APP-HOME-ICON-QUALITY-RELEASE-001
+  EXPECTED_SOURCE_SHA=<read the current live main HEAD immediately before issue creation>
+  ~~~
+- V2 implementation domain includes App-owned Dart/native sources and tests; Android/Gradle build and wrapper configuration; dependency manifests/lockfiles/toolchain only when logs prove necessity; the guarded signed Build App and read-only Source Validation workflows; repository Python/shell build scripts and contract tests; the Build App task template and validation notes; and MODIFY-only same-task handover/status records.
+- V2 protected exclusions are enforced by both classifiers: Firmware/hardware; paths/files with OTA, P1, firmware, Firebase, security, identity, signing, BLE, Bluetooth, GATT, radio or permission basenames; central `app/lib/main.dart`; security and P1 sources/tests; protected `MainActivity.kt`; Android manifest/permission/exported-component changes; Firebase credentials/config; binary assets and Android resources; signing keys/certificates/private material; generated APK/AAB/binaries; instrumentation/device/serial/GPIO/flashing/physical operations; unrelated repository files; and all DELETE operations. Only `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` are metadata-class changes and do not consume repair cycles.
+- The signed workflow independently checks the whole `REPAIR_BASE_SHA..HEAD` diff and each commit. Both the Python checker and Bash workflow domain definitions must remain byte-identical to their frozen definitions at `REPAIR_BASE_SHA`; protected signer, authority, owner/task/source-validation, immutable action-pin, permission and release-gate contracts are independently compared against the same baseline. An authorized App implementation repair commit must contain both `JE-APP-HOME-ICON-QUALITY-RELEASE-001-REPAIR` and `JE-BUILD-APP-REPAIR: JE-APP-HOME-ICON-QUALITY-RELEASE-001`.
+- `REPAIR_CYCLES_USED` equals the number of distinct implementation-bearing repair commits in `REPAIR_BASE_SHA..HEAD`. Task/status-only metadata changes and failed attempts without an implementation commit do not increment the counter. Initial Build App dispatch uses READY + retry NO + failing step NONE + cycles 0. Every repair continuation requires a concrete failed Build App run/job/step, evidence-backed change, retry YES, monotonic counter, exact task markers, and terminal exact-SHA Source Validation SUCCESS before a fresh issue.
+- Dependency/toolchain changes require a recorded failing log demonstrating necessity, the smallest viable correction, reproducible locked resolution and full compatibility/security validation. No package changes by default.
+- Preserve official production signer identity and certificate, Java 17 / Flutter 3.47.2 / Gradle 9.3.1, application ID `com.horizontalzzz.jexfyz`, Flutter version `1.0.0+3`, Android version name `Telegram @horizontalzzz`, V1/V2/V3 signatures, source archive parity, existing `jexfyz-latest` Release/tag, exactly two expected assets and downloaded byte/hash verification. Do not weaken gates, reveal secrets, publish an AAB/store artifact or bypass owner/task/source-validation checks.
+- Continue evidence-backed repairs and fresh issue attempts until the existing signed Release and both downloaded assets are verified, or a concrete protected/external/credential/permission/service/owner blocker remains. Do not reuse any consumed issue #52–#61. No Debug APK stage is required by DEC-BRAIN-024.
+- Build App has fixed the Source Validation API continuations, added safe preflight diagnostics, corrected task-marker variable shadowing, corrected source archiving from GITHUB_WORKSPACE, and made all checkout-free publisher/round-trip gh release calls target GITHUB_REPOSITORY explicitly. The source archive and publisher integration regressions remain part of the validated signed-release lineage. The Home icon implementation and dark/light goldens are included in this new validated source baseline; the task remains READY with zero repair commits since this new baseline.
+
 
 
 ## Latest owner request — signed Build App preflight recovery — 2026-12-07
@@ -1038,7 +1075,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-ICON-QUALITY-001 — Refine Home status icon clarity and motion
 
-- **Status:** READY_FOR_EXECUTION_COMMAND — owner resumed this retained App package on 2026-12-08 after identifying that the icon task was not part of the Build App slot. No App implementation had started before this reactivation; execute this package in Eksekusi Code Full! under DEC-BRAIN-024.
+- **Status:** COMPLETED — Home icon painter correction, deterministic dark/light goldens and regression coverage are committed. Exact-SHA Documentation Validation and Flutter Source Validation both reached terminal SUCCESS on `9c7bdf8ae6dc7838319b2d19952cc9e195c2edee`.
 - **Owner authorization:** owner request in JE Diskusi on 2026-12-08; use the three-lane App delivery route under DEC-BRAIN-024.
 - **Linked problem records:**
   - `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` — READY_FOR_REPAIR; two owner screenshots now show (1) a soft/doubled/over-highlighted edge and (2) a visibly narrow/undersized bolt silhouette at the compact Home tile; both rendering causes remain hypotheses pending deterministic goldens.
@@ -1071,6 +1108,15 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - **Stop conditions:** If the Voltage appearance cannot be reproduced in a deterministic rendering/golden test and is attributable only to capture scaling, record the evidence and do not apply speculative geometry changes. Stop if an actual correction crosses an excluded path or changes state/telemetry/control/security/safety semantics.
 - **Rollback/containment:** Keep all repairs inside the exact paths above. Revert the minimum painter/golden change if it regresses any other icon or fails tests. Never delete or weaken existing icon, accessibility, reduced-motion, state-gating or animation lifecycle tests.
 - **Cross-repository findings:** PROJECT_LOCAL to JE X FYZ. No LOGOS S10 code, workflow, App build or Release change is authorized.
+- **Code Full final source SHA:** `9c7bdf8ae6dc7838319b2d19952cc9e195c2edee`; recursive tree `e0ea2be24a50450c8bb57161744238a664576671`, 362 entries, `truncated=false`. This is the validated App source/test baseline. The only subsequent commits in this closeout are the checkpoint/status metadata record.
+- **Changed-path audit from the execution baseline:** MODIFY `app/lib/jex_animated_icon.dart`; ADD `app/test/jex_animated_icon_test.dart`; ADD `app/test/goldens/home_status_icons_dark.png`; ADD `app/test/goldens/home_status_icons_light.png`; MODIFY `tests/repository/test_je_app_workflow_contract.py`. No other path changed. `app/lib/jex_animated_glyph.dart` and `app/lib/dashboard_home_tab.dart` were inspected but not modified because no separate defect or composition change was established.
+- **Voltage correction:** the vector bolt's horizontal path bounds were widened from normalized x=0.27–0.755 (0.485 width) to x=0.18–0.82 (0.64 width), a 32% path-width increase without changing the 26 dp widget size, 38 dp tile or vertical bounds. The translated shadow and broad layered white/accent strokes were removed; a static aligned depth edge, one restrained accent edge and subtle short contour pulse remain. The original inner-core geometry was retained. The 5V red / 9V green / 12V blue mapping, 1000 ms connected/known pulse loop, phase cache, BLE/state gates, reduced-motion behavior and controller lifecycle were preserved.
+- **Golden and motion regression coverage:** the committed dark and light Home icon-family goldens render the Bluetooth and Settings actions plus Battery, Hotside, Voltage, Adaptive, Peltier, Fan and Fan Speed at their compact layout sizes. Additional widget coverage exercises compact/standard icon sizes and Voltage loop gating for connection, known/unknown values, reduced motion and disposal. Existing source contracts for depth styling, core geometry, phase-boundary pulse continuity and the other icon families remain intact.
+- **Task-slot regression:** the live signed-release status test now proves that an active Build App slot can be NONE while the previous signed Release packet remains uniquely preserved as COMPLETED with DEC-BRAIN-024 authorization, signed mode, continuous repair mode and UNBOUNDED budget. Independent parser fixtures continue to accept valid READY/IN_PROGRESS rows and reject invalid/NONE trigger rows; no task parser or workflow gate was relaxed.
+- **Documentation Validation:** SUCCESS — run `47990645653`, job `147221811081`, exact SHA `9c7bdf8ae6dc7838319b2d19952cc9e195c2edee`; repository Python tests 124/124 PASS and 149 tracked Markdown files checked with no broken local links or heading fragments.
+- **Flutter Source Validation:** SUCCESS — run `47990645596`, job `147221810726`, exact SHA `9c7bdf8ae6dc7838319b2d19952cc9e195c2edee`; Flutter 3.47.2 / Dart 3.13.2; locked dependency resolution PASS; formatter 64 files / 0 changed; analyzer 158 info diagnostics / 0 warnings / 0 errors; Flutter tests 372/372 PASS. Debug Build run `47990645751` was SKIPPED.
+- **Visual and hardware boundary:** deterministic widget goldens confirm the corrected compact rendering in dark and light themes. No new Android/OEM screenshot, installed-APK review, physical device, BLE/cooler, Firmware, OTA, thermal/electrical or bench acceptance was performed. Whole-App / installed-device visual acceptance therefore remains VISUAL NOT VERIFIED. The linked problem record stays open for actual device/OEM confirmation; this source-level correction is not a device-verified claim.
+- **Build boundary:** no Build App issue was created; no Android packaging/build, signing, APK, GitHub Release, publication, Firmware compile/flash, serial/GPIO, OTA or physical operation occurred in Code Full. The linked signed Build App task below is READY for the separate Build App lane; only that lane may create the fresh owner-authored trigger issue.
 
 
 ### CODE_WORK_PACKAGE — JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001 — Reduce abrupt Peltier soft-start load slew
