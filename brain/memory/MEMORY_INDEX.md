@@ -3,11 +3,12 @@
 ## Current Home Voltage visual issue — 2026-12-08
 
 - New shape/motion problem: `JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002` — READY_FOR_REPAIR; owner-approved classic angular bolt with internal energy flow. See `brain/registries/problems/records/JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002.md`.
+- Live revalidation 2026-12-09: `main` HEAD `070ac53b3b258d4b50dc3a955662126a14011e6c`; recursive tree 363 entries, `truncated=false`; source/caller and focused painter/widget test references were inspected and the current five-path package remains READY. No App implementation or validation was performed in Diskusi.
 - Active Code Work Package: `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` in `brain/operations/CHAT_TRANSFER.md`; exact five-path App allowlist, deterministic phase/golden acceptance and same-SHA Docs/Source gates.
 - Previous peer-size source correction and linked signed Release are retained separately; issue #65 / run `48082947610` completed. The screenshot does not establish installed-package lineage or connected-state animation acceptance.
 
 
-Last reconciled: 2026-12-08 (Asia/Jakarta).
+Last reconciled: 2026-12-09 (Asia/Jakarta).
 
 
 ## Current Firmware source and validation memory — 2026-12-08
