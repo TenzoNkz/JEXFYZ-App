@@ -28,7 +28,7 @@
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002 — Correct persistent compact Home Voltage bolt scale
 
-- **Status:** READY_FOR_EXECUTION_COMMAND.
+- **Status:** IN_PROGRESS.
 - **Owner authorization:** Direct owner request in Diskusi PROMPT 3/10 — 2026-12-08, with a new Home screenshot showing the Voltage glyph still visually undersized.
 - **Linked problem:** `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` — third reported visual occurrence after the earlier source-level correction and signed Release.
 - **Objective:** Correct the intrinsic optical scale of the Home Voltage lightning glyph so it reads at the same visual strength as sibling status glyphs at compact size. Fix the vector silhouette/painted fit, not the 26 dp widget or 38 dp tile. Add a deterministic test that measures the rendered glyph's visible horizontal occupancy so the same under-scale defect cannot pass merely because the widget fits without overflow.
