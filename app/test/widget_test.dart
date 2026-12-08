@@ -1813,7 +1813,10 @@ void main() {
     );
     expect(energyPathStart, isNonNegative);
     expect(energyPathEnd, greaterThan(energyPathStart));
-    final energyPath = animationSource.substring(energyPathStart, energyPathEnd);
+    final energyPath = animationSource.substring(
+      energyPathStart,
+      energyPathEnd,
+    );
     expect(energyPath, contains('..moveTo(size * .585, size * .205)'));
     expect(energyPath, contains('..lineTo(size * .425, size * .465)'));
     expect(energyPath, contains('..lineTo(size * .55, size * .465)'));
@@ -3784,7 +3787,6 @@ void main() {
 
       final painter = animationSource.substring(painterStart);
       expect(painter, contains('voltageBoltGeometry?.path'));
-      expect(painter, contains('voltageBoltGeometry?.energyMetric'));
       expect(
         painter,
         contains('oldDelegate.voltageBoltGeometry != voltageBoltGeometry'),

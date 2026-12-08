@@ -392,12 +392,12 @@ Path? jexVoltageEnergyPulsePath({
 /// One crisp, classic angular zig-zag silhouette, held stationary for every phase.
 /// Bounds remain tuned for the existing 26 dp glyph in its 38 dp Home tile.
 Path jexVoltageBoltPath(double size) => Path()
-  ..moveTo(size * .64, size * .10)
-  ..lineTo(size * .10, size * .53)
-  ..lineTo(size * .43, size * .53)
-  ..lineTo(size * .35, size * .90)
-  ..lineTo(size * .90, size * .37)
-  ..lineTo(size * .57, size * .37)
+  ..moveTo(size * .64, size * .12855)
+  ..lineTo(size * .12, size * .5173)
+  ..lineTo(size * .43, size * .5173)
+  ..lineTo(size * .3575, size * .8676)
+  ..lineTo(size * .88, size * .38755)
+  ..lineTo(size * .57, size * .38755)
   ..close();
 
 /// A single open zig-zag filament inset within the bolt body; the painter clips
@@ -435,12 +435,7 @@ class _JexVoltageBoltGeometry {
             extractPath: sourceMetric.extractPath,
           )
         : null;
-    return _JexVoltageBoltGeometry._(
-      size,
-      path,
-      energyPath,
-      usableMetric,
-    );
+    return _JexVoltageBoltGeometry._(size, path, energyPath, usableMetric);
   }
 }
 
@@ -1342,8 +1337,6 @@ class _JexIconPainter extends CustomPainter {
     ..cubicTo(s * .393, s * .67, s * .425, s * .645, s * .425, s * .605)
     ..close();
 
-
-
   void _drawAdaptiveArrowHead(
     Canvas canvas,
     Offset tip,
@@ -2065,10 +2058,7 @@ class _JexIconPainter extends CustomPainter {
       case JexAnimatedIconKind.voltage:
         final bolt = voltageBoltGeometry?.path ?? Path();
         // One solid angular body and one stable dark edge define the silhouette.
-        canvas.drawPath(
-          bolt,
-          _fill(mainColor.withValues(alpha: .90)),
-        );
+        canvas.drawPath(bolt, _fill(mainColor.withValues(alpha: .90)));
         canvas.drawPath(
           bolt,
           _stroke(

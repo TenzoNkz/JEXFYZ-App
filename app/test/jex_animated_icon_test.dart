@@ -226,7 +226,8 @@ void main() {
         expect(
           bolt.contains(tangent!.position),
           isTrue,
-          reason: 'The energy filament must stay inside the bolt at phase=$phase',
+          reason:
+              'The energy filament must stay inside the bolt at phase=$phase',
         );
       }
       return contours.single;
@@ -237,15 +238,7 @@ void main() {
       return pulse.getTangentForOffset(pulse.length / 2)!.position;
     }
 
-    for (final phase in <double>[
-      0.0,
-      .000001,
-      .25,
-      .5,
-      .75,
-      .999999,
-      1.0,
-    ]) {
+    for (final phase in <double>[0.0, .000001, .25, .5, .75, .999999, 1.0]) {
       pulseMetric(phase);
     }
 
@@ -269,11 +262,7 @@ void main() {
       isNull,
     );
     expect(
-      jexVoltageEnergyPulsePath(
-        metric: metric,
-        progress: .5,
-        strength: 0,
-      ),
+      jexVoltageEnergyPulsePath(metric: metric, progress: .5, strength: 0),
       isNull,
     );
     expect(
@@ -355,7 +344,6 @@ void main() {
   );
 }
 
-
 class _HomeGoldenCaptureComparator extends LocalFileComparator {
   _HomeGoldenCaptureComparator(super.testFile);
 
@@ -375,7 +363,6 @@ class _HomeGoldenCaptureComparator extends LocalFileComparator {
     return super.compare(imageBytes, golden);
   }
 }
-
 
 class _HomeMetricRasterComparator extends LocalFileComparator {
   _HomeMetricRasterComparator(
