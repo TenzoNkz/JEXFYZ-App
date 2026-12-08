@@ -67,7 +67,7 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 - Prior source-level correction: commit/source SHA `9c7bdf8ae6dc7838319b2d19952cc9e195c2edee`; Documentation Validation run/job `47990645653 / 147221811081` and Flutter Source Validation run/job `47990645596 / 147221810726` both SUCCESS on that exact SHA; 372/372 Flutter tests PASS. The later signed Release source `f2700b186031313cdd156f2fb88030db14e54803` was published by issue #62 / run `48015147061` with APK/source ZIP integrity checks passed.
 - Current recurrence repair commit / exact SHA: NOT YET APPLIED.
 - Current Diskusi changed paths: task/problem/status/memory documentation only; no App source, App-owned tests or goldens changed.
-- Current recurrence tests and CI: NOT RUN; awaiting `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` in Code Full.
+- Current peer-relative raster tests and recurrence Source/Documentation Validation: NOT RUN; awaiting `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` in Code Full.
 - Installed APK/package hash for the latest screenshot: UNKNOWN; visual source-to-device lineage is not established.
 - Final disposition: OPEN — recurrent owner-reported visual-size defect after prior source fix and signed Release.
 - Date verified: NOT VERIFIED.
@@ -84,7 +84,7 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 - Search terms / recognizable symptom: Voltage bolt looks blurred/doubled at compact Home size; Home status icons not smooth.
 - Current exact problem status: READY_FOR_REPAIR under `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`. The prior acceptance gap (isolated absolute threshold, no peer comparison) is confirmed; the precise contour/paint adjustment remains for Code Full.
 - Files and evidence to re-fetch: app/lib/jex_animated_icon.dart; app/lib/jex_animated_glyph.dart; app/lib/dashboard_home_tab.dart; app/test/widget_test.dart; the new icon-specific golden/widget tests.
-- Task packet to consume: brain/operations/CHAT_TRANSFER.md — JE-APP-HOME-ICON-QUALITY-001.
+- Task packet to consume: `brain/operations/CHAT_TRANSFER.md` — `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`.
 - One precise next action: run `Eksekusi Code Full!` once for `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`; first prove the current 0.80 contour fails peer-relative raster parity, then correct Voltage until rendered width/height are 95%–105% of the six-peer median and reach same-SHA Documentation + Flutter Source Validation SUCCESS. Only then create a new linked Build App task.
 - Owner input required: NONE for the scoped implementation.
 
@@ -93,7 +93,7 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 
 - The owner reports that the Voltage glyph remains too small and supplied another Home screenshot. The device shows `Perangkat terputus` and the displayed Voltage value is `--`; do not infer a live voltage state from the red glyph.
 - Earlier source-level fix and signed Release are proven at repository/CI level, but the screenshot does not reveal the installed package hash. Record this as a repeated visual miss, not proof that the current `jexfyz-latest` binary is installed.
-- Current package `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` holds the 26 dp glyph and 38 dp tile constant and requires actual rendered silhouette occupancy >=0.76, centered, un-clipped, with dark/light golden updates and 5V/9V/12V colors retained.
+- Current package `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` keeps the 26 dp glyph and 38 dp tile constant and requires peer-relative rendered width/height within 95%–105% of the median of the other six Home metric icons, centred and unclipped, with dark/light goldens.
 - Diskusi made no App implementation or test/golden change. The next lane is Code Full; a new Build App task is created only after exact-SHA Docs + Source Validation pass.
 
 
