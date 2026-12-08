@@ -6,8 +6,8 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001`. It hardens the three role starters, task templates, operating policy and regression coverage so each executor completes its lane in one initial command; the full package is recorded below.
-- **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-ICON-QUALITY-RELEASE-001`. Preserve this same task and V2 scope. Do not trigger it while the Code WP is active: after same-SHA Documentation + Source Validation SUCCESS, Code Full must migrate this not-yet-triggered task's source SHA/tree, validation run/job provenance and `REPAIR_BASE_SHA` to the final policy/test SHA, retaining zero repair commits, retry NO and failure NONE. Only Build App creates its fresh trigger after that closeout.
+- **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001`; terminal same-SHA Documentation and Source Validation evidence is recorded in its closeout below.
+- **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-ICON-QUALITY-RELEASE-001`, migrated to source SHA `b49634277cb565654cfdcfb8a64dd39dcd13f4f6`, tree `c430695688f9fdb1842f1a17b6b4f487614a167f`, with terminal same-SHA Source/Documentation run-job provenance and `REPAIR_BASE_SHA` recorded in the task packet below. Preserve V2 ACTIVE, zero repair commits, retry NO, failing step NONE and all exclusions; only Build App creates a fresh owner-authored trigger.
 
 ## DEC-JE-025 — One-prompt autonomous completion for Code Full and Build App — 2026-12-08
 
@@ -25,7 +25,7 @@
 
 ### CODE_WORK_PACKAGE — JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001 — Harden one-prompt autonomous Code Full and Build App execution
 
-- **Status:** IN_PROGRESS.
+- **Status:** COMPLETED.
 - **Owner authorization:** DEC-JE-025 — owner request in Diskusi PROMPT 2/10.
 - **Objective:** Make each canonical Eksekusi Code Full! and Eksekusi Build App! command execute its entire authorized lane from one initial prompt through all in-scope fixes, regression checks and required validation/build/release evidence. Eliminate repeat-command and avoidable Diskusi-return loops while preserving exact scope, lane ownership, protected boundaries and fail-closed stopping.
 - **Exact allowed paths and operations:**
@@ -57,6 +57,18 @@
 - **Stop conditions:** stop only for a concrete unresolved requirement/owner decision, an exact path outside the authorized Code Full list with no safe in-scope alternative, a protected V2/safety/security boundary, or a real external permission/runner/service dependency. Record exact evidence, the minimal missing authority/resolver and the last verified SHA; do not mislabel an ordinary fixable error as a blocker.
 - **Rollback/containment:** if contract tests expose an unsafe ambiguity, keep the old fail-closed rule and document the precise blocker; never broaden scope just to make the suite green. Preserve the existing signed workflow and V2 contract unchanged.
 - **Cross-repository findings:** PROJECT_LOCAL_TO_JE; no LOGOS S10 change or Parent policy change is implied.
+
+
+### Code Full exact-SHA closeout — 2026-12-08 — COMPLETED
+
+- **Validated source SHA:** `b49634277cb565654cfdcfb8a64dd39dcd13f4f6`.
+- **Recursive source tree:** `c430695688f9fdb1842f1a17b6b4f487614a167f`; 362 entries; `truncated=false`.
+- **Documentation Validation:** terminal SUCCESS — run `48012307344`, job `147292920938`, exact head SHA `b49634277cb565654cfdcfb8a64dd39dcd13f4f6`; 129/129 repository Python tests passed; 149 tracked Markdown files have no broken local links or heading fragments.
+- **Flutter Source Validation:** terminal SUCCESS — run `48012307209`, job `147293026428`, exact head SHA `b49634277cb565654cfdcfb8a64dd39dcd13f4f6`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies passed; formatter 64 files / 0 changed; analyzer 158 info-level diagnostics, zero warnings and zero errors; Flutter tests 372/372 passed.
+- **Exact-SHA invariant:** both successful validation runs identify the identical source SHA `b49634277cb565654cfdcfb8a64dd39dcd13f4f6`. The recursive tree and current main ref were independently read back from GitHub.
+- **Changed-path review:** compared initial task baseline `a3df4e34028973e9284fc59be2228a3adc372841` to the validated SHA; 10 commits ahead, 15 modified paths, zero additions/deletions/renames. Every changed path is within the active package's exact allowlist: four policy/starter files, the two task templates, Build App notes, repository workflow contract tests, DEC index, four memory records, and the two explicitly authorized status/checkpoint records. No App/Firmware/Android implementation source, dependency, lockfile, workflow source, signing or product/security surface changed.
+- **Build lane separation:** Debug Build workflow was SKIPPED. No Build App issue was created; no Android Release package, signing, APK, GitHub Release or publication was run by Code Full. The linked existing Build App task is migrated below and remains READY with zero repairs, retry NO and failing step NONE.
+- **Residual verification limits:** Flutter Source Validation is not Arduino compilation, Firmware BIN/OTA/flash verification, Android Release, emulator/OEM visual acceptance, real BLE/P1 or physical hardware testing. Those remain separate owner/tool evidence requirements.
 
 ## Current Diskusi reconciliation — PROMPT 1/10 — 2026-12-08
 
@@ -976,13 +988,13 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
 - Repair domain activation state: ACTIVE
 - REPAIR_CYCLES_USED: 0
-- Exact source SHA: 9c7bdf8ae6dc7838319b2d19952cc9e195c2edee
-- Exact recursive source tree SHA: e0ea2be24a50450c8bb57161744238a664576671
-- Source Validation run/job/result: 47990645596 / 147221810726 / SUCCESS
-- Source Validation exact SHA: 9c7bdf8ae6dc7838319b2d19952cc9e195c2edee
-- Documentation Validation run/job/result: 47990645653 / 147221811081 / SUCCESS
-- Documentation Validation exact SHA: 9c7bdf8ae6dc7838319b2d19952cc9e195c2edee
-- REPAIR_BASE_SHA: 9c7bdf8ae6dc7838319b2d19952cc9e195c2edee
+- Exact source SHA: b49634277cb565654cfdcfb8a64dd39dcd13f4f6
+- Exact recursive source tree SHA: c430695688f9fdb1842f1a17b6b4f487614a167f
+- Source Validation run/job/result: 48012307209 / 147293026428 / SUCCESS
+- Source Validation exact SHA: b49634277cb565654cfdcfb8a64dd39dcd13f4f6
+- Documentation Validation run/job/result: 48012307344 / 147292920938 / SUCCESS
+- Documentation Validation exact SHA: b49634277cb565654cfdcfb8a64dd39dcd13f4f6
+- REPAIR_BASE_SHA: b49634277cb565654cfdcfb8a64dd39dcd13f4f6
 - WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix concrete evidence-backed App build/QC defects while preserving every existing product, security and signed Release gate.
 - WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
 - MAX_REPAIR_CYCLES: UNBOUNDED
