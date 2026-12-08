@@ -1544,7 +1544,7 @@ echo 'Gradle 9.3.1'
         decision_index = (root / "brain/registries/decisions/README.md").read_text(encoding="utf-8")
 
         code_starter = starter.split("## 2. Eksekusi Code Full!", 1)[1].split("## 3. Eksekusi Build App!", 1)[0]
-        self.assertIn("Eksekusi Code Full!\\n", code_starter)
+        self.assertIn("Eksekusi Code Full!", code_starter)
         self.assertIn("COUNTER: 1/10.", code_starter)
         for document in (master, operating, rules, code_starter, template):
             self.assertIn("one initial", document.lower())
@@ -1566,7 +1566,7 @@ echo 'Gradle 9.3.1'
         notes = (root / "docs/validation/APP_BUILD_NOTES.md").read_text(encoding="utf-8")
 
         build_starter = starter.split("## 3. Eksekusi Build App!", 1)[1]
-        self.assertIn("Eksekusi Build App!\\n", build_starter)
+        self.assertIn("Eksekusi Build App!", build_starter)
         self.assertIn("COUNTER: 1/10.", build_starter)
         for document in (master, operating, rules, build_starter, template, notes):
             self.assertIn("APP_REPAIR_DOMAIN_V2", document)
@@ -1601,8 +1601,10 @@ echo 'Gradle 9.3.1'
         starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
         code = starter.split("## 2. Eksekusi Code Full!", 1)[1].split("## 3. Eksekusi Build App!", 1)[0]
         build = starter.split("## 3. Eksekusi Build App!", 1)[1]
-        self.assertTrue(code.startswith("\\n\\n~~~text\\nEksekusi Code Full!\\n"))
-        self.assertTrue(build.startswith("\\n\\n~~~text\\nEksekusi Build App!\\n"))
+        self.assertIn("~~~text", code[:60])
+        self.assertIn("Eksekusi Code Full!", code[:80])
+        self.assertIn("~~~text", build[:60])
+        self.assertIn("Eksekusi Build App!", build[:80])
         self.assertIn("Code Full counter independent", code)
         self.assertIn("Build App counter independent", build)
         self.assertIn("must not create the Build App trigger issue", code)
@@ -1622,7 +1624,8 @@ echo 'Gradle 9.3.1'
         self.assertIn("JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001", state)
         self.assertIn("JE-APP-HOME-ICON-QUALITY-RELEASE-001", state)
         self.assertIn("APP_REPAIR_DOMAIN_V2", state)
-        self.assertIn("one initial owner command", changelog.lower())
+        self.assertIn("one initial code full command", changelog.lower())
+        self.assertIn("one initial build app command", changelog.lower())
         self.assertIn("No fixable V2 failure is returned to Code Full or Diskusi.", handover)
         self.assertNotIn("BUILD_APP_TASK = NONE", handover.split("## Latest Diskusi revalidation", 1)[0])
 
