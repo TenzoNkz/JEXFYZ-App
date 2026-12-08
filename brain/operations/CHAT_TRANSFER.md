@@ -142,7 +142,7 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 
 ### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005-RELEASE-002 — Signed GitHub Release for Voltage internal-energy correction
 
-- Status: READY_FOR_BUILD_COMMAND — the owner-approved V2 protected-step manifest reconciliation is part of this validated source baseline; no build or publish attempt has run for this task.
+- Status: READY_FOR_BUILD_COMMAND
 - Autonomous completion: perform the guarded signed Build/Release, evidence-led in-domain V2 repairs, exact-SHA unified revalidation and existing Release/downloaded-asset verification until verified success or a genuine external/owner/protected blocker. Do not ask for another owner prompt for a fixable in-domain failure.
 - Owner authorization: DEC-BRAIN-024
 - Owner-approved baseline correction: On 2026-12-09, the owner approved exactly one protected-step manifest name reconciliation: `Verify owner trigger, task state and exact-SHA Source Validation` was replaced with `Verify successful unified validation and active task`. Only that manifest entry changed. All other protected step names and bodies, workflow/job names, action pins, least-privilege permissions, application/signer identity, V2 exclusions and artifact-integrity checks remain intact. This correction is frozen in the source commit recorded as REPAIR_BASE_SHA.
