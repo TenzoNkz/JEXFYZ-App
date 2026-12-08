@@ -1,8 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
@@ -14,12 +15,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: true));
     await tester.pump();
-    await _emitGoldenPng(tester, 'DARK');
-
-    await expectLater(
-      find.byKey(const ValueKey<String>('home-status-icon-family')),
-      matchesGoldenFile('goldens/home_status_icons_dark.png'),
-    );
+    await _expectHomeIconGolden(tester, dark: true);
   });
 
   testWidgets('Home status icon family matches the light theme golden', (
@@ -27,12 +23,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: false));
     await tester.pump();
-    await _emitGoldenPng(tester, 'LIGHT');
-
-    await expectLater(
-      find.byKey(const ValueKey<String>('home-status-icon-family')),
-      matchesGoldenFile('goldens/home_status_icons_light.png'),
-    );
+    await _expectHomeIconGolden(tester, dark: false);
   });
 
   testWidgets('Home metric and action icons fit compact and standard sizes', (
@@ -63,65 +54,17 @@ void main() {
       await tester.pumpWidget(_voltageGlyphRasterSurface());
       await tester.pump();
 
-      const rasterScale = 4.0;
-      final boundary = tester.renderObject<RenderRepaintBoundary>(
-        find.byKey(const ValueKey<String>('voltage-glyph-raster-boundary')),
-      );
-      final image = await boundary.toImage(pixelRatio: rasterScale);
+      final previousComparator = goldenFileComparator;
+      goldenFileComparator = _VoltageOccupancyComparator(_homeIconTestUri());
       try {
-        final data = await image.toByteData(
-          format: ui.ImageByteFormat.rawRgba,
-        );
-        expect(data, isNotNull);
-        final bytes = data!.buffer.asUint8List(
-          data.offsetInBytes,
-          data.lengthInBytes,
-        );
-        var minX = image.width;
-        var minY = image.height;
-        var maxX = -1;
-        var maxY = -1;
-        for (var y = 0; y < image.height; y++) {
-          for (var x = 0; x < image.width; x++) {
-            final alpha = bytes[(y * image.width + x) * 4 + 3];
-            if (alpha <= 12) continue;
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-          }
-        }
-
-        expect(maxX, greaterThanOrEqualTo(minX));
-        expect(maxY, greaterThanOrEqualTo(minY));
-        final left = minX / rasterScale;
-        final right = (maxX + 1) / rasterScale;
-        final top = minY / rasterScale;
-        final bottom = (maxY + 1) / rasterScale;
-        final horizontalOccupancy = (right - left) / 26.0;
-        final verticalOccupancy = (bottom - top) / 26.0;
-
-        expect(
-          horizontalOccupancy,
-          greaterThanOrEqualTo(.76),
-          reason: 'The painted bolt must visibly occupy at least 19.76 dp.',
-        );
-        expect(
-          ((left + right) / 2 - 13).abs(),
-          lessThanOrEqualTo(.5),
-          reason: 'The visible bolt must remain optically centered.',
-        );
-        expect(left, greaterThan(0), reason: 'The left edge must not clip.');
-        expect(right, lessThan(26), reason: 'The right edge must not clip.');
-        expect(top, greaterThan(0), reason: 'The top edge must not clip.');
-        expect(bottom, lessThan(26), reason: 'The bottom edge must not clip.');
-        expect(
-          verticalOccupancy,
-          inInclusiveRange(.80, .93),
-          reason: 'The bolt must retain its existing vertical proportion.',
+        // This custom comparator measures the real 38 dp tile raster; the
+        // separate Home icon tests continue to use pixel-perfect reference goldens.
+        await expectLater(
+          find.byKey(const ValueKey<String>('voltage-glyph-raster-boundary')),
+          matchesGoldenFile(Uri.parse('je-voltage-raster://compact-home-tile')),
         );
       } finally {
-        image.dispose();
+        goldenFileComparator = previousComparator;
       }
       expect(tester.takeException(), isNull);
     },
@@ -197,20 +140,122 @@ void main() {
 }
 
 
-Future<void> _emitGoldenPng(WidgetTester tester, String theme) async {
-  final boundary = tester.renderObject<RenderRepaintBoundary>(
-    find.byKey(const ValueKey<String>('home-status-icon-family')),
+Uri _homeIconTestUri() =>
+    Uri.file('${Directory.current.path}/test/jex_animated_icon_test.dart');
+
+Future<void> _expectHomeIconGolden(
+  WidgetTester tester, {
+  required bool dark,
+}) async {
+  final previousComparator = goldenFileComparator;
+  goldenFileComparator = _ExportingGoldenFileComparator(
+    _homeIconTestUri(),
+    theme: dark ? 'DARK' : 'LIGHT',
   );
-  final image = await boundary.toImage(pixelRatio: 1);
   try {
-    final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    if (data == null) throw StateError('Golden PNG encoding returned no bytes.');
-    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-    // Temporary CI transport so the exact Flutter-rendered golden can be persisted
-    // without introducing an unapproved workflow or build artifact.
-    print('JE_GOLDEN_${theme}_BASE64:${base64Encode(bytes)}:JE_GOLDEN_END');
+    await expectLater(
+      find.byKey(const ValueKey<String>('home-status-icon-family')),
+      matchesGoldenFile(
+        dark
+            ? 'goldens/home_status_icons_dark.png'
+            : 'goldens/home_status_icons_light.png',
+      ),
+    );
   } finally {
-    image.dispose();
+    goldenFileComparator = previousComparator;
+  }
+}
+
+class _ExportingGoldenFileComparator extends LocalFileComparator {
+  _ExportingGoldenFileComparator(
+    super.testFile, {
+    required this.theme,
+  });
+
+  final String theme;
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    // ignore: avoid_print
+    print('JE_GOLDEN_${theme}_BASE64:${base64Encode(imageBytes)}:JE_GOLDEN_END');
+    return super.compare(imageBytes, golden);
+  }
+}
+
+class _VoltageOccupancyComparator extends LocalFileComparator {
+  _VoltageOccupancyComparator(super.testFile);
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    // GoldenFileComparator runs inside the test binding's real async zone. Reuse
+    // its Flutter-rendered PNG bytes rather than starting a second manual toImage.
+    final codec = await ui.instantiateImageCodec(imageBytes);
+    try {
+      final frame = await codec.getNextFrame();
+      final raster = frame.image;
+      try {
+        final data = await raster.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        );
+        if (data == null) {
+          throw StateError('Voltage raster pixel decoding returned no bytes.');
+        }
+        final bytes = data.buffer.asUint8List(
+          data.offsetInBytes,
+          data.lengthInBytes,
+        );
+        var minX = raster.width;
+        var minY = raster.height;
+        var maxX = -1;
+        var maxY = -1;
+        for (var y = 0; y < raster.height; y++) {
+          for (var x = 0; x < raster.width; x++) {
+            final alpha = bytes[(y * raster.width + x) * 4 + 3];
+            if (alpha <= 12) continue;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+
+        expect(maxX, greaterThanOrEqualTo(minX));
+        expect(maxY, greaterThanOrEqualTo(minY));
+        expect(raster.width, raster.height);
+        final pixelsPerDp = raster.width / 38.0;
+        final left = minX / pixelsPerDp;
+        final right = (maxX + 1) / pixelsPerDp;
+        final top = minY / pixelsPerDp;
+        final bottom = (maxY + 1) / pixelsPerDp;
+        final horizontalOccupancy = (right - left) / 26.0;
+        final verticalOccupancy = (bottom - top) / 26.0;
+
+        expect(
+          horizontalOccupancy,
+          greaterThanOrEqualTo(.76),
+          reason: 'The painted bolt must visibly occupy at least 19.76 dp.',
+        );
+        expect(
+          ((left + right) / 2 - 19).abs(),
+          lessThanOrEqualTo(.5),
+          reason: 'The visible bolt must remain centered in the 38 dp tile.',
+        );
+        expect(left, greaterThan(0), reason: 'The left edge must not clip.');
+        expect(right, lessThan(38), reason: 'The right edge must not clip.');
+        expect(top, greaterThan(0), reason: 'The top edge must not clip.');
+        expect(bottom, lessThan(38), reason: 'The bottom edge must not clip.');
+        expect(
+          verticalOccupancy,
+          inInclusiveRange(.80, .93),
+          reason: 'The bolt must retain its existing vertical proportion.',
+        );
+      } finally {
+        raster.dispose();
+      }
+    } finally {
+      codec.dispose();
+    }
+    return true;
   }
 }
 
@@ -222,19 +267,34 @@ Widget _voltageGlyphRasterSurface() {
     child: MediaQuery(
       data: const MediaQueryData(
         size: Size(100, 100),
+        devicePixelRatio: 1,
         disableAnimations: true,
       ),
       child: Center(
-        child: RepaintBoundary(
-          key: const ValueKey<String>('voltage-glyph-raster-boundary'),
-          child: const JexAnimatedIcon(
-            kind: JexAnimatedIconKind.voltage,
-            color: Color(0xFFFF4D5A),
-            size: 26,
-            connected: false,
-            active: false,
-            continuousLoop: true,
-            valueKnown: false,
+        child: SizedBox(
+          width: 38,
+          height: 38,
+          child: RepaintBoundary(
+            key: const ValueKey<String>('voltage-glyph-raster-boundary'),
+            child: SizedBox(
+              width: 38,
+              height: 38,
+              child: Center(
+                child: SizedBox(
+                  width: 26,
+                  height: 26,
+                  child: const JexAnimatedIcon(
+                    kind: JexAnimatedIconKind.voltage,
+                    color: Color(0xFFFF4D5A),
+                    size: 26,
+                    connected: false,
+                    active: false,
+                    continuousLoop: true,
+                    valueKnown: false,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),

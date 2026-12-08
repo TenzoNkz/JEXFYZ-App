@@ -404,6 +404,8 @@ Path? jexVoltageEdgePulsePath({
   return segment;
 }
 
+// Keep an 0.80-wide, 0.855-tall normalized contour so the 26 dp Home glyph
+// meets the compact optical-width target without changing its 38 dp tile.
 Path _jexVoltageBoltPath(double size) => Path()
   ..moveTo(size * .6375, size * .07)
   ..lineTo(size * .10, size * .52)
