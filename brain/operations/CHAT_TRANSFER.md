@@ -18,7 +18,7 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005`; owner-approved classic Voltage bolt silhouette with internal energy flow; exact five-path App allowlist and unified Validation Only acceptance is defined below.
+- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005`; owner-approved classic Voltage bolt silhouette with internal energy flow plus one exact supporting Flutter release-workflow contract test for DEC-JE-026; see the five Voltage feature paths and the separate supporting test path below.
 - **Current BUILD_APP_TASK slot:** NONE — the prior signed task `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001` completed under issue #65 / run `48082947610`. The linked build-task slot remains an internal automation record and will be activated after the current task passes the unified Validation Only gate.
 
 
@@ -28,13 +28,22 @@
 - Owner / Parent authorization reference: Owner-approved Diskusi decision on 2026-12-08; DEC-BRAIN-024 / DEC-JE-025.
 - Objective: Replace the current Voltage icon's bespoke bolt appearance and outer-contour animation with a crisp, classic angular lightning-bolt silhouette and a clearly visible electrical-energy pulse that travels inside the bolt body. This is a shape/motion task, not a size task.
 - Execution baseline: use the latest live `main` and current target-file contents automatically. Do not request or require owner-supplied Base SHA, Tree SHA or target blob identifiers.
-- Autonomous completion: the single owner-facing request completes the five-path implementation, focused regressions and unified Validation Only gate through SUCCESS or a concrete path/safety/authorization/external blocker. The code and signed-build stages are internal to the same conversation.
+- Autonomous completion: the single owner-facing request completes the five Voltage feature paths, the exact supporting Validation Only / release-workflow contract-test correction, focused regressions and unified Validation Only gate through SUCCESS or a concrete path/safety/authorization/external blocker. The code and signed-build stages are internal to the same conversation.
 - Exact allowed paths and operations:
   - MODIFY `app/lib/jex_animated_icon.dart`
   - MODIFY `app/test/jex_animated_icon_test.dart`
   - MODIFY `app/test/widget_test.dart`
   - MODIFY `app/test/goldens/home_status_icons_dark.png`
   - MODIFY `app/test/goldens/home_status_icons_light.png`
+  - MODIFY `app/test/github_actions_workflow_contract_test.dart` — one supporting validation contract for the owner-approved DEC-JE-026 automatic signed-release trigger.
+### Supporting validation-contract repair — DEC-JE-026 — 2026-12-09
+
+- The unified Validation Only run `48147447077` / job `147765153224` reached the final summary with all repository checks successful, but Flutter reported 374 tests passed and one failure.
+- Exact failing test: `app/test/github_actions_workflow_contract_test.dart` — `only the manually guarded issue event can enter the release workflow`. It still asserted the retired owner-authored issue-open trigger, while the current approved release workflow listens only to a successful `workflow_run` from `JE X FYZ — Validation Only` on `main`.
+- This single supporting test path is added to the active CODE_WORK_PACKAGE as an explicit scope amendment. Update the assertion to protect the current workflow_run event, owner/main/success guards, the NONE/no-intent no-op and absence of the retired manual issue trigger. Do not alter the release workflow, permissions, V2 classifier, signing identity, source validation, task handoff implementation or product source.
+- Keep the five Voltage feature paths and their acceptance criteria unchanged. This test-only correction is required because the unified workflow executes the complete App Flutter test suite.
+- App Debug Build was skipped on the validation push. No APK, Gradle build, signing, Release, device, Firmware, BLE, OTA or physical operation occurred.
+
 ### Live implementation and validation snapshot — 2026-12-09
 
 - Current live `main`: `23d269cabdec3318b3ddf49bc4669a3a232c8359`; recursive tree `20d071e6c033f3487a44ce97d37c9dc01aacdeb5`, 363 entries, `truncated=false`.
@@ -54,6 +63,7 @@
   - MODIFY `app/lib/jex_animated_icon.dart` — verify the current Voltage painter, classic bolt geometry, internal energy path and frame-phase rendering already present on live main. The old `jexVoltageEdgePulsePath` / `_drawVoltageEdgePulse` implementation has been replaced by `jexVoltageEnergyPulsePath` / `_drawVoltageEnergyPulse`; preserve the stationary outer silhouette and cached energy-geometry lifecycle. Change only if exact-scope review or a failed acceptance check proves a correction necessary; keep all non-Voltage painter branches unchanged.
   - MODIFY `app/test/jex_animated_icon_test.dart` — review the current deterministic Voltage path/painter tests, dark/light icon-family golden checks, 26 dp / 38 dp peer-raster and clipping/centering checks, semantic 5V/9V/12V color tests, unknown-state assertions and connected/reduced-motion lifecycle regressions. The internal-filament phase advancement, inside-bolt sampling and wrap-continuity regression is already present; strengthen only if a concrete gap is found.
   - MODIFY `app/test/widget_test.dart` — verify the App-level source-contract regression now asserts internal-energy rendering and stationary outer-outline behavior. Preserve the Home connection/known-value/reduced-motion gate and all other-icon contracts; do not reintroduce retired outer-edge helper assertions.
+  - MODIFY `app/test/github_actions_workflow_contract_test.dart` — replace only the stale issue-open trigger assertion with structural assertions for the approved Validation Only workflow_run event, owner/main/success checks, deliberate task-record handoff, and no-op when no active Build App task exists. Keep every signed-source, V2, signer, permission and artifact-integrity assertion intact.
   - MODIFY `app/test/goldens/home_status_icons_dark.png` and `app/test/goldens/home_status_icons_light.png` — update only from actual Flutter-rendered Home icon-family fixtures, reviewed at the existing 26 dp glyph / 38 dp tile. These are widget goldens, not Android/OEM screenshots.
   - READ-ONLY caller: `app/lib/dashboard_home_tab.dart` already routes the Voltage indicator through `JexAnimatedIconKind.voltage`, `continuousLoop: true`, the current Voltage color/level helpers and Dashboard-owned connection/value state. Do not change the caller or expand its path scope.
 - Test-to-requirement traceability:
@@ -61,7 +71,7 @@
   - Interior pulse moves through representative early/middle/late phases, remains inside the bolt body, stays non-empty through the phase wrap and has no teleport/gap → deterministic geometry tests in `jex_animated_icon_test.dart`.
   - Connected + known animates on the existing 1000 ms loop; disconnected, unknown and both reduced-motion gates remain static; disconnect reset and disposal stay safe → existing widget/painter gate and lifecycle regressions, extended only where needed.
   - 5V/9V/12V colors, 26 dp / 38 dp dimensions, peer median, centering, clipping and all non-Voltage icon signatures remain unchanged → retain and pass existing raster/color/source-contract coverage.
-  - Documentation Validation and Flutter Source Validation must both reach terminal SUCCESS on the same final implementation SHA. Actual connected Android/OEM motion evidence remains a separate `VISUAL NOT VERIFIED` item until a real capture/recording is reviewed.
+  - Unified Validation Only must reach terminal SUCCESS after the five Voltage feature paths and the supporting release-workflow contract test pass. Actual connected Android/OEM motion evidence remains a separate `VISUAL NOT VERIFIED` item until a real capture/recording is reviewed.
 - Owner-input status: NONE REQUIRED. The classic silhouette/internal-energy direction is already approved in `docs/design/DESIGN_NOTES.md` and the linked problem record. Code Full chooses the minimum safe interior-path construction within this five-file allowlist and documents any implementation trade-off in the task closeout.
 - History lock: preserve task 001/002/003 and consumed issues #52/#53/#54 as immutable history; do not reopen, duplicate or reuse them.
 - Product and safety invariants:
@@ -79,8 +89,8 @@
   5. Preserve the connected/known animation gate; disconnected/unknown and reduced-motion states remain static, with proper controller lifecycle.
   6. Preserve 5V/9V/12V color mapping, current Home peer-raster acceptance, centering and no-clipping checks. Do not alter peer glyphs or Home composition.
   7. Run focused Voltage painter/widget tests, formatter, analyzer and the full Flutter suite. Documentation Validation and Flutter Source Validation must both reach terminal SUCCESS on the same final implementation SHA.
-- Required verification: inspect all five allowed paths and relevant caller/animation gates; run focused geometry and widget tests; update both theme goldens; run Dart formatter, analyzer, complete Flutter tests and read-only Documentation + Source Validation on the same SHA; read back all changed files and review the complete diff against this exact allowlist.
-- Exclusions: no changes outside the five listed paths; no Build App trigger, APK/Android packaging, signing or Release; no Firmware, device, BLE, OTA, serial, GPIO or physical operation; no size rework, generic icon redesign, dependencies or approved artwork.
+- Required verification: inspect all five Voltage feature paths and the one supporting workflow-contract test, plus relevant caller/animation and CI gates; run focused geometry/widget tests and the release-workflow contract test; run formatter, analyzer, complete Flutter tests and repository/task-slot/Markdown checks in one Validation Only run; read back all six exact paths and review the complete diff against this allowlist.
+- Exclusions: no changes outside the six exact listed paths; no release workflow implementation, task checker, signing, build configuration or dependency edits in this support repair; no APK/Android packaging, signing or Release until the later linked Build App task; no Firmware, device, BLE, OTA, serial, GPIO or physical operation; no size rework, generic icon redesign or approved artwork.
 - Stop conditions: stop only for a real requirement conflict, protected path required for implementation, unresolved source-owner dependency or external validation blocker. Do not return a fixable issue inside this allowlist to Diskusi and do not weaken tests or quality gates.
 - Rollback/containment: keep the patch limited to the Voltage painter and its direct tests/goldens; revert only this bounded patch if its focused acceptance fails.
 - Cross-repository findings: NOT APPLICABLE.
