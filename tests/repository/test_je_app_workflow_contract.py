@@ -1509,7 +1509,7 @@ echo 'Gradle 9.3.1'
         self.assertIn("same unified validation run/job", template)
         self.assertIn("workflow_run", notes)
         self.assertNotIn("fresh owner-authored issue", template)
-        self.assertIn("MAX_REPAIR_CYCLES=UNBOUNDED", template)
+        self.assertIn("- `MAX_REPAIR_CYCLES`: `UNBOUNDED`", template)
         self.assertIn("WRITE_SCOPE=NONE", template)
         self.assertIn("frozen V2 classifier", template)
 
