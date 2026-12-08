@@ -1,9 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui' as ui;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
@@ -13,39 +12,18 @@ void main() {
   testWidgets('captures deterministic compact Home icon-family baselines', (
     tester,
   ) async {
+    final originalComparator = goldenFileComparator;
+    addTearDown(() => goldenFileComparator = originalComparator);
+
     Future<void> capture({required bool dark, required String label}) async {
+      goldenFileComparator = _CaptureGoldenComparator(label);
       await tester.pumpWidget(_homeIconFixture(dark: dark));
       await tester.pump();
 
-      final boundary = tester.renderObject<RenderRepaintBoundary>(
+      await expectLater(
         find.byKey(const ValueKey<String>('home-status-icon-family')),
+        matchesGoldenFile('home_status_icons_${label.toLowerCase()}.png'),
       );
-      final image = await boundary.toImage(pixelRatio: 3);
-      try {
-        final data = await image.toByteData(format: ui.ImageByteFormat.png);
-        expect(data, isNotNull);
-        final bytes = data!.buffer.asUint8List(
-          data.offsetInBytes,
-          data.lengthInBytes,
-        );
-        final encoded = base64Encode(bytes);
-
-        // Temporary CI capture transport. The emitted PNG bytes are reviewed and
-        // committed as the authorized goldens in the follow-up implementation.
-        stdout.writeln('HOME_ICON_GOLDEN_${label}_BEGIN');
-        for (var offset = 0, chunk = 0; offset < encoded.length; offset += 3000, chunk++) {
-          final end = offset + 3000 < encoded.length
-              ? offset + 3000
-              : encoded.length;
-          stdout.writeln(
-            'HOME_ICON_GOLDEN_${label}_${chunk.toString().padLeft(3, '0')}:'
-            '${encoded.substring(offset, end)}',
-          );
-        }
-        stdout.writeln('HOME_ICON_GOLDEN_${label}_END');
-      } finally {
-        image.dispose();
-      }
     }
 
     await capture(dark: true, label: 'DARK');
@@ -73,6 +51,35 @@ void main() {
       );
     }
   });
+}
+
+class _CaptureGoldenComparator extends GoldenFileComparator {
+  _CaptureGoldenComparator(this.label);
+
+  final String label;
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final encoded = base64Encode(imageBytes);
+    stdout.writeln('HOME_ICON_GOLDEN_${label}_BEGIN');
+    for (var offset = 0, chunk = 0; offset < encoded.length; offset += 3000, chunk++) {
+      final end = offset + 3000 < encoded.length
+          ? offset + 3000
+          : encoded.length;
+      stdout.writeln(
+        'HOME_ICON_GOLDEN_${label}_${chunk.toString().padLeft(3, '0')}:'
+        '${encoded.substring(offset, end)}',
+      );
+    }
+    stdout.writeln('HOME_ICON_GOLDEN_${label}_END');
+    return true;
+  }
+
+  @override
+  Future<void> update(Uri golden, Uint8List imageBytes) async {}
+
+  @override
+  Uri getTestUri(Uri key, int? version) => key;
 }
 
 Widget _homeIconFixture({required bool dark, double glyphSize = 26}) {
