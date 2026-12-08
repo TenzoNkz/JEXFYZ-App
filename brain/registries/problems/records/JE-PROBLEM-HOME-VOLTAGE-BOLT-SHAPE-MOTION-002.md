@@ -1,6 +1,6 @@
 # JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002 — Home Voltage bolt silhouette and internal energy motion
 
-- Status: READY_FOR_REPAIR.
+- Status: FIX_APPLIED_NOT_VERIFIED.
 - Category: UI-UX / APP.
 - First reported: 2026-12-08 (Asia/Jakarta).
 - Last updated: 2026-12-09 (Asia/Jakarta).
@@ -50,15 +50,16 @@ The owner clarified that the recurring Voltage icon complaint is not about its s
 - Alternative causes ruled out: Size is explicitly not the current complaint. No Voltage telemetry, selector or command defect is reported.
 - Unknowns / limitations: The exact installed APK behind the owner screenshot is unknown. No connected-state screen recording or Android/OEM capture of the animation has been supplied.
 
-## Live source/test revalidation — 2026-12-09 (Diskusi)
+## Implementation and validation recheck — 2026-12-09 (Diskusi)
 
-- Live repository snapshot: `TenzoNkz/JEXFYZ-App` / `main` at `070ac53b3b258d4b50dc3a955662126a14011e6c`; root tree `9f7d8e80bf66c8f2af204dd35b3f9abd09f7b303`; full recursive inventory 363 entries, `truncated=false`.
-- Current painter inspected: `app/lib/jex_animated_icon.dart` (blob `a1a97ff5cd2b0944928d8cb7ea76c1544302de92`). The Voltage branch still paints a static bolt/core and, while active, draws a glow plus two phase-offset segments extracted from the closed outer contour through `jexVoltageEdgePulsePath` / `_drawVoltageEdgePulse`. The 1000 ms Voltage duration and connected/known-state/reduced-motion gate remain present.
-- Read-only Home caller inspected: `app/lib/dashboard_home_tab.dart` (blob `9e7af0bebd00e99d94850e3ef6deed244316ebff`). It already selects Voltage, enables `continuousLoop: true` and supplies Dashboard-derived color/level state; no caller change is required or authorized.
-- Focused painter tests inspected: `app/test/jex_animated_icon_test.dart` (blob `9e078d3001ee935481f9523fdebca149b58564f9`). Existing coverage includes both Home icon-family goldens, the 26 dp glyph / 38 dp tile peer-raster comparison, clipping/centering, 5V/9V/12V semantic colors, unknown value and connected/disconnected/reduced-motion phase gating.
-- App widget/source-contract tests inspected: `app/test/widget_test.dart` (blob `35f1715a71ef74d563aad55eaa345b28afcccbb3`). Its Home Voltage state gate is already present; one icon-family contract currently explicitly expects the old `_drawVoltageEdgePulse` and `jexVoltageEdgePulsePath` symbols. The scoped regression must migrate those obsolete structural expectations without weakening other icon contracts.
-- Both authorized dark/light golden paths are present in the live tree. No golden was regenerated or visually reviewed in Diskusi.
-- Evidence class: LIVE SOURCE INSPECTED. No Flutter tests, formatter, analyzer, Documentation Validation, Source Validation, Android build or device capture was run for this new work package. The connected-state runtime animation and Android/OEM result remain NOT VERIFIED.
+- Current repository: `TenzoNkz/JEXFYZ-App` / `main`; exact source SHA `23d269cabdec3318b3ddf49bc4669a3a232c8359`; recursive tree `20d071e6c033f3487a44ce97d37c9dc01aacdeb5`; 363 entries, `truncated=false`.
+- Implementation is now present in the five authorized paths. Painter blob `31039861ced1fecff650c434e9cd237e1fd2b9d3` uses a stable classic bolt plus a separate open internal filament and cached energy metric; the pulse is clipped inside the bolt and no longer follows its outer contour.
+- Focused painter test blob `0c2eb471a0d44544d15c7cad8adec15ce1cdaf10` contains deterministic interior-pulse phase samples, checks that samples stay within the bolt, and checks continuity at the phase boundary. It retains Home dark/light goldens, compact peer-raster, color and reduced-motion gate coverage.
+- Widget test blob `4a356ee31ed4fcd031058948ec0802105baf5b54` now checks the internal-energy painter contract instead of the retired outer-edge helpers. The read-only Home caller remains blob `9e7af0bebd00e99d94850e3ef6deed244316ebff`.
+- Source Validation: **VERIFIED CI SUCCESS** — run `48130336975`, job `147704494302`, exact SHA `23d269cabdec3318b3ddf49bc4669a3a232c8359`; locked dependencies, read-only formatter, analyzer and full Flutter test steps all succeeded.
+- Documentation Validation: **NOT VERIFIED on this exact SHA**. The latest visible Documentation Validation run `48124141821` failed on older SHA `1632f8d2dd27e1dec5c411c4a27ffbb9a3d95abc`; it cannot close this implementation.
+- The internal-energy source correction is applied, but the full Code Work Package remains open until Documentation Validation and Source Validation both have terminal SUCCESS on the same final SHA. Connected-state Android/OEM animation and installed binary lineage remain NOT VERIFIED.
+- Diskusi did not change or execute App source/tests/goldens and did not run validation. Next action belongs to Eksekusi Code Full!: exact-scope diff review and Documentation Validation on the current SHA, correcting only evidenced in-scope failures and revalidating both gates if the source SHA changes.
 
 ## Resolution plan and authorization
 

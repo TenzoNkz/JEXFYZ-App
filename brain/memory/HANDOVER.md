@@ -21,10 +21,17 @@
 - Code Full must reach terminal Documentation Validation and Flutter Source Validation SUCCESS on the same final implementation SHA. After validation, it may update only `CHAT_TRANSFER.md` and `00_WORK_STATUS.md` to record the closeout and create the linked Build App task.
 - Build App remains a separate later lane. No issue trigger or build is run from Diskusi/Code Full.
 
-## Latest Diskusi handover — Voltage bolt silhouette and internal energy flow — PROMPT 2/10 — 2026-12-09
+## Latest Diskusi handover — Voltage bolt silhouette and internal energy flow — PROMPT 3/10 — 2026-12-09
 
 - Live `main` and the complete recursive tree were re-fetched: HEAD `070ac53b3b258d4b50dc3a955662126a14011e6c`, 363 entries, `truncated=false`.
-- The owner-approved task remains `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` — `READY_FOR_EXECUTION_COMMAND`; the existing packet was revalidated and clarified with source/test/golden ownership and requirement-to-test mapping. Its exact five-path allowlist is unchanged.
+- The owner-approved task remains `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` — `READY_FOR_EXECUTION_COMMAND`; exact five-path allowlist and requirements remain unchanged.
+- The owner said “Perbaiki”. Live main now contains the internal-energy source/test/golden work on exact SHA `23d269cabdec3318b3ddf49bc4669a3a232c8359`; full tree is 363 entries, `truncated=false`.
+- Source Validation run `48130336975` / job `147704494302` is terminal SUCCESS on that exact SHA. The current painter has an open inner filament and a phase pulse clipped inside the stationary bolt; the widget-contract test has been migrated from the old edge-pulse names.
+- No successful Documentation Validation run was found for the exact same SHA. This is the remaining Code Full closeout gate; do not create BUILD_APP_TASK, issue a trigger or claim the feature fully verified before it passes. If any source correction changes the SHA, rerun both required validations on that final SHA.
+- Problem state is now `FIX_APPLIED_NOT_VERIFIED`; connected Android/OEM motion and installed-package lineage remain NOT VERIFIED.
+- Diskusi made documentation/checkpoint/memory updates only; no App implementation or validation workflow was changed/run. No build, signing, Release, Firmware, BLE/P1, OTA or physical operation occurred.
+- Next action: run the canonical Eksekusi Code Full! starter once, review the full current five-path diff and finish exact-SHA Documentation Validation/closeout without rebuilding the already-present patch.
+
 - The owner’s “Chat Stuck!” continuation is recorded as Diskusi PROMPT 2/10. Live `main` remains complete (`truncated=false`); no new issue/task is justified and no consumed history is reopened.
 - Source evidence: current Voltage painter still uses two outer-contour pulses; Home caller already supplies the continuous loop and Dashboard state; painter tests already cover compact peer raster, colors, unknown state and reduced-motion gating; widget source-contract coverage still contains the old edge-pulse names that must be migrated with the painter.
 - The matching problem remains `JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002` — `READY_FOR_REPAIR`; source/design mismatch is confirmed, connected-runtime motion failure is not established.
