@@ -1533,6 +1533,84 @@ echo 'Gradle 9.3.1'
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
 
 
+    def test_code_full_one_prompt_completion_contract_is_consistent(self):
+        root = Path(__file__).resolve().parents[2]
+        master = (root / "brain/policy/MASTER_POLICY.md").read_text(encoding="utf-8")
+        operating = (root / "brain/policy/OPERATING_MODEL.md").read_text(encoding="utf-8")
+        rules = (root / "brain/policy/CHAT_RULES.md").read_text(encoding="utf-8")
+        starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
+        template = (root / "docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md").read_text(encoding="utf-8")
+        checkpoint = (root / "brain/operations/CHAT_TRANSFER.md").read_text(encoding="utf-8")
+        decision_index = (root / "brain/registries/decisions/README.md").read_text(encoding="utf-8")
+
+        code_starter = starter.split("## 2. Eksekusi Code Full!", 1)[1].split("## 3. Eksekusi Build App!", 1)[0]
+        self.assertIn("Eksekusi Code Full!\\n", code_starter)
+        self.assertIn("COUNTER: 1/10.", code_starter)
+        for document in (master, operating, rules, code_starter, template):
+            self.assertIn("one initial", document.lower())
+            self.assertIn("CODE_WORK_PACKAGE", document)
+        self.assertIn("Documentation Validation", code_starter)
+        self.assertIn("Flutter Source Validation", code_starter)
+        self.assertIn("same exact SHA", code_starter)
+        self.assertIn("exact MODIFY/ADD/DELETE allowlist", template)
+        self.assertIn("JE-AUTONOMOUS-ONE-PROMPT-EXECUTION-001", checkpoint)
+        self.assertIn("#dec-je-025--one-prompt-autonomous-completion-for-code-full-and-build-app-2026-12-08", decision_index)
+
+    def test_build_app_one_prompt_v2_loop_has_no_in_domain_handback(self):
+        root = Path(__file__).resolve().parents[2]
+        master = (root / "brain/policy/MASTER_POLICY.md").read_text(encoding="utf-8")
+        operating = (root / "brain/policy/OPERATING_MODEL.md").read_text(encoding="utf-8")
+        rules = (root / "brain/policy/CHAT_RULES.md").read_text(encoding="utf-8")
+        starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
+        template = (root / "docs/templates/BUILD_APP_TASK_TEMPLATE.md").read_text(encoding="utf-8")
+        notes = (root / "docs/validation/APP_BUILD_NOTES.md").read_text(encoding="utf-8")
+
+        build_starter = starter.split("## 3. Eksekusi Build App!", 1)[1]
+        self.assertIn("Eksekusi Build App!\\n", build_starter)
+        self.assertIn("COUNTER: 1/10.", build_starter)
+        for document in (master, operating, rules, build_starter, template, notes):
+            self.assertIn("APP_REPAIR_DOMAIN_V2", document)
+            self.assertIn("one initial", document.lower())
+        phrases = (
+            "must not be handed back", "never handed back",
+            "without returning fixable v2 failures", "never hand one back",
+            "do not hand a v2 failure", "is not handed back",
+        )
+        for document in (master, operating, rules, build_starter, template, notes):
+            self.assertTrue(any(phrase in document.lower() for phrase in phrases))
+        self.assertIn("signed Build App workflow itself", master)
+        self.assertIn("signed Build App workflow", build_starter)
+        self.assertIn("fresh owner-authored issue", template)
+        self.assertIn("MAX_REPAIR_CYCLES=UNBOUNDED", build_starter)
+        self.assertIn("WRITE_SCOPE=NONE", template)
+        self.assertIn("historical finite", template.lower())
+        self.assertNotIn("Workflow-definition defects route to Diskusi/Code Full", notes)
+        self.assertNotIn("Build App must not modify its own signed Release workflow", notes)
+
+    def test_build_app_genuine_blocker_rule_does_not_classify_v2_workflow_bugs_as_blockers(self):
+        root = Path(__file__).resolve().parents[2]
+        template = (root / "docs/templates/BUILD_APP_TASK_TEMPLATE.md").read_text(encoding="utf-8")
+        notes = (root / "docs/validation/APP_BUILD_NOTES.md").read_text(encoding="utf-8")
+        for document in (template, notes):
+            self.assertIn("frozen V2 classifier", document)
+            self.assertIn("A workflow defect by itself is not a blocker", document)
+            self.assertIn("exact failing run/job/step", document.lower())
+
+    def test_one_prompt_starters_keep_separate_counter_and_lane_boundaries(self):
+        root = Path(__file__).resolve().parents[2]
+        starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
+        code = starter.split("## 2. Eksekusi Code Full!", 1)[1].split("## 3. Eksekusi Build App!", 1)[0]
+        build = starter.split("## 3. Eksekusi Build App!", 1)[1]
+        self.assertTrue(code.startswith("\\n\\n~~~text\\nEksekusi Code Full!\\n"))
+        self.assertTrue(build.startswith("\\n\\n~~~text\\nEksekusi Build App!\\n"))
+        self.assertIn("Code Full counter independent", code)
+        self.assertIn("Build App counter independent", build)
+        self.assertIn("must not create the Build App trigger issue", code)
+        self.assertIn("deliberate lane transition", code)
+        self.assertIn("complete linked signed-release task", build)
+        self.assertIn("fresh owner-authored issue", build)
+
+
 
 if __name__ == "__main__":
     unittest.main()

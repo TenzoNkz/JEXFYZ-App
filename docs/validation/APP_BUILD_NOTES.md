@@ -1,6 +1,6 @@
 # JE X FYZ / JE Cooler — Current App Build Procedure
 
-Last reconciled: 2026-12-07 (Asia/Jakarta). Authority: [MASTER_POLICY.md](../../brain/policy/MASTER_POLICY.md).
+Last reconciled: 2026-12-08 (Asia/Jakarta). Authority: [MASTER_POLICY.md](../../brain/policy/MASTER_POLICY.md).
 ## DEC-BRAIN-024 — Simple JE three-lane repair-to-release delivery — 2026-12-07
 
 JE's normal App delivery path is now Diskusi → Code Full → Build App → existing signed GitHub Release:
@@ -10,6 +10,10 @@ JE's normal App delivery path is now Diskusi → Code Full → Build App → exi
 - Eksekusi Build App! consumes the linked BUILD_APP_TASK and triggers the existing owner-guarded `.github/workflows/jexfyz-app-build-trigger.yml`. That workflow already provides the signed Release pipeline: Java 17, Flutter 3.47.2, Gradle 9.3.1, architecture/security checks, dependencies, analyzer/tests, Android release APK, official certificate gates, corresponding source archive, GitHub Release publication and downloaded asset verification.
 - The normal release path does not require a separate Debug APK workflow. The Debug workflow remains available only for a separately requested Debug test.
 - The owner authorizes the existing `jexfyz-latest` GitHub Release to follow automatically after all required gates pass. Do not upload an AAB, Play Store or Firebase App Distribution.
+
+### DEC-JE-025 — one-prompt completion
+
+One initial Build App command is the entrypoint for the complete linked signed-release task. Continue through failure diagnosis, minimum in-domain repair, regression coverage, exact-SHA Source Validation, fresh owner issue attempts and release-asset verification without requiring another owner prompt for ordinary failures. A fixable `APP_REPAIR_DOMAIN_V2` failure is not handed back to Code Full or Diskusi.
 
 ### Build App self-repair loop
 
@@ -93,7 +97,7 @@ JE's normal App delivery path is now Diskusi → Code Full → Build App → exi
 - Build App may repair observed App source/test/native-build failures only within the exact active task repair envelope. Make the smallest root-cause correction, add or update regression coverage, inspect the complete diff, and preserve every existing test and security/release gate.
 - After every repair commit, wait for terminal Flutter Source Validation SUCCESS on the exact new SHA. Update the active task's exact SHA/tree and successful run/job provenance, then create one fresh owner-authored issue event for that same task and new SHA.
 - Continue evidence-led repair, validation and Build App attempts until the existing `jexfyz-latest` Release and both downloaded assets verify, or a genuine blocker remains. DEC-BRAIN-024 does not use an arbitrary fixed three-cycle cap for this JE task, but it prohibits blind, duplicate, unchanged-source or no-corrective-action retries.
-- Stop when a required secret/certificate/permission/service/runner/dependency is unavailable; a protected BLE/P1/OTA/Firmware/hardware/security change is needed; the Release workflow itself requires modification; the task repair envelope reaches a genuine scope boundary; or evidence-backed corrections no longer exist. Record exact failing run/job/step and the resolver. Workflow-definition defects route to Diskusi/Code Full; Build App must not modify its own signed Release workflow.
+- Stop only when a required owner-controlled secret/certificate/permission or external service/runner/network is unavailable; a protected BLE/P1/OTA/Firmware/hardware/security change is required; the proposed correction would alter the frozen V2 classifier, task authority, signer identity, protected Release-integrity gates or exceed the active task's domain; an unresolved owner decision is essential; or no evidence-backed safe correction remains. Record exact failing run/job/step, the protected or unavailable dependency, and its resolver. A workflow defect by itself is not a blocker when the minimum correction is inside the active V2 domain; Build App owns that repair and must not send it back to Code Full or Diskusi.
 - Do not lower test expectations, hide warnings/errors, weaken signatures/certificates, bypass source validation, alter app identity, publish an AAB/store artifact, or change Firebase/backend/physical operation as a workaround.
 ## History ownership
 

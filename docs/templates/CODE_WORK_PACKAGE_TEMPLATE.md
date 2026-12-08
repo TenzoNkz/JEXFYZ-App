@@ -4,6 +4,7 @@
 - Owner / Parent authorization reference: <decision or exact Parent package>.
 - Objective: <measurable implementation objective>.
 - Execution baseline: the Code Full executor automatically uses the latest `main` and current target-file contents when the task starts. Do not request or require a Base SHA, Tree SHA or target-blob identifiers from the owner.
+- Autonomous completion: one initial Code Full command must complete the entire approved package, including in-scope root-cause repairs and repeat verification, without another owner prompt for routine failures. Stop only at a documented, concrete scope/authorization/requirement/safety/external blocker.
 - Exact allowed paths and operations: <MODIFY/ADD/DELETE, exact paths>.
 - Dependencies and preconditions: <verified facts only>.
 - Product and safety invariants: <must remain unchanged>.
@@ -21,4 +22,4 @@ Parent Eksekusi is the global Code Full executor for exact Parent work-order pat
 
 ## JE DEC-BRAIN-024 handoff rule
 
-A completed App CODE_WORK_PACKAGE must close with exact-source/tree read-back, terminal Documentation Validation and Flutter Source Validation SUCCESS on the same SHA, and a complete current task/status reconciliation. Only then may Code Full create the linked BUILD_APP_TASK with the final exact SHA/tree and successful Source Validation run/job. The normal JE Build App task targets the existing signed GitHub Release workflow; the Build App lane owns evidence-led repair, and every repair SHA must re-pass Source Validation before a fresh issue trigger. Release/workflow-definition guards are Code Full work, not Build App self-modification.
+A completed App CODE_WORK_PACKAGE must close with exact source/tree read-back, terminal Documentation Validation and Flutter Source Validation SUCCESS on the same implementation SHA, and a reconciled task/status record. The package author must enumerate the complete exact MODIFY/ADD/DELETE allowlist up front, including directly related tests, fixtures and validation support; no directory wildcard or inferred path permission is implied. Code Full diagnoses and repairs every failure whose root cause is inside that allowlist, then repeats the required checks until acceptance or a concrete blocker. Only after closeout may Code Full update the linked `BUILD_APP_TASK` with the validated source/tree, both exact-SHA validation run/job proofs and `REPAIR_BASE_SHA`. The existing signed GitHub Release workflow belongs to Build App. Under activated DEC-BRAIN-024 `APP_REPAIR_DOMAIN_V2`, Build App may self-repair its own signed workflow and permitted validation workflow defects; those are not Code Full handbacks. Code Full must never trigger packaging, sign or publish.
