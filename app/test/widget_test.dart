@@ -1872,6 +1872,7 @@ void main() {
       home,
       contains(
         'animatedKind: JexAnimatedIconKind.voltage,\n'
+        '                                iconSize: 32,\n'
         '                                continuousLoop: true,',
       ),
     );
@@ -3548,7 +3549,8 @@ void main() {
     final homeMetric = homeSource.substring(homeStart, homeEnd);
     expect(homeMetric, contains('width: 38,'));
     expect(homeMetric, contains('height: 38,'));
-    expect(homeMetric, contains('size: 26,'));
+    expect(homeMetric, contains('double iconSize = 26,'));
+    expect(homeMetric, contains('size: iconSize,'));
     expect(homeMetric, isNot(contains('size: 22,')));
   });
 
