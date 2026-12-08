@@ -6,8 +6,50 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004`; exact-SHA Source + Documentation Validation both terminal SUCCESS on `f457549fcd4285b61c7317d1f6aae324d7aef8a3`. The Voltage peer-size painter/goldens were not changed.
-- **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`; V2 ACTIVE, zero repair cycles, retry NO, failure NONE. Prior task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` / issue #64 remains blocked immutable history.
+- **Current CODE_WORK_PACKAGE slot:** READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005`; owner-approved classic Voltage bolt silhouette with internal energy flow; exact five-path App allowlist and same-SHA Docs/Source gates are defined below.
+- **Current BUILD_APP_TASK slot:** NONE — the prior signed task `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001` completed under issue #65 / run `48082947610`. A new Build App task will be created only after the current Code WP passes exact-SHA Documentation + Flutter Source Validation.
+
+
+### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow
+
+- Status: READY_FOR_EXECUTION_COMMAND.
+- Owner / Parent authorization reference: Owner-approved Diskusi decision on 2026-12-08; DEC-BRAIN-024 / DEC-JE-025.
+- Objective: Replace the current Voltage icon's bespoke bolt appearance and outer-contour animation with a crisp, classic angular lightning-bolt silhouette and a clearly visible electrical-energy pulse that travels inside the bolt body. This is a shape/motion task, not a size task.
+- Execution baseline: use the latest live `main` and current target-file contents automatically. Do not request or require owner-supplied Base SHA, Tree SHA or target blob identifiers.
+- Autonomous completion: one initial Code Full command completes all five-path implementation, focused regressions, in-scope corrections and same-SHA Documentation + Flutter Source Validation until SUCCESS or a concrete path/safety/authorization/external blocker.
+- Exact allowed paths and operations:
+  - MODIFY `app/lib/jex_animated_icon.dart`
+  - MODIFY `app/test/jex_animated_icon_test.dart`
+  - MODIFY `app/test/widget_test.dart`
+  - MODIFY `app/test/goldens/home_status_icons_dark.png`
+  - MODIFY `app/test/goldens/home_status_icons_light.png`
+- Dependencies and preconditions:
+  - The latest Home caller already uses `JexAnimatedIconKind.voltage`, `continuousLoop: true`, and confirmed connection/value state; do not change the caller unless the current live source proves this contract has changed. The caller is not an authorized write path.
+  - Existing Voltage animation duration is 1000 ms. Existing bolt geometry and cached PathMetric are in `app/lib/jex_animated_icon.dart`.
+  - Existing peer-raster test and 26 dp / 38 dp fixture geometry are already established; preserve them rather than reopening a size task.
+- Product and safety invariants:
+  - Keep the Home glyph at 26 dp inside the existing 38 dp tile. Do not enlarge the glyph, tile, row or Home canvas.
+  - Preserve Voltage semantic colors: 5V red, 9V green, 12V blue; preserve existing unknown/disconnected fallback behavior.
+  - Animate only when connected and the actual Voltage value is known/active. A disconnected or unknown state must show the stable static bolt; do not fabricate an energy state.
+  - Preserve the 1000 ms loop policy, MediaQuery `disableAnimations`, platform `reduceMotion`, disconnect stop/reset, controller disposal and safe geometry-cache refresh.
+  - Preserve Battery/Hotside, Adaptive, Peltier, Fan, Fan Speed, Bluetooth and all non-Voltage glyph behavior.
+  - No BLE/GATT/P1, telemetry, command, Firmware, OTA, security, persisted-data, App identity/version, Android permission, dependency or release-workflow changes.
+- Acceptance criteria:
+  1. The bolt reads immediately as a classic, solid, angular zig-zag lightning symbol with crisp edges and one coherent silhouette. Remove the current bespoke/awkward contour treatment; do not compensate by changing widget/tile size.
+  2. The moving energy cue travels through the inner body of the bolt and is clipped to that interior. The outer contour itself must remain visually stationary; no perimeter-travelling edge pulse, doubled bolt, broad blurred halo or stacked ripple.
+  3. Add deterministic tests for the internal energy path at representative phases and at wrap boundaries. Prove the pulse advances, remains inside the silhouette, and wraps continuously without empty/teleporting segments.
+  4. Update dark and light Home icon-family goldens from rendered Flutter captures. Review at the actual 26 dp glyph / 38 dp tile, not enlarged mock-only dimensions.
+  5. Preserve the connected/known animation gate; disconnected/unknown and reduced-motion states remain static, with proper controller lifecycle.
+  6. Preserve 5V/9V/12V color mapping, current Home peer-raster acceptance, centering and no-clipping checks. Do not alter peer glyphs or Home composition.
+  7. Run focused Voltage painter/widget tests, formatter, analyzer and the full Flutter suite. Documentation Validation and Flutter Source Validation must both reach terminal SUCCESS on the same final implementation SHA.
+- Required verification: inspect all five allowed paths and relevant caller/animation gates; run focused geometry and widget tests; update both theme goldens; run Dart formatter, analyzer, complete Flutter tests and read-only Documentation + Source Validation on the same SHA; read back all changed files and review the complete diff against this exact allowlist.
+- Exclusions: no changes outside the five listed paths; no Build App trigger, APK/Android packaging, signing or Release; no Firmware, device, BLE, OTA, serial, GPIO or physical operation; no size rework, generic icon redesign, dependencies or approved artwork.
+- Stop conditions: stop only for a real requirement conflict, protected path required for implementation, unresolved source-owner dependency or external validation blocker. Do not return a fixable issue inside this allowlist to Diskusi and do not weaken tests or quality gates.
+- Rollback/containment: keep the patch limited to the Voltage painter and its direct tests/goldens; revert only this bounded patch if its focused acceptance fails.
+- Cross-repository findings: NOT APPLICABLE.
+
+After exact-SHA Documentation + Source Validation SUCCESS, Code Full updates only `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` to close this package and create the linked Build App task. Do not edit additional documentation/memory/problem paths after validation; this preserves the signed Build App preflight's metadata-descendant contract. Code Full does not create the Build App trigger issue or run a build.
+
 
 ### BUILD_APP_TASK — NONE
 - Status: `NONE`
