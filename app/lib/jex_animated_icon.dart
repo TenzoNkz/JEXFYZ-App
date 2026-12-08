@@ -404,15 +404,15 @@ Path? jexVoltageEdgePulsePath({
   return segment;
 }
 
-// Keep an 0.80-wide, 0.855-tall normalized contour so the 26 dp Home glyph
-// meets the compact optical-width target without changing its 38 dp tile.
+// The measured 26 dp bolt bounds are tuned to the Home peer median;
+// the 38 dp tile and widget size remain unchanged.
 Path _jexVoltageBoltPath(double size) => Path()
-  ..moveTo(size * .6375, size * .07)
-  ..lineTo(size * .10, size * .52)
-  ..lineTo(size * .45, size * .52)
-  ..lineTo(size * .35, size * .925)
-  ..lineTo(size * .90, size * .37)
-  ..lineTo(size * .55625, size * .37)
+  ..moveTo(size * .630625, size * .12855)
+  ..lineTo(size * .12, size * .5173)
+  ..lineTo(size * .4525, size * .5173)
+  ..lineTo(size * .3575, size * .8676)
+  ..lineTo(size * .88, size * .38755)
+  ..lineTo(size * .5534375, size * .38755)
   ..close();
 
 class _JexVoltageBoltGeometry {
