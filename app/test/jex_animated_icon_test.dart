@@ -59,7 +59,7 @@ void main() {
       await tester.pump();
 
       final previousComparator = goldenFileComparator;
-      goldenFileComparator = _VoltageOccupancyComparator(_homeIconTestUri());
+      goldenFileComparator = _VoltageOccupancyComparator(Uri.parse('file:///jex_animated_icon_test.dart'));
       try {
         // This custom comparator measures the real 38 dp tile raster; the
         // separate Home icon tests continue to use pixel-perfect reference goldens.
