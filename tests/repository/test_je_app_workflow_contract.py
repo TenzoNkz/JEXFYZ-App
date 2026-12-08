@@ -675,8 +675,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
             '"app/android/**"',
             '"app/pubspec.yaml"',
             '"app/pubspec.lock"',
-            '"docs/templates/BUILD_APP_TASK_TEMPLATE.md"',
-            '"docs/validation/APP_BUILD_NOTES.md"',
+            '"docs/**"',
             '".github/workflows/jexfyz-app-build-trigger.yml"',
             '"app/lib/**"',
             '"app/test/**"',
@@ -1503,6 +1502,9 @@ echo 'Gradle 9.3.1'
                 "must not be handed back", "never handed back",
                 "without returning fixable v2 failures", "never hand one back",
                 "do not hand a v2 failure", "is not handed back",
+                "do not hand a fixable app-delivery failure",
+                "no handback to another chat",
+                "do not hand fixable failures",
             )))
         self.assertIn("same unified validation run/job", template)
         self.assertIn("workflow_run", notes)
