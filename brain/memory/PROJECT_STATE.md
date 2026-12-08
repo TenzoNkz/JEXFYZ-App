@@ -1,11 +1,12 @@
 # JE X FYZ — Current Project State
 
-Last reconciled: 2026-12-08 (Asia/Jakarta). Authority: JE Master Policy / DEC-BRAIN-024 / DEC-JE-025.
+Last reconciled: 2026-12-09 (Asia/Jakarta). Authority: JE Master Policy / DEC-BRAIN-024 / DEC-JE-025.
 
 ## Current execution
 
 - **Active owner-approved workflow:** Diskusi! → Eksekusi Code Full! → Eksekusi Build App!, three separate conversations with independent owner-message counters.
 - **Current execution package:** `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` — READY_FOR_EXECUTION_COMMAND. The owner approved a classic angular Voltage lightning-bolt silhouette with a travelling electrical-energy cue inside the bolt. This is a shape/motion task, not a size task.
+- **Diskusi live revalidation (2026-12-09):** `main` HEAD `070ac53b3b258d4b50dc3a955662126a14011e6c`, complete recursive tree 363 entries (`truncated=false`). The active painter and caller confirm the current outer-contour pulse design and unchanged 1000 ms/connection/value gates; focused painter and widget tests were inspected, including the source-contract assertions that Code Full must migrate. No implementation or validation was performed in Diskusi.
 - **Current Code Full scope:** MODIFY only `app/lib/jex_animated_icon.dart`, `app/test/jex_animated_icon_test.dart`, `app/test/widget_test.dart`, `app/test/goldens/home_status_icons_dark.png` and `app/test/goldens/home_status_icons_light.png`. Keep 26 dp / 38 dp dimensions and all non-Voltage icon/state contracts unchanged.
 - **Current Build App slot:** NONE. It may be created only after this Code Work Package passes Documentation Validation and Flutter Source Validation on the same exact SHA. Diskusi and Code Full do not trigger App builds or Releases.
 - **Previous Voltage peer-size/recertification work:** source raster parity was validated at 20×21 dp against a 20.5×20 dp peer median; 374/374 Flutter tests and paired exact-SHA validations passed on source SHA `f457549fcd4285b61c7317d1f6aae324d7aef8a3`.
