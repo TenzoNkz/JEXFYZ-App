@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
@@ -13,6 +15,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: true));
     await tester.pump();
+    await _printHomeGoldenCapture(tester, 'DARK');
     await expectLater(
       find.byKey(const ValueKey<String>('home-status-icon-family')),
       matchesGoldenFile('goldens/home_status_icons_dark.png'),
@@ -24,6 +27,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: false));
     await tester.pump();
+    await _printHomeGoldenCapture(tester, 'LIGHT');
     await expectLater(
       find.byKey(const ValueKey<String>('home-status-icon-family')),
       matchesGoldenFile('goldens/home_status_icons_light.png'),
@@ -178,6 +182,99 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('Voltage internal energy pulse advances inside the bolt and wraps continuously', () {
+    const size = 26.0;
+    final bolt = jexVoltageBoltPath(size);
+    final energyPath = jexVoltageEnergyPath(size);
+    final sourceMetric = energyPath.computeMetrics().single;
+    expect(sourceMetric.isClosed, isFalse);
+
+    final metric = JexVoltageEnergyMetric(
+      length: sourceMetric.length,
+      extractPath: sourceMetric.extractPath,
+    );
+    expect(metric.length, greaterThan(0));
+
+    PathMetric pulseMetric(double phase) {
+      final pulse = jexVoltageEnergyPulsePath(
+        metric: metric,
+        progress: phase,
+        strength: .8,
+      );
+      expect(pulse, isNotNull, reason: 'phase=$phase');
+      final contours = pulse!.computeMetrics().toList();
+      expect(contours, hasLength(1), reason: 'phase=$phase');
+      expect(contours.single.length, greaterThan(0), reason: 'phase=$phase');
+      for (var index = 0; index <= 8; index++) {
+        final offset = contours.single.length * index / 8;
+        final tangent = contours.single.getTangentForOffset(offset);
+        expect(tangent, isNotNull, reason: 'phase=$phase offset=$offset');
+        expect(
+          bolt.contains(tangent!.position),
+          isTrue,
+          reason: 'The energy filament must stay inside the bolt at phase=$phase',
+        );
+      }
+      return contours.single;
+    }
+
+    Offset pulseCenter(double phase) {
+      final pulse = pulseMetric(phase);
+      return pulse.getTangentForOffset(pulse.length / 2)!.position;
+    }
+
+    for (final phase in <double>[
+      0.0,
+      .000001,
+      .25,
+      .5,
+      .75,
+      .999999,
+      1.0,
+    ]) {
+      pulseMetric(phase);
+    }
+
+    final start = pulseCenter(0.0);
+    final early = pulseCenter(.25);
+    final turnaround = pulseCenter(.5);
+    final beforeWrap = pulseCenter(.999999);
+    final afterWrap = pulseCenter(.000001);
+    final end = pulseCenter(1.0);
+    expect((start - early).distance, greaterThan(3));
+    expect((early - turnaround).distance, greaterThan(3));
+    expect((beforeWrap - afterWrap).distance, lessThan(.001));
+    expect((start - end).distance, lessThan(1e-6));
+
+    expect(
+      jexVoltageEnergyPulsePath(
+        metric: metric,
+        progress: double.nan,
+        strength: .8,
+      ),
+      isNull,
+    );
+    expect(
+      jexVoltageEnergyPulsePath(
+        metric: metric,
+        progress: .5,
+        strength: 0,
+      ),
+      isNull,
+    );
+    expect(
+      jexVoltageEnergyPulsePath(
+        metric: JexVoltageEnergyMetric(
+          length: 0,
+          extractPath: (_, _) => Path(),
+        ),
+        progress: .5,
+        strength: .8,
+      ),
+      isNull,
+    );
+  });
+
   test('Voltage accent mapping and unknown-value level remain unchanged', () {
     expect(jexVoltageIndicatorColor('5V'), const Color(0xFFFF4D5A));
     expect(jexVoltageIndicatorColor('9V'), const Color(0xFF52E6A2));
@@ -242,6 +339,26 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+}
+
+
+Future<void> _printHomeGoldenCapture(WidgetTester tester, String theme) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(const ValueKey<String>('home-status-icon-family')),
+  );
+  final image = await boundary.toImage(pixelRatio: 1);
+  try {
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    if (data == null) {
+      throw StateError('Home $theme golden capture returned no PNG bytes.');
+    }
+    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    print('VOLTAGE_HOME_GOLDEN_${theme}_BASE64_BEGIN');
+    print(base64Encode(bytes));
+    print('VOLTAGE_HOME_GOLDEN_${theme}_BASE64_END');
+  } finally {
+    image.dispose();
+  }
 }
 
 class _HomeMetricRasterComparator extends LocalFileComparator {

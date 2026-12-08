@@ -1204,7 +1204,7 @@ void main() {
     }
 
     expect(painter, contains('void _drawThermalBurstParticles('));
-    expect(painter, contains('void _drawVoltageEdgePulse('));
+    expect(painter, contains('void _drawVoltageEnergyPulse('));
     expect(painter, isNot(contains('void _drawThermalFlames(')));
     expect(painter, isNot(contains('void _drawFallingFlameParticles(')));
     expect(painter, isNot(contains('Path _fallingFlameDropPath(')));
@@ -1496,7 +1496,7 @@ void main() {
       'lightTheme ? lightSurfaceColor : darkColor.withValues(alpha: darkAlpha)',
       'if (!valueKnown)',
       'if (valueKnown && fluidHeight > 0)',
-      'Path _boltInnerCore(double s)',
+      'Path jexVoltageEnergyPath(double size)',
       '_depthPaintColor(const Color(0xFF070B12), darkAlpha: .74, lightAlpha: .46,',
       's * (.135 + .010 * wave)',
       'if (!moving || strength <= .005) return;',
@@ -1547,7 +1547,7 @@ void main() {
     expect(homeSource, contains('size: 26,'));
   });
 
-  test('Thermal icons use oval ember bursts, Voltage uses edge pulses, and other icons keep their signatures', () {
+  test('Thermal icons use oval ember bursts, Voltage uses internal energy pulses, and other icons keep their signatures', () {
     final controlSource = File('lib/dashboard_control_tabs.dart')
         .readAsStringSync();
     final homeSource = File('lib/dashboard_home_tab.dart').readAsStringSync();
@@ -1581,8 +1581,8 @@ void main() {
       'final bulbRadius',
       '_drawAdaptiveFlow(canvas, s, active ? angle : 0.0, mainColor, strength)',
       'final branchPulse',
-      'void _drawVoltageEdgePulse(',
-      'jexVoltageEdgePulsePath(',
+      'void _drawVoltageEnergyPulse(',
+      'jexVoltageEnergyPulsePath(',
       'Path _flameTonguePath(',
       'void _drawSnowflake(',
       'jexParticleBoundaryFade(',
@@ -1720,20 +1720,21 @@ void main() {
     expect(hotside, contains('bounds: Rect.fromLTWH(0, 0, s, s)'));
     expect(hotside, contains('foregroundSilhouette: shell'));
 
-    final edgeStart = painter.indexOf('void _drawVoltageEdgePulse(');
-    final edgeEnd = painter.indexOf('Path _batterySilhouette', edgeStart);
-    expect(edgeStart, isNonNegative);
-    expect(edgeEnd, greaterThan(edgeStart));
-    final edgePulse = painter.substring(edgeStart, edgeEnd);
-    expect(edgePulse, contains('JexVoltagePathMetric? metric,'));
-    expect(edgePulse, contains('jexVoltageEdgePulsePath('));
-    expect(edgePulse, contains('for (var i = 0; i < 2; i++)'));
-    expect(edgePulse, isNot(contains('.computeMetrics(')));
+    final energyStart = painter.indexOf('void _drawVoltageEnergyPulse(');
+    final energyEnd = painter.indexOf('Path _batterySilhouette', energyStart);
+    expect(energyStart, isNonNegative);
+    expect(energyEnd, greaterThan(energyStart));
+    final energyPulse = painter.substring(energyStart, energyEnd);
+    expect(energyPulse, contains('_JexVoltageBoltGeometry? geometry'));
+    expect(energyPulse, contains('geometry?.energyPath'));
+    expect(energyPulse, contains('geometry?.energyMetric'));
+    expect(energyPulse, contains('jexVoltageEnergyPulsePath('));
+    expect(energyPulse, isNot(contains('.computeMetrics(')));
     final pulseHelperStart = animationSource.indexOf(
-      'Path? jexVoltageEdgePulsePath({',
+      'Path? jexVoltageEnergyPulsePath({',
     );
     final pulseHelperEnd = animationSource.indexOf(
-      'Path _jexVoltageBoltPath(double size)',
+      'Path jexVoltageBoltPath(double size)',
       pulseHelperStart,
     );
     expect(pulseHelperStart, isNonNegative);
@@ -1742,10 +1743,10 @@ void main() {
       pulseHelperStart,
       pulseHelperEnd,
     );
-    expect(pulseHelper, contains('metric.extractPath(wrapStart, length)'));
-    expect(pulseHelper, contains('metric.extractPath(0.0, head)'));
-    expect(pulseHelper, contains('pulseIndex * length * .5'));
-    expect(edgePulse, isNot(contains('electricalSpine')));
+    expect(pulseHelper, contains('math.cos(phase * math.pi * 2)'));
+    expect(pulseHelper, contains('metric.extractPath(start, end)'));
+    expect(pulseHelper, contains('if (!start.isFinite || !end.isFinite'));
+    expect(energyPulse, isNot(contains('electricalSpine')));
 
     final snowStart = painter.indexOf('void _drawSnowflake');
     final snowEnd = painter.indexOf('void _drawFanAirflow', snowStart);
@@ -1796,32 +1797,28 @@ void main() {
       voltageStart,
     );
     final voltage = painter.substring(voltageStart, voltageEnd);
-    expect(voltage, contains('voltageBoltGeometry?.metric'));
+    expect(voltage, contains('voltageBoltGeometry'));
     expect(voltage, isNot(contains('electricalSpine')));
-    expect(voltage, contains('final innerCore = _boltInnerCore(s)'));
     expect(voltage, contains('canvas.clipPath(bolt)'));
+    expect(voltage, contains('_drawVoltageEnergyPulse('));
     expect(voltage, contains('canvas.restore()'));
+    expect(voltage, isNot(contains('voltageBoltGeometry?.metric')));
+    expect(voltage, isNot(contains('_drawGlow(canvas, bolt')));
 
-    // Geometry is factored into _boltInnerCore rather than inlined in the
-    // painter switch. Keep checking every inset vertex and the clipping contract.
-    final innerCoreStart = painter.indexOf('Path _boltInnerCore(double s)');
-    final innerCoreEnd = painter.indexOf(
-      'void _drawAdaptiveArrowHead',
-      innerCoreStart,
+    final energyPathStart = animationSource.indexOf(
+      'Path jexVoltageEnergyPath(double size)',
     );
-    expect(innerCoreStart, isNonNegative);
-    expect(innerCoreEnd, greaterThan(innerCoreStart));
-    final innerCoreGeometry = painter.substring(innerCoreStart, innerCoreEnd);
-    expect(painter, contains('Every vertex is inset within the bolt'));
-    expect(innerCoreGeometry, contains('..moveTo(s * .525, s * .165)'));
-    expect(innerCoreGeometry, contains('..lineTo(s * .365, s * .485)'));
-    expect(innerCoreGeometry, contains('..lineTo(s * .495, s * .485)'));
-    expect(innerCoreGeometry, contains('..lineTo(s * .445, s * .805)'));
-    expect(innerCoreGeometry, contains('..lineTo(s * .685, s * .405)'));
-    expect(innerCoreGeometry, contains('..lineTo(s * .555, s * .405)'));
-    expect(innerCoreGeometry, contains('..lineTo(s * .535, s * .285)'));
-
-    expect(voltage, contains('canvas.restore()'));
+    final energyPathEnd = animationSource.indexOf(
+      'class _JexVoltageBoltGeometry',
+      energyPathStart,
+    );
+    expect(energyPathStart, isNonNegative);
+    expect(energyPathEnd, greaterThan(energyPathStart));
+    final energyPath = animationSource.substring(energyPathStart, energyPathEnd);
+    expect(energyPath, contains('..moveTo(size * .585, size * .205)'));
+    expect(energyPath, contains('..lineTo(size * .425, size * .465)'));
+    expect(energyPath, contains('..lineTo(size * .55, size * .465)'));
+    expect(energyPath, contains('..lineTo(size * .435, size * .765)'));
 
     final fanStart = painter.indexOf('case JexAnimatedIconKind.fan:');
     final fanEnd = painter.indexOf('case JexAnimatedIconKind.speed:', fanStart);
@@ -3717,87 +3714,24 @@ void main() {
     },
   );
 
-  test('Voltage edge pulse extraction stays continuous across phase boundaries', () {
-    final outline = Path()
-      ..moveTo(1, 0)
-      ..lineTo(1, 1)
-      ..lineTo(0, 1)
-      ..lineTo(0, 0)
-      ..close();
-    final sourceMetric = outline.computeMetrics().single;
-    final metric = JexVoltagePathMetric(
-      length: sourceMetric.length,
-      extractPath: sourceMetric.extractPath,
+  test('Voltage painter keeps its outline stationary and confines the energy cue to its interior', () {
+    final source = File('lib/jex_animated_icon.dart').readAsStringSync();
+    final painterStart = source.indexOf('case JexAnimatedIconKind.voltage:');
+    final painterEnd = source.indexOf(
+      'case JexAnimatedIconKind.adaptive:',
+      painterStart,
     );
-    const strength = .8;
-    final expectedLength = metric.length * (.12 + .025 * strength);
-
-    for (final phase in [0.0, .000001, .5, .999999, 1.0]) {
-      for (var pulseIndex = 0; pulseIndex < 2; pulseIndex++) {
-        final pulse = jexVoltageEdgePulsePath(
-          metric: metric,
-          progress: phase,
-          strength: strength,
-          pulseIndex: pulseIndex,
-        );
-        expect(pulse, isNotNull, reason: 'phase=$phase pulse=$pulseIndex');
-        final contours = pulse!.computeMetrics().toList();
-        expect(contours, isNotEmpty);
-        expect(contours.length, lessThanOrEqualTo(2));
-        final totalLength = contours.fold<double>(
-          0.0,
-          (sum, contour) => sum + contour.length,
-        );
-        expect(
-          totalLength,
-          closeTo(expectedLength, 1e-6),
-          reason:
-              'phase=$phase pulse=$pulseIndex must retain its full arc length',
-        );
-      }
-    }
-
-    final wrappedPulse = jexVoltageEdgePulsePath(
-      metric: metric,
-      progress: .000001,
-      strength: strength,
-      pulseIndex: 0,
-    )!;
-    final wrappedContours = wrappedPulse.computeMetrics().toList();
-    expect(wrappedContours, hasLength(2));
-    final firstEnd = wrappedContours.first
-        .getTangentForOffset(wrappedContours.first.length - .000001)!
-        .position;
-    final secondStart = wrappedContours.last.getTangentForOffset(0)!.position;
-    expect((firstEnd - secondStart).distance, lessThan(1e-4));
-
-    expect(
-      jexVoltageEdgePulsePath(
-        metric: metric,
-        progress: 0,
-        strength: 0,
-        pulseIndex: 0,
-      ),
-      isNull,
-    );
-    expect(
-      jexVoltageEdgePulsePath(
-        metric: metric,
-        progress: double.nan,
-        strength: strength,
-        pulseIndex: 0,
-      ),
-      isNull,
-    );
-    expect(
-      jexVoltageEdgePulsePath(
-        metric: metric,
-        progress: .5,
-        strength: strength,
-        pulseIndex: 2,
-      ),
-      isNull,
-    );
+    expect(painterStart, isNonNegative);
+    expect(painterEnd, greaterThan(painterStart));
+    final voltage = source.substring(painterStart, painterEnd);
+    expect(voltage, contains('canvas.clipPath(bolt)'));
+    expect(voltage, contains('_drawVoltageEnergyPulse('));
+    expect(voltage, isNot(contains('_drawVoltageEdgePulse')));
+    expect(voltage, isNot(contains('jexVoltageEdgePulsePath')));
+    expect(source, contains('Path jexVoltageBoltPath(double size)'));
+    expect(source, contains('Path jexVoltageEnergyPath(double size)'));
+    expect(source, isNot(contains('jexVoltageEdgePulsePath')));
+    expect(source, isNot(contains('_drawVoltageEdgePulse')));
   });
 
   test(
