@@ -5,10 +5,10 @@ Last updated: 2026-12-08 Asia/Jakarta
 | Field | Value |
 |---|---|
 | Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
-| Session status | DISKUSI / CODE_WORK_PACKAGE_READY — owner resumed `JE-APP-HOME-ICON-QUALITY-001` for Code Full implementation; Build App remains NONE until exact-SHA source closeout |
+| Session status | IN_PROGRESS — Diskusi is reconciling the owner's second Voltage-icon screenshot into the existing problem record and READY Code Work Package; Build App remains NONE |
 | Work status | READY_FOR_EXECUTION_COMMAND — `JE-APP-HOME-ICON-QUALITY-001` reactivated with existing approved scope; no App implementation has started. Firmware V7.3 remains completed at source/CI level; physical ghost-touch acceptance remains pending |
-| Workspace | JE Child DISKUSI — App icon requirements, existing package reactivation and handoff to Code Full; no App/Firmware source or App-owned tests modified and no workflow triggered |
-| Diskusi prompt budget | 2/10 — this dedicated JE Child Diskusi conversation; separately submitted owner messages count, assistant/tool activity does not. |
+| Workspace | JE Child DISKUSI — refine the existing Voltage-icon evidence/acceptance description; no App/Firmware source or App-owned tests modified and no workflow triggered |
+| Diskusi prompt budget | 3/10 — this dedicated JE Child Diskusi conversation; separately submitted owner messages count, assistant/tool activity does not. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | Code Full prompt budget | 2/10 — independent owner-message counter for this dedicated Code Full conversation |
 | Parent authority | OWNER-DECIDED — DEC-BRAIN-024 (2026-12-07): JE App uses Diskusi → Code Full exact-SHA Source Validation → Build App signed Release/self-repair. Parent DEC-BRAIN-023 remains history only for its named package; LOGOS unaffected. |
@@ -23,14 +23,14 @@ Last updated: 2026-12-08 Asia/Jakarta
 | Completed historical tasks | `JE-SOURCE-VALIDATION-LOG-APPEND-RECOVERY-001` and `HOME-STATUS-ANIMATION-001` remain COMPLETED records; their history is retained. |
 | Product / hardware | PAUSED — WAITING_FOR_HARDWARE. Whole-App visual/native OEM evidence remains VISUAL NOT VERIFIED; BLE/App identity authorization and OTA security remain distinct unresolved blockers. V7.3 Firmware has no Arduino compile/BIN/flash or physical touch/VBUS/thermal acceptance evidence; owner hardware tests remain pending. |
 | External operation | No new external operation in this Code Full continuation. Historical owner issue #61 / signed run `47885089634` remains COMPLETED and is not reused. No Build App trigger, Android packaging, signing or Release is part of this Firmware-only task. |
-| Current request | Owner resumed the previously deferred Home status-icon quality request. The existing `JE-APP-HOME-ICON-QUALITY-001` package is READY for Eksekusi Code Full: reproduce the compact Voltage bolt artifact, audit all Home indicators, add dark/light goldens and widget/motion/accessibility regression tests. `BUILD_APP_TASK` remains NONE until Code Full exact-SHA validation succeeds. |
-| Interaction phase | CODE_WORK_PACKAGE_READY — Home icon quality package reactivated; next owner lane is Eksekusi Code Full! |
+| Current request | Owner supplied a second Home screenshot showing the Voltage bolt visually too narrow/undersized within its status frame, alongside the previously reported soft/doubled/over-highlighted edge. Record this as a new occurrence of the same Voltage-rendering issue and make optical glyph occupancy part of deterministic golden acceptance; retain the existing `JE-APP-HOME-ICON-QUALITY-001` Code Full package. `BUILD_APP_TASK` remains NONE. |
+| Interaction phase | EVIDENCE_RECONCILIATION_IN_PROGRESS — second owner screenshot is being appended to the existing Voltage-icon problem and package. |
 | Documentation Validation — cleared Build App slot contract | SUCCESS — run `47895998974`, job `146898596789`, exact SHA `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`; all 123 repository tests and Markdown references passed after setting the active slot to NONE and updating the live status lifecycle test. |
 | Source Validation — cleared Build App slot contract | SUCCESS — run `47895999004`, job `146898596029`, same exact SHA `d9ce9d74a7802cde9af4fed18ccab21ab9ccfe42`; locked dependencies, formatter, analyzer and all Flutter tests passed. This does not compile Firmware. |
 | Status-marker validation | SUCCESS — Documentation Validation [run `47304652678`](https://github.com/TenzoNkz/JEXFYZ-App/actions/runs/47304652678), job `144944482314`, exact problem-memory commit SHA `936ac1910308aa57d44b6d96d4bc56e9ef239f79`; 54/54 repository tests passed; 140 tracked Markdown files scanned with no broken local links or heading fragments. |
 | Documentation Validation — latest Diskusi handoff | SUCCESS — run `47898041438`, job `146905819338`, exact SHA `7d991d1bc230a30d49eccb9f3291fe27cba1441e`; all repository tests and tracked Markdown link/heading checks passed for the Firmware task, problem index, handover and Code Full starter update. |
 | Last verified implementation checkpoint | Source SHA `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; recursive tree 358 entries (`truncated=false`); sole active V7.3 sketch blob `b891086129888ad79d7c510271dcca1c2c675187`; Source Validation `47916004237` / `146965941333` SUCCESS and Documentation Validation `47916003918` / `146965942489` SUCCESS on the identical SHA. Subsequent commits are documentation/status closeout only. |
-| Next action | Start the dedicated Eksekusi Code Full! conversation with the canonical starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md` and consume `JE-APP-HOME-ICON-QUALITY-001`. Implement only the packet's exact App icon and test paths; run terminal Documentation + Flutter Source Validation on the same SHA. Only after that closeout may Code Full create the linked `BUILD_APP_TASK` for Eksekusi Build App!. |
+| Next action | Finish the problem-record, task-packet and handover updates for the second screenshot; read back the committed metadata. Then start the dedicated Eksekusi Code Full! conversation with the canonical starter and consume `JE-APP-HOME-ICON-QUALITY-001`. |
 
 ## Parent Child-lane and Flutter policy adoption — verified 2026-11-30
 
