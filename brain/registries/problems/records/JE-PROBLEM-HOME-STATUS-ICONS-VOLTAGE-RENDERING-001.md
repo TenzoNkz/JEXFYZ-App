@@ -10,7 +10,7 @@
 
 ## Owner-reported problem
 
-The owner initially reported a small Home Voltage icon and later supplied follow-up screenshots. After a source-level bolt correction passed Flutter/Documentation validation and its signed Release was published, the owner supplied another screenshot and reports the Voltage glyph is still too small. Exact installed package identity is not visible; this record tracks the recurring glyph-size symptom, not a confirmed failure of the latest binary.
+The owner initially reported a small Home Voltage icon and repeatedly requested peer-size parity. The source correction now passes the controlled Flutter peer-raster test and same-SHA Source/Documentation Validation, but no APK containing it has yet been published: Build App issue #64 failed at preflight before the build. The installed APK identity is unknown, so the device may still show the previous Release.
 
 ## Expected versus observed behavior
 
@@ -23,10 +23,10 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 
 - Component / feature: Home dashboard icon family and the shared animated status-indicator painter.
 - Repository / branch: TenzoNkz/JEXFYZ-App / main.
-- Relevant source history: original intake `1e382be01dbbd7b928bf124b49bf13932b46481e`; first validated icon correction `9c7bdf8ae6dc7838319b2d19952cc9e195c2edee`; peer-width source correction `ec40074b0a092b84dbd17ff56810a40e5fd84523`; completed peer-independent raster test source `6bc6b76129ee1255d9ca56e43e804797b4c0b17a`; latest signed Release source `9f4966a3917f3e0fb246b0db9d2b24505dfa906c` (issue #63 / run `48043565418`); current Diskusi intake main `c7cc5b20b4ccea34cb753a1ca2baea82d38aeb63`. The installed APK hash for the fourth screenshot is unknown.
+- Relevant source history: Voltage peer-size implementation commit `6087a5633e541d2bf5166b85e440b566a5ae36cf`; final peer-raster test/goldens commit `08427b0c530bbb158d7cac16bcb8682c5b3f09b4`; Code Full SHA `e12daecae48de7c61d6e11bde968dc35f7558457` / tree `5a924563002cd211651e6596c7126de2a33d0b5a`; Source Validation `48055876251/147441127042`; Docs Validation `48055876266/147441126869`; blocked Build App task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001`, issue #64, run `48066582226`; current Diskusi intake main `af28678adf5673bd7bedd66a5cc5ed13d109a6f2`. Latest signed Release #63 remains on earlier source SHA `9f4966a3917f3e0fb246b0db9d2b24505dfa906c`.
 - App / Firmware / Android / OS / dependency versions: A prior signed Release is verified in repository history, but the latest screenshot does not expose installed App version/package hash. Exact device model, Android version and display density remain unknown.
 - Exact paths for the current peer-scale recurrence: `app/lib/jex_animated_icon.dart`; `app/test/jex_animated_icon_test.dart`; `app/test/goldens/home_status_icons_dark.png`; `app/test/goldens/home_status_icons_light.png`; `brain/operations/CHAT_TRANSFER.md`; `brain/operations/00_WORK_STATUS.md`; `brain/registries/problems/records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md`; `brain/registries/problems/README.md`; `brain/memory/PROJECT_STATE.md`; `brain/memory/HANDOVER.md`; `brain/memory/CHANGELOG.md`.
-- Related issue / task / decision IDs: completed Code WP `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002`; completed signed task `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` / issue #63; current recurrence Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`; owner routing DEC-BRAIN-024 / DEC-JE-025.
+- Related issue / task / decision IDs: completed source Code WP `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`; blocked signed task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` / issue #64; current revalidation Code WP `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004`; new Build App task after revalidation: `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`; DEC-BRAIN-024 / DEC-JE-025.
 
 ## Reproduction and evidence
 
@@ -55,7 +55,9 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 - Previous matching CODE_WORK_PACKAGE: `JE-APP-HOME-ICON-QUALITY-001` — COMPLETED.
 - Previous matching CODE_WORK_PACKAGE: `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` — COMPLETED.
 - Previous linked Build App task: `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002-RELEASE-001` — COMPLETED (issue #63).
-- Current matching CODE_WORK_PACKAGE: `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — COMPLETED; same-SHA Docs + Source Validation terminal SUCCESS. Physical installed-device acceptance is outstanding.
+- Completed source Code WP: `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — exact-SHA Source + Docs SUCCESS; peer-raster parity is already proven.
+- Blocked Build App task: `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` — issue #64 / run `48066582226` failed at preflight before build; immutable history.
+- Current matching CODE_WORK_PACKAGE: `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004` — READY_FOR_EXECUTION_COMMAND; revalidate current main and prepare a clean signed-release handoff.
 - Exact authorized paths: MODIFY `app/lib/jex_animated_icon.dart`; `app/test/jex_animated_icon_test.dart`; `app/test/goldens/home_status_icons_dark.png`; `app/test/goldens/home_status_icons_light.png`; `brain/operations/CHAT_TRANSFER.md`; `brain/operations/00_WORK_STATUS.md`; `brain/registries/problems/records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md`; `brain/registries/problems/README.md`; `brain/memory/PROJECT_STATE.md`; `brain/memory/HANDOVER.md`; `brain/memory/CHANGELOG.md`. `dashboard_home_tab.dart` is excluded because the 26 dp glyph and 38 dp tile are intentionally held constant.
 - Explicit exclusions / protected invariants: Do not change BLE/GATT/P1/session/ACK logic, telemetry truth, device commands, persisted schemas, app identity/version, approved product artwork, Firebase, permissions, OTA, Firmware, signing, release workflows or hardware behavior. Do not add icon packages or dependencies.
 - Proposed minimum repair: render all Home metrics at the same 26 dp size, 38 dp tile, DPR and theme surface, then compare foreground pixel bounds. Use the median width/height of the six non-Voltage metrics as family reference; separately report Adaptive/Peltier/Fan. Adjust only Voltage contour/paint geometry until its width and height each fall within 95%–105% of peer median. Preserve the bolt silhouette, accents, cached geometry and animation/state; do not enlarge widget or tile.
@@ -87,10 +89,10 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 ## Resume without the original chat
 
 - Search terms / recognizable symptom: Voltage bolt looks blurred/doubled at compact Home size; Home status icons not smooth.
-- Current exact problem status: FIX_APPLIED_NOT_VERIFIED. Peer-raster source criteria and same-SHA Docs/Source validation pass; linked signed Build App task is READY, but installed-device/OEM visual parity remains outstanding.
+- Current exact problem status: FIX_APPLIED_NOT_VERIFIED. Source-level correction and peer-raster acceptance pass; the new signed APK is not available because previous Build App preflight failed before build/publish. Installed-device visual acceptance remains unverified.
 - Files and evidence to re-fetch: app/lib/jex_animated_icon.dart; app/lib/jex_animated_glyph.dart; app/lib/dashboard_home_tab.dart; app/test/widget_test.dart; the new icon-specific golden/widget tests.
 - Task packet to consume: `brain/operations/CHAT_TRANSFER.md` — `JE-APP-HOME-VOLTAGE-PEER-SCALE-003`.
-- One precise next action: continue in the separate Build App chat with task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001`; re-fetch live `main`, verify its task packet and validation provenance, and create a fresh owner-authored trigger issue using that live HEAD.
+- One precise next action: run `Eksekusi Code Full!` once for `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004`; protect the existing peer-raster test with a repository regression, run Docs + Source Validation on the same current-main SHA, then create a fresh linked Build App task. Do not reuse issue #64.
 - Owner input required: NONE for the scoped implementation.
 
 
@@ -118,3 +120,11 @@ The owner initially reported a small Home Voltage icon and later supplied follow
 - Source `e12daecae48de7c61d6e11bde968dc35f7558457`, tree `5a924563002cd211651e6596c7126de2a33d0b5a`; Source Validation `48055876251/147441127042` SUCCESS and Documentation Validation `48055876266/147441126869` SUCCESS on identical SHA. Flutter 374/374 tests; repository Python 129/129; 149 Markdown files checked clean.
 - Dark/light 104×381 px Home goldens were generated from actual Flutter render output. Physical screenshot installed-APK identity is unknown; device/OEM visual acceptance is NOT VERIFIED.
 - New linked Build App task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` is READY; previous signed task / issue #63 remains completed history. No fresh trigger issue, APK, signing or Release occurred in Code Full.
+
+
+### Release handoff recovery — owner request PROMPT 6/10 — 2026-12-08
+
+- Source-level peer-size correction is complete: Voltage 20×21 dp vs six-peer median 20.5×20 dp, ratio 0.9756×1.0500 in dark/light; 26 dp glyph and 38 dp tile unchanged. Code Full SHA `e12daecae48de7c61d6e11bde968dc35f7558457` passed 374/374 Flutter tests and same-SHA Docs/Source validation.
+- The correction has not reached a new APK. Build task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` issue #64 failed preflight on an unapproved post-validation `brain/memory/CHANGELOG.md` descendant; no Android build/sign/publish ran. Current `jexfyz-latest` is the earlier #63 release.
+- Current revalidation Code WP `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004` adds a repository-level regression guarding the existing App six-peer raster test, then reruns Docs + Source Validation on current main. It does not alter the passing Voltage painter or goldens.
+- After fresh exact-SHA validation, Code Full creates `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`; the separate Build App lane uses a fresh issue and verifies signed APK/source ZIP. Issue #64 is consumed and must not be reused.

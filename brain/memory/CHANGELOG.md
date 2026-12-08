@@ -1,3 +1,13 @@
+## 2026-12-08 — Voltage peer-size release provenance recovery — Diskusi PROMPT 6/10
+
+- Owner again requested the Voltage icon fix. Confirmed implementation at `6087a5633e541d2bf5166b85e440b566a5ae36cf`, peer-raster test/goldens at `08427b0c530bbb158d7cac16bcb8682c5b3f09b4`.
+- Corrected raster is 20×21 dp vs six-peer median 20.5×20 dp (ratios 0.9756×1.0500) in dark/light; 26 dp / 38 dp retained. Code Full exact SHA `e12daecae48de7c61d6e11bde968dc35f7558457` passed 374/374 Flutter tests and paired Source/Docs Validation.
+- No new APK has been built. Build App task `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001` consumed issue #64 and failed preflight before build because post-validation `brain/memory/CHANGELOG.md` and other metadata paths changed outside the two permitted descendants. Issue #64 is immutable and will not be reused.
+- Created READY Code WP `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004`: add a repository contract protecting the App peer-raster test and rerun Source + Docs Validation on a fresh current-main SHA. Do not re-edit the passing Voltage painter/goldens.
+- Code Full must complete validation, then limit post-validation changes to `CHAT_TRANSFER.md` and `00_WORK_STATUS.md`, creating new Build App task `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`. Separate Build App owns the fresh issue and verified signed APK/source ZIP release.
+- Diskusi changed task/problem/status/index/project-memory/handover/changelog records only. No App source/tests/goldens, Build App trigger, APK, signing, Release or physical action was performed.
+
+---
 ## 2026-12-08 — Voltage rendered peer-size correction — Code Full PROMPT 5/10
 
 - Executed `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` against the live peer-size task. The initial peer-raster test reproduced the previous contour mismatch: Voltage 22×24 dp vs six-peer median 20.5×20 dp (dark/light), so the old isolated >=0.76-width check was insufficient.

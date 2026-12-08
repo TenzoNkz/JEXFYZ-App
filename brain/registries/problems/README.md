@@ -8,7 +8,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
-| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | FIX_APPLIED_NOT_VERIFIED | Voltage peer-raster is 20×21 dp vs median 20.5×20 dp with same-SHA Docs/Source SUCCESS; 26 dp glyph / 38 dp tile retained. Installed-device/OEM visual confirmation remains pending. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
+| JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | FIX_APPLIED_NOT_VERIFIED | Peer-raster source fix passes 20×21 dp vs median 20.5×20 dp, but no new APK exists: issue #64 failed preflight before build. Clean current-main revalidation and new signed handoff are underway. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
 | JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001 | FIRMWARE / HARDWARE-SAFETY | FIX_APPLIED_NOT_VERIFIED | V7.3 source uses a bounded 12s / 47ms average-duty slew and source/host CI is passing; ghost-touch/EMI reduction still awaits physical A/B and waveform evidence. | [Open record](records/JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001.md) |
 
 
