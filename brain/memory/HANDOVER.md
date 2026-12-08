@@ -7,7 +7,7 @@
 | Topic | Current record |
 |---|---|
 | Owner decision | DEC-BRAIN-024 plus owner clarification (2026-12-07): after Code Full handoff, Build App receives Code Full-equivalent self-repair across the fixed App-delivery domain `APP_REPAIR_DOMAIN_V2`, including its own build/validation workflow, tests, Android config and evidenced dependency/toolchain causes. Exact-SHA validation, fresh owner issue, release/security guards and protected exclusions remain mandatory. |
-| Active Code task | `JE-APP-HOME-ICON-QUALITY-001` — READY_FOR_EXECUTION_COMMAND. Reproduces and refines the compact Home Voltage bolt only after a deterministic golden confirms the defect; audits the full Home icon family; adds dark/light goldens and widget/motion/reduced-motion tests. Previous Firmware task `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` remains COMPLETED and retained in checkpoint history. |
+| Active Code task | `JE-APP-HOME-ICON-QUALITY-001` — READY_FOR_EXECUTION_COMMAND. The second owner screenshot clarifies that the Voltage bolt is optically too narrow/undersized as well as soft/doubled; deterministic goldens must establish optical occupancy and edge clarity before a repair. The full Home icon audit, dark/light goldens and widget/motion/reduced-motion tests remain in scope. Previous Firmware task `JE-FW-PELTIER-SOFTSTART-EMI-MITIGATION-001` remains COMPLETED and retained in checkpoint history. |
 | Build App task | Active slot: `NONE`. Historical task `JE-APP-REPAIR-TO-RELEASE-001` — COMPLETED. Owner issue #61 / signed workflow run `47885089634`; preflight/build/publish jobs `146859907094`, `146860137112`, `146866947071` all SUCCESS. Existing `jexfyz-latest` and downloaded APK/source ZIP were verified. Do not reuse issues #55–#61. No App Build task is linked to the Firmware-only work. |
 | Normal release path | Existing `.github/workflows/jexfyz-app-build-trigger.yml` → official signer checks → APK + corresponding source ZIP → existing GitHub Release/tag `jexfyz-latest` → download and byte verification. Debug APK is not a mandatory stage. |
 | Repair policy | For the DEC-BRAIN-024 signed-release task only, Build App will use `WRITE_SCOPE=APP_REPAIR_DOMAIN_V2`: a fixed, independently enforced domain covering App code/tests, Android/native build, evidence-backed dependencies/toolchain, signed Build App + Source Validation workflows, repository scripts/tests, Build App docs and limited task metadata. Each fix needs real failed-step evidence, task marker, monotonic count, full domain-diff validation, exact-SHA Source Validation SUCCESS and a fresh owner-authored issue. Continue to verified Release/assets or genuine protected/external blocker; no blind retries. `WRITE_SCOPE=NONE` and historical task scopes remain unchanged. |
@@ -39,6 +39,13 @@
 - Start `Eksekusi Code Full!` using the canonical starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Code Full owns the icon source and App-owned widget/golden tests, then runs Documentation Validation and Flutter Source Validation until terminal SUCCESS on the same SHA.
 - No `BUILD_APP_TASK` exists yet. After exact-SHA Code Full closeout, Code Full creates/updates the linked Build App task; only then may `Eksekusi Build App!` run the guarded signed Build-and-Release lane under DEC-BRAIN-024.
 - Previous Firmware task and signed Release are completed history; do not reopen them or reuse issues #52–#61. Firmware owner-side hardware acceptance remains separate.
+
+## Latest Diskusi continuation — Voltage bolt optical scale — PROMPT 3/10 — 2026-12-08
+
+- The owner supplied a second Home screenshot. It shows the compact blue Voltage bolt as too narrow/undersized inside its status tile; the 12V readout, selected 12V control and notification remain consistent. This is a rendering complaint, not a reported voltage-selection/telemetry failure.
+- This is a second occurrence under `JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001` and does not create a new task. The initial soft/doubled edge symptom and the newly clarified optical-width symptom must both be reproduced by deterministic dark/light goldens.
+- Code Full remains the next lane for `JE-APP-HOME-ICON-QUALITY-001`. Add optical silhouette occupancy at 26 dp in the 38 dp tile to the acceptance criteria; inspect path bounds/aspect ratio and painter fit/insets as hypotheses, not established causes.
+- `BUILD_APP_TASK = NONE`. No App source, App-owned tests, workflow, build, signing or Release action was performed in this Diskusi continuation.
 
 ## Historical records
 
