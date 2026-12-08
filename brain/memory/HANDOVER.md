@@ -21,6 +21,16 @@
 - Code Full must reach terminal Documentation Validation and Flutter Source Validation SUCCESS on the same final implementation SHA. After validation, it may update only `CHAT_TRANSFER.md` and `00_WORK_STATUS.md` to record the closeout and create the linked Build App task.
 - Build App remains a separate later lane. No issue trigger or build is run from Diskusi/Code Full.
 
+## Latest Diskusi handover — Voltage bolt silhouette and internal energy flow — PROMPT 1/10 — 2026-12-09
+
+- Live `main` and the complete recursive tree were re-fetched: HEAD `070ac53b3b258d4b50dc3a955662126a14011e6c`, 363 entries, `truncated=false`.
+- The owner-approved task remains `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` — `READY_FOR_EXECUTION_COMMAND`; the existing packet was revalidated and clarified with source/test/golden ownership and requirement-to-test mapping. Its exact five-path allowlist is unchanged.
+- Source evidence: current Voltage painter still uses two outer-contour pulses; Home caller already supplies the continuous loop and Dashboard state; painter tests already cover compact peer raster, colors, unknown state and reduced-motion gating; widget source-contract coverage still contains the old edge-pulse names that must be migrated with the painter.
+- The matching problem remains `JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002` — `READY_FOR_REPAIR`; source/design mismatch is confirmed, connected-runtime motion failure is not established.
+- Build App remains `NONE`. Code Full must implement the approved painter/test/golden scope and pass Documentation Validation + Flutter Source Validation with terminal SUCCESS on one exact final SHA before creating the linked Build App task. No trigger issue, APK, signing or Release is authorized in Diskusi.
+- Diskusi changed only checkpoint/status/problem/memory/handover documentation. No App/Firmware source, App-owned test/golden, Source Validation, Build App, Android build, device, BLE, OTA, Firmware or physical operation was performed.
+- Next action: use the canonical `Eksekusi Code Full!` starter and consume this one READY package; do not ask the owner for Base SHA, Tree SHA or target blob identifiers.
+
 ## Latest Diskusi handover — Voltage bolt silhouette and internal energy flow — PROMPT 8/10 — 2026-12-08
 
 - Owner clarified that the Voltage complaint concerns the bolt's shape and animation, not its size; the owner approved a classic lightning-bolt silhouette with internal electrical energy flow.
