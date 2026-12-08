@@ -11,26 +11,26 @@
 
 ### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001 — ready for signed GitHub Release
 
-- Status: READY_FOR_BUILD_COMMAND.
+- Status: READY_FOR_BUILD_COMMAND
 - Linked Code Work Package: `JE-APP-HOME-VOLTAGE-PEER-SCALE-003` — COMPLETED.
-- Owner authorization: DEC-BRAIN-024.
-- Build mode: SIGNED_GITHUB_RELEASE.
-- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER.
-- Repair domain activation state: ACTIVE.
-- REPAIR_CYCLES_USED: 0.
-- Exact source SHA: e12daecae48de7c61d6e11bde968dc35f7558457.
-- Exact recursive source tree SHA: 5a924563002cd211651e6596c7126de2a33d0b5a (362 entries, `truncated=false`).
-- Source Validation run/job/result: 48055876251 / 147441127042 / SUCCESS.
-- Source Validation exact SHA: e12daecae48de7c61d6e11bde968dc35f7558457.
-- Documentation Validation run/job/result: 48055876266 / 147441126869 / SUCCESS.
-- Documentation Validation exact SHA: e12daecae48de7c61d6e11bde968dc35f7558457.
-- REPAIR_BASE_SHA: e12daecae48de7c61d6e11bde968dc35f7558457.
-- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix evidenced App build/QC/source/native/Gradle or delivery failures without changing product requirements or weakening gates.
-- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2.
-- MAX_REPAIR_CYCLES: UNBOUNDED.
-- REPAIR_RETRY_ENABLED: NO.
-- REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001-REPAIR.
-- Failing step record: NONE.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: e12daecae48de7c61d6e11bde968dc35f7558457
+- Exact recursive source tree SHA: 5a924563002cd211651e6596c7126de2a33d0b5a (362 entries, `truncated=false`)
+- Source Validation run/job/result: 48055876251 / 147441127042 / SUCCESS
+- Source Validation exact SHA: e12daecae48de7c61d6e11bde968dc35f7558457
+- Documentation Validation run/job/result: 48055876266 / 147441126869 / SUCCESS
+- Documentation Validation exact SHA: e12daecae48de7c61d6e11bde968dc35f7558457
+- REPAIR_BASE_SHA: e12daecae48de7c61d6e11bde968dc35f7558457
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — fix evidenced App build/QC/source/native/Gradle or delivery failures without changing product requirements or weakening gates
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001-REPAIR
+- Failing step record: NONE
 - Task/status invariant: the active BUILD_APP_TASK row, this packet heading and each fresh trigger issue must use task ID `JE-APP-HOME-VOLTAGE-PEER-SCALE-003-RELEASE-001`; row state and packet status must match exactly.
 - V2 authorization: use the existing frozen `APP_REPAIR_DOMAIN_V2` classifier independently enforced in `scripts/check_task_slots.py` and the signed Build App workflow. It authorizes minimum evidence-backed App Dart/native source and tests, Android/Gradle configuration, strictly necessary evidenced dependency/toolchain corrections, signed Build App and read-only Source Validation workflows, repository build scripts/contract tests, Build App template/notes and limited task/status/handover metadata. The signed workflow itself is repairable only inside this frozen domain.
 - V2 protected exclusions: Firmware/hardware; BLE/P1 protocol/security and central `app/lib/main.dart` command/session owner; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permissions/exported-component changes; Firebase production credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device/physical/serial/GPIO/flashing operations; unrelated paths; and all DELETE operations. Metadata remains MODIFY-only. Do not modify/relax the frozen V2 classifiers, protected exclusions, owner/task/source-validation guards, immutable action pins, least-privilege permissions or Release-integrity checks.
