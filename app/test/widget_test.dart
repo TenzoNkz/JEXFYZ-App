@@ -2791,12 +2791,14 @@ void main() {
     expect(metricEnd, greaterThan(metricStart));
     final metric = homeSource.substring(metricStart, metricEnd);
     expect(JexLayoutTokens.homeMetricRowHeight, 45.0);
+    expect(JexLayoutTokens.homeMetricIconColumnWidth, 45.0);
+    expect(JexLayoutTokens.homeMetricIconFrameSize, 42.0);
+    expect(JexLayoutTokens.homeMetricIconGlyphSize, 30.0);
     expect(metric, contains('height: JexLayoutTokens.homeMetricRowHeight'));
-    expect(metric, contains('width: 41'));
-    expect(metric, contains('height: 41'));
+    expect(metric, contains('width: JexLayoutTokens.homeMetricIconColumnWidth'));
     expect(metric, contains('JexStatusIconTile('));
-    expect(metric, contains('size: 38'));
-    expect(metric, contains('double iconSize = 26'));
+    expect(metric, contains('size: JexLayoutTokens.homeMetricIconFrameSize'));
+    expect(metric, contains('double iconSize = JexLayoutTokens.homeMetricIconGlyphSize'));
   });
   test('Live cooling telemetry clears stale command errors only in a healthy state', () {
     expect(

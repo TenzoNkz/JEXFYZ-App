@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
+import 'package:jexfyz_cooler/jex_design_tokens.dart';
 
 void main() {
   testWidgets('Home status icon family matches the dark theme golden', (
@@ -97,7 +98,7 @@ void main() {
   testWidgets('Home metric and action icons fit compact and standard sizes', (
     tester,
   ) async {
-    for (final size in <double>[26, 32]) {
+    for (final size in <double>[JexLayoutTokens.homeMetricIconGlyphSize, 32]) {
       await tester.pumpWidget(_homeIconFixture(dark: true, glyphSize: size));
       await tester.pump();
 
@@ -112,11 +113,16 @@ void main() {
               widget.kind == JexAnimatedIconKind.voltage,
         ),
       );
-      expect(voltageWidget.size, 26);
+      expect(voltageWidget.size, JexLayoutTokens.homeMetricIconGlyphSize);
+      for (final frame in tester.widgetList<JexStatusIconTile>(
+        find.byType(JexStatusIconTile),
+      )) {
+        expect(frame.size, JexLayoutTokens.homeMetricIconFrameSize);
+      }
       for (var index = 0; index < 7; index++) {
         final row = find.byKey(ValueKey<String>('home-metric-$index'));
         expect(row, findsOneWidget);
-        expect(tester.getSize(row).height, 45);
+        expect(tester.getSize(row).height, JexLayoutTokens.homeMetricRowHeight);
       }
       expect(
         tester.takeException(),
@@ -154,14 +160,14 @@ void main() {
               const ValueKey<String>('home-metric-raster-boundary'),
             );
             expect(tile, findsOneWidget);
-            expect(tester.getSize(tile), const Size(38, 38));
+            expect(tester.getSize(tile), const Size(42, 42));
             expect(boundary, findsOneWidget);
-            expect(tester.getSize(boundary), const Size(26, 26));
+            expect(tester.getSize(boundary), const Size(30, 30));
             goldenFileComparator = _HomeMetricRasterComparator(
               Uri.parse('file:///jex_animated_icon_test.dart'),
               kind: kind,
               dark: dark,
-              viewportSize: 26,
+              viewportSize: JexLayoutTokens.homeMetricIconGlyphSize,
               boundsByKind: boundsByKind,
             );
             await expectLater(
@@ -173,22 +179,27 @@ void main() {
             final bounds = boundsByKind[kind]!;
             expect(
               bounds.width,
-              inInclusiveRange(7.0, 26.0),
+              inInclusiveRange(7.0, JexLayoutTokens.homeMetricIconGlyphSize),
               reason: kind.name,
             );
             expect(
               bounds.height,
-              inInclusiveRange(7.0, 26.0),
+              inInclusiveRange(7.0, JexLayoutTokens.homeMetricIconGlyphSize),
               reason: kind.name,
             );
             expect(bounds.left, greaterThanOrEqualTo(0), reason: kind.name);
             expect(bounds.top, greaterThanOrEqualTo(0), reason: kind.name);
-            expect(bounds.right, lessThanOrEqualTo(26), reason: kind.name);
-            expect(bounds.bottom, lessThanOrEqualTo(26), reason: kind.name);
-            expect(bounds.center.dx, closeTo(13, 2.4), reason: kind.name);
+            expect(bounds.right, lessThanOrEqualTo(JexLayoutTokens.homeMetricIconGlyphSize), reason: kind.name);
+            expect(bounds.bottom, lessThanOrEqualTo(JexLayoutTokens.homeMetricIconGlyphSize), reason: kind.name);
+            expect(bounds.center.dx, closeTo(JexLayoutTokens.homeMetricIconGlyphSize / 2, 2.4), reason: kind.name);
             expect(
               bounds.center.dy,
-              closeTo(kind == JexAnimatedIconKind.speed ? 8.5 : 13, 2.4),
+              closeTo(
+                kind == JexAnimatedIconKind.speed
+                    ? JexLayoutTokens.homeMetricIconGlyphSize * (8.5 / 26)
+                    : JexLayoutTokens.homeMetricIconGlyphSize / 2,
+                2.4,
+              ),
               reason: kind.name,
             );
           }
@@ -473,8 +484,8 @@ class _HomeMetricRasterComparator extends LocalFileComparator {
           (maxX + 1) / pixelsPerDp,
           (maxY + 1) / pixelsPerDp,
         );
-        // All Home glyphs use their production 26 dp viewports. The 38 dp tile
-        // is measured separately so borders and surface cannot inflate bounds.
+        // Measure each glyph at its production 30 dp viewport; the 42 dp
+        // frame is asserted separately so its border cannot inflate glyph bounds.
         boundsByKind[kind] = bounds;
         debugPrint(
           'HOME_PEER_RASTER theme=${dark ? 'dark' : 'light'} dpr=1.0 '
@@ -636,12 +647,16 @@ Widget _homeMetricRasterSurface({
         child: Center(
           child: SizedBox(
             key: const ValueKey<String>('home-metric-raster-tile'),
-            width: 38,
-            height: 38,
+            width: JexLayoutTokens.homeMetricIconFrameSize,
+            height: JexLayoutTokens.homeMetricIconFrameSize,
             child: Center(
               child: RepaintBoundary(
                 key: const ValueKey<String>('home-metric-raster-boundary'),
-                child: SizedBox(width: 26, height: 26, child: glyph),
+                child: SizedBox(
+                  width: JexLayoutTokens.homeMetricIconGlyphSize,
+                  height: JexLayoutTokens.homeMetricIconGlyphSize,
+                  child: glyph,
+                ),
               ),
             ),
           ),
@@ -696,7 +711,7 @@ JexAnimatedIcon _homeMetricRasterGlyph({
   return JexAnimatedIcon(
     kind: kind,
     color: accent,
-    size: 26,
+    size: JexLayoutTokens.homeMetricIconGlyphSize,
     connected: true,
     active: true,
     continuousLoop: continuousLoop,
@@ -710,8 +725,8 @@ JexAnimatedIcon _homeMetricRasterGlyph({
 
 Widget _homeIconFixture({
   required bool dark,
-  double glyphSize = 26,
-  double voltageGlyphSize = 26,
+  double glyphSize = JexLayoutTokens.homeMetricIconGlyphSize,
+  double voltageGlyphSize = JexLayoutTokens.homeMetricIconGlyphSize,
 }) {
   const backgroundDark = Color(0xFF101319);
   const backgroundLight = Color(0xFFF4F6F9);
@@ -748,16 +763,17 @@ Widget _homeIconFixture({
     return SizedBox(
       key: ValueKey<String>('home-metric-$index'),
       width: 104,
-      height: 45,
+      height: JexLayoutTokens.homeMetricRowHeight,
       child: Align(
         alignment: Alignment.centerLeft,
         child: SizedBox(
-          width: 41,
-          height: 41,
+          width: JexLayoutTokens.homeMetricIconColumnWidth,
+          height: JexLayoutTokens.homeMetricRowHeight,
           child: Center(
             child: JexStatusIconTile(
               accent: accent,
               lightTheme: !dark,
+              size: JexLayoutTokens.homeMetricIconFrameSize,
               child: glyph,
             ),
           ),

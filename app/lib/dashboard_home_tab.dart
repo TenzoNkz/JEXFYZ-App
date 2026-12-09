@@ -269,7 +269,7 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
     String unit, {
     required Color color,
     required JexAnimatedIconKind animatedKind,
-    double iconSize = 26,
+    double iconSize = JexLayoutTokens.homeMetricIconGlyphSize,
     double level = 1,
     bool warning = false,
     bool? animationActive,
@@ -317,11 +317,11 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(
-                    width: 41,
-                    height: 41,
+                    width: JexLayoutTokens.homeMetricIconColumnWidth,
+                    height: JexLayoutTokens.homeMetricRowHeight,
                     child: Center(
                       child: JexStatusIconTile(
-                        size: 38,
+                        size: JexLayoutTokens.homeMetricIconFrameSize,
                         accent: indicatorColor,
                         lightTheme: !homeDark,
                         child: JexAnimatedIcon(

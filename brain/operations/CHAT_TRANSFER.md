@@ -8,9 +8,41 @@
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
 - The Voltage internal-energy task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005, optical-fit task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 and linked signed Release task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 are completed history. The signed release run 48165086308 published and verified the APK/source pair; the 32 dp shape/size direction is now superseded by the owner's latest two-image comparison.
-- Code Work Package `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010` is COMPLETED on exact source SHA `075aab3de224b8fdf05cef5701ebb796f00ca61e`; linked signed Release task `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001` is READY_FOR_BUILD_COMMAND. Its unified Validation Only run/job `48319629183 / 148358291546` is terminal SUCCESS. The previous icon-engine task 009 and its signed Release remain immutable history. Do not reuse release 009. LOGOS S10 is unaffected.
+- Previous Code Work Package `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010` and linked signed Release `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001` are COMPLETED. Unified Validation Only `48319629183 / 148358291546` passed; signed Build App run `48320913242` published and verified the APK/source pair. The current owner request opens Home metric size correction `JE-APP-HOME-STATUS-ICON-SCALE-011`. Do not reuse consumed task IDs/issues. LOGOS S10 is unaffected.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
+
+### CODE_WORK_PACKAGE — JE-APP-HOME-STATUS-ICON-SCALE-011 — Larger and cleaner seven-icon Home status family
+
+- Status: IN_PROGRESS — owner-authorized implementation and regression work is underway; unified validation is pending.
+- Owner authorization reference: direct owner request in this JE conversation on 2026-12-09.
+- Objective: enlarge all seven Home metric glyphs from 26 dp to 30 dp and frames from 38 dp to 42 dp, inside a 45 dp icon column and unchanged 45 dp metric row; preserve the 6 dp frame-to-label gap, glyph silhouettes, accents and state semantics.
+- Execution baseline: use latest live `main` and fetch target files before each write. No owner-supplied SHA, issue or manual workflow identifier is required.
+- Autonomous completion: finish implementation, actual Dark/Light golden capture, in-scope fixes and repeat unified Validation Only until SUCCESS or a concrete blocker remains. Only then create the linked signed Release task.
+- Exact allowed paths and operations:
+  - MODIFY `app/lib/dashboard_home_tab.dart`
+  - MODIFY `app/lib/jex_design_tokens.dart`
+  - MODIFY `app/test/jex_animated_icon_test.dart`
+  - MODIFY `app/test/jex_design_tokens_test.dart`
+  - MODIFY `app/test/widget_test.dart`
+  - MODIFY `app/test/goldens/home_status_icons_dark.png` (actual Flutter-rendered output only)
+  - MODIFY `app/test/goldens/home_status_icons_light.png` (actual Flutter-rendered output only)
+  - MODIFY `docs/design/DESIGN_NOTES.md`
+  - MODIFY `brain/registries/problems/README.md`
+  - ADD `brain/registries/problems/records/JE-PROBLEM-HOME-STATUS-ICON-SCALE-002.md`
+  - MODIFY `brain/operations/CHAT_TRANSFER.md`
+  - MODIFY `brain/operations/00_WORK_STATUS.md`
+  - MODIFY `brain/memory/PROJECT_STATE.md`
+  - MODIFY `brain/memory/HANDOVER.md`
+  - MODIFY `brain/memory/CHANGELOG.md`
+- Dependencies: seven metrics share `_homeMetric`; tile accepts 42 dp; glyph scales through its viewport; rows are 45 dp and label gap is 6 dp. Control rows already use 42 dp frames.
+- Invariants: preserve screenshot-2 silhouettes, icon kinds, colours, telemetry/connection gates, reduced-motion, phase/state ownership and controller lifecycle; preserve labels, row height, header Bluetooth/Settings, device artwork and Home layout. Keep disconnected/unknown poses stable.
+- Acceptance: 30 dp glyph, 42 dp frame, 45 dp column/rows, 6 dp gap; seven glyphs centered/unclipped in Dark/Light; actual Flutter-rendered Home goldens updated while atlas remains unchanged; no overflow; deps, formatter, analyzer, full Flutter suite, repo/task-slot/Markdown gate pass; signed APK/source ZIP published and verified. Physical Android/OEM capture remains separate.
+- Required verification: focused geometry/golden tests, unified Validation Only, full diff/readback, linked signed Release, run/job and asset/digest verification.
+- Exclusions: painter files, shared tile, control rows, main, BLE/P1, OTA, Firmware, Android permissions, Firebase/security, dependencies, workflows, signing identity, binary assets and unrelated paths. No device/USB/serial/GPIO/flashing/physical operation.
+- Stop conditions: only protected dependency, contradictory owner requirement or genuine CI/tool/signing blocker. Do not weaken tests or reduce sizes to obtain a pass.
+- Rollback/containment: restrict source changes to Home metric geometry and direct tests/docs.
+- Cross-repository findings: NOT APPLICABLE; LOGOS S10 is a separate project and remains untouched.
 
 ## Historical routing context — DEC-BRAIN-024 three-lane process (superseded by DEC-JE-026)
 
@@ -18,8 +50,8 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010. Restore screenshot-2/legacy icon geometry only; preserve current app state ownership and animation controller.
-- **Historical signed tasks:** the earlier Voltage internal-energy RELEASE-001 remains BLOCKED history and RELEASE-002 remains SUPERSEDED. The optical-fit signed task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 is now COMPLETED by run 48165086308. **Current BUILD_APP_TASK slot:** NONE while the new shape restoration is implemented and validated.
+- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — JE-APP-HOME-STATUS-ICON-SCALE-011. Enlarge all seven Home metric icons uniformly at 30 dp / 42 dp while retaining 45 dp rows and screenshot-2 painter geometry.
+- **Historical signed tasks:** Voltage and screenshot-2 icon restoration packages remain immutable history; screenshot-2 Release `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001` completed in Build App run `48320913242`. **Current BUILD_APP_TASK slot:** NONE until the new Home status-icon scale package passes unified validation.
 
 
 ### COMPLETED CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow

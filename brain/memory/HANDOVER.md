@@ -1,5 +1,15 @@
 # JE X FYZ — Handover
 
+## Latest owner handover — Home status-icon sizing and alignment — 2026-12-09
+
+- Owner request: the seven Home status icons look too small and untidy in the supplied screenshot.
+- Active Code Work Package: `JE-APP-HOME-STATUS-ICON-SCALE-011` — 30 dp glyph / 42 dp frame / 45 dp icon column and row / 6 dp frame-to-label gap.
+- Scope: Home metric sizing/tokens, rendered Dark/Light family tests and goldens, source contract, design note and durable problem/task records.
+- Preserve screenshot-2 silhouettes, colours, labels, top Bluetooth/Settings, device artwork, Home composition, telemetry/state semantics and animation/reduced-motion/lifecycle behavior.
+- Build App remains NONE until exact-source unified Validation Only succeeds.
+- Android/OEM visual acceptance remains NOT VERIFIED pending a fresh capture from the new signed APK.
+- Next: capture updated goldens from Flutter CI output, pass unified validation, create linked signed Release task and verify both assets.
+
 ## Latest owner handover — DEC-JE-026 — one conversation / automatic delivery — PROMPT 4/10 — 2026-12-09
 
 - Owner identified that the JE workflow had become needlessly complicated, especially owner-facing SHA matching and separate chat lanes.
@@ -9,7 +19,7 @@
 - Git/Actions SHA, tree, run and job IDs remain internal evidence. Preserve their integrity checks; never present them as an owner checklist.
 - APP_REPAIR_DOMAIN_V2 repair ownership stays continuous: No fixable V2 failure is returned to Code Full or Diskusi. Repairable failures remain in the same authorized task and preserve every protected boundary.
 - DEC-BRAIN-024 signing authorization, APP_REPAIR_DOMAIN_V2, signer/certificate, App identity, BLE/P1, OTA, Firmware, data, security and physical-safety constraints remain in force. LOGOS S10 is unaffected.
-- Current active feature remains Voltage task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005. Its implementation was already pushed and source validation passed on prior SHA; the unified process validation must pass before internal closeout or signed-build activation.
+- Previous Voltage visual tasks are completed history. Current active feature is Home metric size/alignment task `JE-APP-HOME-STATUS-ICON-SCALE-011`; Build App remains NONE until its exact-source unified Validation Only gate passes.
 - No App/Firmware source or test files, APK, signing, Release, device or physical action is part of this workflow-governance refactor until the unified validation gate passes and the active feature task is correctly closed.
 
 ### Previous routing history

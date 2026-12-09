@@ -1,3 +1,16 @@
+## Owner-approved Home status-icon size and alignment correction — 2026-12-09
+
+**Status: IN IMPLEMENTATION.** The owner reports that the seven Home status icons still look too small and untidy in the latest installed-app screenshot. This decision supersedes only the earlier Home metric dimensions; screenshot-2 icon silhouettes, colours, layout hierarchy and runtime behavior remain in force.
+
+- All seven Home metric glyphs use a shared **30 dp viewport** inside a **42 dp `JexStatusIconTile`**. Their icon column and row remain **45 dp** high/wide, leaving 1.5 dp clearance around the frame and preserving the existing **6 dp** frame-to-label gap.
+- The dimensions are centralized in `JexLayoutTokens`: `homeMetricIconGlyphSize`, `homeMetricIconFrameSize` and `homeMetricIconColumnWidth`. Keep `homeMetricRowHeight` at 45 dp.
+- Apply the same dimensions to Battery, Hotside, Voltage, Adaptive, Peltier, Fan and Fan Speed. Do not add per-icon scale exceptions or distort painter paths.
+- Preserve screenshot-2 vector silhouettes, semantic accents, telemetry semantics, connected/known-value gates, reduced-motion, animation phase/state ownership and controller lifecycle. Header Bluetooth/Settings, control-row tiles, product image and Home composition remain unchanged.
+- Acceptance requires 30 dp glyph rasters centered/unclipped within 42 dp frames in both themes, actual Home Dark/Light goldens, all seven 45 dp rows, no overflow, formatter, analyzer, full Flutter tests and unified repository/task-slot/Markdown validation.
+- Flutter goldens verify source rendering only. Installed Android/OEM visual acceptance remains **VISUAL NOT VERIFIED** until a fresh capture from the new signed APK is reviewed.
+
+---
+
 ## Owner-directed restoration to screenshot 2 / legacy Home icon visuals — 2026-12-09
 
 **Status: RESTORATION IMPLEMENTED; source-level validation and Flutter golden review passed.** The owner explicitly rejected the handcrafted ten-kind icon-engine appearance in the installed application and supplied a two-image comparison. Screenshot 2 is the required visual target; the earlier JEX Signal painter construction has been restored without rolling back the application.
@@ -5,7 +18,7 @@
 - Historical source reference: commit `f457549fcd4285b61c7317d1f6aae324d7aef8a3`; retain its legacy `_JexIconPainter` case geometry and helpers while preserving the current state/controller prefix and public `JexAnimatedIcon` API.
 - Home Settings must use the earlier static Phosphor outline gear again. The handcrafted Settings painter is no longer the Home icon target. Phosphor remains an existing dependency and may continue to serve other static action icons.
 - Restore the seven screenshot-2 status signatures: hollow battery outline, slim thermometer with bulb and marks, classic angular lightning bolt, circular adaptive arrows, six-branch Peltier frost crystal, filled three-blade fan rotor and analog speedometer with eleven graduations.
-- Keep current Home sizes and composition: 26 dp glyph, 38 dp tile, 45 dp metric row, original colors, positions and existing tile frame. The task changes icon shape only.
+- This screenshot-2 restoration changed icon shape only. Its original 26 dp glyph / 38 dp frame dimensions were superseded by the owner-approved Home size correction at the top of this file; its 45 dp row and overall composition remain.
 - Preserve current telemetry/state contracts, current animation-controller lifecycle, phase continuity, fan coast, PWM retarget, unknown/disconnected handling and reduced-motion behavior. Do not revert the app to a historical whole-tree snapshot.
 - Rebuild four Flutter golden PNGs (Home/atlas, dark/light) and inspect them. CI goldens do not establish installed Android/OEM acceptance.
 - This owner direction supersedes the visual intent of `JE-APP-HANDCRAFTED-ICON-ENGINE-009`; task 009 and its signed Release remain immutable completed history. The restoration is a distinct implementation/build task.

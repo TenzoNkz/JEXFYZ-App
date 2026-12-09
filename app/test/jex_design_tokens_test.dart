@@ -61,6 +61,9 @@ void main() {
         expect(JexLayoutTokens.masterCanvasWidth, 360.0);
         expect(JexLayoutTokens.homeCanvasHeight, 420.0);
         expect(JexLayoutTokens.homeMetricRowHeight, 45.0);
+        expect(JexLayoutTokens.homeMetricIconColumnWidth, 45.0);
+        expect(JexLayoutTokens.homeMetricIconFrameSize, 42.0);
+        expect(JexLayoutTokens.homeMetricIconGlyphSize, 30.0);
         expect(JexLayoutTokens.homeTabPillHeight, 38.0);
         expect(JexLayoutTokens.minimumTouchTarget, 48.0);
         expect(JexLayoutTokens.homeTabTouchHeight, 48.0);

@@ -1720,3 +1720,11 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Exact-SHA Source Validation: run `47916004237` / job `146965941333`, SUCCESS on `256c1c83d0f19635b1f6e2ad79e0a4f96f264a77`; Flutter 3.47.2 / Dart 3.13.2, formatter 63 files / 0 changed, analyzer 158 info / 0 warnings / 0 errors, tests 368/368 PASS.
 - Exact-SHA Documentation Validation: run `47916003918` / job `146965942489`, SUCCESS on the identical SHA; 124/124 Python tests PASS and 149 Markdown files have no broken local links/fragments.
 - Debug Build App push workflow was SKIPPED; no App package, signing, Release, Arduino compile, BIN, OTA, flashing or physical test was performed. Ghost-touch/EMI reduction remains FIX_APPLIED_NOT_VERIFIED until owner A/B and waveform evidence is supplied.
+
+
+## 2026-12-09 — Owner-approved larger and tidier Home status icons
+
+- Recorded the owner report covering all seven Home metric status glyphs, not only Voltage.
+- Set the implementation target to 30 dp glyphs inside 42 dp frames, with a 45 dp icon column/row and the existing 6 dp label gap; centralized the dimensions in `JexLayoutTokens`.
+- Preserved screenshot-2 silhouettes, semantic accents, labels, product image, connection/telemetry behavior, animation and reduced-motion contracts. No painter, BLE/P1, Firmware or OTA code is in scope.
+- Added a new active Code Work Package and problem-memory record. Build App remains NONE until exact-source unified Validation Only SUCCESS.
