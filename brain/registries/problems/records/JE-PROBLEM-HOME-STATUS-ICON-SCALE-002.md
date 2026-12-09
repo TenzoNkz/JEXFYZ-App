@@ -1,6 +1,6 @@
 # JE-PROBLEM-HOME-STATUS-ICON-SCALE-002 — Home status icon family appears too small and untidy
 
-- Status: IN_PROGRESS.
+- Status: FIX_APPLIED_NOT_DEVICE_VERIFIED.
 - Category: UI-UX / APP.
 - First reported: 2026-12-09 (Asia/Jakarta).
 - Last updated: 2026-12-09 (Asia/Jakarta).
@@ -25,7 +25,7 @@ The owner supplied a Home screenshot and requested: “Perbaiki Ikonnya kurang b
 - Repository / branch: `TenzoNkz/JEXFYZ-App` / `main`.
 - Pre-repair source SHA / tree: `37afd60deaf4bbba90beebce67bc366dc866fb13` / `fef151e0a910e9789d2fa3bbc855a580ed2ddc58`.
 - Latest signed App version: `1.0.0+3`; screenshot package lineage is not independently embedded in the capture.
-- Exact affected paths: Home builder/tokens, Flutter tests, repository JEX Signal contract test, Dark/Light Home goldens, design notes and project task/memory files in the active Code Work Package.
+- Exact affected paths: `app/lib/dashboard_home_tab.dart`, `app/lib/jex_design_tokens.dart`, `app/test/jex_animated_icon_test.dart`, `app/test/jex_design_tokens_test.dart`, `app/test/widget_test.dart`, `tests/repository/test_je_app_workflow_contract.py`, `app/test/goldens/home_status_icons_dark.png`, `app/test/goldens/home_status_icons_light.png`, `docs/design/DESIGN_NOTES.md` and project task/memory records.
 - Related task: `JE-APP-HOME-STATUS-ICON-SCALE-011`.
 
 ## Reproduction and evidence
@@ -41,7 +41,7 @@ The owner supplied a Home screenshot and requested: “Perbaiki Ikonnya kurang b
 - Root cause: CONFIRMED.
 - Explanation: the shared Home builder hard-codes a 26 dp `JexAnimatedIcon` viewport and 38 dp tile inside a 41 dp wrapper, leaving the family optically small within a fixed 45 dp row. The family already uses custom vector geometry; the mismatch is shared sizing/alignment, not a need to replace glyphs.
 - Alternative causes ruled out: no telemetry/state fault is reported; disconnected state correctly displays unavailable values and pauses telemetry-driven animation. No evidence requires changing painter silhouettes or motion logic.
-- Unknowns: screenshot does not contain a device identifier or APK hash; actual OEM capture of the rebuilt package is required for final visual acceptance.
+- Remaining visual boundary: no owner-device screenshot was supplied and no physical installation was performed. Android/OEM optical acceptance remains NOT VERIFIED; source rendering and signed artifact delivery are verified.
 
 ## Resolution plan and authorization
 
@@ -54,14 +54,16 @@ The owner supplied a Home screenshot and requested: “Perbaiki Ikonnya kurang b
 
 ## Resolution evidence
 
-- Fix commit / exact SHA: PENDING.
-- Changed paths: PENDING.
-- Tests and commands actually run: PENDING.
-- CI workflow / run / job: PENDING.
-- Build / artifact / device evidence: PENDING.
-- Final disposition: OPEN.
-- Verified by evidence: PENDING.
-- Date verified: PENDING.
+- Fix implementation commit / exact validated App source SHA: `870367bb9299aca0774433490df70a9519576b8d` (tree `b9814d1d9ce1312bbfb1f246b8a6f6541099c6d0`).
+- Exact App source commit used by signed APK: `49453d180c075e3c4005e088361ac6f18af69054` (tree `6d4f287e389e5155c31108071106756335ea00c3`), a metadata-only descendant; only task/checkpoint and work-status metadata differ, with no App code changed after validation.
+- Product paths changed: Home metric builder/tokens; widget/design-token/raster/golden tests; repository JEX Signal contract; actual Flutter-rendered Dark/Light Home PNG goldens; design notes.
+- Source Validation: run/job `48333636349/148408578974`, SUCCESS; Flutter 3.47.2 / Dart 3.13.2; full Flutter tests, 131 repository Python tests, task-slot checks and 152 Markdown checks SUCCESS.
+- Signed Build App: run `48335092405`; preflight/build/publisher `148413801372/148413973272/148419703910`, all SUCCESS. GitHub Release `jexfyz-latest`, ID `403010611`.
+- APK: 56,295,515 bytes, SHA-256 `d214716fdc9b452cfd5d22697e786be5309541bd0f557ae56d0f2f1f2cab8b65`; source ZIP: 3,432,908 bytes, SHA-256 `6bb4bade24eb202b1d39587a8f44cb525bc0343b6780c43d21484bb6ae82b9c0`; both publisher downloads verified.
+- Signer: CN=JE X FYZ, RSA 4096; certificate SHA-256 `dd6ca6bec4e8f4d594214730426048c06081c2e977dfd8f260606849c2c2e0e0`; V1/V2/V3 TRUE.
+- Final disposition: FIX APPLIED / SOURCE + SIGNED RELEASE VERIFIED; OWNER-DEVICE VISUAL PENDING.
+- Verified by evidence: automated source validation, rendered Dark/Light goldens, signed Build App pipeline, publisher re-download verification and Release asset hashes.
+- Date verified: 2026-12-09 (Asia/Jakarta).
 
 ## Occurrence and handoff history
 
@@ -70,8 +72,8 @@ The owner supplied a Home screenshot and requested: “Perbaiki Ikonnya kurang b
 ## Resume without the original chat
 
 - Search terms: Home status icons too small / untidy; seven left-column metric glyphs.
-- Current status: IN_PROGRESS.
+- Current status: FIX_APPLIED_NOT_DEVICE_VERIFIED; APK available from `jexfyz-latest`, Android/OEM capture remains pending.
 - Re-fetch: source/tests/goldens, owner screenshot, main, Validation Only and signed Release evidence.
 - Task: `JE-APP-HOME-STATUS-ICON-SCALE-011` in `brain/operations/CHAT_TRANSFER.md`.
-- Next action: capture updated Dark/Light Home goldens from Flutter CI, pass unified validation and verify signed Release assets.
+- Next action: owner installs the published APK and reviews a fresh Home screenshot for optical fit.
 - Owner input required: NONE.

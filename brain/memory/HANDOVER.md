@@ -2,13 +2,18 @@
 
 ## Latest owner handover — Home status-icon sizing and alignment — 2026-12-09
 
-- Owner request: the seven Home status icons look too small and untidy in the supplied screenshot.
-- Active Code Work Package: `JE-APP-HOME-STATUS-ICON-SCALE-011` — 30 dp glyph / 42 dp frame / 45 dp icon column and row / 6 dp frame-to-label gap.
+- Owner request: the seven Home status icons looked too small and untidy in the supplied screenshot; the requested correction is implemented and released.
+- Completed Code Work Package: `JE-APP-HOME-STATUS-ICON-SCALE-011`; glyph 30 dp, frame 42 dp, icon column/row 45 dp, label gap 6 dp.
+- Unified Validation Only: `48333636349/148408578974` SUCCESS on validated App source `870367bb9299aca0774433490df70a9519576b8d`.
+- Signed Build App: run `48335092405`; preflight/build/publisher `148413801372/148413973272/148419703910` SUCCESS. GitHub Release `jexfyz-latest` ID `403010611` contains both verified assets.
+- APK SHA-256: `d214716fdc9b452cfd5d22697e786be5309541bd0f557ae56d0f2f1f2cab8b65`; source ZIP SHA-256: `6bb4bade24eb202b1d39587a8f44cb525bc0343b6780c43d21484bb6ae82b9c0`.
+- Preserved screenshot-2 silhouettes, semantic colours, labels, header icons, device illustration, Home composition, telemetry/state semantics and all animation/reduced-motion/lifecycle behavior.
+- Completed Code Work Package: `JE-APP-HOME-STATUS-ICON-SCALE-011` — 30 dp glyph / 42 dp frame / 45 dp icon column and row / 6 dp frame-to-label gap.
 - Scope: Home metric sizing/tokens, rendered Dark/Light family tests and goldens, source contract, design note and durable problem/task records.
 - Preserve screenshot-2 silhouettes, colours, labels, top Bluetooth/Settings, device artwork, Home composition, telemetry/state semantics and animation/reduced-motion/lifecycle behavior.
-- Build App remains NONE until exact-source unified Validation Only succeeds.
+- Build App task `JE-APP-HOME-STATUS-ICON-SCALE-011-RELEASE-001` is COMPLETED; signed Release and both assets verified.
 - Android/OEM visual acceptance remains NOT VERIFIED pending a fresh capture from the new signed APK.
-- Next: capture updated goldens from Flutter CI output, pass unified validation, create linked signed Release task and verify both assets.
+- Next: owner may install the published APK and provide an Android/OEM screenshot for final on-device optical acceptance.
 
 ## Latest owner handover — DEC-JE-026 — one conversation / automatic delivery — PROMPT 4/10 — 2026-12-09
 
@@ -19,7 +24,7 @@
 - Git/Actions SHA, tree, run and job IDs remain internal evidence. Preserve their integrity checks; never present them as an owner checklist.
 - APP_REPAIR_DOMAIN_V2 repair ownership stays continuous: No fixable V2 failure is returned to Code Full or Diskusi. Repairable failures remain in the same authorized task and preserve every protected boundary.
 - DEC-BRAIN-024 signing authorization, APP_REPAIR_DOMAIN_V2, signer/certificate, App identity, BLE/P1, OTA, Firmware, data, security and physical-safety constraints remain in force. LOGOS S10 is unaffected.
-- Previous Voltage visual tasks are completed history. Current active feature is Home metric size/alignment task `JE-APP-HOME-STATUS-ICON-SCALE-011`; Build App remains NONE until its exact-source unified Validation Only gate passes.
+- Previous Voltage and Home status-icon visual tasks are completed history. Current active feature: NONE.
 - No App/Firmware source or test files, APK, signing, Release, device or physical action is part of this workflow-governance refactor until the unified validation gate passes and the active feature task is correctly closed.
 
 ### Previous routing history

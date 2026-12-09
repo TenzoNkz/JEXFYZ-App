@@ -1,6 +1,6 @@
 ## Owner-approved Home status-icon size and alignment correction — 2026-12-09
 
-**Status: IN IMPLEMENTATION.** The owner reports that the seven Home status icons still look too small and untidy in the latest installed-app screenshot. This decision supersedes only the earlier Home metric dimensions; screenshot-2 icon silhouettes, colours, layout hierarchy and runtime behavior remain in force.
+**Status: IMPLEMENTED; SOURCE VALIDATION AND SIGNED RELEASE VERIFIED.** The owner reported that the seven Home status icons looked too small and untidy. This correction supersedes only the earlier Home metric dimensions; screenshot-2 icon silhouettes, colours, layout hierarchy and runtime behavior remain in force. Installed Android/OEM optical acceptance is pending a fresh owner-device capture.
 
 - All seven Home metric glyphs use a shared **30 dp viewport** inside a **42 dp `JexStatusIconTile`**. Their icon column and row remain **45 dp** high/wide, leaving 1.5 dp clearance around the frame and preserving the existing **6 dp** frame-to-label gap.
 - The dimensions are centralized in `JexLayoutTokens`: `homeMetricIconGlyphSize`, `homeMetricIconFrameSize` and `homeMetricIconColumnWidth`. Keep `homeMetricRowHeight` at 45 dp.

@@ -1727,4 +1727,5 @@ Detailed V4.x/V5.0–V5.3 changes are retained in earlier commit history and the
 - Recorded the owner report covering all seven Home metric status glyphs, not only Voltage.
 - Set the implementation target to 30 dp glyphs inside 42 dp frames, with a 45 dp icon column/row and the existing 6 dp label gap; centralized the dimensions in `JexLayoutTokens`.
 - Preserved screenshot-2 silhouettes, semantic accents, labels, product image, connection/telemetry behavior, animation and reduced-motion contracts. No painter, BLE/P1, Firmware or OTA code is in scope.
-- Added a new active Code Work Package and problem-memory record. Build App remains NONE until exact-source unified Validation Only SUCCESS.
+- Unified Validation Only run/job `48333636349/148408578974` passed; signed Build App run `48335092405` and preflight/build/publisher jobs `148413801372/148413973272/148419703910` succeeded. Release `jexfyz-latest` contains verified APK/source ZIP assets with SHA-256 d214716fdc9b452cfd5d22697e786be5309541bd0f557ae56d0f2f1f2cab8b65 and 6bb4bade24eb202b1d39587a8f44cb525bc0343b6780c43d21484bb6ae82b9c0.
+- The problem record and signed Release task are closed. Remaining evidence boundary is owner-device Android/OEM optical acceptance; no physical installation was performed.
