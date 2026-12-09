@@ -8,7 +8,7 @@
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
 - The Voltage internal-energy task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005, optical-fit task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 and linked signed Release task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 are completed history. The signed release run 48165086308 published and verified the APK/source pair; the 32 dp shape/size direction is now superseded by the owner's latest two-image comparison.
-- The active Code task is JE-APP-HANDCRAFTED-ICON-ENGINE-009. BUILD_APP_TASK remains NONE during source implementation and validation. The completed JEX Signal task 008 and its signed APK remain immutable history; do not reuse its release packet.
+- Code Work Package JE-APP-HANDCRAFTED-ICON-ENGINE-009 is COMPLETED on exact source SHA ff0fa9225ce32b0f607562367f197ed21197beef; its linked signed Build App task JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 is READY_FOR_BUILD_COMMAND. The guarded automatic release follows successful unified Validation Only; do not create a manual trigger issue or reuse task 008's release packet.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
 
@@ -1963,7 +1963,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Actual package installation and Android/OEM screenshot review remain **VISUAL NOT VERIFIED**. CI atlas/Home goldens are source-level evidence, not a physical-device capture.
 ### CODE_WORK_PACKAGE — JE-APP-HANDCRAFTED-ICON-ENGINE-009 — Full manual icon craftsmanship pass
 
-- Status: IN_PROGRESS
+- Status: COMPLETED
 - Owner authorization: Direct owner instruction in this conversation on 2026-12-09 — make the icons manual rather than using Phosphor templates; continue through implementation, unified validation and Build App delivery.
 - Objective: Re-author all ten JEX Signal glyphs as individually crafted Flutter vector drawings, remove icon-font fallback from the seven Home metric indicators, and render the Home Settings cog from a bespoke painter. The prior ten-kind custom-painter refresh was rejected by the owner on the installed APK; preserve that completed task and signed release as immutable history.
 - Execution baseline: re-fetch latest main and exact target files before each write. Do not ask for SHA/blob/issue/run identities.
@@ -1996,9 +1996,40 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Build authorization: after source validation succeeds, prepare the linked JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 continuous signed Release task, update both task metadata files deliberately, then allow the existing guarded automatic signed APK/source ZIP build. Preserve official signer, V1/V2/V3 checks, exact source archive, existing jexfyz-latest channel and downloaded digest verification.
 - Exclusions: no firmware, hardware, BLE/GATT/P1, telemetry ownership, commands, OTA, security, app identity/version, data schema, permissions, Android manifest/resources, dependencies/lockfiles, signing secrets, release workflow or physical/device/serial/GPIO operation. Do not remove Phosphor globally; unrelated non-Home static actions remain out of scope.
 - Rollback: revert only this bounded icon implementation/test/golden patch if an acceptance or protected contract fails; do not rewrite completed task 008 or its immutable signed Release record.
+- Completion evidence: source commit ff0fa9225ce32b0f607562367f197ed21197beef; exact root/recursive tree SHA 15b0ba02ba667cef86b3a1ad66006151a4df212f. Unified Validation Only run/job 48260167239 / 148151745927 terminal SUCCESS on that identical SHA. Locked dependencies, formatter, analyzer, Flutter tests and repository/Markdown/task-slot checks all SUCCESS; Flutter suite 381/381, repository Python 131/131, 151 Markdown files checked. Four Home/atlas dark/light goldens were captured from Flutter and checked in. Source read-back and golden blob identities were verified.
 - Visual evidence: CI Flutter goldens validate the crafted drawing source only. Installed Android/OEM visual outcome remains VISUAL NOT VERIFIED until a screenshot from the newly published APK is actually supplied and reviewed.
 
-### BUILD_APP_TASK — NONE
+### BUILD_APP_TASK — JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 — signed GitHub Release of the handcrafted JEX Signal icon engine
+
+- Status: READY_FOR_BUILD_COMMAND
+- Linked Code Work Package: JE-APP-HANDCRAFTED-ICON-ENGINE-009 — COMPLETED.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: ff0fa9225ce32b0f607562367f197ed21197beef
+- Exact recursive source tree SHA: 15b0ba02ba667cef86b3a1ad66006151a4df212f
+- Source Validation run/job/result: 48260167239 / 148151745927 / SUCCESS
+- Source Validation exact SHA: ff0fa9225ce32b0f607562367f197ed21197beef
+- Documentation Validation run/job/result: 48260167239 / 148151745927 / SUCCESS
+- Documentation Validation exact SHA: ff0fa9225ce32b0f607562367f197ed21197beef
+- REPAIR_BASE_SHA: ff0fa9225ce32b0f607562367f197ed21197beef
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — repair only evidence-backed App build, signing-verification, packaging, source-archive or Release-delivery failures without changing product requirements or weakening gates.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001-REPAIR
+- Failing step record: NONE — source, documentation and Flutter validation all passed; no build failure has occurred yet.
+- Trigger workflow: .github/workflows/jexfyz-app-build-trigger.yml — use the existing guarded automatic signed-release workflow after this task handoff passes the unified Validation Only workflow. No owner-created issue, manual dispatch, copied SHA or alternate release mechanism.
+- Initial task invariant: READY_FOR_BUILD_COMMAND; V2 ACTIVE; REPAIR_CYCLES_USED=0; REPAIR_RETRY_ENABLED=NO; Failing step record=NONE. The automatic workflow must verify current main ancestry and exact-SHA Source/Documentation Validation before building.
+- V2 authority: use the existing frozen APP_REPAIR_DOMAIN_V2 classifier independently enforced by scripts/check_task_slots.py and the signed Build App workflow. Do not modify the classifier, preflight, validation paths, owner/task/SHA gates, immutable action pins, least-privilege permissions or Release-integrity checks.
+- V2 protected exclusions: Firmware/hardware; protected BLE/P1 protocol/security and central app command/session ownership; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permissions/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device/physical/serial/GPIO/flashing operations; unrelated paths; and every DELETE operation. Metadata writes remain MODIFY-only.
+- Repair protocol: inspect real Build App run/job/step logs; repair only evidence-backed failures inside the fixed V2 domain; retain this REPAIR_BASE_SHA; increment repair cycles only for distinct implementation-bearing commits with this exact task marker; add regression coverage; enforce full base-to-HEAD and per-commit scope; rerun read-only Source Validation on each repair SHA; continue until the existing jexfyz-latest Release and both downloaded assets verify or a genuine blocker remains. Never weaken a gate, re-use an older task/issue/release packet or retry an unchanged failure.
+- Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify the official signer/certificate, APK V1/V2/V3, archive/source parity, tag target, asset count/size/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or alternate channel.
+- Required provenance: unified Validation Only run/job 48260167239 / 148151745927 has terminal SUCCESS on exact SHA ff0fa9225ce32b0f607562367f197ed21197beef; Flutter 3.47.2 / Dart 3.13.2; locked dependencies SUCCESS; formatter SUCCESS; analyzer SUCCESS; full Flutter tests 381/381 PASS; 131/131 repository Python tests PASS; 151 tracked Markdown files checked with no broken local links or heading fragments. Source and Documentation checks are the same unified run/job and exact SHA.
+- Visual evidence boundary: source-level Flutter goldens are reviewed; actual installed Android/OEM screenshot, owner-device installation, BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing are NOT VERIFIED and are not implied by this signed APK task.
+
 - Status: `NONE`
 <!-- ACTIVE_CHECKPOINT_END -->
 
