@@ -485,7 +485,9 @@ class _JexVoltageBoltGeometry {
   factory _JexVoltageBoltGeometry.forSize(double size) {
     final path = jexVoltageBoltPath(size);
     final pathMetrics = path.computeMetrics().iterator;
-    final sourcePathMetric = pathMetrics.moveNext() ? pathMetrics.current : null;
+    final sourcePathMetric = pathMetrics.moveNext()
+        ? pathMetrics.current
+        : null;
     final usablePathMetric =
         sourcePathMetric != null &&
             sourcePathMetric.length.isFinite &&
@@ -497,8 +499,9 @@ class _JexVoltageBoltGeometry {
         : null;
     final energyPath = jexVoltageEnergyPath(size);
     final energyMetrics = energyPath.computeMetrics().iterator;
-    final sourceEnergyMetric =
-        energyMetrics.moveNext() ? energyMetrics.current : null;
+    final sourceEnergyMetric = energyMetrics.moveNext()
+        ? energyMetrics.current
+        : null;
     final usableEnergyMetric =
         sourceEnergyMetric != null &&
             sourceEnergyMetric.length.isFinite &&

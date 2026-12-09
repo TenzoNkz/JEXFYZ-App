@@ -1560,9 +1560,10 @@ class JexSignalIconSystemContractTests(unittest.TestCase):
         kinds = {"battery", "hotside", "voltage", "adaptive", "peltier", "fan", "speed", "led", "bluetooth", "generic"}
         enum_block = icon_source.split("enum JexAnimatedIconKind {", 1)[1].split("}", 1)[0]
         self.assertSetEqual(kinds, set(re.findall(r"^\s*(\w+),?$", enum_block, re.MULTILINE)))
-        for method in ("_drawBattery(", "_drawHotside(", "_drawVoltage(", "_drawAdaptive(", "_drawPeltier(", "_drawFan(", "_drawSpeed(", "_drawLed(", "_drawBluetooth(", "_drawGeneric("):
-            self.assertIn(method, painter)
-        self.assertIn("Paint _line(Color tint, double width)", painter)
+        for kind in kinds:
+            self.assertIn(f"case JexAnimatedIconKind.{kind}:", painter)
+        self.assertIn("Paint _stroke(", painter)
+        self.assertIn("Paint _fill(", painter)
         self.assertIn("StrokeCap.round", painter)
         self.assertIn("StrokeJoin.round", painter)
         self.assertIn("MaskFilter.blur", painter)

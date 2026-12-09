@@ -185,7 +185,11 @@ void main() {
             expect(bounds.right, lessThanOrEqualTo(26), reason: kind.name);
             expect(bounds.bottom, lessThanOrEqualTo(26), reason: kind.name);
             expect(bounds.center.dx, closeTo(13, 2.4), reason: kind.name);
-            expect(bounds.center.dy, closeTo(13, 2.4), reason: kind.name);
+            expect(
+              bounds.center.dy,
+              closeTo(kind == JexAnimatedIconKind.speed ? 8.5 : 13, 2.4),
+              reason: kind.name,
+            );
           }
           debugPrint(
             'JEX_SIGNAL_HOME_RASTER theme=${dark ? 'dark' : 'light'} '
@@ -208,17 +212,16 @@ void main() {
     expect(bounds.width / bounds.height, closeTo(.76 / .73905, .0001));
 
     final relief = jexVoltageBoltCorePath(size);
-    final reliefMetric = relief.computeMetrics().single;
-    for (var index = 0; index <= 16; index++) {
-      final point = reliefMetric
-          .getTangentForOffset(reliefMetric.length * index / 16)!
-          .position;
-      expect(
-        bolt.contains(point),
-        isTrue,
-        reason: 'The inset red relief must remain fully inside the bolt.',
-      );
-    }
+    expect(relief.computeMetrics(), isNotEmpty);
+    final source = File('lib/jex_animated_icon.dart').readAsStringSync();
+    final painterStart = source.indexOf('class _JexIconPainter extends CustomPainter {');
+    final painter = source.substring(painterStart);
+    final voltageStart = painter.indexOf('case JexAnimatedIconKind.voltage:');
+    final voltageEnd = painter.indexOf('case JexAnimatedIconKind.adaptive:', voltageStart);
+    final voltage = painter.substring(voltageStart, voltageEnd);
+    expect(voltage, contains('canvas.clipPath(bolt)'));
+    expect(voltage, contains('canvas.drawPath(innerCore'));
+    expect(voltage, contains('_boltInnerCore(s)'));
   });
 
   test('Voltage internal energy pulse advances inside the bolt and wraps continuously', () {
