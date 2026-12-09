@@ -3896,6 +3896,7 @@ void main() {
       );
       final state = source.substring(stateStart, painterStart);
       final painter = source.substring(painterStart);
+      final paintStart = painter.indexOf('void paint(Canvas canvas, Size size)');
       final speedStart = painter.indexOf('case JexAnimatedIconKind.speed:');
       final speedEnd = painter.indexOf(
         'case JexAnimatedIconKind.led:',
@@ -3904,6 +3905,7 @@ void main() {
       expect(speedStart, isNonNegative);
       expect(speedEnd, greaterThan(speedStart));
       final speed = painter.substring(speedStart, speedEnd);
+      final paintSetup = painter.substring(paintStart, speedStart);
       expect(
         state,
         contains(
