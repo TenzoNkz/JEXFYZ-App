@@ -142,15 +142,15 @@ class JexDashboardSwitchRow extends StatelessWidget {
         children: [
           JexStatusIconTile(
             size: JexLayoutTokens.dashboardSwitchRowIconSize,
-            accent: displayedValue ? (animationColor ?? accent) : scheme.jexMutedForeground,
+            accent: displayedValue
+                ? (animationColor ?? accent)
+                : scheme.jexMutedForeground,
             lightTheme: lightTheme,
             child: animatedKind == null
                 ? Icon(
                     icon,
                     size: 21,
-                    color: displayedValue
-                        ? accent
-                        : scheme.jexMutedForeground,
+                    color: displayedValue ? accent : scheme.jexMutedForeground,
                   )
                 : JexAnimatedIcon(
                     kind: animatedKind!,
@@ -455,3 +455,4 @@ class JexAdaptiveProfileChoice extends StatelessWidget {
     );
   }
 }
+Formatted 1 file (1 changed) in 0.02 seconds.

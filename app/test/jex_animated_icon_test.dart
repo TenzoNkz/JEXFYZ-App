@@ -140,10 +140,16 @@ void main() {
         for (final dark in <bool>[true, false]) {
           final boundsByKind = <JexAnimatedIconKind, Rect>{};
           for (final kind in metricKinds) {
-            await tester.pumpWidget(_homeMetricRasterSurface(kind: kind, dark: dark));
+            await tester.pumpWidget(
+              _homeMetricRasterSurface(kind: kind, dark: dark),
+            );
             await tester.pump();
-            final tile = find.byKey(const ValueKey<String>('home-metric-raster-tile'));
-            final boundary = find.byKey(const ValueKey<String>('home-metric-raster-boundary'));
+            final tile = find.byKey(
+              const ValueKey<String>('home-metric-raster-tile'),
+            );
+            final boundary = find.byKey(
+              const ValueKey<String>('home-metric-raster-boundary'),
+            );
             expect(tile, findsOneWidget);
             expect(tester.getSize(tile), const Size(38, 38));
             expect(boundary, findsOneWidget);
@@ -162,8 +168,16 @@ void main() {
           }
           for (final kind in metricKinds) {
             final bounds = boundsByKind[kind]!;
-            expect(bounds.width, inInclusiveRange(7.0, 26.0), reason: kind.name);
-            expect(bounds.height, inInclusiveRange(7.0, 26.0), reason: kind.name);
+            expect(
+              bounds.width,
+              inInclusiveRange(7.0, 26.0),
+              reason: kind.name,
+            );
+            expect(
+              bounds.height,
+              inInclusiveRange(7.0, 26.0),
+              reason: kind.name,
+            );
             expect(bounds.left, greaterThanOrEqualTo(0), reason: kind.name);
             expect(bounds.top, greaterThanOrEqualTo(0), reason: kind.name);
             expect(bounds.right, lessThanOrEqualTo(26), reason: kind.name);
@@ -182,7 +196,6 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
-
 
   test('Voltage bolt restores the tall legacy silhouette and inset relief', () {
     const size = 26.0;
@@ -529,55 +542,58 @@ Widget _jexSignalAtlasFixture({required bool dark}) {
                 alignment: WrapAlignment.center,
                 spacing: 6,
                 runSpacing: 6,
-                children: kinds.map((kind) {
-                  final tint = accent(kind);
-                  final active = kind != JexAnimatedIconKind.bluetooth &&
-                      kind != JexAnimatedIconKind.generic;
-                  return SizedBox(
-                    width: 60,
-                    height: 76,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        JexStatusIconTile(
-                          size: 48,
-                          accent: tint,
-                          lightTheme: !dark,
-                          child: JexAnimatedIcon(
-                            kind: kind,
-                            color: tint,
-                            size: 30,
-                            connected: true,
-                            active: active,
-                            continuousLoop: true,
-                            valueKnown: true,
-                            level: level(kind),
-                            voltageLevel: 12,
-                            lightTheme: !dark,
-                            lightSurfaceColor: background,
-                            lightOutlineColor: dark
-                                ? const Color(0xFF75869A)
-                                : const Color(0xFF424B57),
-                          ),
+                children: kinds
+                    .map((kind) {
+                      final tint = accent(kind);
+                      final active =
+                          kind != JexAnimatedIconKind.bluetooth &&
+                          kind != JexAnimatedIconKind.generic;
+                      return SizedBox(
+                        width: 60,
+                        height: 76,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            JexStatusIconTile(
+                              size: 48,
+                              accent: tint,
+                              lightTheme: !dark,
+                              child: JexAnimatedIcon(
+                                kind: kind,
+                                color: tint,
+                                size: 30,
+                                connected: true,
+                                active: active,
+                                continuousLoop: true,
+                                valueKnown: true,
+                                level: level(kind),
+                                voltageLevel: 12,
+                                lightTheme: !dark,
+                                lightSurfaceColor: background,
+                                lightOutlineColor: dark
+                                    ? const Color(0xFF75869A)
+                                    : const Color(0xFF424B57),
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              kind.name.toUpperCase(),
+                              maxLines: 1,
+                              overflow: TextOverflow.clip,
+                              style: TextStyle(
+                                color: dark
+                                    ? const Color(0xFFD1D9E5)
+                                    : const Color(0xFF34404E),
+                                fontSize: 7,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: .15,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 3),
-                        Text(
-                          kind.name.toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.clip,
-                          style: TextStyle(
-                            color: dark
-                                ? const Color(0xFFD1D9E5)
-                                : const Color(0xFF34404E),
-                            fontSize: 7,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: .15,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }).toList(growable: false),
+                      );
+                    })
+                    .toList(growable: false),
               ),
             ),
           ),
@@ -861,3 +877,4 @@ Widget _homeIconFixture({
     ),
   );
 }
+Formatted 1 file (1 changed) in 0.02 seconds.

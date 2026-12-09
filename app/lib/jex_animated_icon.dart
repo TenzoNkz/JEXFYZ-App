@@ -1303,10 +1303,7 @@ class _JexIconPainter extends CustomPainter {
     Color ink,
   ) {
     final bodyRect = Rect.fromLTWH(s * .10, s * .31, s * .72, s * .38);
-    final body = RRect.fromRectAndRadius(
-      bodyRect,
-      Radius.circular(s * .075),
-    );
+    final body = RRect.fromRectAndRadius(bodyRect, Radius.circular(s * .075));
     final terminal = RRect.fromRectAndRadius(
       Rect.fromLTWH(s * .82, s * .415, s * .085, s * .17),
       Radius.circular(s * .025),
@@ -1316,8 +1313,14 @@ class _JexIconPainter extends CustomPainter {
       const Color(0xFFFF755B),
       warning.clamp(0.0, 1.0).toDouble(),
     )!;
-    canvas.drawRRect(body, _line(warning > .01 ? warningColor : tint, s * .070));
-    canvas.drawRRect(terminal, _line(warning > .01 ? warningColor : tint, s * .070));
+    canvas.drawRRect(
+      body,
+      _line(warning > .01 ? warningColor : tint, s * .070),
+    );
+    canvas.drawRRect(
+      terminal,
+      _line(warning > .01 ? warningColor : tint, s * .070),
+    );
 
     final inner = Rect.fromLTRB(
       bodyRect.left + s * .085,
@@ -1497,10 +1500,14 @@ class _JexIconPainter extends CustomPainter {
     final center = Offset(s * .50, s * .50);
     final radius = s * .325;
     final orbit = Rect.fromCircle(center: center, radius: radius);
-    canvas.drawCircle(center, radius, _line(track.withValues(alpha: .66), s * .045));
+    canvas.drawCircle(
+      center,
+      radius,
+      _line(track.withValues(alpha: .66), s * .045),
+    );
     for (var index = 0; index < 2; index++) {
-      final start = (activity > .005 ? phase * math.pi * 2 : 0.0) +
-          index * math.pi;
+      final start =
+          (activity > .005 ? phase * math.pi * 2 : 0.0) + index * math.pi;
       const sweep = math.pi * .64;
       final arc = Path()..addArc(orbit, start, sweep);
       final alpha = .72 + .28 * activity;
@@ -1572,7 +1579,9 @@ class _JexIconPainter extends CustomPainter {
     Color ink,
   ) {
     final center = Offset(s * .50, s * .50);
-    final rotation = activity > .005 ? math.sin(phase * math.pi * 2) * .035 : 0.0;
+    final rotation = activity > .005
+        ? math.sin(phase * math.pi * 2) * .035
+        : 0.0;
     _drawSnowflake(
       canvas,
       s,
@@ -1660,11 +1669,7 @@ class _JexIconPainter extends CustomPainter {
       );
     }
 
-    canvas.drawCircle(
-      center,
-      s * .105,
-      _fill(track.withValues(alpha: .92)),
-    );
+    canvas.drawCircle(center, s * .105, _fill(track.withValues(alpha: .92)));
     canvas.drawCircle(center, s * .085, _line(tint, s * .052));
     canvas.drawCircle(center, s * .032, _fill(tint));
     canvas.drawCircle(
@@ -1796,11 +1801,7 @@ class _JexIconPainter extends CustomPainter {
     }
   }
 
-  void _drawBluetooth(
-    Canvas canvas,
-    double s,
-    Color tint,
-  ) {
+  void _drawBluetooth(Canvas canvas, double s, Color tint) {
     final centerX = s * .50;
     final path = Path()
       ..moveTo(centerX, s * .11)
@@ -1816,12 +1817,7 @@ class _JexIconPainter extends CustomPainter {
     canvas.drawPath(path, _line(tint, s * .073));
   }
 
-  void _drawGeneric(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color track,
-  ) {
+  void _drawGeneric(Canvas canvas, double s, Color tint, Color track) {
     final center = Offset(s * .50, s * .50);
     final outer = Path()
       ..moveTo(center.dx, s * .12)
@@ -1851,10 +1847,7 @@ class _JexIconPainter extends CustomPainter {
     final energyPath = geometry?.energyPath;
     final metric = geometry?.energyMetric;
     if (energyPath == null || metric == null || strength <= .005) return;
-    canvas.drawPath(
-      energyPath,
-      _line(ink.withValues(alpha: .24), s * .035),
-    );
+    canvas.drawPath(energyPath, _line(ink.withValues(alpha: .24), s * .035));
     final pulse = jexVoltageEnergyPulsePath(
       metric: metric,
       progress: phase,
@@ -1874,15 +1867,14 @@ class _JexIconPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.shortestSide;
-    if (!s.isFinite || s <= 0 || !size.width.isFinite || !size.height.isFinite) {
+    if (!s.isFinite ||
+        s <= 0 ||
+        !size.width.isFinite ||
+        !size.height.isFinite) {
       return;
     }
-    final phase = progress.isFinite
-        ? progress.clamp(0.0, 1.0).toDouble()
-        : 0.0;
-    final levelSafe = valueKnown
-        ? level.clamp(0.0, 1.0).toDouble()
-        : 0.0;
+    final phase = progress.isFinite ? progress.clamp(0.0, 1.0).toDouble() : 0.0;
+    final levelSafe = valueKnown ? level.clamp(0.0, 1.0).toDouble() : 0.0;
     final strength = activity.isFinite
         ? activity.clamp(0.0, 1.0).toDouble()
         : 0.0;
@@ -1897,9 +1889,7 @@ class _JexIconPainter extends CustomPainter {
     final track = lightTheme
         ? lightOutlineColor.withValues(alpha: .32)
         : const Color(0xFFDCE8F6).withValues(alpha: .24);
-    final ink = lightTheme
-        ? lightSurfaceColor
-        : const Color(0xFFF5F8FD);
+    final ink = lightTheme ? lightSurfaceColor : const Color(0xFFF5F8FD);
     final activityStrength = active ? strength : (fanCoasting ? strength : 0.0);
     final warningTint = Color.lerp(
       tint,
@@ -1937,26 +1927,10 @@ class _JexIconPainter extends CustomPainter {
         );
         break;
       case JexAnimatedIconKind.voltage:
-        _drawVoltage(
-          canvas,
-          s,
-          tint,
-          ink,
-          phase,
-          activityStrength,
-          levelSafe,
-        );
+        _drawVoltage(canvas, s, tint, ink, phase, activityStrength, levelSafe);
         break;
       case JexAnimatedIconKind.adaptive:
-        _drawAdaptive(
-          canvas,
-          s,
-          tint,
-          track,
-          phase,
-          activityStrength,
-          ink,
-        );
+        _drawAdaptive(canvas, s, tint, track, phase, activityStrength, ink);
         break;
       case JexAnimatedIconKind.peltier:
         _drawPeltier(
@@ -2036,3 +2010,4 @@ class _JexIconPainter extends CustomPainter {
       oldDelegate.lightSurfaceColor != lightSurfaceColor ||
       oldDelegate.lightOutlineColor != lightOutlineColor;
 }
+Formatted 1 file (1 changed) in 0.03 seconds.

@@ -72,9 +72,8 @@ class JexStatusIconTile extends StatelessWidget {
         border: Border.all(color: borderColor, width: 1.0),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: const Color(0xFF07111D).withValues(
-              alpha: lightTheme ? .055 : .24,
-            ),
+            color: const Color(0xFF07111D)
+                .withValues(alpha: lightTheme ? .055 : .24),
             blurRadius: size * .13,
             offset: Offset(0, size * .045),
           ),
@@ -84,3 +83,4 @@ class JexStatusIconTile extends StatelessWidget {
     );
   }
 }
+Formatted 1 file (1 changed) in 0.00 seconds.

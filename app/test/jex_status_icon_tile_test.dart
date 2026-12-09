@@ -37,7 +37,10 @@ void main() {
           closeTo(tester.getCenter(find.byKey(tileKey)).dy, .01),
         );
         final frame = tester.widget<AnimatedContainer>(
-          find.descendant(of: find.byKey(tileKey), matching: find.byType(AnimatedContainer)),
+          find.descendant(
+            of: find.byKey(tileKey),
+            matching: find.byType(AnimatedContainer),
+          ),
         );
         final decoration = frame.decoration! as BoxDecoration;
         final radius = decoration.borderRadius! as BorderRadius;
@@ -71,7 +74,10 @@ void main() {
       ),
     );
     final frame = tester.widget<AnimatedContainer>(
-      find.descendant(of: find.byKey(key), matching: find.byType(AnimatedContainer)),
+      find.descendant(
+        of: find.byKey(key),
+        matching: find.byType(AnimatedContainer),
+      ),
     );
     final decoration = frame.decoration! as BoxDecoration;
     expect(tester.getSize(find.byKey(key)), const Size(42, 42));
@@ -79,3 +85,4 @@ void main() {
     expect(radius.topLeft.x, closeTo(11.76, .001));
   });
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
