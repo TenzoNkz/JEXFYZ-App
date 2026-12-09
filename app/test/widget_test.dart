@@ -621,8 +621,14 @@ void main() {
       expect(animation, isNot(contains('FlutterSecureStorage')));
       expect(app, contains('JexAnimatedGlyph('));
       expect(app, isNot(contains('JexAnimatedIcon.glyph(')));
-      expect(glyph, contains('class JexHandcraftedGlyph extends StatelessWidget'));
-      expect(glyph, contains('class _JexHandcraftedGlyphPainter extends CustomPainter'));
+      expect(
+        glyph,
+        contains('class JexHandcraftedGlyph extends StatelessWidget'),
+      );
+      expect(
+        glyph,
+        contains('class _JexHandcraftedGlyphPainter extends CustomPainter'),
+      );
       expect(home, contains('JexHandcraftedGlyphKind.settings'));
       expect(home, isNot(contains('PhosphorIconsRegular.')));
       expect(home, isNot(contains('JexAnimatedGlyph(')));
@@ -4847,3 +4853,5 @@ void main() {
     expect(sheet, isNot(contains('Duration(milliseconds: 650)')));
   });
 }
+Formatted 1 file (1 changed) in 0.08 seconds.
+===== 

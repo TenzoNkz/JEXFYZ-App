@@ -26,7 +26,6 @@ class JexAnimatedGlyph extends StatelessWidget {
   }
 }
 
-
 enum JexHandcraftedGlyphKind { settings, information, lock }
 
 /// Static action glyphs drawn with Flutter Canvas; no icon font or image template.
@@ -54,10 +53,7 @@ class JexHandcraftedGlyph extends StatelessWidget {
 }
 
 class _JexHandcraftedGlyphPainter extends CustomPainter {
-  const _JexHandcraftedGlyphPainter({
-    required this.kind,
-    required this.color,
-  });
+  const _JexHandcraftedGlyphPainter({required this.kind, required this.color});
 
   final JexHandcraftedGlyphKind kind;
   final Color color;
@@ -91,10 +87,12 @@ class _JexHandcraftedGlyphPainter extends CustomPainter {
     for (var index = 0; index < 32; index++) {
       final angle = -math.pi / 2 + index * math.pi * 2 / 32;
       final radius = radii[index % 4] * u;
-      points.add(Offset(
-        center.dx + math.cos(angle) * radius,
-        center.dy + math.sin(angle) * radius,
-      ));
+      points.add(
+        Offset(
+          center.dx + math.cos(angle) * radius,
+          center.dy + math.sin(angle) * radius,
+        ),
+      );
     }
     final gear = Path()..addPolygon(points, true);
     canvas.drawPath(
@@ -140,7 +138,11 @@ class _JexHandcraftedGlyphPainter extends CustomPainter {
         ..strokeWidth = u * .72
         ..isAntiAlias = true,
     );
-    canvas.drawCircle(center, u * 2.15, Paint()..color = color.withValues(alpha: .96));
+    canvas.drawCircle(
+      center,
+      u * 2.15,
+      Paint()..color = color.withValues(alpha: .96),
+    );
     canvas.drawCircle(
       Offset(center.dx - u * .62, center.dy - u * .76),
       u * .72,
@@ -193,11 +195,7 @@ class _JexHandcraftedGlyphPainter extends CustomPainter {
       u * 1.15,
       Paint()..color = color,
     );
-    canvas.drawLine(
-      Offset(u * 12, u * 15.1),
-      Offset(u * 12, u * 17.1),
-      stroke,
-    );
+    canvas.drawLine(Offset(u * 12, u * 15.1), Offset(u * 12, u * 17.1), stroke);
   }
 
   @override
@@ -265,3 +263,5 @@ class JexStatusIconTile extends StatelessWidget {
     );
   }
 }
+Formatted 1 file (1 changed) in 0.01 seconds.
+===== 

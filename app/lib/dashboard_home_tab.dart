@@ -325,24 +325,23 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                         accent: indicatorColor,
                         lightTheme: !homeDark,
                         child: JexAnimatedIcon(
-                                kind: animatedKind,
-                                size: iconSize,
-                                color: indicatorColor,
-                                lightTheme: !homeDark,
-                                lightSurfaceColor: theme.colorScheme.jexSurface,
-                                lightOutlineColor:
-                                    theme.colorScheme.jexMutedForeground,
-                                connected: connected,
-                                continuousLoop: continuousLoop,
-                                active:
-                                    connected && (animationActive ?? active),
-                                valueKnown:
-                                    animatedKind != JexAnimatedIconKind.speed ||
-                                    (connected && animationValueKnown),
-                                level: level,
-                                voltageLevel: voltageLevel,
-                                warning: warning,
-                              ),
+                          kind: animatedKind,
+                          size: iconSize,
+                          color: indicatorColor,
+                          lightTheme: !homeDark,
+                          lightSurfaceColor: theme.colorScheme.jexSurface,
+                          lightOutlineColor:
+                              theme.colorScheme.jexMutedForeground,
+                          connected: connected,
+                          continuousLoop: continuousLoop,
+                          active: connected && (animationActive ?? active),
+                          valueKnown:
+                              animatedKind != JexAnimatedIconKind.speed ||
+                              (connected && animationValueKnown),
+                          level: level,
+                          voltageLevel: voltageLevel,
+                          warning: warning,
+                        ),
                       ),
                     ),
                   ),
@@ -453,3 +452,5 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
     );
   }
 }
+Formatted 1 file (1 changed) in 0.02 seconds.
+===== 

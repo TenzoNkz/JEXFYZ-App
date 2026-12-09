@@ -1292,8 +1292,15 @@ class _JexIconPainter extends CustomPainter {
   }
 
   void _drawBattery(
-    Canvas canvas, double s, Color tint, Color track, double thermalLevel,
-    double phase, double activity, double warning, Color ink,
+    Canvas canvas,
+    double s,
+    Color tint,
+    Color track,
+    double thermalLevel,
+    double phase,
+    double activity,
+    double warning,
+    Color ink,
   ) {
     // Precision thermal pack: chamfered shell, three recessed cells and a
     // temperature rail. Geometry is drawn directly on a 24-unit grid.
@@ -1310,11 +1317,16 @@ class _JexIconPainter extends CustomPainter {
       ..quadraticBezierTo(u * 1.8, u * 7.2, u * 3.0, u * 7.2)
       ..close();
     final warningColor = Color.lerp(
-      tint, const Color(0xFFFF755B), warning.clamp(0.0, 1.0).toDouble(),
+      tint,
+      const Color(0xFFFF755B),
+      warning.clamp(0.0, 1.0).toDouble(),
     )!;
     final edge = warning > .01 ? warningColor : tint;
     final shellBounds = Rect.fromLTRB(u * 1.8, u * 7.2, u * 18.2, u * 17.0);
-    canvas.drawPath(shell, _fill(const Color(0xFF07111C).withValues(alpha: .32)));
+    canvas.drawPath(
+      shell,
+      _fill(const Color(0xFF07111C).withValues(alpha: .32)),
+    );
     canvas.drawPath(
       shell,
       Paint()
@@ -1338,7 +1350,8 @@ class _JexIconPainter extends CustomPainter {
     canvas.drawRRect(terminal, _fill(track.withValues(alpha: .88)));
     canvas.drawRRect(terminal, _line(edge.withValues(alpha: .92), s * .046));
     canvas.drawLine(
-      Offset(u * 19.3, u * 10.9), Offset(u * 21.0, u * 10.9),
+      Offset(u * 19.3, u * 10.9),
+      Offset(u * 21.0, u * 10.9),
       _line(ink.withValues(alpha: .64), s * .035),
     );
 
@@ -1351,7 +1364,10 @@ class _JexIconPainter extends CustomPainter {
     canvas.clipPath(shell);
     for (var index = 0; index < segments; index++) {
       final rect = Rect.fromLTWH(
-        inner.left + index * (cellWidth + gap), inner.top, cellWidth, inner.height,
+        inner.left + index * (cellWidth + gap),
+        inner.top,
+        cellWidth,
+        inner.height,
       );
       final cell = RRect.fromRectAndRadius(rect, Radius.circular(u * .45));
       canvas.drawRRect(cell, _fill(ink.withValues(alpha: .13)));
@@ -1359,7 +1375,10 @@ class _JexIconPainter extends CustomPainter {
       final amount = (fill - index).clamp(0.0, 1.0).toDouble();
       if (amount > .001) {
         final activeRect = Rect.fromLTRB(
-          rect.left, rect.bottom - rect.height * amount, rect.right, rect.bottom,
+          rect.left,
+          rect.bottom - rect.height * amount,
+          rect.right,
+          rect.bottom,
         );
         canvas.drawRRect(
           RRect.fromRectAndRadius(activeRect, Radius.circular(u * .40)),
@@ -1378,11 +1397,13 @@ class _JexIconPainter extends CustomPainter {
     canvas.restore();
 
     canvas.drawLine(
-      Offset(u * 4.0, u * 5.6), Offset(u * 13.8, u * 5.6),
+      Offset(u * 4.0, u * 5.6),
+      Offset(u * 13.8, u * 5.6),
       _line(ink.withValues(alpha: .46), s * .035),
     );
     canvas.drawLine(
-      Offset(u * 5.0, u * 18.5), Offset(u * 14.7, u * 18.5),
+      Offset(u * 5.0, u * 18.5),
+      Offset(u * 14.7, u * 18.5),
       _line(track.withValues(alpha: .80), s * .045),
     );
     canvas.drawCircle(
@@ -1392,20 +1413,31 @@ class _JexIconPainter extends CustomPainter {
     );
     if (warning > .005) {
       canvas.drawCircle(
-        Offset(u * 15.7, u * 5.6), u * (1.15 + .25 * warning),
+        Offset(u * 15.7, u * 5.6),
+        u * (1.15 + .25 * warning),
         _line(warningColor.withValues(alpha: .42 * warning), s * .028),
       );
     }
   }
+
   void _drawHotside(
-    Canvas canvas, double s, Color tint, Color track, double thermalLevel,
-    double phase, double activity, double warning, Color ink,
+    Canvas canvas,
+    double s,
+    Color tint,
+    Color track,
+    double thermalLevel,
+    double phase,
+    double activity,
+    double warning,
+    Color ink,
   ) {
     // Industrial thermocouple: connector cap, insulated shaft, heat-sink ribs
     // and a separate sensing tip. Not a stock thermometer silhouette.
     final u = s / 24;
     final warningColor = Color.lerp(
-      tint, const Color(0xFFFF755B), warning.clamp(0.0, 1.0).toDouble(),
+      tint,
+      const Color(0xFFFF755B),
+      warning.clamp(0.0, 1.0).toDouble(),
     )!;
     final edge = warning > .01 ? warningColor : tint;
     final stem = RRect.fromRectAndRadius(
@@ -1434,18 +1466,21 @@ class _JexIconPainter extends CustomPainter {
     canvas.drawRRect(connector, _fill(track.withValues(alpha: .92)));
     canvas.drawRRect(connector, _line(edge, s * .056));
     canvas.drawLine(
-      Offset(u * 9.5, u * 3.9), Offset(u * 14.5, u * 3.9),
+      Offset(u * 9.5, u * 3.9),
+      Offset(u * 14.5, u * 3.9),
       _line(ink.withValues(alpha: .58), s * .032),
     );
 
     for (var fin = 0; fin < 3; fin++) {
       final y = u * (8.0 + fin * 2.35);
       canvas.drawLine(
-        Offset(u * 5.9, y), Offset(u * 8.6, y),
+        Offset(u * 5.9, y),
+        Offset(u * 8.6, y),
         _line(track.withValues(alpha: .95), s * .060),
       );
       canvas.drawLine(
-        Offset(u * 6.45, y + u * .38), Offset(u * 8.55, y + u * .38),
+        Offset(u * 6.45, y + u * .38),
+        Offset(u * 8.55, y + u * .38),
         _line(ink.withValues(alpha: .38), s * .020),
       );
     }
@@ -1453,7 +1488,8 @@ class _JexIconPainter extends CustomPainter {
     final bulbCenter = Offset(u * 12.0, u * 18.7);
     final bulbRadius = u * 3.25;
     canvas.drawCircle(
-      bulbCenter, bulbRadius,
+      bulbCenter,
+      bulbRadius,
       _fill(Color.lerp(track, const Color(0xFF07111C), .28)!),
     );
     canvas.drawCircle(bulbCenter, bulbRadius, _line(edge, s * .056));
@@ -1463,17 +1499,20 @@ class _JexIconPainter extends CustomPainter {
     final bottom = u * 16.7;
     final top = bottom - u * (2.0 + 9.8 * level);
     canvas.drawLine(
-      Offset(u * 12.0, bottom), Offset(u * 12.0, top),
+      Offset(u * 12.0, bottom),
+      Offset(u * 12.0, top),
       _line(ink.withValues(alpha: .24), s * .16),
     );
     canvas.drawLine(
-      Offset(u * 12.0, bottom), Offset(u * 12.0, top),
+      Offset(u * 12.0, bottom),
+      Offset(u * 12.0, top),
       _line(edge, s * .078),
     );
     if (activity > .005) {
       final shimmerY = bottom - (bottom - top) * phase;
       canvas.drawLine(
-        Offset(u * 10.9, shimmerY), Offset(u * 13.1, shimmerY),
+        Offset(u * 10.9, shimmerY),
+        Offset(u * 13.1, shimmerY),
         _line(ink.withValues(alpha: .66 * activity), s * .030),
       );
     }
@@ -1489,9 +1528,15 @@ class _JexIconPainter extends CustomPainter {
       );
     }
   }
+
   void _drawVoltage(
-    Canvas canvas, double s, Color tint, Color ink, double phase,
-    double activity, double strength,
+    Canvas canvas,
+    double s,
+    Color tint,
+    Color ink,
+    double phase,
+    double activity,
+    double strength,
   ) {
     final geometry = voltageBoltGeometry;
     final bolt = geometry?.path ?? jexVoltageBoltPath(s);
@@ -1523,7 +1568,10 @@ class _JexIconPainter extends CustomPainter {
     );
     canvas.drawPath(
       bolt,
-      _line(Color.lerp(tint, Colors.white, .76)!.withValues(alpha: .78), s * .035),
+      _line(
+        Color.lerp(tint, Colors.white, .76)!.withValues(alpha: .78),
+        s * .035,
+      ),
     );
     canvas.save();
     canvas.clipPath(bolt);
@@ -1532,17 +1580,35 @@ class _JexIconPainter extends CustomPainter {
       _fill(Color.lerp(tint, Colors.white, .48)!.withValues(alpha: .30)),
     );
     final relief = Path()
-      ..moveTo(bounds.left + bounds.width * .50, bounds.top + bounds.height * .12)
-      ..lineTo(bounds.left + bounds.width * .34, bounds.top + bounds.height * .48);
+      ..moveTo(
+        bounds.left + bounds.width * .50,
+        bounds.top + bounds.height * .12,
+      )
+      ..lineTo(
+        bounds.left + bounds.width * .34,
+        bounds.top + bounds.height * .48,
+      );
     canvas.drawPath(relief, _line(ink.withValues(alpha: .36), s * .026));
     _drawVoltageEnergyPulse(
-      canvas, geometry, s, phase, tint, activity * strength, ink,
+      canvas,
+      geometry,
+      s,
+      phase,
+      tint,
+      activity * strength,
+      ink,
     );
     canvas.restore();
   }
+
   void _drawAdaptive(
-    Canvas canvas, double s, Color tint, Color track, double phase,
-    double activity, Color ink,
+    Canvas canvas,
+    double s,
+    Color tint,
+    Color track,
+    double phase,
+    double activity,
+    Color ink,
   ) {
     // Two distinct flow channels converge on a compact controller core.
     // Arrowheads carry direction so the glyph cannot be mistaken for refresh.
@@ -1561,11 +1627,20 @@ class _JexIconPainter extends CustomPainter {
     canvas.drawPath(top, _line(tint, s * .070));
     canvas.drawPath(bottom, _line(tint.withValues(alpha: .90), s * .070));
     _drawOpenArrow(
-      canvas, Offset(u * 19.2, u * 9.4 + offset), .56, u * 2.35, tint, s * .068,
+      canvas,
+      Offset(u * 19.2, u * 9.4 + offset),
+      .56,
+      u * 2.35,
+      tint,
+      s * .068,
     );
     _drawOpenArrow(
-      canvas, Offset(u * 4.6, u * 14.5 - offset), math.pi + .56,
-      u * 2.35, tint.withValues(alpha: .92), s * .068,
+      canvas,
+      Offset(u * 4.6, u * 14.5 - offset),
+      math.pi + .56,
+      u * 2.35,
+      tint.withValues(alpha: .92),
+      s * .068,
     );
 
     final core = RRect.fromRectAndRadius(
@@ -1575,11 +1650,13 @@ class _JexIconPainter extends CustomPainter {
     canvas.drawRRect(core, _fill(track.withValues(alpha: .92)));
     canvas.drawRRect(core, _line(tint, s * .055));
     canvas.drawLine(
-      Offset(u * 10.0, u * 12.0), Offset(u * 14.0, u * 12.0),
+      Offset(u * 10.0, u * 12.0),
+      Offset(u * 14.0, u * 12.0),
       _line(tint.withValues(alpha: .92), s * .050),
     );
     canvas.drawLine(
-      Offset(u * 12.0, u * 10.0), Offset(u * 12.0, u * 14.0),
+      Offset(u * 12.0, u * 10.0),
+      Offset(u * 12.0, u * 14.0),
       _line(tint.withValues(alpha: .72), s * .040),
     );
     for (final point in <Offset>[
@@ -1591,15 +1668,24 @@ class _JexIconPainter extends CustomPainter {
       canvas.drawCircle(point, u * .34, _fill(ink.withValues(alpha: .46)));
     }
   }
+
   void _drawSnowflake(
-    Canvas canvas, double s, Offset center, double radius, double rotation,
-    Color tint, Color track, double activity, Color ink,
+    Canvas canvas,
+    double s,
+    Offset center,
+    double radius,
+    double rotation,
+    Color tint,
+    Color track,
+    double activity,
+    Color ink,
   ) {
     // The thermoelectric stack is the dominant shape: two separated thermal
     // plates, junction blocks, hot-side lanes and a small cold-side crystal.
     final outer = Rect.fromCircle(center: center, radius: radius * .98);
     final module = RRect.fromRectAndRadius(
-      outer.deflate(s * .022), Radius.circular(s * .065),
+      outer.deflate(s * .022),
+      Radius.circular(s * .065),
     );
     const warm = Color(0xFFFFA56B);
     canvas.drawRRect(
@@ -1621,15 +1707,19 @@ class _JexIconPainter extends CustomPainter {
 
     final left = RRect.fromRectAndRadius(
       Rect.fromLTRB(
-        center.dx - radius * .72, center.dy - radius * .56,
-        center.dx - radius * .08, center.dy + radius * .56,
+        center.dx - radius * .72,
+        center.dy - radius * .56,
+        center.dx - radius * .08,
+        center.dy + radius * .56,
       ),
       Radius.circular(s * .032),
     );
     final right = RRect.fromRectAndRadius(
       Rect.fromLTRB(
-        center.dx + radius * .08, center.dy - radius * .56,
-        center.dx + radius * .72, center.dy + radius * .56,
+        center.dx + radius * .08,
+        center.dy - radius * .56,
+        center.dx + radius * .72,
+        center.dy + radius * .56,
       ),
       Radius.circular(s * .032),
     );
@@ -1668,9 +1758,12 @@ class _JexIconPainter extends CustomPainter {
       final wave = Path()
         ..moveTo(center.dx - radius * .66, y)
         ..cubicTo(
-          center.dx - radius * .51, y - radius * .13,
-          center.dx - radius * .37, y + radius * .13,
-          center.dx - radius * .22, y,
+          center.dx - radius * .51,
+          y - radius * .13,
+          center.dx - radius * .37,
+          y + radius * .13,
+          center.dx - radius * .22,
+          y,
         );
       canvas.drawPath(
         wave,
@@ -1716,16 +1809,32 @@ class _JexIconPainter extends CustomPainter {
       _line(ink.withValues(alpha: .44), s * .024),
     );
   }
+
   void _drawPeltier(
-    Canvas canvas, double s, Color tint, Color track, double phase,
-    double frostPower, double particleCount, double activity, Color ink,
+    Canvas canvas,
+    double s,
+    Color tint,
+    Color track,
+    double phase,
+    double frostPower,
+    double particleCount,
+    double activity,
+    Color ink,
   ) {
     final center = Offset(s * .50, s * .50);
     final rotation = activity > .005
         ? math.sin(phase * math.pi * 2) * .018
         : 0.0;
     _drawSnowflake(
-      canvas, s, center, s * .34, rotation, tint, track, frostPower, ink,
+      canvas,
+      s,
+      center,
+      s * .34,
+      rotation,
+      tint,
+      track,
+      frostPower,
+      ink,
     );
     if (activity <= .005 || frostPower <= .005) return;
     final count = particleCount.round().clamp(2, 6).toInt();
@@ -1741,9 +1850,16 @@ class _JexIconPainter extends CustomPainter {
       );
     }
   }
+
   void _drawFan(
-    Canvas canvas, double s, Color tint, Color track, double phase,
-    double activity, bool coasting, Color ink,
+    Canvas canvas,
+    double s,
+    Color tint,
+    Color track,
+    double phase,
+    double activity,
+    bool coasting,
+    Color ink,
   ) {
     final center = Offset(s * .50, s * .50);
     final rotorAngle = phase * math.pi * 2;
@@ -1751,16 +1867,24 @@ class _JexIconPainter extends CustomPainter {
     final housing = Rect.fromCircle(center: center, radius: radius);
     // Broken shroud arcs keep the blade assembly legible and avoid stacked rings.
     canvas.drawArc(
-      housing, -math.pi * .88, math.pi * .58, false,
+      housing,
+      -math.pi * .88,
+      math.pi * .58,
+      false,
       _line(track.withValues(alpha: .92), s * .050),
     );
     canvas.drawArc(
-      housing, math.pi * .30, math.pi * .58, false,
+      housing,
+      math.pi * .30,
+      math.pi * .58,
+      false,
       _line(track.withValues(alpha: .92), s * .050),
     );
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius - s * .075),
-      -math.pi * .62, math.pi * 1.22, false,
+      -math.pi * .62,
+      math.pi * 1.22,
+      false,
       _line(tint.withValues(alpha: .24 + .18 * activity), s * .025),
     );
 
@@ -1775,10 +1899,20 @@ class _JexIconPainter extends CustomPainter {
       final bladePath = Path()
         ..moveTo(start.dx, start.dy)
         ..cubicTo(
-          controlA.dx, controlA.dy, controlB.dx, controlB.dy, tip.dx, tip.dy,
+          controlA.dx,
+          controlA.dy,
+          controlB.dx,
+          controlB.dy,
+          tip.dx,
+          tip.dy,
         )
         ..cubicTo(
-          returnA.dx, returnA.dy, returnB.dx, returnB.dy, start.dx, start.dy,
+          returnA.dx,
+          returnA.dy,
+          returnB.dx,
+          returnB.dy,
+          start.dx,
+          start.dy,
         )
         ..close();
       final bladeTint = Color.lerp(track, tint, .18 + .18 * activity)!;
@@ -1805,7 +1939,11 @@ class _JexIconPainter extends CustomPainter {
 
     // Bearing, inset hub, spindle and three fasteners.
     canvas.drawCircle(center, s * .118, _fill(track.withValues(alpha: .96)));
-    canvas.drawCircle(center, s * .118, _line(ink.withValues(alpha: .42), s * .025));
+    canvas.drawCircle(
+      center,
+      s * .118,
+      _line(ink.withValues(alpha: .42), s * .025),
+    );
     canvas.drawCircle(center, s * .086, _fill(Color.lerp(track, tint, .22)!));
     canvas.drawCircle(center, s * .086, _line(tint, s * .046));
     canvas.drawCircle(center, s * .034, _fill(tint));
@@ -1815,13 +1953,24 @@ class _JexIconPainter extends CustomPainter {
       _fill(ink.withValues(alpha: .76)),
     );
     for (var bolt = 0; bolt < 3; bolt++) {
-      final point = _polar(center, s * .102, -math.pi / 2 + bolt * math.pi * 2 / 3);
+      final point = _polar(
+        center,
+        s * .102,
+        -math.pi / 2 + bolt * math.pi * 2 / 3,
+      );
       canvas.drawCircle(point, s * .012, _fill(ink.withValues(alpha: .62)));
     }
   }
+
   void _drawSpeed(
-    Canvas canvas, double s, Color tint, Color track, double value,
-    bool known, double opacity, Color ink,
+    Canvas canvas,
+    double s,
+    Color tint,
+    Color track,
+    double value,
+    bool known,
+    double opacity,
+    Color ink,
   ) {
     final center = Offset(s * .50, s * .63);
     final radius = s * .36;
@@ -1829,7 +1978,10 @@ class _JexIconPainter extends CustomPainter {
     const start = math.pi;
     const sweep = math.pi;
     canvas.drawArc(
-      gauge, start, sweep, false,
+      gauge,
+      start,
+      sweep,
+      false,
       _line(track.withValues(alpha: .94), s * .072),
     );
 
@@ -1843,15 +1995,16 @@ class _JexIconPainter extends CustomPainter {
       final tickTint = tick >= 7
           ? const Color(0xFFFF8567)
           : tint.withValues(alpha: major ? .92 : .58);
-      canvas.drawLine(
-        inner, outer, _line(tickTint, s * (major ? .043 : .029)),
-      );
+      canvas.drawLine(inner, outer, _line(tickTint, s * (major ? .043 : .029)));
     }
 
     final normalized = value.clamp(0.0, 1.0).toDouble();
     if (known) {
       canvas.drawArc(
-        gauge, start, sweep * normalized, false,
+        gauge,
+        start,
+        sweep * normalized,
+        false,
         _line(tint.withValues(alpha: .98 * opacity), s * .064),
       );
       final angle = start + sweep * normalized;
@@ -1863,18 +2016,24 @@ class _JexIconPainter extends CustomPainter {
         ..lineTo(tip.dx, tip.dy)
         ..lineTo(baseRight.dx, baseRight.dy)
         ..close();
-      canvas.drawPath(
-        needle, _fill(tint.withValues(alpha: .96 * opacity)),
-      );
+      canvas.drawPath(needle, _fill(tint.withValues(alpha: .96 * opacity)));
       canvas.drawLine(
-        center, tip, _line(ink.withValues(alpha: .62 * opacity), s * .022),
+        center,
+        tip,
+        _line(ink.withValues(alpha: .62 * opacity), s * .022),
       );
     }
     canvas.drawCircle(center, s * .092, _fill(track));
-    canvas.drawCircle(center, s * .092, _line(ink.withValues(alpha: .52), s * .024));
+    canvas.drawCircle(
+      center,
+      s * .092,
+      _line(ink.withValues(alpha: .52), s * .024),
+    );
     canvas.drawCircle(center, s * .059, _fill(Color.lerp(track, tint, .26)!));
     canvas.drawCircle(
-      center, s * .036, _fill(known ? tint : track.withValues(alpha: .72)),
+      center,
+      s * .036,
+      _fill(known ? tint : track.withValues(alpha: .72)),
     );
     canvas.drawCircle(
       Offset(center.dx - s * .012, center.dy - s * .014),
@@ -1882,9 +2041,16 @@ class _JexIconPainter extends CustomPainter {
       _fill(ink.withValues(alpha: .70)),
     );
   }
+
   void _drawLed(
-    Canvas canvas, double s, Color tint, Color track, double phase,
-    double brightness, double activity, Color ink,
+    Canvas canvas,
+    double s,
+    Color tint,
+    Color track,
+    double phase,
+    double brightness,
+    double activity,
+    Color ink,
   ) {
     final u = s / 24;
     final center = Offset(u * 12, u * 10.0);
@@ -1919,16 +2085,21 @@ class _JexIconPainter extends CustomPainter {
     );
     canvas.drawPath(lens, _line(tint.withValues(alpha: .96), s * .060));
     final innerLens = Rect.fromCenter(
-      center: center, width: u * 7.2, height: u * 7.2,
+      center: center,
+      width: u * 7.2,
+      height: u * 7.2,
     );
     canvas.drawOval(
-      innerLens, _fill(tint.withValues(alpha: (.08 + .26 * strength) * pulse)),
+      innerLens,
+      _fill(tint.withValues(alpha: (.08 + .26 * strength) * pulse)),
     );
     canvas.drawOval(
-      innerLens, _line(ink.withValues(alpha: .42 + .16 * strength), s * .025),
+      innerLens,
+      _line(ink.withValues(alpha: .42 + .16 * strength), s * .025),
     );
     canvas.drawCircle(
-      center, u * (1.65 + 1.15 * strength),
+      center,
+      u * (1.65 + 1.15 * strength),
       _fill(tint.withValues(alpha: (.24 + .58 * strength) * pulse)),
     );
     canvas.drawCircle(
@@ -1941,23 +2112,28 @@ class _JexIconPainter extends CustomPainter {
       final inner = _polar(center, u * 7.7, angle);
       final outer = _polar(center, u * (9.0 + .7 * pulse), angle);
       canvas.drawLine(
-        inner, outer,
+        inner,
+        outer,
         _line(tint.withValues(alpha: (.36 + .46 * strength) * pulse), s * .038),
       );
     }
     canvas.drawLine(
-      Offset(u * 8.2, u * 18.4), Offset(u * 15.8, u * 18.4),
+      Offset(u * 8.2, u * 18.4),
+      Offset(u * 15.8, u * 18.4),
       _line(tint.withValues(alpha: .92), s * .052),
     );
     canvas.drawLine(
-      Offset(u * 9.3, u * 20.3), Offset(u * 14.7, u * 20.3),
+      Offset(u * 9.3, u * 20.3),
+      Offset(u * 14.7, u * 20.3),
       _line(track.withValues(alpha: .96), s * .048),
     );
     canvas.drawLine(
-      Offset(u * 10.2, u * 22.0), Offset(u * 13.8, u * 22.0),
+      Offset(u * 10.2, u * 22.0),
+      Offset(u * 13.8, u * 22.0),
       _line(ink.withValues(alpha: .44), s * .028),
     );
   }
+
   void _drawBluetooth(Canvas canvas, double s, Color tint) {
     final u = s / 24;
     final x = u * 12.0;
@@ -1987,8 +2163,10 @@ class _JexIconPainter extends CustomPainter {
       _fill(Color.lerp(tint, Colors.white, .30)!.withValues(alpha: .92)),
     );
   }
+
   void _drawGeneric(Canvas canvas, double s, Color tint, Color track) {
     final u = s / 24;
+    final ink = Color.lerp(track, Colors.white, .58)!;
     final center = Offset(u * 12, u * 12);
     // Faceted signal crystal with a single clear diamond silhouette and
     // internal planes; deliberately not a stock starburst glyph.
@@ -2027,6 +2205,7 @@ class _JexIconPainter extends CustomPainter {
       _fill(ink.withValues(alpha: .72)),
     );
   }
+
   void _drawVoltageEnergyPulse(
     Canvas canvas,
     _JexVoltageBoltGeometry? geometry,
@@ -2202,3 +2381,5 @@ class _JexIconPainter extends CustomPainter {
       oldDelegate.lightSurfaceColor != lightSurfaceColor ||
       oldDelegate.lightOutlineColor != lightOutlineColor;
 }
+Formatted 1 file (1 changed) in 0.03 seconds.
+===== 
