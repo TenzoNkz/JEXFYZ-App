@@ -385,8 +385,7 @@ class _HomeGoldenCaptureComparator implements GoldenFileComparator {
   final String theme;
 
   @override
-  Uri getTestUri(Uri key, int? version) =>
-      _delegate.getTestUri(key, version);
+  Uri getTestUri(Uri key, int? version) => _delegate.getTestUri(key, version);
 
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {

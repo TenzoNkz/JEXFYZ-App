@@ -1819,7 +1819,7 @@ void main() {
       energyPathStart,
       energyPathEnd,
     );
-    expect(energyPath, contains('..moveTo(size * .585, size * .205)'));
+    expect(energyPath, contains('..moveTo(size * .565, size * .205)'));
     expect(energyPath, contains('..lineTo(size * .425, size * .465)'));
     expect(energyPath, contains('..lineTo(size * .55, size * .465)'));
     expect(energyPath, contains('..lineTo(size * .435, size * .765)'));
