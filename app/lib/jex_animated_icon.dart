@@ -392,18 +392,30 @@ Path? jexVoltageEnergyPulsePath({
 /// One crisp, classic angular zig-zag silhouette, held stationary for every phase.
 /// Bounds remain tuned for the existing 26 dp glyph in its 38 dp Home tile.
 Path jexVoltageBoltPath(double size) => Path()
-  ..moveTo(size * .64, size * .12855)
-  ..lineTo(size * .12, size * .5173)
-  ..lineTo(size * .43, size * .5173)
-  ..lineTo(size * .3575, size * .8676)
-  ..lineTo(size * .88, size * .38755)
-  ..lineTo(size * .57, size * .38755)
+  ..moveTo(size * .61, size * .07)
+  ..lineTo(size * .18, size * .52)
+  ..lineTo(size * .46, size * .52)
+  ..lineTo(size * .38, size * .925)
+  ..lineTo(size * .82, size * .37)
+  ..lineTo(size * .545, size * .37)
+  ..close();
+
+/// Inset highlight/relief from the classic Voltage glyph. All vertices remain
+/// inside the stationary outer bolt at the compact 26 dp Home size.
+Path jexVoltageBoltCorePath(double size) => Path()
+  ..moveTo(size * .525, size * .165)
+  ..lineTo(size * .365, size * .485)
+  ..lineTo(size * .495, size * .485)
+  ..lineTo(size * .445, size * .805)
+  ..lineTo(size * .685, size * .405)
+  ..lineTo(size * .555, size * .405)
+  ..lineTo(size * .535, size * .285)
   ..close();
 
 /// A single open zig-zag filament inset within the bolt body; the painter clips
 /// both the quiet rail and moving pulse to the stationary outer silhouette.
 Path jexVoltageEnergyPath(double size) => Path()
-  ..moveTo(size * .585, size * .205)
+  ..moveTo(size * .565, size * .205)
   ..lineTo(size * .425, size * .465)
   ..lineTo(size * .55, size * .465)
   ..lineTo(size * .435, size * .765);
@@ -2057,12 +2069,12 @@ class _JexIconPainter extends CustomPainter {
 
       case JexAnimatedIconKind.voltage:
         final bolt = voltageBoltGeometry?.path ?? Path();
-        // One solid angular body and one stable dark edge define the silhouette.
-        canvas.drawPath(bolt, _fill(mainColor.withValues(alpha: .90)));
+        // Restore the classic layered face: a depth edge, translucent accent,
+        // crisp outline and clipped inner relief.
         canvas.drawPath(
           bolt,
           _stroke(
-            s * .026,
+            s * .028,
             _depthPaintColor(
               const Color(0xFF070B12),
               darkAlpha: .74,
@@ -2070,9 +2082,20 @@ class _JexIconPainter extends CustomPainter {
             ),
           ),
         );
+        canvas.drawPath(
+          bolt,
+          _fill(mainColor.withValues(alpha: .64 + .24 * safeLevel)),
+        );
+        canvas.drawPath(
+          bolt,
+          _stroke(s * .020, mainColor.withValues(alpha: opacity)),
+        );
+        final innerCore = jexVoltageBoltCorePath(s);
         canvas.save();
         canvas.clipPath(bolt);
+        canvas.drawPath(innerCore, _fill(Colors.white.withValues(alpha: .14)));
         if (active) {
+          // Keep the current electrical-energy pulse inside the restored bolt.
           _drawVoltageEnergyPulse(
             canvas,
             voltageBoltGeometry,

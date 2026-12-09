@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
@@ -13,6 +15,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: true));
     await tester.pump();
+    await _emitHomeGoldenCapture(tester, 'DARK');
     await expectLater(
       find.byKey(const ValueKey<String>('home-status-icon-family')),
       matchesGoldenFile('goldens/home_status_icons_dark.png'),
@@ -24,6 +27,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_homeIconFixture(dark: false));
     await tester.pump();
+    await _emitHomeGoldenCapture(tester, 'LIGHT');
     await expectLater(
       find.byKey(const ValueKey<String>('home-status-icon-family')),
       matchesGoldenFile('goldens/home_status_icons_light.png'),
@@ -46,7 +50,7 @@ void main() {
               widget.kind == JexAnimatedIconKind.voltage,
         ),
       );
-      expect(voltageWidget.size, 32);
+      expect(voltageWidget.size, 26);
       for (var index = 0; index < 7; index++) {
         final row = find.byKey(ValueKey<String>('home-metric-$index'));
         expect(row, findsOneWidget);
@@ -61,7 +65,7 @@ void main() {
   });
 
   testWidgets(
-    'Voltage 32 dp rendered bounds are centered and larger than six Home peers',
+    'Voltage 26 dp rendered bounds are centered and preserve the tall bolt optical ratio',
     (tester) async {
       final previousComparator = goldenFileComparator;
       const metricKinds = <JexAnimatedIconKind>[
@@ -97,9 +101,7 @@ void main() {
             final rasterBoundary = find.byKey(
               const ValueKey<String>('home-metric-raster-boundary'),
             );
-            final viewportSize = kind == JexAnimatedIconKind.voltage
-                ? 32.0
-                : 26.0;
+            const viewportSize = 26.0;
             expect(rasterTile, findsOneWidget);
             expect(tester.getSize(rasterTile), const Size(38, 38));
             expect(rasterBoundary, findsOneWidget);
@@ -132,7 +134,7 @@ void main() {
 
           debugPrint(
             'HOME_PEER_RASTER_SUMMARY theme=${dark ? 'dark' : 'light'} '
-            'dpr=1.0 voltage_viewport=32dp '
+            'dpr=1.0 voltage_viewport=26dp '
             'voltage=${voltageBounds.width.toStringAsFixed(2)}x'
             '${voltageBounds.height.toStringAsFixed(2)}dp '
             'peer_median=${medianWidth.toStringAsFixed(2)}x'
@@ -156,7 +158,7 @@ void main() {
             );
           }
 
-          final voltageTileBounds = voltageBounds.shift(const Offset(3, 3));
+          final voltageTileBounds = voltageBounds.shift(const Offset(6, 6));
           expect(
             voltageTileBounds.center.dx,
             closeTo(19.0, .5),
@@ -169,19 +171,19 @@ void main() {
           );
           expect(voltageBounds.left, greaterThan(0));
           expect(voltageBounds.top, greaterThan(0));
-          expect(voltageBounds.right, lessThan(32));
-          expect(voltageBounds.bottom, lessThan(32));
+          expect(voltageBounds.right, lessThan(26));
+          expect(voltageBounds.bottom, lessThan(26));
           expect(
             widthRatio,
-            inInclusiveRange(1.10, 1.32),
+            inInclusiveRange(0.65, 0.95),
             reason:
-                'Voltage must render clearly larger than the six-peer median in ${dark ? 'dark' : 'light'} mode.',
+                'The tall legacy bolt keeps a narrower width than the six-peer median in ${dark ? 'dark' : 'light'} mode.',
           );
           expect(
             heightRatio,
-            inInclusiveRange(1.10, 1.32),
+            inInclusiveRange(0.95, 1.30),
             reason:
-                'Voltage height must reflect the approved 32 dp optical viewport in ${dark ? 'dark' : 'light'} mode.',
+                'The restored tall bolt remains vertically readable against the six-peer median in ${dark ? 'dark' : 'light'} mode.',
           );
         }
       } finally {
@@ -190,6 +192,28 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  test('Voltage bolt restores the tall legacy silhouette and inset relief', () {
+    const size = 26.0;
+    final bolt = jexVoltageBoltPath(size);
+    final bounds = bolt.getBounds();
+    expect(bounds.width / size, closeTo(.64, .0001));
+    expect(bounds.height / size, closeTo(.855, .0001));
+    expect(bounds.width / bounds.height, closeTo(.64 / .855, .0001));
+
+    final relief = jexVoltageBoltCorePath(size);
+    final reliefMetric = relief.computeMetrics().single;
+    for (var index = 0; index <= 16; index++) {
+      final point = reliefMetric
+          .getTangentForOffset(reliefMetric.length * index / 16)!
+          .position;
+      expect(
+        bolt.contains(point),
+        isTrue,
+        reason: 'The inset red relief must remain fully inside the bolt.',
+      );
+    }
+  });
 
   test('Voltage internal energy pulse advances inside the bolt and wraps continuously', () {
     const size = 26.0;
@@ -337,6 +361,31 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+}
+
+
+Future<void> _emitHomeGoldenCapture(WidgetTester tester, String theme) async {
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(const ValueKey<String>('home-status-icon-family')),
+  );
+  final image = await boundary.toImage(pixelRatio: 1);
+  try {
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    if (data == null) {
+      throw StateError('Home $theme golden capture returned no PNG bytes.');
+    }
+    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    final encoded = base64Encode(bytes);
+    print('JE_HOME_GOLDEN_${theme}_BEGIN');
+    for (var offset = 0; offset < encoded.length; offset += 3000) {
+      final end = (offset + 3000).clamp(0, encoded.length);
+      print('JE_HOME_GOLDEN_${theme}_CHUNK_${offset ~/ 3000}:');
+      print(encoded.substring(offset, end));
+    }
+    print('JE_HOME_GOLDEN_${theme}_END');
+  } finally {
+    image.dispose();
+  }
 }
 
 class _HomeMetricRasterComparator extends LocalFileComparator {
@@ -515,7 +564,7 @@ JexAnimatedIcon _homeMetricRasterGlyph({
   return JexAnimatedIcon(
     kind: kind,
     color: accent,
-    size: kind == JexAnimatedIconKind.voltage ? 32 : 26,
+    size: 26,
     connected: true,
     active: true,
     continuousLoop: continuousLoop,
@@ -530,7 +579,7 @@ JexAnimatedIcon _homeMetricRasterGlyph({
 Widget _homeIconFixture({
   required bool dark,
   double glyphSize = 26,
-  double voltageGlyphSize = 32,
+  double voltageGlyphSize = 26,
 }) {
   const backgroundDark = Color(0xFF101319);
   const backgroundLight = Color(0xFFF4F6F9);

@@ -1553,54 +1553,41 @@ echo 'Gradle 9.3.1'
 
 
 class VoltagePeerRasterContractTests(unittest.TestCase):
-    def test_voltage_peer_raster_regression_remains_complete_and_guarded(self):
-        """Protect the actual Flutter peer-raster acceptance and both CI entry paths."""
+    def test_voltage_legacy_glyph_contract_remains_complete_and_guarded(self):
+        """Protect the restored Home-size contract, tall bolt geometry and both goldens."""
         root = Path(__file__).resolve().parents[2]
         app_test_path = root / "app" / "test" / "jex_animated_icon_test.dart"
         app_test = app_test_path.read_text(encoding="utf-8")
 
         test_title = (
             "  testWidgets(\n"
-            "    'Voltage 32 dp rendered bounds are centered and larger than six Home peers',"
+            "    'Voltage 26 dp rendered bounds are centered and preserve the tall bolt optical ratio',"
         )
-        self.assertIn(
-            test_title,
-            app_test,
-            "The App-owned peer-relative rendered-bounds regression must remain present.",
-        )
+        self.assertIn(test_title, app_test)
         test_body = app_test.split(test_title, 1)[1].split(
-            "\n  test('Voltage internal energy pulse advances", 1
+            "\n  test('Voltage bolt restores the tall legacy silhouette", 1
         )[0]
-
-        def icon_kinds(variable):
+        expected_metrics = {
+            "battery", "hotside", "voltage", "adaptive", "peltier", "fan", "speed"
+        }
+        for variable, expected in (
+            ("metricKinds", expected_metrics),
+            ("peerKinds", expected_metrics - {"voltage"}),
+        ):
             match = re.search(
                 rf"const {variable} = <JexAnimatedIconKind>\[(.*?)\];",
                 test_body,
                 re.DOTALL,
             )
             self.assertIsNotNone(match, f"{variable} must enumerate its peer set.")
-            return set(re.findall(r"JexAnimatedIconKind\.(\w+)", match.group(1)))
-
-        expected_metrics = {
-            "battery", "hotside", "voltage", "adaptive", "peltier", "fan", "speed"
-        }
-        self.assertSetEqual(expected_metrics, icon_kinds("metricKinds"))
-        self.assertSetEqual(
-            expected_metrics - {"voltage"},
-            icon_kinds("peerKinds"),
-        )
+            self.assertSetEqual(expected, set(re.findall(r"JexAnimatedIconKind\.(\w+)", match.group(1))))
 
         self.assertIn("for (final dark in <bool>[true, false])", test_body)
         self.assertIn("const Size(38, 38)", test_body)
-        self.assertIn(
-            "final viewportSize = kind == JexAnimatedIconKind.voltage",
-            test_body,
-        )
-        self.assertIn("? 32.0", test_body)
-        self.assertIn(": 26.0", test_body)
-        self.assertIn("final medianWidth = _medianMetric(peerWidths);", test_body)
-        self.assertIn("final medianHeight = _medianMetric(peerHeights);", test_body)
-        self.assertIn("boundsByKind[kind]", test_body)
+        self.assertIn("const viewportSize = 26.0;", test_body)
+        self.assertIn("final voltageTileBounds = voltageBounds.shift(const Offset(6, 6));", test_body)
+        self.assertIn("inInclusiveRange(0.65, 0.95)", test_body)
+        self.assertIn("inInclusiveRange(0.95, 1.30)", test_body)
         for boundary in (
             "voltageBounds.left",
             "voltageBounds.top",
@@ -1610,7 +1597,6 @@ class VoltagePeerRasterContractTests(unittest.TestCase):
             "voltageTileBounds.center.dy",
         ):
             self.assertIn(boundary, test_body)
-        self.assertEqual(2, test_body.count("inInclusiveRange(1.10, 1.32)"))
 
         comparator = app_test.split(
             "class _HomeMetricRasterComparator", 1
@@ -1619,23 +1605,26 @@ class VoltagePeerRasterContractTests(unittest.TestCase):
         self.assertIn("if (alpha <= 12) continue;", comparator)
         self.assertIn("boundsByKind[kind] = bounds;", comparator)
 
-        median_helper = app_test.split(
-            "double _medianMetric(", 1
-        )[1].split("\nWidget _homeMetricRasterSurface", 1)[0]
-        self.assertIn("..sort()", median_helper)
-        self.assertIn("return (sorted[upper - 1] + sorted[upper]) / 2;", median_helper)
-
         surface = app_test.split(
             "Widget _homeMetricRasterSurface({", 1
         )[1].split("\nJexAnimatedIcon _homeMetricRasterGlyph", 1)[0]
-        self.assertIn("devicePixelRatio: 1", surface)
+        self.assertIn("width: 26,", surface)
+        self.assertIn("height: 26,", surface)
         self.assertIn("disableAnimations: true", surface)
-        self.assertRegex(surface, r"width:\s*38,\s*height:\s*38")
-        self.assertIn(
-            "kind == JexAnimatedIconKind.voltage ? 32 : 26",
-            surface,
-        )
         self.assertIn("dark ? backgroundDark : backgroundLight", surface)
+
+        icon_source = (root / "app" / "lib" / "jex_animated_icon.dart").read_text(encoding="utf-8")
+        self.assertIn("Path jexVoltageBoltPath(double size)", icon_source)
+        self.assertIn("Path jexVoltageBoltCorePath(double size)", icon_source)
+        self.assertIn("canvas.drawPath(innerCore, _fill(Colors.white.withValues(alpha: .14)))", icon_source)
+        self.assertIn("jexVoltageEnergyPulsePath(", icon_source)
+
+        home_source = (root / "app" / "lib" / "dashboard_home_tab.dart").read_text(encoding="utf-8")
+        self.assertIn("double iconSize = 26,", home_source)
+        self.assertIn("size: iconSize,", home_source)
+        self.assertNotIn("iconSize: 32,", home_source)
+        widget_source = (root / "app" / "test" / "widget_test.dart").read_text(encoding="utf-8")
+        self.assertIn("isNot(contains('iconSize: 32,'))", widget_source)
 
         for theme in ("dark", "light"):
             golden = f"home_status_icons_{theme}.png"

@@ -1545,7 +1545,7 @@ void main() {
     expect(battery, isNot(contains('final breath')));
     expect(homeSource, contains('double iconSize = 26,'));
     expect(homeSource, contains('size: iconSize,'));
-    expect(homeSource, contains('iconSize: 32,'));
+    expect(homeSource, isNot(contains('iconSize: 32,')));
   });
 
   test('Thermal icons use oval ember bursts, Voltage uses internal energy pulses, and other icons keep their signatures', () {
@@ -1872,10 +1872,10 @@ void main() {
       home,
       contains(
         'animatedKind: JexAnimatedIconKind.voltage,\n'
-        '                                iconSize: 32,\n'
         '                                continuousLoop: true,',
       ),
     );
+    expect(home, isNot(contains('iconSize: 32,')));
     expect(
       home,
       contains(

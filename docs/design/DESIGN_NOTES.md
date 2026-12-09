@@ -1,6 +1,19 @@
-## Owner-approved Home Voltage 32 dp optical-fit correction — 2026-12-09
+## Owner-approved Home Voltage visual restoration — 2026-12-09
 
-**Status: OWNER-APPROVED / IMPLEMENTATION IN PROGRESS.** This narrow Home glyph-fit decision supersedes the earlier Voltage 26 dp viewport lock; it does not authorize a Home layout redesign.
+**Status: OWNER-APPROVED / IMPLEMENTATION IN PROGRESS.** The latest two-image comparison supersedes the 32 dp optical-size exception. The intended target is the prior APK shown in owner image 2, not the most recent APK shown in image 1.
+
+- **Visual target:** restore the tall, slender lightning-bolt silhouette with its inset pink/red relief and layered depth. The current broad, flat solid bolt is not the approved appearance.
+- **Home size contract:** render Voltage at 26 × 26 dp, matching the other six Home metric glyphs. Keep the 38 × 38 dp tile and 45 dp metric row unchanged.
+- **Painter contract:** use the earlier normalized outline (x 0.18–0.82, y 0.07–0.925), restore the clipped inner-core highlight plus accent/depth layers, and retain the stationary outer silhouette. Keep the current internal energy pulse clipped inside the restored bolt; do not return to the former perimeter tracer or add a broad halo.
+- **Preserved behavior:** 5V red / 9V green / 12V blue, unknown/disconnected state, connected/known-value motion gate, reduced-motion handling, disconnect stop/reset, geometry cache/lifecycle and all other Home icon behavior.
+- **Acceptance:** actual dark/light Flutter goldens must visibly match the prior tall bolt/inner-relief treatment; all seven icons remain inside 38 dp tiles; the Voltage foreground is centered and unclipped at 26 dp. Full Flutter and repository validation must pass.
+- **Visual evidence boundary:** CI goldens are source-level regression evidence. The actual installed Android/OEM screenshot remains VISUAL NOT VERIFIED until a device capture is reviewed.
+
+---
+
+## Superseded Home Voltage 32 dp optical-fit correction — 2026-12-09
+
+**Status: SUPERSEDED BY OWNER IMAGE COMPARISON ON 2026-12-09.** This narrow Home glyph-fit decision supersedes the earlier Voltage 26 dp viewport lock; it does not authorize a Home layout redesign.
 
 - **Owner-reported result:** the Voltage glyph remained visibly too small in the supplied Home screenshot after repeated corrections. The owner approved a dedicated 32 dp Voltage viewport as the decisive correction.
 - **New size contract:** Home Voltage uses a 32 × 32 dp JexAnimatedIcon viewport centered inside the existing 38 × 38 dp indicator tile. The 45 dp metric row, surrounding layout and Home canvas remain unchanged. The other six Home metric glyphs remain at 26 × 26 dp.

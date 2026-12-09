@@ -186,7 +186,6 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                 color: jexVoltageIndicatorColor(voltageValue),
                                 icon: PhosphorIconsRegular.lightning,
                                 animatedKind: JexAnimatedIconKind.voltage,
-                                iconSize: 32,
                                 continuousLoop: true,
                                 level: jexVoltageEnergyLevel(voltageValue),
                                 voltageLevel: jexVoltageAnimationLevel(
