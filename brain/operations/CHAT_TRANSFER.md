@@ -1821,24 +1821,24 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 
 - Status: READY_FOR_BUILD_COMMAND
 - Autonomous completion: one task activation authorizes the full signed Android App build, QC, signer checks, corresponding source ZIP generation, publication and downloaded asset verification on the existing JE X FYZ GitHub Release. Continue all repairable in-domain failures through the V2 repair loop without requesting a new owner trigger.
-- Owner authorization: DEC-BRAIN-024 — signed GitHub Release is pre-authorized after every validation, build, QC, signing, archive and download integrity gate succeeds. The owner explicitly approved the full Voltage restoration and build in this conversation on 2026-12-09.
+- Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
 - Repair domain activation state: ACTIVE
 - REPAIR_CYCLES_USED: 0
 - Exact source SHA: be19c10f7a326ed3fdf5340e60a5a1b411f16910
 - Exact recursive source tree SHA: b45369fb5f269ec2d4eff8fc91a42bbdb3ba8e5a
-- Source Validation run/job/result: 48227026716 / 148041193197 / SUCCESS.
+- Source Validation run/job/result: 48227026716 / 148041193197 / SUCCESS
 - Source Validation exact SHA: be19c10f7a326ed3fdf5340e60a5a1b411f16910
-- Documentation Validation run/job/result: 48227026716 / 148041193197 / SUCCESS — unified Validation Only also includes repository/task-slot checks and Markdown validation.
+- Documentation Validation run/job/result: 48227026716 / 148041193197 / SUCCESS
 - Documentation Validation exact SHA: be19c10f7a326ed3fdf5340e60a5a1b411f16910
-- Initial repair base SHA (REPAIR_BASE_SHA): be19c10f7a326ed3fdf5340e60a5a1b411f16910
-- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — correct evidence-backed App build, validation, signed workflow, QC or Release failures without changing the approved restoration scope or weakening any gate.
-- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2 — use the already-defined, frozen V2 allow/deny policy in both task-slot checker and signed Build App workflow. Only minimum evidence-backed App implementation/test, Android/Gradle build configuration, build scripts, validation/build workflow, repository contract checks and required task/status provenance changes inside the fixed V2 domain are permitted.
-- MAX_REPAIR_CYCLES: UNBOUNDED — only under this DEC-BRAIN-024 continuous signed Release task; never perform blind or unchanged retries.
-- REPAIR_RETRY_ENABLED: NO — initial READY state.
+- REPAIR_BASE_SHA: be19c10f7a326ed3fdf5340e60a5a1b411f16910
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
 - REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007-RELEASE-001
-- Failing step record: NONE — no Build App failure has occurred for this task.
+- Failing step record: NONE
 - Task/status invariant: this packet and the `BUILD_APP_TASK` row in `brain/operations/00_WORK_STATUS.md` use the exact same task ID and `READY_FOR_BUILD_COMMAND` status. The signed workflow derives task ID and validated source ancestry internally; no owner issue or SHA handoff is required.
 - Scope and invariants: preserve Home Voltage's restored 26 dp tall/slender red bolt with inset relief and the unchanged 38 dp tile/45 dp row; maintain all six peer icons, BLE/P1, controls, state/animation safety, app identity, permissions, Firebase and signer identity. No Firmware, OTA, physical-device, serial/GPIO/flashing, protected security, identity, permission, key/certificate or approved production asset edits.
 - Required validation/build gates: unified exact-SHA Validation Only SUCCESS; Java 17, Flutter 3.47.2/Dart 3.13.2, Gradle 9.3.1; locked dependency resolution; security/architecture audit; formatter; analyzer; full Flutter tests; Android unit/build checks; official production signing and APK V1/V2/V3 signature verification.
@@ -1848,6 +1848,13 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Stop conditions: halt only for genuine external/owner-controlled signing credentials, service/network/runner/permission or safety blockers, or a change required outside V2. Do not weaken checks or bypass signer verification.
 - Device evidence: installed Android/OEM visual verification remains VISUAL NOT VERIFIED until an actual installed package capture is supplied and reviewed.
 
+- REPAIR_CYCLES_USED: 0
+- Validation coverage: unified Validation Only run/job 48227026716/148041193197 includes locked dependencies, read-only formatter, analyzer, full Flutter tests, repository/task-slot checks and Markdown validation.
+- Authorization note: the owner explicitly approved the full Voltage restoration and signed build in this conversation on 2026-12-09; automatic publication is permitted only after all build, QC, signing and downloaded asset integrity gates pass.
+- Repair policy note: use only the existing frozen APP_REPAIR_DOMAIN_V2 allow/deny policy in the task-slot checker and signed Build App workflow. Preserve protected exclusions; never make an unchanged or blind retry.
+- Initial task state note: retry remains NO, failure record remains NONE and repair cycles remain 0. The prior metadata handoff validation run 48227432874 failed because these field values had explanatory suffixes; preflight did not build or publish anything. This packet contains exact parser field values.
+- Scope notes: preserve Home Voltage's restored 26 dp tall/slender red bolt and inset relief, the 38 dp tile and 45 dp row; maintain all six peer icons, BLE/P1, controls, state/animation safety, app identity, permissions, Firebase and signer identity. No Firmware, OTA, physical-device, serial/GPIO/flashing, protected security, identity, permission, key/certificate or approved production asset edits.
+- Release notes: publish only to the existing GitHub Release/tag jexfyz-latest with exactly JEXFYZ-release.apk and matching JEXFYZ-corresponding-source.zip from the validated source commit be19c10f7a326ed3fdf5340e60a5a1b411f16910. No AAB, Play Store, Firebase App Distribution or alternate channel.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
