@@ -2067,50 +2067,9 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Rollback: revert only the bounded icon painter/Home gear/test/golden/task-note patch if acceptance fails; keep prior signed Release and completed task 009 immutable.
 - Evidence boundary: Flutter-rendered goldens validate source-level geometry only. Device/OEM screenshot acceptance remains VISUAL NOT VERIFIED until the newly published APK is installed and screenshot 2 comparison is reviewed.
 
-
-### BUILD_APP_TASK — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001 — Signed GitHub Release for screenshot-2 reference Home icon restoration
-
-- Status: READY_FOR_BUILD_COMMAND
-- Linked Code Work Package: JE-APP-RESTORE-REFERENCE-ICON-STYLE-010 — COMPLETED.
-- Owner authorization: DEC-BRAIN-024
-- Build mode: SIGNED_GITHUB_RELEASE
-- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
-- Repair domain activation state: ACTIVE
-- REPAIR_CYCLES_USED: 0
-- Exact source SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
-- Exact recursive source tree SHA: 0d82fe5a76bbe53da66e45e48497edd3abcb7cd5
-- Source Validation run/job/result: 48319629183 / 148358291546 / SUCCESS
-- Source Validation exact SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
-- Documentation Validation run/job/result: 48319629183 / 148358291546 / SUCCESS
-- Documentation Validation exact SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
-- REPAIR_BASE_SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
-- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — repair only evidence-backed App source/build, signing-verification, packaging, source-archive or Release-delivery failures without changing product requirements or weakening gates.
-- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
-- MAX_REPAIR_CYCLES: UNBOUNDED
-- REPAIR_RETRY_ENABLED: NO
-- REPAIR_COMMIT_MARKER: JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001-REPAIR
-- Failing step record: NONE
-- Trigger workflow: .github/workflows/jexfyz-app-build-trigger.yml — existing guarded automatic signed-release workflow; no owner-created issue, manual dispatch, copied SHA or alternate release mechanism.
-- Initial task invariant: READY_FOR_BUILD_COMMAND; V2 ACTIVE; REPAIR_CYCLES_USED=0; REPAIR_RETRY_ENABLED=NO; Failing step record=NONE. The automatic workflow verifies current main ancestry and the exact-SHA Source/Documentation Validation before signing/building.
-- V2 authority: use the existing frozen APP_REPAIR_DOMAIN_V2 classifier independently enforced by scripts/check_task_slots.py and the signed Build App workflow. Do not modify the classifier, preflight, validation paths, owner/task/SHA gates, immutable action pins, least-privilege permissions or Release-integrity checks.
-- V2 protected exclusions: Firmware/hardware; protected BLE/P1 protocol/security and central App command/session ownership; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permissions/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device/physical/serial/GPIO/flashing operations; unrelated paths; and every DELETE operation. Metadata writes remain MODIFY-only.
-- Repair protocol: inspect real Build App run/job/step logs; repair only evidence-backed failures inside the fixed V2 domain; retain this REPAIR_BASE_SHA; increment repair cycles only for distinct implementation-bearing commits with this exact task marker; add regression coverage; enforce full base-to-HEAD and per-commit scope; rerun read-only Source Validation on each repair SHA; continue until the existing jexfyz-latest Release and both downloaded assets verify or a genuine blocker remains. Never weaken a gate, re-use an older task/issue/release packet or retry an unchanged failure.
-- Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify official signer/certificate, APK V1/V2/V3, archive/source parity, tag target, asset count/size/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or alternate channel.
-- Required provenance: unified Validation Only run/job 48319629183 / 148358291546 has terminal SUCCESS on exact SHA 075aab3de224b8fdf05cef5701ebb796f00ca61e; Flutter 3.47.2 / Dart 3.13.2; locked dependencies SUCCESS; formatter SUCCESS; analyzer SUCCESS; full Flutter tests 381/381 PASS; 131/131 repository Python tests PASS; 151 tracked Markdown files checked with no broken local links or heading fragments. Source and Documentation checks are the same unified run/job and exact SHA.
-- Visual evidence boundary: source-level Flutter dark/light Home and ten-kind atlas goldens are reviewed against screenshot 2. Actual installed Android/OEM screenshot acceptance, BLE/cooler runtime, OTA, firmware and physical/electrical/thermal testing remain NOT VERIFIED and are not implied by this signed APK task.
-
-
-### Final Build App execution evidence — 2026-12-09
-
-- **Terminal result:** signed Build App run 48262116908 — SUCCESS. Preflight job 148158331525, build job 148158480543 and publisher job 148162384853 all completed SUCCESS; all reported steps passed.
-- **Release source:** source-validation baseline ff0fa9225ce32b0f607562367f197ed21197beef passed unified Validation Only run/job 48260167239/148151745927. The deliberate task-metadata handoff commit 4fd021e756e3f478a0c589cb5e8d74342421116e passed unified Validation Only run 48261829382 and is the exact APK/source archive build commit. Preflight confirmed owner actor TenzoNkz, current main ancestry, active task identity and exact current-main SHA.
-- **Build gates:** Flutter 3.47.2 / Dart 3.13.2, Java 17 and Gradle 9.3.1; dependency install, security/architecture audit, Dart analyzer, Flutter tests 381/381 PASS, Android unit-test Gradle task SUCCESS (`:app:testDebugUnitTest` reported NO-SOURCE), Release APK build SUCCESS. Resulting APK size 56,295,515 bytes (56.3 MB). App version remains 1.0.0+3.
-- **Signing:** official JE X FYZ certificate DN `CN=JE X FYZ, OU=JE X FYZ, O=JE X FYZ, L=Indonesia, ST=Central Java, C=ID`; certificate SHA-256 `dd6ca6bec4e8f4d594214730426048c06081c2e977dfd8f260606849c2c2e0e0`; JAR/V1, APK V2 and APK V3 signature verification all SUCCESS on the built and downloaded APK.
-- **Release:** existing GitHub Release ID 403010611, tag `jexfyz-latest`, published at https://github.com/TenzoNkz/JEXFYZ-App/releases/tag/jexfyz-latest. The tag points to exact build/source commit 4fd021e756e3f478a0c589cb5e8d74342421116e. Exactly two assets are present.
-- **APK asset:** `JEXFYZ-release.apk`, asset ID 854503571, size 56,295,515 bytes, SHA-256 `e2584f6162b0cdbf4522fbe3d4c97406a6d80f8685e148a32f61a867e966e8b2`. Download: https://github.com/TenzoNkz/JEXFYZ-App/releases/download/jexfyz-latest/JEXFYZ-release.apk
-- **Source archive:** `JEXFYZ-corresponding-source.zip`, asset ID 854503573, size 3,431,457 bytes, SHA-256 `aa0e4f1ea0644cff4deb7d45ea3e5647608284b351501a1cbd30e83e082c7530`. Its README binds it to exact source commit 4fd021e756e3f478a0c589cb5e8d74342421116e; ZIP integrity test passed. Download: https://github.com/TenzoNkz/JEXFYZ-App/releases/download/jexfyz-latest/JEXFYZ-corresponding-source.zip
-- **Publisher proof:** downloaded APK and source ZIP digests matched the locally built payloads; source archive integrity, exact Release asset count, tag target and signer identity checks passed. No repair cycle was required (`REPAIR_CYCLES_USED=0`).
-- **Acceptance boundary:** Flutter-rendered dark/light Home and ten-kind atlas goldens were inspected and passed. Actual installation on the owner's Android device and OEM/whole-app screenshot acceptance remain VISUAL NOT VERIFIED. BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing were not performed or implied by this App Release. by this App Release.<!-- ACTIVE_CHECKPOINT_END -->
+### BUILD_APP_TASK — NONE
+- Status: `NONE`
+<!-- ACTIVE_CHECKPOINT_END -->
 
 
 
@@ -2173,3 +2132,70 @@ Each Child subchat (Diskusi!, Eksekusi Code Full!, Eksekusi Build App!) has its 
 - **Repair accounting:** `REPAIR_CYCLES_USED=0`; no implementation-bearing repair commit, retry or second issue was required. No build/source failure remains open.
 - **Independent acceptance boundary:** repository peer-raster evidence remains Voltage `20×21 dp` versus six-peer median `20.5×20 dp` in both themes, within the specified 95%–105% bounds. Installation onto an owner device and OEM/whole-App visual acceptance are still NOT VERIFIED. BLE/cooler runtime, OTA, Firmware, physical/electrical/thermal testing were not performed and are not implied by the signed Release.
 
+
+
+## Completed Build App task history — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001
+
+### BUILD_APP_TASK — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001 — Signed GitHub Release for screenshot-2 reference Home icon restoration
+
+- Status: COMPLETED
+- Linked Code Work Package: JE-APP-RESTORE-REFERENCE-ICON-STYLE-010 — COMPLETED.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
+- Exact recursive source tree SHA: 0d82fe5a76bbe53da66e45e48497edd3abcb7cd5
+- Source Validation run/job/result: 48319629183 / 148358291546 / SUCCESS
+- Source Validation exact SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
+- Documentation Validation run/job/result: 48319629183 / 148358291546 / SUCCESS
+- Documentation Validation exact SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
+- REPAIR_BASE_SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — repair only evidence-backed App source/build, signing-verification, packaging, source-archive or Release-delivery failures without changing product requirements or weakening gates.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001-REPAIR
+- Failing step record: NONE
+- Trigger workflow: .github/workflows/jexfyz-app-build-trigger.yml — existing guarded automatic signed-release workflow; no owner-created issue, manual dispatch, copied SHA or alternate release mechanism.
+- Initial task invariant: READY_FOR_BUILD_COMMAND; V2 ACTIVE; REPAIR_CYCLES_USED=0; REPAIR_RETRY_ENABLED=NO; Failing step record=NONE. The automatic workflow verifies current main ancestry and the exact-SHA Source/Documentation Validation before signing/building.
+- V2 authority: use the existing frozen APP_REPAIR_DOMAIN_V2 classifier independently enforced by scripts/check_task_slots.py and the signed Build App workflow. Do not modify the classifier, preflight, validation paths, owner/task/SHA gates, immutable action pins, least-privilege permissions or Release-integrity checks.
+- V2 protected exclusions: Firmware/hardware; protected BLE/P1 protocol/security and central App command/session ownership; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permissions/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device/physical/serial/GPIO/flashing operations; unrelated paths; and every DELETE operation. Metadata writes remain MODIFY-only.
+- Repair protocol: inspect real Build App run/job/step logs; repair only evidence-backed failures inside the fixed V2 domain; retain this REPAIR_BASE_SHA; increment repair cycles only for distinct implementation-bearing commits with this exact task marker; add regression coverage; enforce full base-to-HEAD and per-commit scope; rerun read-only Source Validation on each repair SHA; continue until the existing jexfyz-latest Release and both downloaded assets verify or a genuine blocker remains. Never weaken a gate, re-use an older task/issue/release packet or retry an unchanged failure.
+- Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify official signer/certificate, APK V1/V2/V3, archive/source parity, tag target, asset count/size/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or alternate channel.
+- Required provenance: unified Validation Only run/job 48319629183 / 148358291546 has terminal SUCCESS on exact SHA 075aab3de224b8fdf05cef5701ebb796f00ca61e; Flutter 3.47.2 / Dart 3.13.2; locked dependencies SUCCESS; formatter SUCCESS; analyzer SUCCESS; full Flutter tests 381/381 PASS; 131/131 repository Python tests PASS; 151 tracked Markdown files checked with no broken local links or heading fragments. Source and Documentation checks are the same unified run/job and exact SHA.
+- Visual evidence boundary: source-level Flutter dark/light Home and ten-kind atlas goldens are reviewed against screenshot 2. Actual installed Android/OEM screenshot acceptance, BLE/cooler runtime, OTA, firmware and physical/electrical/thermal testing remain NOT VERIFIED and are not implied by this signed APK task.
+
+
+### Final Build App execution evidence — 2026-12-09
+
+- **Terminal result:** signed Build App run 48262116908 — SUCCESS. Preflight job 148158331525, build job 148158480543 and publisher job 148162384853 all completed SUCCESS; all reported steps passed.
+- **Release source:** source-validation baseline ff0fa9225ce32b0f607562367f197ed21197beef passed unified Validation Only run/job 48260167239/148151745927. The deliberate task-metadata handoff commit 4fd021e756e3f478a0c589cb5e8d74342421116e passed unified Validation Only run 48261829382 and is the exact APK/source archive build commit. Preflight confirmed owner actor TenzoNkz, current main ancestry, active task identity and exact current-main SHA.
+- **Build gates:** Flutter 3.47.2 / Dart 3.13.2, Java 17 and Gradle 9.3.1; dependency install, security/architecture audit, Dart analyzer, Flutter tests 381/381 PASS, Android unit-test Gradle task SUCCESS (`:app:testDebugUnitTest` reported NO-SOURCE), Release APK build SUCCESS. Resulting APK size 56,295,515 bytes (56.3 MB). App version remains 1.0.0+3.
+- **Signing:** official JE X FYZ certificate DN `CN=JE X FYZ, OU=JE X FYZ, O=JE X FYZ, L=Indonesia, ST=Central Java, C=ID`; certificate SHA-256 `dd6ca6bec4e8f4d594214730426048c06081c2e977dfd8f260606849c2c2e0e0`; JAR/V1, APK V2 and APK V3 signature verification all SUCCESS on the built and downloaded APK.
+- **Release:** existing GitHub Release ID 403010611, tag `jexfyz-latest`, published at https://github.com/TenzoNkz/JEXFYZ-App/releases/tag/jexfyz-latest. The tag points to exact build/source commit 4fd021e756e3f478a0c589cb5e8d74342421116e. Exactly two assets are present.
+- **APK asset:** `JEXFYZ-release.apk`, asset ID 854503571, size 56,295,515 bytes, SHA-256 `e2584f6162b0cdbf4522fbe3d4c97406a6d80f8685e148a32f61a867e966e8b2`. Download: https://github.com/TenzoNkz/JEXFYZ-App/releases/download/jexfyz-latest/JEXFYZ-release.apk
+- **Source archive:** `JEXFYZ-corresponding-source.zip`, asset ID 854503573, size 3,431,457 bytes, SHA-256 `aa0e4f1ea0644cff4deb7d45ea3e5647608284b351501a1cbd30e83e082c7530`. Its README binds it to exact source commit 4fd021e756e3f478a0c589cb5e8d74342421116e; ZIP integrity test passed. Download: https://github.com/TenzoNkz/JEXFYZ-App/releases/download/jexfyz-latest/JEXFYZ-corresponding-source.zip
+- **Publisher proof:** downloaded APK and source ZIP digests matched the locally built payloads; source archive integrity, exact Release asset count, tag target and signer identity checks passed. No repair cycle was required (`REPAIR_CYCLES_USED=0`).
+- **Acceptance boundary:** Flutter-rendered dark/light Home and ten-kind atlas goldens were inspected and passed. Actual installation on the owner's Android device and OEM/whole-app screenshot acceptance remain VISUAL NOT VERIFIED. BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing were not performed or implied by this App Release. by this App Release.
+### Final signed Build App execution evidence — 2026-12-09
+
+- Final disposition: **COMPLETED / PUBLISHED / RE-DOWNLOAD VERIFIED**. Preflight, Android build, signature enforcement, signature verification, source packaging, Release upload and downloaded asset verification all terminal SUCCESS.
+- Signed Build App workflow run: `48320913242`.
+- Preflight job: `148362861435` — SUCCESS.
+- Build job: `148363092643` — SUCCESS.
+- Publisher job: `148367393906` — SUCCESS.
+- Release: `jexfyz-latest`, Release ID `403010611`; https://github.com/TenzoNkz/JEXFYZ-App/releases/tag/jexfyz-latest
+- Code implementation source SHA: `075aab3de224b8fdf05cef5701ebb796f00ca61e`; recursive tree SHA: `0d82fe5a76bbe53da66e45e48497edd3abcb7cd5`.
+- Unified Validation Only run/job: `48319629183 / 148358291546` — terminal SUCCESS on exact source SHA `075aab3de224b8fdf05cef5701ebb796f00ca61e`; Flutter 381/381 PASS, repository tests 131/131 PASS, formatter/analyzer SUCCESS, 151 Markdown files checked without broken local links or heading fragments.
+- Build/tag target source commit: `e087de12e8e714434ad5f9df5a1094fec632dc04`; recursive tree SHA: `5bcb36ef5292e8be7078395821d94c10742a9612`. This is a metadata-only descendant of the validated application source: the painter, Home, tests and four Flutter-generated golden PNGs are unchanged.
+- Release tag `jexfyz-latest` was verified to target exact commit `e087de12e8e714434ad5f9df5a1094fec632dc04`.
+- Release contains exactly two assets: one `JEXFYZ-release.apk` and one `JEXFYZ-corresponding-source.zip`; no duplicate APK or extra release asset.
+- APK: `JEXFYZ-release.apk`; size `56,295,515` bytes (56.3 MB); SHA-256 `cc3f74457a8b17fb19cd73aa17888ef5a94f5752ae0ae9586ad278ef6d47520c`; https://github.com/TenzoNkz/JEXFYZ-App/releases/download/jexfyz-latest/JEXFYZ-release.apk
+- Matching source: `JEXFYZ-corresponding-source.zip`; size `3,428,337` bytes; SHA-256 `8a7673e0daaecbd3f3ed8de8b7117e32ef0322af06428e261bb0a538a7ae55e8`; https://github.com/TenzoNkz/JEXFYZ-App/releases/download/jexfyz-latest/JEXFYZ-corresponding-source.zip
+- Publisher re-downloaded both GitHub Release assets and confirmed byte-for-byte digest equality with the built payloads. ZIP integrity test passed; `SOURCE_BUNDLE_README.md` records the exact build source commit.
+- APK signer: official JE X FYZ DN `CN=JE X FYZ, OU=JE X FYZ, O=JE X FYZ, L=Indonesia, ST=Central Java, C=ID`; certificate SHA-256 `dd6ca6bec4e8f4d594214730426048c06081c2e977dfd8f260606849c2c2e0e0`; RSA key size 4096 bits.
+- APK JAR signature: `jar verified`; signature schemes V1=true, V2=true, V3=true. The release workflow's pinned official certificate fingerprint and signer DN matched on the re-downloaded APK.
+- `REPAIR_CYCLES_USED=0`; no build repair cycle was required. No app version, BLE/P1, OTA, Firmware, app identity, dependencies, Android permissions, signing keys or device/hardware operations were changed.
+- Visual boundary: four Flutter dark/light Home and ten-kind atlas goldens were rendered and reviewed against screenshot 2. Actual owner-device installation/OEM screenshot acceptance remains **VISUAL NOT VERIFIED**; BLE/cooler runtime, OTA and physical/electrical/thermal testing were not performed or implied.
