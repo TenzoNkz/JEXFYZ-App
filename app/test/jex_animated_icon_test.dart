@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
 
@@ -100,8 +101,9 @@ void main() {
       await tester.pump();
 
       expect(find.byType(JexAnimatedIcon), findsNWidgets(8));
-      expect(find.byType(JexHandcraftedGlyph), findsOneWidget);
-      expect(find.byType(JexAnimatedGlyph), findsNothing);
+      expect(find.byType(JexHandcraftedGlyph), findsNothing);
+      expect(find.byType(JexAnimatedGlyph), findsOneWidget);
+      expect(find.byIcon(PhosphorIconsRegular.gear), findsOneWidget);
       final voltageWidget = tester.widget<JexAnimatedIcon>(
         find.byWidgetPredicate(
           (widget) =>
@@ -201,9 +203,9 @@ void main() {
     const size = 26.0;
     final bolt = jexVoltageBoltPath(size);
     final bounds = bolt.getBounds();
-    expect(bounds.width / size, closeTo(.64, .0001));
-    expect(bounds.height / size, closeTo(.855, .0001));
-    expect(bounds.width / bounds.height, closeTo(.64 / .855, .0001));
+    expect(bounds.width / size, closeTo(.76, .0001));
+    expect(bounds.height / size, closeTo(.73905, .0001));
+    expect(bounds.width / bounds.height, closeTo(.76 / .73905, .0001));
 
     final relief = jexVoltageBoltCorePath(size);
     final reliefMetric = relief.computeMetrics().single;
@@ -856,8 +858,8 @@ Widget _homeIconFixture({
                           width: 48,
                           height: 48,
                           child: Center(
-                            child: JexHandcraftedGlyph(
-                              kind: JexHandcraftedGlyphKind.settings,
+                            child: JexAnimatedGlyph(
+                              icon: PhosphorIconsRegular.gear,
                               color: headerForeground,
                               size: 25,
                             ),

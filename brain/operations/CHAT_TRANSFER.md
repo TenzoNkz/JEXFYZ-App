@@ -8,7 +8,7 @@
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
 - The Voltage internal-energy task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005, optical-fit task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 and linked signed Release task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 are completed history. The signed release run 48165086308 published and verified the APK/source pair; the 32 dp shape/size direction is now superseded by the owner's latest two-image comparison.
-- Code Work Package JE-APP-HANDCRAFTED-ICON-ENGINE-009 and linked signed Build App task JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 are COMPLETED. Signed run 48262116908 published and verified Release 403010611 / jexfyz-latest. Do not reopen or recreate the completed task; no active task slots remain. Installed Android/OEM acceptance remains VISUAL NOT VERIFIED.
+- Code Work Package JE-APP-HANDCRAFTED-ICON-ENGINE-009 and signed Release JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 remain COMPLETED immutable history. New owner-directed reference-icon restoration JE-APP-RESTORE-REFERENCE-ICON-STYLE-010 is the active Code task; Build App remains NONE until its exact-SHA unified Validation Only succeeds. Do not reuse the previous release task or modify the verified prior Release. LOGOS S10 is unaffected.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
 
@@ -18,7 +18,7 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007. The Voltage internal-energy and 32 dp optical-fit tasks remain completed history.
+- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010. Restore screenshot-2/legacy icon geometry only; preserve current app state ownership and animation controller.
 - **Historical signed tasks:** the earlier Voltage internal-energy RELEASE-001 remains BLOCKED history and RELEASE-002 remains SUPERSEDED. The optical-fit signed task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 is now COMPLETED by run 48165086308. **Current BUILD_APP_TASK slot:** NONE while the new shape restoration is implemented and validated.
 
 
@@ -2030,6 +2030,44 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify the official signer/certificate, APK V1/V2/V3, archive/source parity, tag target, asset count/size/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or alternate channel.
 - Required provenance: unified Validation Only run/job 48260167239 / 148151745927 has terminal SUCCESS on exact SHA ff0fa9225ce32b0f607562367f197ed21197beef; Flutter 3.47.2 / Dart 3.13.2; locked dependencies SUCCESS; formatter SUCCESS; analyzer SUCCESS; full Flutter tests 381/381 PASS; 131/131 repository Python tests PASS; 151 tracked Markdown files checked with no broken local links or heading fragments. Source and Documentation checks are the same unified run/job and exact SHA.
 - Visual evidence boundary: source-level Flutter goldens are reviewed; actual installed Android/OEM screenshot, owner-device installation, BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing are NOT VERIFIED and are not implied by this signed APK task.
+### CODE_WORK_PACKAGE — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010 — Restore reference Home icon appearance
+
+- Status: IN_PROGRESS
+- Owner authorization: direct owner instruction on 2026-12-09: execute full Code and Build App, restoring the icons to screenshot 2 / the previous icon appearance.
+- Objective: Restore the original legacy JEX Signal status-icon construction from historical painter commit f457549fcd4285b61c7317d1f6aae324d7aef8a3. The latest handcrafted icon release was rejected by the owner after device-side comparison. Screenshot 2 is the visual reference; the seven Home metric glyphs and Settings gear should return to that exact visual language.
+- Implementation principle: transplant only the historical _JexIconPainter vector construction and its closed-bolt path metric support. Keep the current JexAnimatedIcon widget API, animation/state controller prefix, Dashboard telemetry integrations, theme and app shell. Do not roll back the entire application or revert completed icon-engine task 009.
+- Exact source/test/golden paths:
+  - MODIFY app/lib/jex_animated_icon.dart — restore historical battery/hotside/voltage/adaptive/peltier/fan/speed/LED/Bluetooth/generic painter switch and helper geometry; preserve current state controller, public APIs, lifecycle, reduced-motion and telemetry gates. Retain current open Voltage energy-path helpers for compatibility while restoring the historical closed-outline Voltage treatment used by screenshot 2.
+  - MODIFY app/lib/dashboard_home_tab.dart — use the existing static Phosphor outline gear for Home Settings, as in screenshot 2. Keep all seven Home metric kinds routed through JexAnimatedIcon and leave their color/state helpers untouched.
+  - MODIFY app/test/jex_animated_icon_test.dart — assert the historical Settings gear, preserve ten-kind dark/light atlas and Home goldens, update classic bolt bounds to the restored contour and keep level/animation tests.
+  - MODIFY app/test/widget_test.dart — update source-contract checks from the rejected per-method painter API to the historical switch painter; verify all ten kinds, old shape helpers, 11-tick analog gauge, static Bluetooth rune and cached classic Voltage outline metric.
+  - MODIFY tests/repository/test_je_app_workflow_contract.py — assert historical painter helpers and Phosphor Settings affordance; keep all repository/task-slot/release checks intact.
+  - MODIFY app/test/goldens/home_status_icons_dark.png and home_status_icons_light.png — render and verify against screenshot-2 legacy Home glyphs.
+  - MODIFY app/test/goldens/jex_signal_icon_atlas_dark.png and jex_signal_icon_atlas_light.png — render and verify the restored ten-kind vector family in both themes.
+  - MODIFY docs/design/DESIGN_NOTES.md — record this new owner decision and explicitly mark the handcrafted icon-engine visual direction as superseded for Home.
+  - MODIFY brain/operations/CHAT_TRANSFER.md and brain/operations/00_WORK_STATUS.md — maintain this active Code task and linked signed-release handoff after validation.
+- Visual acceptance:
+  1. Battery returns to the older hollow outlined pack with recessed inner cavity/level treatment; no new chamfered industrial multi-cell redesign.
+  2. Hotside returns to the slim thermometer tube, graduation marks and round sensing bulb.
+  3. Voltage returns to the older classic angular lightning bolt, with the historical moving edge accent and inner relief; no newly stylized fat bolt.
+  4. Adaptive returns to the original circular directional arrows.
+  5. Peltier returns to the six-branch frost crystal treatment from the historical painter.
+  6. Fan returns to the filled three-blade rotor and circular shroud, not the newer translucent blades/industrial bearing redesign.
+  7. Fan Speed returns to the legacy analog half-gauge with eleven tick marks and a live needle.
+  8. Bluetooth and other static glyphs retain their original stable forms; Home Settings uses the familiar Phosphor outline gear from screenshot 2.
+  9. Preserve 26 dp glyphs, 38 dp icon tiles, 45 dp metric rows, colors, spacing and overall Home composition. Do not change the dialog, lower navigation surface or other Home layout as part of this icon-only task.
+  10. Dark/light Home and ten-kind atlas images must be produced by Flutter tests and visually checked against the supplied reference, not hand-painted or resized.
+- Behavioral acceptance:
+  1. Preserve all ten JexAnimatedIconKind cases, semantic colors, unknown/disconnected/OFF states and Dashboard-owned value/connection authority.
+  2. Preserve current Battery/Hotside telemetry thresholds, Adaptive and LED confirmed-state gates, visual-only Peltier frost mapping, fan phase continuity/PWM retarget/coast, Speed smoothing from actual PWM, Bluetooth connection coloring, reduced-motion behavior and controller disposal.
+  3. Preserve Voltage 5V red / 9V green / 12V blue mapping. Do not fabricate telemetry or physical device state.
+  4. Retain the current open internal-energy path utility for callers/tests, but restore the screenshot-2 legacy painter contour/pulse appearance.
+- Validation: Flutter focused icon tests, read-only formatter, analyzer, complete Flutter test suite, repository Python tests, task-slot checks and Markdown references in one unified Validation Only SUCCESS on the final implementation SHA. Review all four Flutter-generated golden images and read back every changed source path.
+- Build handoff: BUILD_APP_TASK remains NONE until unified Validation Only SUCCESS. Then prepare linked JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001 in both task metadata files and allow the existing guarded automatic signed workflow to build/publish the exact validated source. Verify official signer, APK V1/V2/V3, corresponding source archive, tag target and byte-for-byte downloaded SHA-256. Do not reuse release 009.
+- Protected exclusions: no BLE/GATT/P1, authoritative telemetry, firmware, OTA, command/session/security logic, app identity/version, dependencies/lockfiles, Android manifest/permissions, signing material, release workflow/gates, physical/device/serial/GPIO operations, or unrelated screens. Phosphor remains a dependency and is intentionally used for the old Settings gear.
+- Rollback: revert only the bounded icon painter/Home gear/test/golden/task-note patch if acceptance fails; keep prior signed Release and completed task 009 immutable.
+- Evidence boundary: Flutter-rendered goldens validate source-level geometry only. Device/OEM screenshot acceptance remains VISUAL NOT VERIFIED until the newly published APK is installed and screenshot 2 comparison is reviewed.
+
 ### BUILD_APP_TASK — NONE
 - Status: `NONE`
 

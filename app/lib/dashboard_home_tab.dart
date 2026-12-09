@@ -114,8 +114,8 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                           'settings',
                           appLanguageNotifier.value,
                         ),
-                        icon: JexHandcraftedGlyph(
-                          kind: JexHandcraftedGlyphKind.settings,
+                        icon: JexAnimatedGlyph(
+                          icon: PhosphorIconsRegular.gear,
                           color: headerForeground,
                           size: 25,
                         ),
