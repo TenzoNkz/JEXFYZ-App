@@ -8,7 +8,7 @@
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
 - The Voltage internal-energy task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005, optical-fit task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 and linked signed Release task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 are completed history. The signed release run 48165086308 published and verified the APK/source pair; the 32 dp shape/size direction is now superseded by the owner's latest two-image comparison.
-- Code Work Package JE-APP-HANDCRAFTED-ICON-ENGINE-009 and signed Release JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 remain COMPLETED immutable history. New owner-directed reference-icon restoration JE-APP-RESTORE-REFERENCE-ICON-STYLE-010 is the active Code task; Build App remains NONE until its exact-SHA unified Validation Only succeeds. Do not reuse the previous release task or modify the verified prior Release. LOGOS S10 is unaffected.
+- Code Work Package `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010` is COMPLETED on exact source SHA `075aab3de224b8fdf05cef5701ebb796f00ca61e`; linked signed Release task `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001` is READY_FOR_BUILD_COMMAND. Its unified Validation Only run/job `48319629183 / 148358291546` is terminal SUCCESS. The previous icon-engine task 009 and its signed Release remain immutable history. Do not reuse release 009. LOGOS S10 is unaffected.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
 
@@ -2029,10 +2029,9 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Repair protocol: inspect real Build App run/job/step logs; repair only evidence-backed failures inside the fixed V2 domain; retain this REPAIR_BASE_SHA; increment repair cycles only for distinct implementation-bearing commits with this exact task marker; add regression coverage; enforce full base-to-HEAD and per-commit scope; rerun read-only Source Validation on each repair SHA; continue until the existing jexfyz-latest Release and both downloaded assets verify or a genuine blocker remains. Never weaken a gate, re-use an older task/issue/release packet or retry an unchanged failure.
 - Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify the official signer/certificate, APK V1/V2/V3, archive/source parity, tag target, asset count/size/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or alternate channel.
 - Required provenance: unified Validation Only run/job 48260167239 / 148151745927 has terminal SUCCESS on exact SHA ff0fa9225ce32b0f607562367f197ed21197beef; Flutter 3.47.2 / Dart 3.13.2; locked dependencies SUCCESS; formatter SUCCESS; analyzer SUCCESS; full Flutter tests 381/381 PASS; 131/131 repository Python tests PASS; 151 tracked Markdown files checked with no broken local links or heading fragments. Source and Documentation checks are the same unified run/job and exact SHA.
-- Visual evidence boundary: source-level Flutter goldens are reviewed; actual installed Android/OEM screenshot, owner-device installation, BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing are NOT VERIFIED and are not implied by this signed APK task.
-### CODE_WORK_PACKAGE — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010 — Restore reference Home icon appearance
+- Visual evidence boundary: source-level Flutter goldens are reviewed; actual installed Android/OEM screenshot, owner-device installation, BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing are NOT VERIFIED and are not implied by t### CODE_WORK_PACKAGE — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010 — Restore reference Home icon appearance
 
-- Status: IN_PROGRESS
+- Status: COMPLETED
 - Owner authorization: direct owner instruction on 2026-12-09: execute full Code and Build App, restoring the icons to screenshot 2 / the previous icon appearance.
 - Objective: Restore the original legacy JEX Signal status-icon construction from historical painter commit f457549fcd4285b61c7317d1f6aae324d7aef8a3. The latest handcrafted icon release was rejected by the owner after device-side comparison. Screenshot 2 is the visual reference; the seven Home metric glyphs and Settings gear should return to that exact visual language.
 - Implementation principle: transplant only the historical _JexIconPainter vector construction and its closed-bolt path metric support. Keep the current JexAnimatedIcon widget API, animation/state controller prefix, Dashboard telemetry integrations, theme and app shell. Do not roll back the entire application or revert completed icon-engine task 009.
@@ -2062,14 +2061,44 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
   2. Preserve current Battery/Hotside telemetry thresholds, Adaptive and LED confirmed-state gates, visual-only Peltier frost mapping, fan phase continuity/PWM retarget/coast, Speed smoothing from actual PWM, Bluetooth connection coloring, reduced-motion behavior and controller disposal.
   3. Preserve Voltage 5V red / 9V green / 12V blue mapping. Do not fabricate telemetry or physical device state.
   4. Retain the current open internal-energy path utility for callers/tests, but restore the screenshot-2 legacy painter contour/pulse appearance.
-- Validation: Flutter focused icon tests, read-only formatter, analyzer, complete Flutter test suite, repository Python tests, task-slot checks and Markdown references in one unified Validation Only SUCCESS on the final implementation SHA. Review all four Flutter-generated golden images and read back every changed source path.
-- Build handoff: BUILD_APP_TASK remains NONE until unified Validation Only SUCCESS. Then prepare linked JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001 in both task metadata files and allow the existing guarded automatic signed workflow to build/publish the exact validated source. Verify official signer, APK V1/V2/V3, corresponding source archive, tag target and byte-for-byte downloaded SHA-256. Do not reuse release 009.
+- Validation: unified Validation Only run/job 48319629183 / 148358291546 terminal SUCCESS on exact source SHA 075aab3de224b8fdf05cef5701ebb796f00ca61e and recursive source tree 0d82fe5a76bbe53da66e45e48497edd3abcb7cd5. Flutter 381/381 PASS; repository Python 131/131 PASS; read-only formatter SUCCESS; analyzer SUCCESS; 151 tracked Markdown files checked with no broken local links or heading fragments. Dark/light Home and ten-kind atlas goldens were generated by Flutter and inspected.
+- Build handoff: Code Work Package is COMPLETED. Linked signed Build App task JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001 is READY_FOR_BUILD_COMMAND on exact source SHA 075aab3de224b8fdf05cef5701ebb796f00ca61e. The source and documentation validations are the same unified run/job 48319629183 / 148358291546. Existing guarded automatic signed workflow builds and publishes the exact validated source; verify official signer, APK V1/V2/V3, matching source archive, tag target and byte-for-byte downloaded SHA-256. Do not reuse release 009.
 - Protected exclusions: no BLE/GATT/P1, authoritative telemetry, firmware, OTA, command/session/security logic, app identity/version, dependencies/lockfiles, Android manifest/permissions, signing material, release workflow/gates, physical/device/serial/GPIO operations, or unrelated screens. Phosphor remains a dependency and is intentionally used for the old Settings gear.
 - Rollback: revert only the bounded icon painter/Home gear/test/golden/task-note patch if acceptance fails; keep prior signed Release and completed task 009 immutable.
 - Evidence boundary: Flutter-rendered goldens validate source-level geometry only. Device/OEM screenshot acceptance remains VISUAL NOT VERIFIED until the newly published APK is installed and screenshot 2 comparison is reviewed.
 
-### BUILD_APP_TASK — NONE
-- Status: `NONE`
+
+### BUILD_APP_TASK — JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001 — Signed GitHub Release for screenshot-2 reference Home icon restoration
+
+- Status: READY_FOR_BUILD_COMMAND
+- Linked Code Work Package: JE-APP-RESTORE-REFERENCE-ICON-STYLE-010 — COMPLETED.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
+- Exact recursive source tree SHA: 0d82fe5a76bbe53da66e45e48497edd3abcb7cd5
+- Source Validation run/job/result: 48319629183 / 148358291546 / SUCCESS
+- Source Validation exact SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
+- Documentation Validation run/job/result: 48319629183 / 148358291546 / SUCCESS
+- Documentation Validation exact SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
+- REPAIR_BASE_SHA: 075aab3de224b8fdf05cef5701ebb796f00ca61e
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — repair only evidence-backed App source/build, signing-verification, packaging, source-archive or Release-delivery failures without changing product requirements or weakening gates.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001-REPAIR
+- Failing step record: NONE
+- Trigger workflow: .github/workflows/jexfyz-app-build-trigger.yml — existing guarded automatic signed-release workflow; no owner-created issue, manual dispatch, copied SHA or alternate release mechanism.
+- Initial task invariant: READY_FOR_BUILD_COMMAND; V2 ACTIVE; REPAIR_CYCLES_USED=0; REPAIR_RETRY_ENABLED=NO; Failing step record=NONE. The automatic workflow verifies current main ancestry and the exact-SHA Source/Documentation Validation before signing/building.
+- V2 authority: use the existing frozen APP_REPAIR_DOMAIN_V2 classifier independently enforced by scripts/check_task_slots.py and the signed Build App workflow. Do not modify the classifier, preflight, validation paths, owner/task/SHA gates, immutable action pins, least-privilege permissions or Release-integrity checks.
+- V2 protected exclusions: Firmware/hardware; protected BLE/P1 protocol/security and central App command/session ownership; OTA and password-bearing/security flows; App identity/security verifier and signer-certificate identity; Android manifest/permissions/exported-component changes; production Firebase credentials/config; approved binary/image assets and Android resources; signing keys/certificates/private material; APK/AAB/binaries; Android instrumentation tests; device/physical/serial/GPIO/flashing operations; unrelated paths; and every DELETE operation. Metadata writes remain MODIFY-only.
+- Repair protocol: inspect real Build App run/job/step logs; repair only evidence-backed failures inside the fixed V2 domain; retain this REPAIR_BASE_SHA; increment repair cycles only for distinct implementation-bearing commits with this exact task marker; add regression coverage; enforce full base-to-HEAD and per-commit scope; rerun read-only Source Validation on each repair SHA; continue until the existing jexfyz-latest Release and both downloaded assets verify or a genuine blocker remains. Never weaken a gate, re-use an older task/issue/release packet or retry an unchanged failure.
+- Release acceptance: existing GitHub Release/tag jexfyz-latest only; exactly one JEXFYZ-release.apk and one matching JEXFYZ-corresponding-source.zip; verify official signer/certificate, APK V1/V2/V3, archive/source parity, tag target, asset count/size/SHA-256 and byte-for-byte downloaded equality. No AAB, Play Store, Firebase App Distribution or alternate channel.
+- Required provenance: unified Validation Only run/job 48319629183 / 148358291546 has terminal SUCCESS on exact SHA 075aab3de224b8fdf05cef5701ebb796f00ca61e; Flutter 3.47.2 / Dart 3.13.2; locked dependencies SUCCESS; formatter SUCCESS; analyzer SUCCESS; full Flutter tests 381/381 PASS; 131/131 repository Python tests PASS; 151 tracked Markdown files checked with no broken local links or heading fragments. Source and Documentation checks are the same unified run/job and exact SHA.
+- Visual evidence boundary: source-level Flutter dark/light Home and ten-kind atlas goldens are reviewed against screenshot 2. Actual installed Android/OEM screenshot acceptance, BLE/cooler runtime, OTA, firmware and physical/electrical/thermal testing remain NOT VERIFIED and are not implied by this signed APK task.
+
 
 ### Final Build App execution evidence — 2026-12-09
 
@@ -2081,7 +2110,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - **APK asset:** `JEXFYZ-release.apk`, asset ID 854503571, size 56,295,515 bytes, SHA-256 `e2584f6162b0cdbf4522fbe3d4c97406a6d80f8685e148a32f61a867e966e8b2`. Download: https://github.com/TenzoNkz/JEXFYZ-App/releases/download/jexfyz-latest/JEXFYZ-release.apk
 - **Source archive:** `JEXFYZ-corresponding-source.zip`, asset ID 854503573, size 3,431,457 bytes, SHA-256 `aa0e4f1ea0644cff4deb7d45ea3e5647608284b351501a1cbd30e83e082c7530`. Its README binds it to exact source commit 4fd021e756e3f478a0c589cb5e8d74342421116e; ZIP integrity test passed. Download: https://github.com/TenzoNkz/JEXFYZ-App/releases/download/jexfyz-latest/JEXFYZ-corresponding-source.zip
 - **Publisher proof:** downloaded APK and source ZIP digests matched the locally built payloads; source archive integrity, exact Release asset count, tag target and signer identity checks passed. No repair cycle was required (`REPAIR_CYCLES_USED=0`).
-- **Acceptance boundary:** Flutter-rendered dark/light Home and ten-kind atlas goldens were inspected and passed. Actual installation on the owner's Android device and OEM/whole-app screenshot acceptance remain VISUAL NOT VERIFIED. BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing were not performed or implied by this App Release.<!-- ACTIVE_CHECKPOINT_END -->
+- **Acceptance boundary:** Flutter-rendered dark/light Home and ten-kind atlas goldens were inspected and passed. Actual installation on the owner's Android device and OEM/whole-app screenshot acceptance remain VISUAL NOT VERIFIED. BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing were not performed or implied by this App Release. by this App Release.<!-- ACTIVE_CHECKPOINT_END -->
 
 
 
