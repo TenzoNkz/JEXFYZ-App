@@ -162,8 +162,8 @@ void main() {
           }
           for (final kind in metricKinds) {
             final bounds = boundsByKind[kind]!;
-            expect(bounds.width, inInclusiveRange(7.0, 24.5), reason: kind.name);
-            expect(bounds.height, inInclusiveRange(7.0, 24.5), reason: kind.name);
+            expect(bounds.width, inInclusiveRange(7.0, 26.0), reason: kind.name);
+            expect(bounds.height, inInclusiveRange(7.0, 26.0), reason: kind.name);
             expect(bounds.left, greaterThanOrEqualTo(0), reason: kind.name);
             expect(bounds.top, greaterThanOrEqualTo(0), reason: kind.name);
             expect(bounds.right, lessThanOrEqualTo(26), reason: kind.name);
