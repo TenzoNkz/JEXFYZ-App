@@ -1,3 +1,17 @@
+## Second-pass handcrafted JEX Signal icon reconstruction — 2026-12-09
+
+**Status: IMPLEMENTATION IN PROGRESS.** The owner rejected the installed-app appearance after the first ten-kind custom-painter refresh. This is a new quality pass, not a duplicate of the completed JEX Signal task or a library swap.
+
+- The seven Home metrics must be individually authored vector constructions on the existing 24-unit canvas: segmented thermal battery pack, industrial thermocouple/probe, layered tall Voltage bolt with internal energy, directional adaptive flow controller, split-plate thermoelectric module, three-blade rotor, and graduated tachometer.
+- LED, Bluetooth, and generic signal glyphs remain part of the same ten-kind manual family. The Home Settings gear is also a bespoke Canvas glyph. The Home metric/settings surface must not use Phosphor/Material/Lucide/Font Awesome/other icon-font glyphs as fallback symbols.
+- Build paths, facets, recessed channels, metal edges, highlights and contact geometry directly with Flutter Canvas, Path, and Paint. Do not simulate craftsmanship by stacking broad glows, random gradients, generic circles, glass cards or unrelated 3D effects.
+- The icon size contract remains 26 dp for all seven Home metrics, 38 dp shared tiles, 45 dp rows, 42 dp control tiles and the existing 22 dp control glyph. Keep semantic accents and dark/light theme contrast.
+- Preserve all ten JexAnimatedIconKind values and every existing animation/state policy: Battery/Hotside live telemetry, Voltage 5V/9V/12V mapping and clipped inner energy path, Adaptive/LED confirmed-state gating, visual-only voltage-derived Peltier frost, phase-continuous voltage/PWM Fan rotation and coast, actual smoothed PWM Speed needle, Bluetooth connection state, unknown/off/disconnected stable poses, reduced-motion, controller lifecycle and disposal.
+- Phosphor remains available for unrelated static action affordances on other screens; it is explicitly not used to construct the Home metrics, their fallbacks or the Home Settings cog.
+- Acceptance requires actual Flutter-rendered dark/light Home and ten-kind atlas goldens, geometry/raster inspection, formatter, analyzer, complete Flutter tests, repository/task-slot/Markdown validation and the existing signed-release integrity pipeline. Hosted CI goldens do not equal installed Android/OEM visual acceptance.
+
+---
+
 ## Owner-approved JEX Signal icon and motion-system rework — 2026-12-09
 
 **Status: SOURCE VALIDATED AND SIGNED RELEASE PUBLISHED.** The exact-SHA unified Validation Only passed and the signed APK/source ZIP are published on `jexfyz-latest`; physical Android/OEM screenshot review remains VISUAL NOT VERIFIED. The owner reported that the Voltage-only restoration still looked unchanged in the supplied installed-app screenshot and explicitly requested a full rework of every icon and animation.

@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jexfyz_cooler/jex_animated_glyph.dart';
 import 'package:jexfyz_cooler/jex_animated_icon.dart';
-import 'package:phosphor_icons/phosphor_icons.dart';
 
 void main() {
   testWidgets('Home status icon family matches the dark theme golden', (
@@ -101,7 +100,8 @@ void main() {
       await tester.pump();
 
       expect(find.byType(JexAnimatedIcon), findsNWidgets(8));
-      expect(find.byType(JexAnimatedGlyph), findsOneWidget);
+      expect(find.byType(JexHandcraftedGlyph), findsOneWidget);
+      expect(find.byType(JexAnimatedGlyph), findsNothing);
       final voltageWidget = tester.widget<JexAnimatedIcon>(
         find.byWidgetPredicate(
           (widget) =>
@@ -856,8 +856,8 @@ Widget _homeIconFixture({
                           width: 48,
                           height: 48,
                           child: Center(
-                            child: JexAnimatedGlyph(
-                              icon: PhosphorIconsRegular.gear,
+                            child: JexHandcraftedGlyph(
+                              kind: JexHandcraftedGlyphKind.settings,
                               color: headerForeground,
                               size: 25,
                             ),

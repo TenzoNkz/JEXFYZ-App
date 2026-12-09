@@ -8,7 +8,7 @@
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
 - The Voltage internal-energy task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005, optical-fit task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 and linked signed Release task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 are completed history. The signed release run 48165086308 published and verified the APK/source pair; the 32 dp shape/size direction is now superseded by the owner's latest two-image comparison.
-- The current Code task is JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007. BUILD_APP_TASK remains NONE during source implementation and validation. Only a deliberate later update of both task metadata files after exact-SHA unified Validation Only SUCCESS may activate its new V2 signed-release task. No stale task or release packet may be dispatched.
+- The active Code task is JE-APP-HANDCRAFTED-ICON-ENGINE-009. BUILD_APP_TASK remains NONE during source implementation and validation. The completed JEX Signal task 008 and its signed APK remain immutable history; do not reuse its release packet.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
 
@@ -1961,6 +1961,43 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Release tag target, current main SHA and source-bundle provenance all match `d707ef17f04274f4152ff5d7d70e27fc9d0a7ede`. The final `Verify downloaded GitHub Release asset` step is SUCCESS.
 - Signed delivery task is closed. Repair cycles used: `0`; retry: `NO`; failing step record: `NONE`.
 - Actual package installation and Android/OEM screenshot review remain **VISUAL NOT VERIFIED**. CI atlas/Home goldens are source-level evidence, not a physical-device capture.
+### CODE_WORK_PACKAGE — JE-APP-HANDCRAFTED-ICON-ENGINE-009 — Full manual icon craftsmanship pass
+
+- Status: IN_PROGRESS
+- Owner authorization: Direct owner instruction in this conversation on 2026-12-09 — make the icons manual rather than using Phosphor templates; continue through implementation, unified validation and Build App delivery.
+- Objective: Re-author all ten JEX Signal glyphs as individually crafted Flutter vector drawings, remove icon-font fallback from the seven Home metric indicators, and render the Home Settings cog from a bespoke painter. The prior ten-kind custom-painter refresh was rejected by the owner on the installed APK; preserve that completed task and signed release as immutable history.
+- Execution baseline: re-fetch latest main and exact target files before each write. Do not ask for SHA/blob/issue/run identities.
+- Exact allowed paths:
+  - MODIFY app/lib/jex_animated_icon.dart — re-author Battery, Hotside, Voltage, Adaptive, Peltier, Fan, Speed, LED, Bluetooth and Generic painter geometry. Retain public widget/helper API, 24-unit grid, animation/state policy, fan phase continuity/coast, telemetry mapping, reduced-motion, lifecycle and disposal.
+  - MODIFY app/lib/jex_animated_glyph.dart — add a static Canvas-drawn Home action glyph for Settings; retain existing shared tile and legacy static-action widget for unrelated screens.
+  - MODIFY app/lib/dashboard_home_tab.dart — remove IconData/Phosphor fallbacks from all seven Home metrics; render each through its JEX custom painter and use the bespoke Settings cog. Do not change row/tile/glyph sizes or Home composition.
+  - MODIFY app/test/jex_animated_icon_test.dart — preserve ten-kind atlas and Home goldens; assert Home uses the handcrafted Settings glyph and no static icon-font fallback; capture updated Flutter output.
+  - MODIFY app/test/widget_test.dart — protect the Home manual-geometry integration and retain unrelated static-action, accessibility, animation and BLE contracts.
+  - MODIFY tests/repository/test_je_app_workflow_contract.py — require the bespoke Settings painter and reject Phosphor fallback in the Home metric/settings source.
+  - MODIFY app/test/goldens/home_status_icons_dark.png
+  - MODIFY app/test/goldens/home_status_icons_light.png
+  - MODIFY app/test/goldens/jex_signal_icon_atlas_dark.png
+  - MODIFY app/test/goldens/jex_signal_icon_atlas_light.png
+  - MODIFY docs/design/DESIGN_NOTES.md — record the second-pass owner decision, visual language and preserved contracts.
+  - MODIFY brain/operations/CHAT_TRANSFER.md and brain/operations/00_WORK_STATUS.md — maintain current task, evidence and later linked signed Release handoff.
+- Visual acceptance:
+  1. Each of the ten icon shapes has its own recognisable silhouette and internal construction; no generic library glyphs, font glyphs or copy/paste symbol templates.
+  2. Seven Home indicators feel like one hardware product family while remaining distinct; at 26 dp each glyph is legible, optically balanced, centred and unclipped within the unchanged 38 dp tile.
+  3. Settings is custom-drawn and matches the visual weight of the Home icon family; no Phosphor reference/fallback remains in dashboard_home_tab.dart.
+  4. Rebuilt dark/light Home and ten-kind atlas goldens are generated by Flutter and visually inspected from the CI test output, not redrawn or scaled outside Flutter.
+  5. No thick blur/glow, arbitrary layered gradients, noisy ornament or generic refresh/snowflake substitutions are used as a proxy for custom geometry.
+- Behavioral acceptance:
+  1. Preserve all ten enum cases, semantic colors, unknown/disconnected/off states, telemetry values and confirmed-state gates.
+  2. Preserve Voltage internal filament, clipping, phase continuity and 5V red / 9V green / 12V blue.
+  3. Preserve Battery/Hotside thresholds, Adaptive/LED state gating, Peltier visual-only voltage class mapping, Fan phase retarget/coast, and Speed needle from actual smoothed PWM.
+  4. Preserve reduced-motion, ticker stop/reset, reconnect/retarget and controller disposal.
+  5. Preserve tests and semantics outside the authorized visual paths; no false telemetry or physical-state indication.
+- Required validation: actual Flutter test runner, focused icon tests, regenerated and reviewed four PNG goldens, read-only formatter, analyzer, full Flutter tests, repository Python, task-slot and Markdown checks in one successful unified Validation Only run on the final source SHA.
+- Build authorization: after source validation succeeds, prepare the linked JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 continuous signed Release task, update both task metadata files deliberately, then allow the existing guarded automatic signed APK/source ZIP build. Preserve official signer, V1/V2/V3 checks, exact source archive, existing jexfyz-latest channel and downloaded digest verification.
+- Exclusions: no firmware, hardware, BLE/GATT/P1, telemetry ownership, commands, OTA, security, app identity/version, data schema, permissions, Android manifest/resources, dependencies/lockfiles, signing secrets, release workflow or physical/device/serial/GPIO operation. Do not remove Phosphor globally; unrelated non-Home static actions remain out of scope.
+- Rollback: revert only this bounded icon implementation/test/golden patch if an acceptance or protected contract fails; do not rewrite completed task 008 or its immutable signed Release record.
+- Visual evidence: CI Flutter goldens validate the crafted drawing source only. Installed Android/OEM visual outcome remains VISUAL NOT VERIFIED until a screenshot from the newly published APK is actually supplied and reviewed.
+
 ### BUILD_APP_TASK — NONE
 - Status: `NONE`
 <!-- ACTIVE_CHECKPOINT_END -->

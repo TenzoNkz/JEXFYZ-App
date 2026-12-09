@@ -1292,306 +1292,440 @@ class _JexIconPainter extends CustomPainter {
   }
 
   void _drawBattery(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color track,
-    double thermalLevel,
-    double phase,
-    double activity,
-    double warning,
-    Color ink,
+    Canvas canvas, double s, Color tint, Color track, double thermalLevel,
+    double phase, double activity, double warning, Color ink,
   ) {
-    final bodyRect = Rect.fromLTWH(s * .10, s * .31, s * .72, s * .38);
-    final body = RRect.fromRectAndRadius(bodyRect, Radius.circular(s * .075));
-    final terminal = RRect.fromRectAndRadius(
-      Rect.fromLTWH(s * .82, s * .415, s * .085, s * .17),
-      Radius.circular(s * .025),
-    );
+    // Precision thermal pack: chamfered shell, three recessed cells and a
+    // temperature rail. Geometry is drawn directly on a 24-unit grid.
+    final u = s / 24;
+    final shell = Path()
+      ..moveTo(u * 3.0, u * 7.2)
+      ..lineTo(u * 16.9, u * 7.2)
+      ..quadraticBezierTo(u * 18.2, u * 7.2, u * 18.2, u * 8.5)
+      ..lineTo(u * 18.2, u * 15.7)
+      ..quadraticBezierTo(u * 18.2, u * 17.0, u * 16.9, u * 17.0)
+      ..lineTo(u * 3.0, u * 17.0)
+      ..quadraticBezierTo(u * 1.8, u * 17.0, u * 1.8, u * 15.7)
+      ..lineTo(u * 1.8, u * 8.5)
+      ..quadraticBezierTo(u * 1.8, u * 7.2, u * 3.0, u * 7.2)
+      ..close();
     final warningColor = Color.lerp(
-      tint,
-      const Color(0xFFFF755B),
-      warning.clamp(0.0, 1.0).toDouble(),
+      tint, const Color(0xFFFF755B), warning.clamp(0.0, 1.0).toDouble(),
     )!;
-    canvas.drawRRect(
-      body,
-      _line(warning > .01 ? warningColor : tint, s * .070),
+    final edge = warning > .01 ? warningColor : tint;
+    final shellBounds = Rect.fromLTRB(u * 1.8, u * 7.2, u * 18.2, u * 17.0);
+    canvas.drawPath(shell, _fill(const Color(0xFF07111C).withValues(alpha: .32)));
+    canvas.drawPath(
+      shell,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[
+            Color.lerp(track, ink, .18)!.withValues(alpha: .92),
+            track.withValues(alpha: .72),
+            Color.lerp(track, const Color(0xFF07111C), .58)!,
+          ],
+        ).createShader(shellBounds)
+        ..style = PaintingStyle.fill
+        ..isAntiAlias = true,
     );
-    canvas.drawRRect(
-      terminal,
-      _line(warning > .01 ? warningColor : tint, s * .070),
+    canvas.drawPath(shell, _line(edge, s * .054));
+    final terminal = RRect.fromRectAndRadius(
+      Rect.fromLTRB(u * 18.6, u * 10.0, u * 21.7, u * 14.2),
+      Radius.circular(u * .78),
+    );
+    canvas.drawRRect(terminal, _fill(track.withValues(alpha: .88)));
+    canvas.drawRRect(terminal, _line(edge.withValues(alpha: .92), s * .046));
+    canvas.drawLine(
+      Offset(u * 19.3, u * 10.9), Offset(u * 21.0, u * 10.9),
+      _line(ink.withValues(alpha: .64), s * .035),
     );
 
-    final inner = Rect.fromLTRB(
-      bodyRect.left + s * .085,
-      bodyRect.top + s * .105,
-      bodyRect.right - s * .085,
-      bodyRect.bottom - s * .105,
-    );
-    final segmentGap = s * .045;
-    final segmentWidth = (inner.width - segmentGap * 2) / 3;
-    final normalized = thermalLevel.clamp(0.0, 1.0).toDouble();
-    final filled = normalized * 3;
+    final inner = Rect.fromLTRB(u * 4.0, u * 9.0, u * 16.0, u * 15.2);
+    const segments = 3;
+    final gap = u * .72;
+    final cellWidth = (inner.width - gap * 2) / segments;
+    final fill = thermalLevel.clamp(0.0, 1.0).toDouble() * segments;
     canvas.save();
-    canvas.clipRRect(body);
-    for (var index = 0; index < 3; index++) {
-      final segment = RRect.fromRectAndRadius(
-        Rect.fromLTWH(
-          inner.left + index * (segmentWidth + segmentGap),
-          inner.top,
-          segmentWidth,
-          inner.height,
-        ),
-        Radius.circular(s * .025),
+    canvas.clipPath(shell);
+    for (var index = 0; index < segments; index++) {
+      final rect = Rect.fromLTWH(
+        inner.left + index * (cellWidth + gap), inner.top, cellWidth, inner.height,
       );
-      canvas.drawRRect(segment, _fill(track.withValues(alpha: .58)));
-      final amount = (filled - index).clamp(0.0, 1.0).toDouble();
-      if (amount > 0) {
-        final activeRect = Rect.fromLTWH(
-          segment.left,
-          segment.top,
-          segment.width * amount,
-          segment.height,
+      final cell = RRect.fromRectAndRadius(rect, Radius.circular(u * .45));
+      canvas.drawRRect(cell, _fill(ink.withValues(alpha: .13)));
+      canvas.drawRRect(cell, _line(track.withValues(alpha: .56), s * .018));
+      final amount = (fill - index).clamp(0.0, 1.0).toDouble();
+      if (amount > .001) {
+        final activeRect = Rect.fromLTRB(
+          rect.left, rect.bottom - rect.height * amount, rect.right, rect.bottom,
         );
         canvas.drawRRect(
-          RRect.fromRectAndRadius(activeRect, Radius.circular(s * .025)),
-          _fill(tint.withValues(alpha: .90)),
+          RRect.fromRectAndRadius(activeRect, Radius.circular(u * .40)),
+          _fill(edge.withValues(alpha: .94)),
         );
       }
     }
     if (activity > .005) {
-      final scanX = inner.left + inner.width * (.10 + .80 * phase);
+      final scanX = inner.left + inner.width * (.12 + .76 * phase);
       canvas.drawLine(
-        Offset(scanX, inner.top - s * .015),
-        Offset(scanX, inner.bottom + s * .015),
-        _line(ink.withValues(alpha: .22 * activity), s * .035),
+        Offset(scanX, inner.top - u * .45),
+        Offset(scanX, inner.bottom + u * .45),
+        _line(ink.withValues(alpha: .34 * activity), s * .032),
       );
     }
     canvas.restore();
+
+    canvas.drawLine(
+      Offset(u * 4.0, u * 5.6), Offset(u * 13.8, u * 5.6),
+      _line(ink.withValues(alpha: .46), s * .035),
+    );
+    canvas.drawLine(
+      Offset(u * 5.0, u * 18.5), Offset(u * 14.7, u * 18.5),
+      _line(track.withValues(alpha: .80), s * .045),
+    );
+    canvas.drawCircle(
+      Offset(u * 15.7, u * 5.6),
+      u * .55,
+      _fill(warning > .005 ? warningColor : tint.withValues(alpha: .82)),
+    );
     if (warning > .005) {
       canvas.drawCircle(
-        Offset(s * .77, s * .255),
-        s * .045,
-        _fill(warningColor.withValues(alpha: .22 + .30 * warning)),
-      );
-      canvas.drawCircle(
-        Offset(s * .77, s * .255),
-        s * .022,
-        _fill(warningColor),
+        Offset(u * 15.7, u * 5.6), u * (1.15 + .25 * warning),
+        _line(warningColor.withValues(alpha: .42 * warning), s * .028),
       );
     }
   }
-
   void _drawHotside(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color track,
-    double thermalLevel,
-    double phase,
-    double activity,
-    double warning,
-    Color ink,
+    Canvas canvas, double s, Color tint, Color track, double thermalLevel,
+    double phase, double activity, double warning, Color ink,
   ) {
-    final tube = RRect.fromRectAndRadius(
-      Rect.fromLTWH(s * .425, s * .095, s * .15, s * .63),
-      Radius.circular(s * .075),
-    );
-    final bulbCenter = Offset(s * .50, s * .765);
-    final bulbRadius = s * .155;
+    // Industrial thermocouple: connector cap, insulated shaft, heat-sink ribs
+    // and a separate sensing tip. Not a stock thermometer silhouette.
+    final u = s / 24;
     final warningColor = Color.lerp(
-      tint,
-      const Color(0xFFFF755B),
-      warning.clamp(0.0, 1.0).toDouble(),
+      tint, const Color(0xFFFF755B), warning.clamp(0.0, 1.0).toDouble(),
     )!;
-    final outline = warning > .01 ? warningColor : tint;
-    canvas.drawRRect(tube, _line(outline, s * .070));
-    canvas.drawCircle(bulbCenter, bulbRadius, _line(outline, s * .070));
+    final edge = warning > .01 ? warningColor : tint;
+    final stem = RRect.fromRectAndRadius(
+      Rect.fromLTRB(u * 9.25, u * 4.6, u * 14.75, u * 18.6),
+      Radius.circular(u * 2.15),
+    );
+    final connector = RRect.fromRectAndRadius(
+      Rect.fromLTRB(u * 8.35, u * 2.3, u * 15.65, u * 5.9),
+      Radius.circular(u * 1.2),
+    );
+    final probeBounds = Rect.fromLTRB(u * 8.35, u * 2.3, u * 15.65, u * 21.8);
+    final probePaint = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: <Color>[
+          track.withValues(alpha: .58),
+          Color.lerp(track, ink, .22)!.withValues(alpha: .92),
+          track.withValues(alpha: .48),
+        ],
+      ).createShader(probeBounds)
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+    canvas.drawRRect(stem, probePaint);
+    canvas.drawRRect(stem, _line(edge, s * .056));
+    canvas.drawRRect(connector, _fill(track.withValues(alpha: .92)));
+    canvas.drawRRect(connector, _line(edge, s * .056));
+    canvas.drawLine(
+      Offset(u * 9.5, u * 3.9), Offset(u * 14.5, u * 3.9),
+      _line(ink.withValues(alpha: .58), s * .032),
+    );
 
-    for (var tick = 0; tick < 3; tick++) {
-      final y = s * (.28 + tick * .145);
+    for (var fin = 0; fin < 3; fin++) {
+      final y = u * (8.0 + fin * 2.35);
       canvas.drawLine(
-        Offset(s * .255, y),
-        Offset(s * .355, y),
-        _line(track.withValues(alpha: .82), s * .052),
+        Offset(u * 5.9, y), Offset(u * 8.6, y),
+        _line(track.withValues(alpha: .95), s * .060),
+      );
+      canvas.drawLine(
+        Offset(u * 6.45, y + u * .38), Offset(u * 8.55, y + u * .38),
+        _line(ink.withValues(alpha: .38), s * .020),
       );
     }
 
-    final normalized = thermalLevel.clamp(0.0, 1.0).toDouble();
-    final bottom = s * .71;
-    final top = bottom - s * (.10 + .49 * normalized);
-    canvas.drawLine(
-      Offset(s * .50, bottom),
-      Offset(s * .50, top),
-      _line(track.withValues(alpha: .55), s * .085),
-    );
-    canvas.drawLine(
-      Offset(s * .50, bottom),
-      Offset(s * .50, top),
-      _line(outline, s * .052),
-    );
-    canvas.drawCircle(bulbCenter, s * .090, _fill(outline));
+    final bulbCenter = Offset(u * 12.0, u * 18.7);
+    final bulbRadius = u * 3.25;
     canvas.drawCircle(
-      Offset(s * .472, s * .735),
-      s * .026,
-      _fill(ink.withValues(alpha: .54)),
+      bulbCenter, bulbRadius,
+      _fill(Color.lerp(track, const Color(0xFF07111C), .28)!),
+    );
+    canvas.drawCircle(bulbCenter, bulbRadius, _line(edge, s * .056));
+    canvas.drawCircle(bulbCenter, u * 2.08, _fill(edge.withValues(alpha: .88)));
+
+    final level = thermalLevel.clamp(0.0, 1.0).toDouble();
+    final bottom = u * 16.7;
+    final top = bottom - u * (2.0 + 9.8 * level);
+    canvas.drawLine(
+      Offset(u * 12.0, bottom), Offset(u * 12.0, top),
+      _line(ink.withValues(alpha: .24), s * .16),
+    );
+    canvas.drawLine(
+      Offset(u * 12.0, bottom), Offset(u * 12.0, top),
+      _line(edge, s * .078),
     );
     if (activity > .005) {
       final shimmerY = bottom - (bottom - top) * phase;
       canvas.drawLine(
-        Offset(s * .465, shimmerY),
-        Offset(s * .535, shimmerY),
-        _line(ink.withValues(alpha: .34 * activity), s * .045),
+        Offset(u * 10.9, shimmerY), Offset(u * 13.1, shimmerY),
+        _line(ink.withValues(alpha: .66 * activity), s * .030),
       );
     }
     if (warning > .005) {
-      canvas.drawArc(
-        Rect.fromCircle(center: bulbCenter, radius: bulbRadius + s * .075),
-        -math.pi * .76,
-        math.pi * .52,
-        false,
-        _line(warningColor.withValues(alpha: .60 * warning), s * .045),
+      final crown = Path()
+        ..moveTo(u * 8.2, u * 7.0)
+        ..lineTo(u * 9.4, u * 6.0)
+        ..lineTo(u * 14.6, u * 6.0)
+        ..lineTo(u * 15.8, u * 7.0);
+      canvas.drawPath(
+        crown,
+        _line(warningColor.withValues(alpha: .60 * warning), s * .040),
       );
     }
   }
-
   void _drawVoltage(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color ink,
-    double phase,
-    double activity,
-    double strength,
+    Canvas canvas, double s, Color tint, Color ink, double phase,
+    double activity, double strength,
   ) {
     final geometry = voltageBoltGeometry;
     final bolt = geometry?.path ?? jexVoltageBoltPath(s);
-    final innerCore = jexVoltageBoltCorePath(s);
-    canvas.drawPath(bolt, _fill(tint.withValues(alpha: .075)));
-    canvas.drawPath(bolt, _line(tint, s * .074));
+    final core = jexVoltageBoltCorePath(s);
+    final bounds = bolt.getBounds();
 
+    // Layered enamel body, inset relief and a stable silhouette. Only the
+    // clipped internal filament moves; the outside edge never animates.
+    final shadow = Path()..addPath(bolt, Offset(s * .018, s * .024));
+    canvas.drawPath(
+      shadow,
+      _fill(const Color(0xFF05090F).withValues(alpha: .32)),
+    );
+    canvas.drawPath(
+      bolt,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[
+            Color.lerp(tint, Colors.white, .34)!,
+            tint,
+            Color.lerp(tint, const Color(0xFF111827), .22)!,
+          ],
+          stops: const <double>[0, .46, 1],
+        ).createShader(bounds)
+        ..style = PaintingStyle.fill
+        ..isAntiAlias = true,
+    );
+    canvas.drawPath(
+      bolt,
+      _line(Color.lerp(tint, Colors.white, .76)!.withValues(alpha: .78), s * .035),
+    );
     canvas.save();
     canvas.clipPath(bolt);
     canvas.drawPath(
-      innerCore,
-      _fill(tint.withValues(alpha: .16 + .10 * activity)),
+      core,
+      _fill(Color.lerp(tint, Colors.white, .48)!.withValues(alpha: .30)),
     );
+    final relief = Path()
+      ..moveTo(bounds.left + bounds.width * .50, bounds.top + bounds.height * .12)
+      ..lineTo(bounds.left + bounds.width * .34, bounds.top + bounds.height * .48);
+    canvas.drawPath(relief, _line(ink.withValues(alpha: .36), s * .026));
     _drawVoltageEnergyPulse(
-      canvas,
-      geometry,
-      s,
-      phase,
-      tint,
-      activity * strength,
-      ink,
+      canvas, geometry, s, phase, tint, activity * strength, ink,
     );
     canvas.restore();
   }
-
   void _drawAdaptive(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color track,
-    double phase,
-    double activity,
-    Color ink,
+    Canvas canvas, double s, Color tint, Color track, double phase,
+    double activity, Color ink,
   ) {
-    final center = Offset(s * .50, s * .50);
-    final radius = s * .325;
-    final orbit = Rect.fromCircle(center: center, radius: radius);
-    canvas.drawCircle(
-      center,
-      radius,
-      _line(track.withValues(alpha: .66), s * .045),
+    // Two distinct flow channels converge on a compact controller core.
+    // Arrowheads carry direction so the glyph cannot be mistaken for refresh.
+    final u = s / 24;
+    final top = Path()
+      ..moveTo(u * 3.0, u * 11.2)
+      ..cubicTo(u * 4.2, u * 6.0, u * 8.4, u * 3.9, u * 12.3, u * 5.4)
+      ..cubicTo(u * 15.1, u * 6.4, u * 17.1, u * 8.1, u * 19.3, u * 9.4);
+    final bottom = Path()
+      ..moveTo(u * 21.0, u * 13.0)
+      ..cubicTo(u * 19.8, u * 18.0, u * 15.8, u * 20.2, u * 11.7, u * 18.7)
+      ..cubicTo(u * 8.9, u * 17.7, u * 6.8, u * 15.8, u * 4.6, u * 14.5);
+    final offset = math.sin(phase * math.pi * 2) * u * .34 * activity;
+    canvas.drawPath(top, _line(track.withValues(alpha: .62), s * .11));
+    canvas.drawPath(bottom, _line(track.withValues(alpha: .62), s * .11));
+    canvas.drawPath(top, _line(tint, s * .070));
+    canvas.drawPath(bottom, _line(tint.withValues(alpha: .90), s * .070));
+    _drawOpenArrow(
+      canvas, Offset(u * 19.2, u * 9.4 + offset), .56, u * 2.35, tint, s * .068,
     );
-    for (var index = 0; index < 2; index++) {
-      final start =
-          (activity > .005 ? phase * math.pi * 2 : 0.0) + index * math.pi;
-      const sweep = math.pi * .64;
-      final arc = Path()..addArc(orbit, start, sweep);
-      final alpha = .72 + .28 * activity;
-      canvas.drawPath(arc, _line(tint.withValues(alpha: alpha), s * .078));
-      final end = start + sweep;
-      final tip = _polar(center, radius, end);
-      _drawOpenArrow(
-        canvas,
-        tip,
-        end + math.pi / 2,
-        s * .12,
-        tint.withValues(alpha: alpha),
-        s * .070,
+    _drawOpenArrow(
+      canvas, Offset(u * 4.6, u * 14.5 - offset), math.pi + .56,
+      u * 2.35, tint.withValues(alpha: .92), s * .068,
+    );
+
+    final core = RRect.fromRectAndRadius(
+      Rect.fromLTRB(u * 8.4, u * 8.4, u * 15.6, u * 15.6),
+      Radius.circular(u * 1.55),
+    );
+    canvas.drawRRect(core, _fill(track.withValues(alpha: .92)));
+    canvas.drawRRect(core, _line(tint, s * .055));
+    canvas.drawLine(
+      Offset(u * 10.0, u * 12.0), Offset(u * 14.0, u * 12.0),
+      _line(tint.withValues(alpha: .92), s * .050),
+    );
+    canvas.drawLine(
+      Offset(u * 12.0, u * 10.0), Offset(u * 12.0, u * 14.0),
+      _line(tint.withValues(alpha: .72), s * .040),
+    );
+    for (final point in <Offset>[
+      Offset(u * 8.7, u * 8.7),
+      Offset(u * 15.3, u * 8.7),
+      Offset(u * 8.7, u * 15.3),
+      Offset(u * 15.3, u * 15.3),
+    ]) {
+      canvas.drawCircle(point, u * .34, _fill(ink.withValues(alpha: .46)));
+    }
+  }
+  void _drawSnowflake(
+    Canvas canvas, double s, Offset center, double radius, double rotation,
+    Color tint, Color track, double activity, Color ink,
+  ) {
+    // The thermoelectric stack is the dominant shape: two separated thermal
+    // plates, junction blocks, hot-side lanes and a small cold-side crystal.
+    final outer = Rect.fromCircle(center: center, radius: radius * .98);
+    final module = RRect.fromRectAndRadius(
+      outer.deflate(s * .022), Radius.circular(s * .065),
+    );
+    const warm = Color(0xFFFFA56B);
+    canvas.drawRRect(
+      module,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[
+            Color.lerp(track, ink, .22)!.withValues(alpha: .94),
+            track.withValues(alpha: .62),
+            Color.lerp(track, const Color(0xFF07111C), .54)!,
+          ],
+        ).createShader(outer)
+        ..style = PaintingStyle.fill
+        ..isAntiAlias = true,
+    );
+    canvas.drawRRect(module, _line(tint.withValues(alpha: .95), s * .048));
+
+    final left = RRect.fromRectAndRadius(
+      Rect.fromLTRB(
+        center.dx - radius * .72, center.dy - radius * .56,
+        center.dx - radius * .08, center.dy + radius * .56,
+      ),
+      Radius.circular(s * .032),
+    );
+    final right = RRect.fromRectAndRadius(
+      Rect.fromLTRB(
+        center.dx + radius * .08, center.dy - radius * .56,
+        center.dx + radius * .72, center.dy + radius * .56,
+      ),
+      Radius.circular(s * .032),
+    );
+    canvas.drawRRect(left, _fill(warm.withValues(alpha: .18)));
+    canvas.drawRRect(left, _line(warm.withValues(alpha: .78), s * .030));
+    canvas.drawRRect(right, _fill(tint.withValues(alpha: .18)));
+    canvas.drawRRect(right, _line(tint.withValues(alpha: .78), s * .030));
+
+    for (var column = 0; column < 3; column++) {
+      final x = center.dx - radius * .48 + column * radius * .33;
+      for (var row = 0; row < 2; row++) {
+        final y = center.dy - radius * .28 + row * radius * .56;
+        final coldColumn = column == 2;
+        final cell = RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: Offset(x, y),
+            width: radius * .20,
+            height: radius * .26,
+          ),
+          Radius.circular(s * .018),
+        );
+        canvas.drawRRect(
+          cell,
+          _fill((coldColumn ? tint : warm).withValues(alpha: .78)),
+        );
+      }
+    }
+
+    canvas.drawLine(
+      Offset(center.dx, center.dy - radius * .63),
+      Offset(center.dx, center.dy + radius * .63),
+      _line(ink.withValues(alpha: .50), s * .026),
+    );
+    for (var lane = 0; lane < 2; lane++) {
+      final y = center.dy + (lane == 0 ? -radius * .18 : radius * .18);
+      final wave = Path()
+        ..moveTo(center.dx - radius * .66, y)
+        ..cubicTo(
+          center.dx - radius * .51, y - radius * .13,
+          center.dx - radius * .37, y + radius * .13,
+          center.dx - radius * .22, y,
+        );
+      canvas.drawPath(
+        wave,
+        _line(warm.withValues(alpha: .76 + .18 * activity), s * .030),
       );
     }
-    canvas.drawCircle(
-      center,
-      s * .052,
-      _fill(tint.withValues(alpha: .35 + .45 * activity)),
-    );
-    canvas.drawCircle(center, s * .020, _fill(ink.withValues(alpha: .78)));
-  }
 
-  void _drawSnowflake(
-    Canvas canvas,
-    double s,
-    Offset center,
-    double radius,
-    double rotation,
-    Color tint,
-    Color track,
-    double activity,
-    Color ink,
-  ) {
-    final stroke = _line(tint, s * .070);
-    final branchStroke = _line(
-      tint.withValues(alpha: .64 + .22 * activity),
-      s * .060,
-    );
-    canvas.drawCircle(
-      center,
-      radius * .98,
-      _line(track.withValues(alpha: .24), s * .025),
-    );
-    for (var arm = 0; arm < 6; arm++) {
-      final angle = rotation - math.pi / 2 + arm * math.pi / 3;
-      final outer = _polar(center, radius, angle);
-      canvas.drawLine(center, outer, stroke);
-      final branchBase = _polar(center, radius * .64, angle);
-      final branchLength = radius * .28;
-      final first = _polar(branchBase, branchLength, angle + math.pi - .70);
-      final second = _polar(branchBase, branchLength, angle + math.pi + .70);
-      canvas.drawLine(branchBase, first, branchStroke);
-      canvas.drawLine(branchBase, second, branchStroke);
+    canvas.save();
+    canvas.translate(center.dx + radius * .42, center.dy);
+    canvas.rotate(rotation);
+    final crystal = Path()
+      ..moveTo(0, -radius * .30)
+      ..lineTo(0, radius * .30)
+      ..moveTo(-radius * .23, -radius * .16)
+      ..lineTo(radius * .23, radius * .16)
+      ..moveTo(-radius * .23, radius * .16)
+      ..lineTo(radius * .23, -radius * .16);
+    canvas.drawPath(crystal, _line(tint.withValues(alpha: .92), s * .036));
+    for (var arm = 0; arm < 4; arm++) {
+      final angle = -math.pi / 2 + arm * math.pi / 2;
+      final base = Offset(
+        math.cos(angle) * radius * .15,
+        math.sin(angle) * radius * .15,
+      );
+      final a = Offset(
+        base.dx + math.cos(angle - .72) * radius * .11,
+        base.dy + math.sin(angle - .72) * radius * .11,
+      );
+      final b = Offset(
+        base.dx + math.cos(angle + .72) * radius * .11,
+        base.dy + math.sin(angle + .72) * radius * .11,
+      );
+      final branch = Path()
+        ..moveTo(a.dx, a.dy)
+        ..lineTo(base.dx, base.dy)
+        ..lineTo(b.dx, b.dy);
+      canvas.drawPath(branch, _line(tint.withValues(alpha: .78), s * .026));
     }
-    canvas.drawCircle(center, s * .045, _fill(tint.withValues(alpha: .28)));
-    canvas.drawCircle(center, s * .020, _fill(ink.withValues(alpha: .70)));
+    canvas.restore();
+    canvas.drawLine(
+      Offset(center.dx - radius * .74, center.dy - radius * .72),
+      Offset(center.dx + radius * .74, center.dy - radius * .72),
+      _line(ink.withValues(alpha: .44), s * .024),
+    );
   }
-
   void _drawPeltier(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color track,
-    double phase,
-    double frostPower,
-    double particleCount,
-    double activity,
-    Color ink,
+    Canvas canvas, double s, Color tint, Color track, double phase,
+    double frostPower, double particleCount, double activity, Color ink,
   ) {
     final center = Offset(s * .50, s * .50);
     final rotation = activity > .005
-        ? math.sin(phase * math.pi * 2) * .035
+        ? math.sin(phase * math.pi * 2) * .018
         : 0.0;
     _drawSnowflake(
-      canvas,
-      s,
-      center,
-      s * .34,
-      rotation,
-      tint,
-      track,
-      frostPower,
-      ink,
+      canvas, s, center, s * .34, rotation, tint, track, frostPower, ink,
     );
     if (activity <= .005 || frostPower <= .005) return;
     final count = particleCount.round().clamp(2, 6).toInt();
@@ -1599,242 +1733,300 @@ class _JexIconPainter extends CustomPainter {
     for (var index = 0; index < count; index++) {
       final angle = phase * math.pi * 2 + index * math.pi * 2 / count;
       final point = _polar(center, orbitRadius, angle);
-      final alpha = (.16 + .24 * frostPower) * activity;
+      final alpha = (.11 + .18 * frostPower) * activity;
       canvas.drawCircle(
         point,
-        s * (.022 + .010 * (index.isEven ? 1 : frostPower)),
+        s * (.018 + .008 * (index.isEven ? 1 : frostPower)),
         _fill((index.isEven ? ink : tint).withValues(alpha: alpha)),
       );
     }
   }
-
   void _drawFan(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color track,
-    double phase,
-    double activity,
-    bool coasting,
-    Color ink,
+    Canvas canvas, double s, Color tint, Color track, double phase,
+    double activity, bool coasting, Color ink,
   ) {
     final center = Offset(s * .50, s * .50);
     final rotorAngle = phase * math.pi * 2;
-    final outerRadius = s * .405;
-    canvas.drawCircle(
-      center,
-      outerRadius,
-      _line(track.withValues(alpha: .86), s * .045),
+    final radius = s * .405;
+    final housing = Rect.fromCircle(center: center, radius: radius);
+    // Broken shroud arcs keep the blade assembly legible and avoid stacked rings.
+    canvas.drawArc(
+      housing, -math.pi * .88, math.pi * .58, false,
+      _line(track.withValues(alpha: .92), s * .050),
     );
-    canvas.drawCircle(
-      center,
-      outerRadius - s * .075,
-      _line(tint.withValues(alpha: .20 + .13 * activity), s * .026),
+    canvas.drawArc(
+      housing, math.pi * .30, math.pi * .58, false,
+      _line(track.withValues(alpha: .92), s * .050),
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: center, radius: radius - s * .075),
+      -math.pi * .62, math.pi * 1.22, false,
+      _line(tint.withValues(alpha: .24 + .18 * activity), s * .025),
     );
 
     for (var blade = 0; blade < 3; blade++) {
       final angle = rotorAngle + blade * math.pi * 2 / 3;
-      final start = _polar(center, s * .085, angle);
-      final controlA = _polar(center, s * .215, angle - .10);
-      final controlB = _polar(center, s * .335, angle - .43);
-      final tip = _polar(center, s * .365, angle - .55);
-      final returnA = _polar(center, s * .285, angle - .08);
-      final returnB = _polar(center, s * .145, angle + .18);
+      final start = _polar(center, s * .075, angle);
+      final controlA = _polar(center, s * .205, angle - .06);
+      final controlB = _polar(center, s * .332, angle - .39);
+      final tip = _polar(center, s * .365, angle - .53);
+      final returnA = _polar(center, s * .292, angle - .11);
+      final returnB = _polar(center, s * .145, angle + .19);
       final bladePath = Path()
         ..moveTo(start.dx, start.dy)
         ..cubicTo(
-          controlA.dx,
-          controlA.dy,
-          controlB.dx,
-          controlB.dy,
-          tip.dx,
-          tip.dy,
+          controlA.dx, controlA.dy, controlB.dx, controlB.dy, tip.dx, tip.dy,
         )
         ..cubicTo(
-          returnA.dx,
-          returnA.dy,
-          returnB.dx,
-          returnB.dy,
-          start.dx,
-          start.dy,
+          returnA.dx, returnA.dy, returnB.dx, returnB.dy, start.dx, start.dy,
         )
         ..close();
+      final bladeTint = Color.lerp(track, tint, .18 + .18 * activity)!;
+      canvas.drawPath(bladePath, _fill(bladeTint.withValues(alpha: .82)));
       canvas.drawPath(
         bladePath,
-        _fill(tint.withValues(alpha: .08 + .12 * activity)),
+        _line(tint.withValues(alpha: coasting ? .72 : .96), s * .042),
       );
+      final highlight = Path()
+        ..moveTo(controlA.dx, controlA.dy)
+        ..cubicTo(
+          controlB.dx,
+          controlB.dy,
+          tip.dx - math.cos(angle - .53) * s * .035,
+          tip.dy - math.sin(angle - .53) * s * .035,
+          tip.dx,
+          tip.dy,
+        );
       canvas.drawPath(
-        bladePath,
-        _line(tint.withValues(alpha: coasting ? .68 : .96), s * .048),
+        highlight,
+        _line(ink.withValues(alpha: .42 + .20 * activity), s * .020),
       );
     }
 
-    canvas.drawCircle(center, s * .105, _fill(track.withValues(alpha: .92)));
-    canvas.drawCircle(center, s * .085, _line(tint, s * .052));
-    canvas.drawCircle(center, s * .032, _fill(tint));
+    // Bearing, inset hub, spindle and three fasteners.
+    canvas.drawCircle(center, s * .118, _fill(track.withValues(alpha: .96)));
+    canvas.drawCircle(center, s * .118, _line(ink.withValues(alpha: .42), s * .025));
+    canvas.drawCircle(center, s * .086, _fill(Color.lerp(track, tint, .22)!));
+    canvas.drawCircle(center, s * .086, _line(tint, s * .046));
+    canvas.drawCircle(center, s * .034, _fill(tint));
     canvas.drawCircle(
-      Offset(center.dx - s * .025, center.dy - s * .028),
+      Offset(center.dx - s * .025, center.dy - s * .029),
       s * .014,
-      _fill(ink.withValues(alpha: .72)),
+      _fill(ink.withValues(alpha: .76)),
     );
+    for (var bolt = 0; bolt < 3; bolt++) {
+      final point = _polar(center, s * .102, -math.pi / 2 + bolt * math.pi * 2 / 3);
+      canvas.drawCircle(point, s * .012, _fill(ink.withValues(alpha: .62)));
+    }
   }
-
   void _drawSpeed(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color track,
-    double value,
-    bool known,
-    double opacity,
-    Color ink,
+    Canvas canvas, double s, Color tint, Color track, double value,
+    bool known, double opacity, Color ink,
   ) {
-    final center = Offset(s * .50, s * .61);
-    final radius = s * .355;
+    final center = Offset(s * .50, s * .63);
+    final radius = s * .36;
     final gauge = Rect.fromCircle(center: center, radius: radius);
     const start = math.pi;
     const sweep = math.pi;
     canvas.drawArc(
-      gauge,
-      start,
-      sweep,
-      false,
-      _line(track.withValues(alpha: .94), s * .075),
+      gauge, start, sweep, false,
+      _line(track.withValues(alpha: .94), s * .072),
     );
 
-    const tickCount = 7;
+    // Nine purposeful graduations; the high-speed zone is identified by hue.
+    const tickCount = 9;
     for (var tick = 0; tick < tickCount; tick++) {
       final angle = start + sweep * tick / (tickCount - 1);
       final major = tick.isEven;
-      final inner = _polar(center, radius * (major ? .75 : .82), angle);
-      final outer = _polar(center, radius * .98, angle);
+      final inner = _polar(center, radius * (major ? .72 : .81), angle);
+      final outer = _polar(center, radius * .99, angle);
+      final tickTint = tick >= 7
+          ? const Color(0xFFFF8567)
+          : tint.withValues(alpha: major ? .92 : .58);
       canvas.drawLine(
-        inner,
-        outer,
-        _line(
-          tint.withValues(alpha: major ? .88 : .54),
-          s * (major ? .048 : .032),
-        ),
+        inner, outer, _line(tickTint, s * (major ? .043 : .029)),
       );
     }
 
     final normalized = value.clamp(0.0, 1.0).toDouble();
     if (known) {
       canvas.drawArc(
-        gauge,
-        start,
-        sweep * normalized,
-        false,
-        _line(tint.withValues(alpha: .98 * opacity), s * .072),
+        gauge, start, sweep * normalized, false,
+        _line(tint.withValues(alpha: .98 * opacity), s * .064),
       );
-      final needleAngle = start + sweep * normalized;
-      final tip = _polar(center, radius * .73, needleAngle);
+      final angle = start + sweep * normalized;
+      final tip = _polar(center, radius * .77, angle);
+      final baseLeft = _polar(center, s * .052, angle + math.pi / 2);
+      final baseRight = _polar(center, s * .052, angle - math.pi / 2);
+      final needle = Path()
+        ..moveTo(baseLeft.dx, baseLeft.dy)
+        ..lineTo(tip.dx, tip.dy)
+        ..lineTo(baseRight.dx, baseRight.dy)
+        ..close();
+      canvas.drawPath(
+        needle, _fill(tint.withValues(alpha: .96 * opacity)),
+      );
       canvas.drawLine(
-        center,
-        tip,
-        _line(tint.withValues(alpha: .98 * opacity), s * .070),
+        center, tip, _line(ink.withValues(alpha: .62 * opacity), s * .022),
       );
     }
-    canvas.drawCircle(center, s * .080, _fill(track));
-    canvas.drawCircle(center, s * .054, _line(tint, s * .040));
+    canvas.drawCircle(center, s * .092, _fill(track));
+    canvas.drawCircle(center, s * .092, _line(ink.withValues(alpha: .52), s * .024));
+    canvas.drawCircle(center, s * .059, _fill(Color.lerp(track, tint, .26)!));
     canvas.drawCircle(
-      center,
-      s * .025,
-      _fill(known ? tint : track.withValues(alpha: .72)),
+      center, s * .036, _fill(known ? tint : track.withValues(alpha: .72)),
+    );
+    canvas.drawCircle(
+      Offset(center.dx - s * .012, center.dy - s * .014),
+      s * .012,
+      _fill(ink.withValues(alpha: .70)),
     );
   }
-
   void _drawLed(
-    Canvas canvas,
-    double s,
-    Color tint,
-    Color track,
-    double phase,
-    double brightness,
-    double activity,
-    Color ink,
+    Canvas canvas, double s, Color tint, Color track, double phase,
+    double brightness, double activity, Color ink,
   ) {
-    final center = Offset(s * .50, s * .405);
-    final radius = s * .225;
+    final u = s / 24;
+    final center = Offset(u * 12, u * 10.0);
     final strength = brightness.clamp(0.0, 1.0).toDouble();
     final pulse = activity > .005
-        ? .72 + .20 * math.sin(phase * math.pi * 2)
-        : .48;
-    canvas.drawCircle(
-      center,
-      radius,
-      _fill(tint.withValues(alpha: (.045 + .12 * strength) * pulse)),
-    );
-    canvas.drawCircle(
-      center,
-      radius,
-      _line(tint.withValues(alpha: .94), s * .070),
-    );
-    canvas.drawLine(
-      Offset(s * .39, s * .70),
-      Offset(s * .61, s * .70),
-      _line(tint, s * .065),
-    );
-    canvas.drawLine(
-      Offset(s * .405, s * .795),
-      Offset(s * .595, s * .795),
-      _line(track, s * .060),
-    );
-    for (var ray = 0; ray < 3; ray++) {
-      final angle = -math.pi / 2 + (ray - 1) * .68;
-      final inner = _polar(center, radius + s * .08, angle);
-      final outer = _polar(center, radius + s * (.17 + .015 * pulse), angle);
-      canvas.drawLine(
-        inner,
-        outer,
-        _line(tint.withValues(alpha: (.45 + .50 * strength) * pulse), s * .055),
-      );
-    }
-    if (activity > .005) {
-      final highlightAngle = -math.pi * .82 + phase * math.pi * 1.64;
-      final highlight = _polar(center, radius * .65, highlightAngle);
-      canvas.drawCircle(
-        highlight,
-        s * .035,
-        _fill(ink.withValues(alpha: .46 * activity)),
-      );
-    }
-  }
-
-  void _drawBluetooth(Canvas canvas, double s, Color tint) {
-    final centerX = s * .50;
-    final path = Path()
-      ..moveTo(centerX, s * .11)
-      ..lineTo(s * .73, s * .29)
-      ..lineTo(centerX, s * .50)
-      ..lineTo(s * .73, s * .71)
-      ..lineTo(centerX, s * .89)
-      ..lineTo(centerX, s * .11)
-      ..moveTo(s * .24, s * .30)
-      ..lineTo(s * .70, s * .70)
-      ..moveTo(s * .24, s * .70)
-      ..lineTo(s * .70, s * .30);
-    canvas.drawPath(path, _line(tint, s * .073));
-  }
-
-  void _drawGeneric(Canvas canvas, double s, Color tint, Color track) {
-    final center = Offset(s * .50, s * .50);
-    final outer = Path()
-      ..moveTo(center.dx, s * .12)
-      ..lineTo(s * .59, s * .41)
-      ..lineTo(s * .88, center.dy)
-      ..lineTo(s * .59, s * .59)
-      ..lineTo(center.dx, s * .88)
-      ..lineTo(s * .41, s * .59)
-      ..lineTo(s * .12, center.dy)
-      ..lineTo(s * .41, s * .41)
+        ? .82 + .14 * math.sin(phase * math.pi * 2)
+        : .62;
+    final lens = Path()
+      ..moveTo(u * 12, u * 2.2)
+      ..lineTo(u * 17.8, u * 5.8)
+      ..lineTo(u * 18.6, u * 11.0)
+      ..lineTo(u * 15.8, u * 16.3)
+      ..lineTo(u * 8.2, u * 16.3)
+      ..lineTo(u * 5.4, u * 11.0)
+      ..lineTo(u * 6.2, u * 5.8)
       ..close();
-    canvas.drawPath(outer, _line(track.withValues(alpha: .92), s * .045));
-    canvas.drawPath(outer, _line(tint, s * .075));
-    canvas.drawCircle(center, s * .075, _fill(tint.withValues(alpha: .20)));
-    canvas.drawCircle(center, s * .035, _fill(tint));
+    final lensBounds = Rect.fromLTRB(u * 5.4, u * 2.2, u * 18.6, u * 16.3);
+    canvas.drawPath(
+      lens,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[
+            tint.withValues(alpha: .12 + .18 * strength),
+            tint.withValues(alpha: .04 + .10 * strength),
+            track.withValues(alpha: .34),
+          ],
+        ).createShader(lensBounds)
+        ..style = PaintingStyle.fill
+        ..isAntiAlias = true,
+    );
+    canvas.drawPath(lens, _line(tint.withValues(alpha: .96), s * .060));
+    final innerLens = Rect.fromCenter(
+      center: center, width: u * 7.2, height: u * 7.2,
+    );
+    canvas.drawOval(
+      innerLens, _fill(tint.withValues(alpha: (.08 + .26 * strength) * pulse)),
+    );
+    canvas.drawOval(
+      innerLens, _line(ink.withValues(alpha: .42 + .16 * strength), s * .025),
+    );
+    canvas.drawCircle(
+      center, u * (1.65 + 1.15 * strength),
+      _fill(tint.withValues(alpha: (.24 + .58 * strength) * pulse)),
+    );
+    canvas.drawCircle(
+      Offset(center.dx - u * .52, center.dy - u * .68),
+      u * .74,
+      _fill(ink.withValues(alpha: .72 * strength)),
+    );
+    for (var ray = 0; ray < 4; ray++) {
+      final angle = -math.pi / 2 + (ray - 1.5) * .44;
+      final inner = _polar(center, u * 7.7, angle);
+      final outer = _polar(center, u * (9.0 + .7 * pulse), angle);
+      canvas.drawLine(
+        inner, outer,
+        _line(tint.withValues(alpha: (.36 + .46 * strength) * pulse), s * .038),
+      );
+    }
+    canvas.drawLine(
+      Offset(u * 8.2, u * 18.4), Offset(u * 15.8, u * 18.4),
+      _line(tint.withValues(alpha: .92), s * .052),
+    );
+    canvas.drawLine(
+      Offset(u * 9.3, u * 20.3), Offset(u * 14.7, u * 20.3),
+      _line(track.withValues(alpha: .96), s * .048),
+    );
+    canvas.drawLine(
+      Offset(u * 10.2, u * 22.0), Offset(u * 13.8, u * 22.0),
+      _line(ink.withValues(alpha: .44), s * .028),
+    );
   }
-
+  void _drawBluetooth(Canvas canvas, double s, Color tint) {
+    final u = s / 24;
+    final x = u * 12.0;
+    final path = Path()
+      ..moveTo(x, u * 2.2)
+      ..lineTo(u * 18.1, u * 7.1)
+      ..lineTo(x, u * 12.0)
+      ..lineTo(u * 18.1, u * 16.9)
+      ..lineTo(x, u * 21.8)
+      ..lineTo(x, u * 2.2)
+      ..moveTo(u * 5.2, u * 6.1)
+      ..lineTo(u * 17.2, u * 17.9)
+      ..moveTo(u * 5.2, u * 17.9)
+      ..lineTo(u * 17.2, u * 6.1);
+    canvas.drawPath(path, _line(tint.withValues(alpha: .94), s * .070));
+    for (final point in <Offset>[
+      Offset(x, u * 2.2),
+      Offset(x, u * 21.8),
+      Offset(u * 5.2, u * 6.1),
+      Offset(u * 5.2, u * 17.9),
+    ]) {
+      canvas.drawCircle(point, u * .54, _fill(tint));
+    }
+    canvas.drawCircle(
+      Offset(x, u * 12),
+      u * .85,
+      _fill(Color.lerp(tint, Colors.white, .30)!.withValues(alpha: .92)),
+    );
+  }
+  void _drawGeneric(Canvas canvas, double s, Color tint, Color track) {
+    final u = s / 24;
+    final center = Offset(u * 12, u * 12);
+    // Faceted signal crystal with a single clear diamond silhouette and
+    // internal planes; deliberately not a stock starburst glyph.
+    final crystal = Path()
+      ..moveTo(u * 12, u * 2.5)
+      ..lineTo(u * 18.8, u * 7.1)
+      ..lineTo(u * 20.2, u * 15.7)
+      ..lineTo(u * 12, u * 21.5)
+      ..lineTo(u * 3.8, u * 15.7)
+      ..lineTo(u * 5.2, u * 7.1)
+      ..close();
+    canvas.drawPath(crystal, _fill(track.withValues(alpha: .35)));
+    canvas.drawPath(crystal, _line(tint, s * .060));
+    final facets = Path()
+      ..moveTo(center.dx, u * 2.5)
+      ..lineTo(u * 9.2, u * 11.3)
+      ..lineTo(u * 3.8, u * 15.7)
+      ..moveTo(center.dx, u * 2.5)
+      ..lineTo(u * 14.8, u * 11.3)
+      ..lineTo(u * 20.2, u * 15.7)
+      ..moveTo(u * 9.2, u * 11.3)
+      ..lineTo(u * 14.8, u * 11.3)
+      ..lineTo(center.dx, u * 21.5);
+    canvas.drawPath(facets, _line(ink.withValues(alpha: .56), s * .027));
+    final inner = Path()
+      ..moveTo(u * 12, u * 7.4)
+      ..lineTo(u * 15.5, u * 12)
+      ..lineTo(u * 12, u * 16.6)
+      ..lineTo(u * 8.5, u * 12)
+      ..close();
+    canvas.drawPath(inner, _fill(tint.withValues(alpha: .20)));
+    canvas.drawCircle(center, u * 1.65, _fill(tint));
+    canvas.drawCircle(
+      Offset(center.dx - u * .34, center.dy - u * .42),
+      u * .48,
+      _fill(ink.withValues(alpha: .72)),
+    );
+  }
   void _drawVoltageEnergyPulse(
     Canvas canvas,
     _JexVoltageBoltGeometry? geometry,

@@ -1573,6 +1573,14 @@ class JexSignalIconSystemContractTests(unittest.TestCase):
         self.assertIn("fanCoasting", painter)
 
         glyph_source = (root / "app" / "lib" / "jex_animated_glyph.dart").read_text(encoding="utf-8")
+        home_source = (root / "app" / "lib" / "dashboard_home_tab.dart").read_text(encoding="utf-8")
+        self.assertIn("class JexHandcraftedGlyph extends StatelessWidget", glyph_source)
+        self.assertIn("class _JexHandcraftedGlyphPainter extends CustomPainter", glyph_source)
+        self.assertIn("JexHandcraftedGlyphKind.settings", home_source)
+        self.assertNotIn("PhosphorIconsRegular.", home_source)
+        self.assertNotIn("JexAnimatedGlyph(", home_source)
+
+        glyph_source = (root / "app" / "lib" / "jex_animated_glyph.dart").read_text(encoding="utf-8")
         self.assertIn("class JexStatusIconTile", glyph_source)
         self.assertIn("size * .28", glyph_source)
         self.assertIn("accent.withValues(alpha: lightTheme ? .26 : .34)", glyph_source)

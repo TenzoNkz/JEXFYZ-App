@@ -604,6 +604,7 @@ void main() {
       final glyph = File('lib/jex_animated_glyph.dart').readAsStringSync();
       final app = File('lib/main.dart').readAsStringSync();
       final animation = File('lib/jex_animated_icon.dart').readAsStringSync();
+      final home = File('lib/dashboard_home_tab.dart').readAsStringSync();
 
       expect(glyph, contains('class JexAnimatedGlyph extends StatelessWidget'));
       expect(glyph, contains('RepaintBoundary'));
@@ -620,6 +621,11 @@ void main() {
       expect(animation, isNot(contains('FlutterSecureStorage')));
       expect(app, contains('JexAnimatedGlyph('));
       expect(app, isNot(contains('JexAnimatedIcon.glyph(')));
+      expect(glyph, contains('class JexHandcraftedGlyph extends StatelessWidget'));
+      expect(glyph, contains('class _JexHandcraftedGlyphPainter extends CustomPainter'));
+      expect(home, contains('JexHandcraftedGlyphKind.settings'));
+      expect(home, isNot(contains('PhosphorIconsRegular.')));
+      expect(home, isNot(contains('JexAnimatedGlyph(')));
       expect(app, isNot(contains('IconData? glyph;')));
       expect(app, isNot(contains('widget.glyph')));
       expect(app, isNot(contains('class _JexAnimatedIconState')));

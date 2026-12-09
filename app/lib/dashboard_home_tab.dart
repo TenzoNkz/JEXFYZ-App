@@ -114,8 +114,8 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                           'settings',
                           appLanguageNotifier.value,
                         ),
-                        icon: JexAnimatedGlyph(
-                          icon: PhosphorIconsRegular.gear,
+                        icon: JexHandcraftedGlyph(
+                          kind: JexHandcraftedGlyphKind.settings,
                           color: headerForeground,
                           size: 25,
                         ),
@@ -147,7 +147,6 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                 batteryValue,
                                 batteryValue == '--' ? '' : '°C',
                                 color: jexThermalBatteryColor(batteryValue),
-                                icon: PhosphorIconsRegular.batteryHigh,
                                 animatedKind: JexAnimatedIconKind.battery,
                                 continuousLoop: true,
                                 level: jexThermalBatteryLevel(batteryValue),
@@ -163,7 +162,6 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                   hotValue,
                                   hotLimit: hotLimit.toDouble(),
                                 ),
-                                icon: PhosphorIconsRegular.thermometer,
                                 animatedKind: JexAnimatedIconKind.hotside,
                                 continuousLoop: true,
                                 level: jexTemperatureIndicatorLevel(
@@ -184,7 +182,6 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                 voltageValue,
                                 '',
                                 color: jexVoltageIndicatorColor(voltageValue),
-                                icon: PhosphorIconsRegular.lightning,
                                 animatedKind: JexAnimatedIconKind.voltage,
                                 continuousLoop: true,
                                 level: jexVoltageEnergyLevel(voltageValue),
@@ -197,7 +194,6 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                 adaptiveValue,
                                 '',
                                 color: const Color(0xFFC05BFF),
-                                icon: PhosphorIconsRegular.sparkle,
                                 animatedKind: JexAnimatedIconKind.adaptive,
                                 animationActive:
                                     connected &&
@@ -208,14 +204,12 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                               _homeStateChip(
                                 label: JexText.of('peltierSwitch'),
                                 value: peltierOn,
-                                icon: PhosphorIconsRegular.snowflake,
                                 color: const Color(0xFF18DFFF),
                                 animatedKind: JexAnimatedIconKind.peltier,
                               ),
                               _homeStateChip(
                                 label: JexText.of('fanSwitch'),
                                 value: fanOn,
-                                icon: PhosphorIconsRegular.fan,
                                 color: const Color(0xFF38E3AD),
                                 animatedKind: JexAnimatedIconKind.fan,
                               ),
@@ -274,8 +268,7 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
     String value,
     String unit, {
     required Color color,
-    required IconData icon,
-    JexAnimatedIconKind? animatedKind,
+    required JexAnimatedIconKind animatedKind,
     double iconSize = 26,
     double level = 1,
     bool warning = false,
@@ -331,13 +324,7 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                         size: 38,
                         accent: indicatorColor,
                         lightTheme: !homeDark,
-                        child: animatedKind == null
-                            ? JexAnimatedGlyph(
-                                icon: icon,
-                                size: iconSize,
-                                color: indicatorColor,
-                              )
-                            : JexAnimatedIcon(
+                        child: JexAnimatedIcon(
                                 kind: animatedKind,
                                 size: iconSize,
                                 color: indicatorColor,
@@ -419,9 +406,8 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
   Widget _homeStateChip({
     required String label,
     required bool value,
-    required IconData icon,
+    required JexAnimatedIconKind animatedKind,
     required Color color,
-    JexAnimatedIconKind? animatedKind,
   }) {
     final lang = appLanguageNotifier.value;
     return _homeMetric(
@@ -429,7 +415,6 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
       connected ? JexText.of(value ? 'on' : 'off', lang) : '--',
       '',
       color: color,
-      icon: icon,
       animatedKind: animatedKind,
       animationActive: jexIndicatorAnimationActive(
         connected: connected,
@@ -458,7 +443,6 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
       displaySpeed,
       '',
       color: const Color(0xFFFFCD38),
-      icon: PhosphorIconsRegular.gauge,
       animatedKind: JexAnimatedIconKind.speed,
       animationActive: jexIndicatorAnimationActive(
         connected: connected,
