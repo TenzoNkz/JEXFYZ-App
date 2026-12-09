@@ -1449,8 +1449,9 @@ void main() {
       expect(homeSource, contains('jexVoltageEnergyLevel(voltageValue)'));
       expect(homeSource, contains('continuousLoop: true'));
       expect(controlSource, contains('jexIconAnimationPermitted('));
-      final controlTabsSource = File('lib/dashboard_control_tabs.dart').readAsStringSync();
-    expect(controlTabsSource, contains('JexAnimatedIconKind.speed'));
+      final controlTabsSource = File('lib/dashboard_control_tabs.dart')
+          .readAsStringSync();
+      expect(controlTabsSource, contains('JexAnimatedIconKind.speed'));
       expect(
         jexIconAnimationDuration(JexAnimatedIconKind.battery),
         const Duration(milliseconds: 2400),
