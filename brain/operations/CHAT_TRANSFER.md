@@ -7,8 +7,8 @@
 - One Validation Only workflow/job covers Flutter dependencies, formatter, analyzer, all Flutter tests, repository Python tests, task-slot checks and Markdown references. Documentation Validation is optional/manual only.
 - The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
 - Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
-- The Voltage internal-energy feature task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 remains completed; RELEASE-001 remains blocked history and RELEASE-002 is superseded by the owner-approved 32 dp optical-fit task. Do not reuse any of those task packets.
-- The current Code task is JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006; BUILD_APP_TASK stays NONE until its new source and tests pass unified Validation Only. A deliberate post-validation update to both task metadata files will activate the linked V2 signed-release task. No stale task, issue or old source SHA may be dispatched.
+- The Voltage internal-energy task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005, optical-fit task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 and linked signed Release task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 are completed history. The signed release run 48165086308 published and verified the APK/source pair; the 32 dp shape/size direction is now superseded by the owner's latest two-image comparison.
+- The current Code task is JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007. BUILD_APP_TASK remains NONE during source implementation and validation. Only a deliberate later update of both task metadata files after exact-SHA unified Validation Only SUCCESS may activate its new V2 signed-release task. No stale task or release packet may be dispatched.
 - Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
 
 
@@ -18,8 +18,8 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006. The prior Voltage internal-energy package remains completed history.
-- **Historical signed tasks:** RELEASE-001 remains BLOCKED and RELEASE-002 is SUPERSEDED; neither may be reused. **Current BUILD_APP_TASK slot:** NONE until the new optical-fit source completes unified Validation Only.
+- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007. The Voltage internal-energy and 32 dp optical-fit tasks remain completed history.
+- **Historical signed tasks:** the earlier Voltage internal-energy RELEASE-001 remains BLOCKED history and RELEASE-002 remains SUPERSEDED. The optical-fit signed task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 is now COMPLETED by run 48165086308. **Current BUILD_APP_TASK slot:** NONE while the new shape restoration is implemented and validated.
 
 
 ### COMPLETED CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow
@@ -1772,6 +1772,44 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - **Problem disposition:** `JE-PROBLEM-FIRMWARE-PELTIER-SOFTSTART-GHOST-TOUCH-001` remains `FIX_APPLIED_NOT_VERIFIED`, not RESOLVED_VERIFIED. V7.3 limits average commanded-duty slew only; it does not measure current/VBUS or guarantee reduced EMI or ghost touch.
 - **Owner-only next action:** compile in ArduinoDroid using Arduino-ESP32 Core 3.3.7 and record matching BIN/source identity. Perform controlled touch A/B and record VBUS/Peltier-current waveforms only when the unit and suitable instrumentation are available. Code Full did not compile, publish, flash, run OTA, or physically operate Firmware.
 
+
+
+### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007 — Restore legacy tall Voltage glyph and red inner relief
+
+- Status: IN_PROGRESS
+- Owner authorization: Direct owner approval in this conversation on 2026-12-09 after comparing the newest APK screenshot against the prior APK reference and approving restoration of the prior tall/slender bolt, internal red highlight/relief, and 26 dp Home viewport.
+- Objective: Make the Home Voltage icon visually match the prior APK reference (image 2), rather than the current APK appearance (image 1). Restore the tall, narrow lightning-bolt silhouette and its inset red/pink highlight treatment at the original 26 × 26 dp production viewport.
+- Execution baseline: use the latest live `main` and exact current target contents automatically. Do not request or require owner-provided Base SHA, Tree SHA, commit SHA, or blob identifiers.
+- Autonomous completion: one owner approval authorizes this entire implementation, focused regression, golden regeneration, unified validation, and subsequent signed APK release. Fix every evidenced in-scope regression and repeat validation until success or a concrete blocker.
+- Exact allowed paths and operations:
+  - MODIFY `app/lib/dashboard_home_tab.dart` — remove the Voltage-only 32 dp override so Home Voltage returns to 26 dp; preserve 38 dp tile and 45 dp row.
+  - MODIFY `app/lib/jex_animated_icon.dart` — restore the earlier narrow/tall normalized bolt geometry and layered accent/depth treatment; restore the inset inner-core/highlight geometry; retain the existing clipped internal energy pulse, voltage color mapping, and state/animation safety gates.
+  - MODIFY `app/test/jex_animated_icon_test.dart` — replace the 32 dp optical enlargement expectation with the 26 dp Home viewport contract; test tall bolt proportions, interior highlight containment, peer centering, unclipped rendering, and keep existing internal-energy continuity/lifecycle tests.
+  - MODIFY `app/test/widget_test.dart` — update Home source assertions to require the standard 26 dp Voltage viewport and no 32 dp exception.
+  - MODIFY `tests/repository/test_je_app_workflow_contract.py` — update the repository-side raster contract to enforce the new 26 dp/tall-glyph acceptance instead of the retired 32 dp enlargement.
+  - MODIFY `app/test/goldens/home_status_icons_dark.png` — regenerate from actual Flutter-rendered Home icon fixture in dark theme.
+  - MODIFY `app/test/goldens/home_status_icons_light.png` — regenerate from actual Flutter-rendered Home icon fixture in light theme.
+  - MODIFY `docs/design/DESIGN_NOTES.md` — mark the 32 dp optical-fit choice superseded by the owner comparison and record the restored 26 dp legacy Voltage appearance.
+  - MODIFY `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` — maintain task lifecycle and validation/release provenance.
+- Dependencies and preconditions: current Flutter application and existing 26 dp peer metrics; the live painter currently uses a broad solid bolt without the former inner-core highlight, while Home overrides only Voltage to 32 dp. GitHub Validation Only uses Flutter 3.47.2 / Dart 3.13.2 and runs the full Flutter plus repository/documentation gates.
+- Product and safety invariants: keep the 38 × 38 dp tile and 45 dp metric row unchanged; preserve 5V red / 9V green / 12V blue semantics; keep the existing internal energy pulse clipped inside the stationary bolt; preserve connected/known-value gating, 1000 ms voltage loop, reduced-motion handling, disconnect stop/reset, cache/lifecycle/disposal, and theme contrast. All six other Home icons, Bluetooth, Settings, BLE/P1, telemetry truth, controls, Firmware, OTA, security, identity, permissions, signing, and release gates remain unchanged.
+- Acceptance criteria:
+  1. Home Voltage is rendered at 26 × 26 dp, same as all six Home peer metrics, inside the unchanged 38 × 38 dp tile and 45 dp row.
+  2. Bolt path is tall and slender, matching the older APK's silhouette rather than the latest broad/short shape; its inner-core relief remains fully inside the outer bolt and is visibly distinct in dark/light goldens.
+  3. Voltage foreground is centered and unclipped; raster and golden checks do not require it to be larger than the peer median.
+  4. Dark/light Home icon-family PNGs are generated from actual Flutter rendering, not manually scaled/redrawn.
+  5. Existing voltage colors, internal-energy pulse continuity, connected/unknown/disconnected behavior, reduced-motion gates, controller lifecycle and all non-Voltage icon contracts pass.
+  6. Unified Validation Only reaches terminal SUCCESS on the exact final source SHA: locked dependencies, read-only formatter, analyzer, full Flutter tests, repository/task-slot tests and Markdown links.
+  7. After source closeout, create a fresh linked V2 signed-release task; automatic validated metadata handoff must build, sign, publish and verify the APK and matching source ZIP on the existing `jexfyz-latest` Release.
+  8. Keep actual installed Android/OEM screenshot status as VISUAL NOT VERIFIED until an actual package-installed device capture is reviewed.
+- Required verification: use Flutter test/golden capture in `app/`; run `dart format --output=none --set-exit-if-changed lib test`, `flutter analyze --no-fatal-infos`, and full `flutter test`; require the unified Validation Only workflow to pass Flutter, repository/task-slot and Markdown checks on one exact SHA; then verify signed APK, official V1/V2/V3 signer, source ZIP parity, Release tag/source parity and downloaded asset digests.
+- Exclusions: no `app/lib/main.dart`, BLE/GATT/P1/session/command/ACK/telemetry/persistence, Android/native/Firmware/OTA/security/identity, dependencies/lockfile, Firebase, Android permissions, app ID/version, approved production/product image assets, signing material or identity, workflow definitions, release tooling, device/serial/GPIO/flashing or physical operations. No LOGOS S10 change.
+- Stop conditions: stop if a required correction crosses an excluded path, changes behavior/state/telemetry/security/safety semantics, or cannot be rendered deterministically by Flutter tests. Do not weaken any existing guard or test to force acceptance.
+- Rollback/containment: keep every implementation and test change inside the exact allowlist. Revert only the smallest failed geometry/painter change if another icon regresses; retain immutable failed CI evidence and repeat checks after an in-scope correction.
+- Cross-repository findings: NOT APPLICABLE — JE X FYZ only; LOGOS S10 remains untouched.
+
+### BUILD_APP_TASK — NONE
+- Status: `NONE`
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
