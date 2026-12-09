@@ -2381,5 +2381,3 @@ class _JexIconPainter extends CustomPainter {
       oldDelegate.lightSurfaceColor != lightSurfaceColor ||
       oldDelegate.lightOutlineColor != lightOutlineColor;
 }
-Formatted 1 file (1 changed) in 0.03 seconds.
-===== 
