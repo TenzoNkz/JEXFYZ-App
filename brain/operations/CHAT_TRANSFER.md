@@ -2002,7 +2002,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 ### BUILD_APP_TASK — JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 — signed GitHub Release of the handcrafted JEX Signal icon engine
 
 - Status: READY_FOR_BUILD_COMMAND
-- Handoff note: the first metadata validation rejected the status-row identity because its task ID lacked Markdown code delimiters; this corrective handoff writes the exact backticked task ID in both metadata records. Source validation remains pinned to ff0fa9225ce32b0f607562367f197ed21197beef.
+- Handoff note: metadata preflight caught two task-record defects (missing task-ID code delimiters and a leftover NONE placeholder tail). Both were corrected in this active packet and the status row; one READY_FOR_BUILD_COMMAND status remains. Source validation remains pinned to ff0fa9225ce32b0f607562367f197ed21197beef.
 - Linked Code Work Package: JE-APP-HANDCRAFTED-ICON-ENGINE-009 — COMPLETED.
 - Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
@@ -2021,7 +2021,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - MAX_REPAIR_CYCLES: UNBOUNDED
 - REPAIR_RETRY_ENABLED: NO
 - REPAIR_COMMIT_MARKER: JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001-REPAIR
-- Failing step record: NONE — source, documentation and Flutter validation all passed; no build failure has occurred yet.
+- Failing step record: NONE
 - Trigger workflow: .github/workflows/jexfyz-app-build-trigger.yml — use the existing guarded automatic signed-release workflow after this task handoff passes the unified Validation Only workflow. No owner-created issue, manual dispatch, copied SHA or alternate release mechanism.
 - Initial task invariant: READY_FOR_BUILD_COMMAND; V2 ACTIVE; REPAIR_CYCLES_USED=0; REPAIR_RETRY_ENABLED=NO; Failing step record=NONE. The automatic workflow must verify current main ancestry and exact-SHA Source/Documentation Validation before building.
 - V2 authority: use the existing frozen APP_REPAIR_DOMAIN_V2 classifier independently enforced by scripts/check_task_slots.py and the signed Build App workflow. Do not modify the classifier, preflight, validation paths, owner/task/SHA gates, immutable action pins, least-privilege permissions or Release-integrity checks.
@@ -2031,7 +2031,6 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Required provenance: unified Validation Only run/job 48260167239 / 148151745927 has terminal SUCCESS on exact SHA ff0fa9225ce32b0f607562367f197ed21197beef; Flutter 3.47.2 / Dart 3.13.2; locked dependencies SUCCESS; formatter SUCCESS; analyzer SUCCESS; full Flutter tests 381/381 PASS; 131/131 repository Python tests PASS; 151 tracked Markdown files checked with no broken local links or heading fragments. Source and Documentation checks are the same unified run/job and exact SHA.
 - Visual evidence boundary: source-level Flutter goldens are reviewed; actual installed Android/OEM screenshot, owner-device installation, BLE/cooler runtime, OTA, Firmware and physical/electrical/thermal testing are NOT VERIFIED and are not implied by this signed APK task.
 
-- Status: `NONE`
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
