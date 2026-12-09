@@ -1848,7 +1848,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Stop conditions: halt only for genuine external/owner-controlled signing credentials, service/network/runner/permission or safety blockers, or a change required outside V2. Do not weaken checks or bypass signer verification.
 - Device evidence: installed Android/OEM visual verification remains VISUAL NOT VERIFIED until an actual installed package capture is supplied and reviewed.
 
-- REPAIR_CYCLES_USED: 0
+
 - Validation coverage: unified Validation Only run/job 48227026716/148041193197 includes locked dependencies, read-only formatter, analyzer, full Flutter tests, repository/task-slot checks and Markdown validation.
 - Authorization note: the owner explicitly approved the full Voltage restoration and signed build in this conversation on 2026-12-09; automatic publication is permitted only after all build, QC, signing and downloaded asset integrity gates pass.
 - Repair policy note: use only the existing frozen APP_REPAIR_DOMAIN_V2 allow/deny policy in the task-slot checker and signed Build App workflow. Preserve protected exclusions; never make an unchanged or blind retry.
