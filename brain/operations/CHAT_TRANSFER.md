@@ -25,6 +25,7 @@
   - MODIFY `app/test/jex_animated_icon_test.dart`
   - MODIFY `app/test/jex_design_tokens_test.dart`
   - MODIFY `app/test/widget_test.dart`
+  - MODIFY `tests/repository/test_je_app_workflow_contract.py` — keep the repository-wide JEX Signal contract aligned to centralized Home metric dimensions.
   - MODIFY `app/test/goldens/home_status_icons_dark.png` (actual Flutter-rendered output only)
   - MODIFY `app/test/goldens/home_status_icons_light.png` (actual Flutter-rendered output only)
   - MODIFY `docs/design/DESIGN_NOTES.md`

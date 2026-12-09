@@ -1594,7 +1594,9 @@ class JexSignalIconSystemContractTests(unittest.TestCase):
         control_source = (root / "app" / "lib" / "dashboard_control_components.dart").read_text(encoding="utf-8")
         self.assertIn("JexStatusIconTile(", home_source)
         self.assertIn("JexStatusIconTile(", control_source)
-        self.assertIn("double iconSize = 26,", home_source)
+        self.assertIn("double iconSize = JexLayoutTokens.homeMetricIconGlyphSize,", home_source)
+        self.assertIn("size: JexLayoutTokens.homeMetricIconFrameSize", home_source)
+        self.assertIn("width: JexLayoutTokens.homeMetricIconColumnWidth", home_source)
         self.assertIn("animatedKind: JexAnimatedIconKind.battery,\n                                continuousLoop: true", home_source)
         self.assertIn("animatedKind: JexAnimatedIconKind.hotside,\n                                continuousLoop: true", home_source)
 

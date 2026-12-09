@@ -6,6 +6,7 @@ Last reconciled: 2026-12-09 (Asia/Jakarta). Authority: JE Master Policy / DEC-JE
 
 - **Owner interaction:** one JE conversation. Discussion, implementation, validation, build, release and repair are internal stages, not separate chat lanes.
 - **Current process refactor:** unify Flutter, repository/task-slot and Markdown checks into one Validation Only workflow; automatically start the existing guarded signed Release when a successful validation event contains an active task handoff. No owner issue or pasted SHA.
+- **Historical task reference:** `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` preceded the current Home icon-size request; its source changes remain part of the released App history.
 - **Current Home status-icon task:** `JE-APP-HOME-STATUS-ICON-SCALE-011` is IN_PROGRESS. Approved target: 30 dp glyph in a 42 dp frame, 45 dp icon column/row and unchanged 6 dp text gap. Exact source/test/memory allowlist and acceptance are in `brain/operations/CHAT_TRANSFER.md`.
 - **Build App internal task slot:** NONE until the current approved App task is accepted. After a task is deliberately linked in checkpoint/status, a successful unified Validation Only workflow automatically starts the signed pipeline. Do not create manual owner trigger issues.
 - **Previous Voltage peer-size/recertification work:** source raster parity was validated at 20×21 dp against a 20.5×20 dp peer median; 374/374 Flutter tests and paired exact-SHA validations passed on source SHA `f457549fcd4285b61c7317d1f6aae324d7aef8a3`.

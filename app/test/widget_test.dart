@@ -3174,8 +3174,9 @@ void main() {
     expect(homeEnd, greaterThan(homeStart));
     final metric = homeSource.substring(homeStart, homeEnd);
     expect(metric, contains('JexStatusIconTile('));
-    expect(metric, contains('size: 38'));
-    expect(metric, contains('double iconSize = 26'));
+    expect(metric, contains('size: JexLayoutTokens.homeMetricIconFrameSize'));
+    expect(metric, contains('double iconSize = JexLayoutTokens.homeMetricIconGlyphSize'));
+    expect(metric, contains('width: JexLayoutTokens.homeMetricIconColumnWidth'));
     expect(metric, contains('size: iconSize'));
     expect(homeSource, contains('JexLayoutTokens.homeMetricRowHeight'));
     expect(JexLayoutTokens.homeMetricRowHeight, 45.0);

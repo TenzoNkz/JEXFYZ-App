@@ -25,7 +25,7 @@ The owner supplied a Home screenshot and requested: “Perbaiki Ikonnya kurang b
 - Repository / branch: `TenzoNkz/JEXFYZ-App` / `main`.
 - Pre-repair source SHA / tree: `37afd60deaf4bbba90beebce67bc366dc866fb13` / `fef151e0a910e9789d2fa3bbc855a580ed2ddc58`.
 - Latest signed App version: `1.0.0+3`; screenshot package lineage is not independently embedded in the capture.
-- Exact affected paths: Home builder/tokens, direct Flutter tests, Dark/Light Home goldens, design notes and project task/memory files in the active Code Work Package.
+- Exact affected paths: Home builder/tokens, Flutter tests, repository JEX Signal contract test, Dark/Light Home goldens, design notes and project task/memory files in the active Code Work Package.
 - Related task: `JE-APP-HOME-STATUS-ICON-SCALE-011`.
 
 ## Reproduction and evidence
