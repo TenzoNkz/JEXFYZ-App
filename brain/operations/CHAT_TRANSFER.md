@@ -2002,6 +2002,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 ### BUILD_APP_TASK — JE-APP-HANDCRAFTED-ICON-ENGINE-009-RELEASE-001 — signed GitHub Release of the handcrafted JEX Signal icon engine
 
 - Status: READY_FOR_BUILD_COMMAND
+- Handoff note: the first metadata validation rejected the status-row identity because its task ID lacked Markdown code delimiters; this corrective handoff writes the exact backticked task ID in both metadata records. Source validation remains pinned to ff0fa9225ce32b0f607562367f197ed21197beef.
 - Linked Code Work Package: JE-APP-HANDCRAFTED-ICON-ENGINE-009 — COMPLETED.
 - Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
