@@ -136,7 +136,7 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 
 ### CODE_WORK_PACKAGE — JE-APP-SIGNAL-ICON-SYSTEM-REWORK-008 — Full JEX Signal icon and motion-system redesign
 
-- Status: IN_PROGRESS
+- Status: COMPLETED
 - Owner authorization: Direct owner instruction in this conversation on 2026-12-09 — full rework / rebuild of all icons and animations after review of the installed-app screenshot.
 - Objective: Replace the inconsistent mixed-style device/status glyphs with one cohesive, modern, professional JEX Signal icon language across all ten `JexAnimatedIconKind` values. Redesign every glyph geometry, its active/inactive presentation and its telemetry-driven animation while preserving the current application/device state contract.
 - Execution baseline: automatically use the latest live `main` and exact target-file contents; never request or require owner-provided SHA/blob identifiers.
@@ -178,6 +178,18 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 - Rollback/containment: keep all changes inside this exact allowlist; retain current verified release until the new APK/source pair passes all publisher integrity checks. Revert only the failed glyph/tile change if it contaminates another component, then repeat full validation.
 - Cross-repository findings: NOT APPLICABLE — JE X FYZ only; LOGOS S10 remains untouched.
 
+
+- Final implementation source commit: `5630ab4e2decf586054917db341b40a93c8c0750`; exact recursive tree SHA: `9e48f465056747f908ceb0b41fc9b074f1730ea4`.
+- Unified Validation Only run/job/result: `48248710022/148113487206/SUCCESS`; terminal workflow run completed on the exact source SHA `5630ab4e2decf586054917db341b40a93c8c0750`.
+- Validated gates: Flutter 3.47.2 / Dart 3.13.2; locked dependencies, read-only formatter, analyzer, full Flutter test suite, all repository/task-slot tests and Markdown link checks — all SUCCESS.
+- Full ten-kind JEX Signal family: Battery, Hotside Thermometer, Voltage bolt/filament, Adaptive directional loop, Peltier crystal, three-blade Fan, Speed gauge/needle, LED lens, Bluetooth rune and Generic mark. All use the 24-unit vector design language with consistent rounded strokes, clean inactive poses and telemetry/state-gated activity.
+- Shared `JexStatusIconTile` now provides one visual frame for the seven Home metrics (38 dp, 26 dp glyph) and output switch rows (42 dp, 22 dp glyph); neutral dark/light treatment, proportional corner radius and accent edge are shared.
+- Home Battery and Hotside thermal motion is enabled only while connected with valid telemetry; Voltage retains 5V/9V/12V colors and clipped internal pulse; Adaptive/LED are confirmed-state gated; Peltier frost remains visual-only and voltage-level derived; Fan keeps voltage/PWM rotation retargeting, phase continuity and coast; Speed follows smoothed confirmed PWM and has no autonomous loop.
+- Actual rendered Home raster, 26 dp viewport: Battery `24×12 dp`, Hotside `12×24 dp`, Voltage `20×25 dp`, Adaptive `20×24 dp`, Peltier `26×22 dp`, Fan `24×22 dp`, Speed `22×13 dp`; dark and light themes match. The complete ten-kind icon atlas dark/light goldens and Home icon-family dark/light goldens pass Flutter pixel comparison.
+- Regression suite includes all-kind raster/atlas rendering, size/centering/clipping, unknown/disconnected/off poses, telemetry cadence policy, voltage pulse containment and wrap continuity, fan phase continuity/coast, rapid value retarget, reduced-motion, widget lifecycle/disconnect, shared frame geometry/theme and output-switch semantics/accessibility.
+- Static Phosphor action-glyph API remains compatible; BLE/GATT/P1/session/ACK/telemetry, firmware, OTA, security, permissions, app identity, Firebase, signing and product imagery are unchanged.
+- The failed early Validation Only attempts were corrected in-scope: read-only formatter mismatches were fixed, the Speed source-contract now reads its owning `dashboard_control_tabs.dart`, and formatter diagnostic footer fragments were removed. The final exact-SHA run `48248710022/148113487206` is terminal SUCCESS.
+- Installed Android/OEM screenshot remains **VISUAL NOT VERIFIED** until the new package is installed on a physical device and a fresh capture is reviewed.
 
 ### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 — Signed GitHub Release for Home Voltage 32 dp optical-fit correction
 
@@ -1907,8 +1919,37 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Publisher verified the complete signed payload, reconfirmed current main, published both assets, re-downloaded both GitHub Release assets, matched downloaded bytes/sizes/digests to build-local payload, verified APK V1/V2/V3 signature and source ZIP integrity. The final `Verify downloaded GitHub Release asset` step is SUCCESS.
 - Signed delivery task is closed. Repair cycles used: 0. Retry: NO. Failing step record: NONE.
 - Remaining evidence boundary: actual package installation and Android/OEM screenshot verification are still **VISUAL NOT VERIFIED** until a real device capture is supplied and reviewed.
-### BUILD_APP_TASK — NONE
-- Status: `NONE`
+### BUILD_APP_TASK — JE-APP-SIGNAL-ICON-SYSTEM-REWORK-008-RELEASE-001 — Signed Release for JEX Signal icon and motion-system rework
+
+- Status: READY_FOR_BUILD_COMMAND
+- Autonomous completion: one validated metadata activation authorizes the full signed Android App build, QC, V1/V2/V3 signing, signature checks, corresponding source ZIP, publication and downloaded asset verification on the existing JE X FYZ GitHub Release. Continue repairable in-domain failures through the guarded V2 repair loop without asking the owner for another trigger.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: 5630ab4e2decf586054917db341b40a93c8c0750
+- Exact recursive source tree SHA: 9e48f465056747f908ceb0b41fc9b074f1730ea4
+- Source Validation run/job/result: 48248710022 / 148113487206 / SUCCESS
+- Source Validation exact SHA: 5630ab4e2decf586054917db341b40a93c8c0750
+- Documentation Validation run/job/result: 48248710022 / 148113487206 / SUCCESS
+- Documentation Validation exact SHA: 5630ab4e2decf586054917db341b40a93c8c0750
+- REPAIR_BASE_SHA: 5630ab4e2decf586054917db341b40a93c8c0750
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-SIGNAL-ICON-SYSTEM-REWORK-008-RELEASE-001
+- Failing step record: NONE
+- Required unified validation evidence: run `48248710022`, job `148113487206`, terminal SUCCESS on exact source SHA `5630ab4e2decf586054917db341b40a93c8c0750`. The same Validation Only run/job includes locked dependency resolution, read-only formatter, analyzer, full Flutter tests, repository/task-slot tests and Markdown validation.
+- Product invariants: preserve the completed JEX Signal rework — ten 24-unit glyphs, consistent rounded stroke language and restrained active motion; Home 26 dp glyphs / 38 dp frames / 45 dp rows; control-row 22 dp glyphs / 42 dp frames. Preserve telemetry truth and state gates, voltage colors, warning/thermal mapping, Peltier visual-only frost mapping, fan voltage/PWM phase-coast behavior, smoothed speed needle, reduced motion and controller lifecycle.
+- Protected invariants: no BLE/GATT/P1, main.dart command/session owner, ACK or telemetry changes; no Firmware, OTA, security, identity, permission/manifest, Firebase, approved product imagery, signing keys/certificates/identity, Android resources, device/serial/GPIO/flashing or physical operations. Use only the already-frozen APP_REPAIR_DOMAIN_V2 policy and preserve its deny-list; never weaken any gate or perform an unchanged retry.
+- Expected Release: update the existing GitHub Release/tag `jexfyz-latest` with exactly `JEXFYZ-release.apk` and matching `JEXFYZ-corresponding-source.zip`, both generated from the exact validated main handoff descendant of source `5630ab4e2decf586054917db341b40a93c8c0750`. No AAB, Play Store, Firebase App Distribution or alternate distribution channel.
+- Publisher verification: prove validated source ancestry and source ZIP commit/tree provenance; verify APK production signer V1/V2/V3; require exactly the two expected Release assets; download both Release assets; compare bytes, sizes and SHA-256 with build-local payloads; verify downloaded APK signature and source ZIP integrity.
+- Repair loop: for a real Build App failure, capture exact run/job/step/root cause; set this same task IN_PROGRESS and retry YES; keep `REPAIR_BASE_SHA` fixed; increment `REPAIR_CYCLES_USED` only for distinct in-domain implementation repair commits; run unified Validation Only on corrected main; after success let the existing signed workflow resume this same task automatically.
+- Stop conditions: halt only for concrete external runner/network/permission/production-signing blockers, or an evidenced requirement outside APP_REPAIR_DOMAIN_V2. Do not bypass signing/security or publish unverified assets.
+- Device evidence: installed Android/OEM visual verification remains VISUAL NOT VERIFIED until an actual package-installed device screenshot is reviewed.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
