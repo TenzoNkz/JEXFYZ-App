@@ -140,47 +140,31 @@ class JexDashboardSwitchRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            width: JexLayoutTokens.dashboardSwitchRowIconSize,
-            height: JexLayoutTokens.dashboardSwitchRowIconSize,
-            decoration: BoxDecoration(
-              color: lightTheme
-                  ? const Color(0xFFE9EBEF)
-                  : (neutralRow
-                        ? scheme.jexElevatedSurface.withValues(alpha: .72)
-                        : (displayedValue
-                              ? accent.withValues(alpha: .12)
-                              : scheme.jexElevatedSurface.withValues(
-                                  alpha: .72,
-                                ))),
-              borderRadius: BorderRadius.circular(
-                JexShapeTokens.dashboardSwitchRowIconRadius,
-              ),
-            ),
-            child: Center(
-              child: animatedKind == null
-                  ? Icon(
-                      icon,
-                      size: 21,
-                      color: displayedValue
-                          ? accent
-                          : scheme.jexMutedForeground,
-                    )
-                  : JexAnimatedIcon(
-                      kind: animatedKind!,
-                      size: 22,
-                      color: animationColor ?? accent,
+          JexStatusIconTile(
+            size: JexLayoutTokens.dashboardSwitchRowIconSize,
+            accent: displayedValue ? (animationColor ?? accent) : scheme.jexMutedForeground,
+            lightTheme: lightTheme,
+            child: animatedKind == null
+                ? Icon(
+                    icon,
+                    size: 21,
+                    color: displayedValue
+                        ? accent
+                        : scheme.jexMutedForeground,
+                  )
+                : JexAnimatedIcon(
+                    kind: animatedKind!,
+                    size: 22,
+                    color: animationColor ?? accent,
+                    connected: connected,
+                    active: jexIconAnimationPermitted(
                       connected: connected,
-                      active: jexIconAnimationPermitted(
-                        connected: connected,
-                        kind: animatedKind!,
-                        stateActive: displayedValue,
-                      ),
-                      level: animationLevel,
-                      voltageLevel: voltageLevel,
+                      kind: animatedKind!,
+                      stateActive: displayedValue,
                     ),
-            ),
+                    level: animationLevel,
+                    voltageLevel: voltageLevel,
+                  ),
           ),
           const SizedBox(
             width: JexSpacingTokens.dashboardSwitchRowIconLabelGap,

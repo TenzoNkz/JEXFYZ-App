@@ -149,7 +149,7 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                 color: jexThermalBatteryColor(batteryValue),
                                 icon: PhosphorIconsRegular.batteryHigh,
                                 animatedKind: JexAnimatedIconKind.battery,
-                                continuousLoop: false,
+                                continuousLoop: true,
                                 level: jexThermalBatteryLevel(batteryValue),
                                 warning: jexThermalBatteryFireActive(
                                   batteryValue,
@@ -165,7 +165,7 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                 ),
                                 icon: PhosphorIconsRegular.thermometer,
                                 animatedKind: JexAnimatedIconKind.hotside,
-                                continuousLoop: false,
+                                continuousLoop: true,
                                 level: jexTemperatureIndicatorLevel(
                                   hotValue,
                                   minC: 30,
@@ -335,17 +335,10 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                     width: 41,
                     height: 41,
                     child: Center(
-                      child: Container(
-                        width: 38,
-                        height: 38,
-                        decoration: BoxDecoration(
-                          color: indicatorFill,
-                          borderRadius: BorderRadius.circular(9),
-                          border: Border.all(
-                            color: indicatorBorder,
-                            width: homeDark ? 1.1 : 1.25,
-                          ),
-                        ),
+                      child: JexStatusIconTile(
+                        size: 38,
+                        accent: indicatorColor,
+                        lightTheme: !homeDark,
                         child: animatedKind == null
                             ? JexAnimatedGlyph(
                                 icon: icon,
@@ -362,8 +355,6 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
                                     theme.colorScheme.jexMutedForeground,
                                 connected: connected,
                                 continuousLoop: continuousLoop,
-                                // Keep the painter's real sensor/output state separate
-                                // from whether its optional autonomous phase loop is enabled.
                                 active:
                                     connected && (animationActive ?? active),
                                 valueKnown:
