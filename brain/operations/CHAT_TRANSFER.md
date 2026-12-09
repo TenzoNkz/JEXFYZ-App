@@ -1776,7 +1776,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007 — Restore legacy tall Voltage glyph and red inner relief
 
-- Status: IN_PROGRESS
+- Status: COMPLETED
 - Owner authorization: Direct owner approval in this conversation on 2026-12-09 after comparing the newest APK screenshot against the prior APK reference and approving restoration of the prior tall/slender bolt, internal red highlight/relief, and 26 dp Home viewport.
 - Objective: Make the Home Voltage icon visually match the prior APK reference (image 2), rather than the current APK appearance (image 1). Restore the tall, narrow lightning-bolt silhouette and its inset red/pink highlight treatment at the original 26 × 26 dp production viewport.
 - Execution baseline: use the latest live `main` and exact current target contents automatically. Do not request or require owner-provided Base SHA, Tree SHA, commit SHA, or blob identifiers.
@@ -1808,8 +1808,46 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Rollback/containment: keep every implementation and test change inside the exact allowlist. Revert only the smallest failed geometry/painter change if another icon regresses; retain immutable failed CI evidence and repeat checks after an in-scope correction.
 - Cross-repository findings: NOT APPLICABLE — JE X FYZ only; LOGOS S10 remains untouched.
 
-### BUILD_APP_TASK — NONE
-- Status: `NONE`
+- Final source commit: `be19c10f7a326ed3fdf5340e60a5a1b411f16910`; recursive source tree: `b45369fb5f269ec2d4eff8fc91a42bbdb3ba8e5a`.
+- Unified Validation Only: run `48227026716`, job `148041193197`, terminal **SUCCESS** on the exact source SHA above. The combined event passed locked dependencies, Dart formatter (read-only), Flutter analyzer, the full Flutter test suite, repository/task-slot checks and Markdown link validation.
+- Raster result at the production 26 dp viewport: Voltage foreground `18.00 × 24.00 dp` in both dark and light themes; six-peer median `20.50 × 20.00 dp`; ratios `0.8780 × 1.2000`. Foreground stays centered and unclipped inside the unchanged 38 dp tile and 45 dp row.
+- Dark/light Home icon-family PNGs were captured from Flutter's actual `matchesGoldenFile` image bytes and committed as `app/test/goldens/home_status_icons_dark.png` and `home_status_icons_light.png`. Both goldens now pass exact pixel comparison.
+- Geometry and inner-relief tests, current internal-energy pulse continuity/containment, existing motion-state and all non-Voltage icon tests passed. Source-level changes did not alter BLE/P1 or the six peer icons.
+- Source implementation was merged to main through the following task-owned commits: `42b7ce5458fa7a5f80ec93e4ef2f011d037ab424`, `f306f3f85fa13a418523a7b3b684b65a3209d4b2`, `9fa1e410bca5ce65395a7f3d17f42c2ccb0a90a3`, `52b7da7f212ac8c0b7313d871a228483cb9a1b3c`, `970a07d8330d36b3791631b06ccf06bacdd9141f`, `5e9b4be2d21f68b40c5ef05ba5b49c819d679749`, and final visual/test/golden commit `be19c10f7a326ed3fdf5340e60a5a1b411f16910`.
+- Final test correction and golden regeneration did not change production behavior or touch any excluded path.
+- Installed Android/OEM screenshot remains **VISUAL NOT VERIFIED** pending an actual package-installed device capture.
+
+### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007-RELEASE-001 — Signed Release for restored legacy Voltage glyph
+
+- Status: READY_FOR_BUILD_COMMAND
+- Autonomous completion: one task activation authorizes the full signed Android App build, QC, signer checks, corresponding source ZIP generation, publication and downloaded asset verification on the existing JE X FYZ GitHub Release. Continue all repairable in-domain failures through the V2 repair loop without requesting a new owner trigger.
+- Owner authorization: DEC-BRAIN-024 — signed GitHub Release is pre-authorized after every validation, build, QC, signing, archive and download integrity gate succeeds. The owner explicitly approved the full Voltage restoration and build in this conversation on 2026-12-09.
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: be19c10f7a326ed3fdf5340e60a5a1b411f16910
+- Exact recursive source tree SHA: b45369fb5f269ec2d4eff8fc91a42bbdb3ba8e5a
+- Source Validation run/job/result: 48227026716 / 148041193197 / SUCCESS.
+- Source Validation exact SHA: be19c10f7a326ed3fdf5340e60a5a1b411f16910
+- Documentation Validation run/job/result: 48227026716 / 148041193197 / SUCCESS — unified Validation Only also includes repository/task-slot checks and Markdown validation.
+- Documentation Validation exact SHA: be19c10f7a326ed3fdf5340e60a5a1b411f16910
+- Initial repair base SHA (REPAIR_BASE_SHA): be19c10f7a326ed3fdf5340e60a5a1b411f16910
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — correct evidence-backed App build, validation, signed workflow, QC or Release failures without changing the approved restoration scope or weakening any gate.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2 — use the already-defined, frozen V2 allow/deny policy in both task-slot checker and signed Build App workflow. Only minimum evidence-backed App implementation/test, Android/Gradle build configuration, build scripts, validation/build workflow, repository contract checks and required task/status provenance changes inside the fixed V2 domain are permitted.
+- MAX_REPAIR_CYCLES: UNBOUNDED — only under this DEC-BRAIN-024 continuous signed Release task; never perform blind or unchanged retries.
+- REPAIR_RETRY_ENABLED: NO — initial READY state.
+- REPAIR_COMMIT_MARKER: JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007-RELEASE-001
+- Failing step record: NONE — no Build App failure has occurred for this task.
+- Task/status invariant: this packet and the `BUILD_APP_TASK` row in `brain/operations/00_WORK_STATUS.md` use the exact same task ID and `READY_FOR_BUILD_COMMAND` status. The signed workflow derives task ID and validated source ancestry internally; no owner issue or SHA handoff is required.
+- Scope and invariants: preserve Home Voltage's restored 26 dp tall/slender red bolt with inset relief and the unchanged 38 dp tile/45 dp row; maintain all six peer icons, BLE/P1, controls, state/animation safety, app identity, permissions, Firebase and signer identity. No Firmware, OTA, physical-device, serial/GPIO/flashing, protected security, identity, permission, key/certificate or approved production asset edits.
+- Required validation/build gates: unified exact-SHA Validation Only SUCCESS; Java 17, Flutter 3.47.2/Dart 3.13.2, Gradle 9.3.1; locked dependency resolution; security/architecture audit; formatter; analyzer; full Flutter tests; Android unit/build checks; official production signing and APK V1/V2/V3 signature verification.
+- Expected release: update the existing GitHub Release/tag `jexfyz-latest` with exactly `JEXFYZ-release.apk` and matching `JEXFYZ-corresponding-source.zip`, both from the same validated source commit be19c10f7a326ed3fdf5340e60a5a1b411f16910. No AAB, Play Store, Firebase App Distribution or alternate distribution channel.
+- Required publisher verification: compare archive commit/tree provenance to the exact validated source; verify source ZIP contents/integrity; verify Release tag/source SHA parity; require exactly the two expected assets; download both Release assets and match bytes, sizes and SHA-256 to build-local payload; verify the downloaded APK signature and source ZIP archive integrity.
+- Repair protocol: upon an actual failed Build App run, capture exact run/job/step and root cause, set this task IN_PROGRESS and retry YES, retain REPAIR_BASE_SHA, increment REPAIR_CYCLES_USED only for implementation-bearing repair commits, validate all changed commits under frozen V2 guards, run the unified Validation Only workflow on the corrected main head, and allow successful validation to resume this same release task automatically.
+- Stop conditions: halt only for genuine external/owner-controlled signing credentials, service/network/runner/permission or safety blockers, or a change required outside V2. Do not weaken checks or bypass signer verification.
+- Device evidence: installed Android/OEM visual verification remains VISUAL NOT VERIFIED until an actual installed package capture is supplied and reviewed.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
