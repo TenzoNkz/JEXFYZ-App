@@ -1492,6 +1492,7 @@ class _JexIconPainter extends CustomPainter {
     Color track,
     double phase,
     double activity,
+    Color ink,
   ) {
     final center = Offset(s * .50, s * .50);
     final radius = s * .325;
@@ -1532,6 +1533,7 @@ class _JexIconPainter extends CustomPainter {
     Color tint,
     Color track,
     double activity,
+    Color ink,
   ) {
     final stroke = _line(tint, s * .070);
     final branchStroke = _line(
@@ -1567,6 +1569,7 @@ class _JexIconPainter extends CustomPainter {
     double frostPower,
     double particleCount,
     double activity,
+    Color ink,
   ) {
     final center = Offset(s * .50, s * .50);
     final rotation = activity > .005 ? math.sin(phase * math.pi * 2) * .035 : 0.0;
@@ -1579,6 +1582,7 @@ class _JexIconPainter extends CustomPainter {
       tint,
       track,
       frostPower,
+      ink,
     );
     if (activity <= .005 || frostPower <= .005) return;
     final count = particleCount.round().clamp(2, 6).toInt();
@@ -1677,6 +1681,7 @@ class _JexIconPainter extends CustomPainter {
     double value,
     bool known,
     double opacity,
+    Color ink,
   ) {
     final center = Offset(s * .50, s * .61);
     final radius = s * .355;
@@ -1949,6 +1954,7 @@ class _JexIconPainter extends CustomPainter {
           track,
           phase,
           activityStrength,
+          ink,
         );
         break;
       case JexAnimatedIconKind.peltier:
@@ -1961,6 +1967,7 @@ class _JexIconPainter extends CustomPainter {
           frostPower,
           frostCount,
           activityStrength,
+          ink,
         );
         break;
       case JexAnimatedIconKind.fan:
@@ -1983,6 +1990,7 @@ class _JexIconPainter extends CustomPainter {
           levelSafe,
           valueKnown,
           active ? strength : .72,
+          ink,
         );
         break;
       case JexAnimatedIconKind.led:

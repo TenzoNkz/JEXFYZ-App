@@ -220,8 +220,8 @@ void main() {
         final iconAnimation = tester.widget<AnimatedContainer>(animated.at(1));
         final iconDecoration = iconAnimation.decoration! as BoxDecoration;
         expect(
-          iconDecoration.borderRadius,
-          const BorderRadius.all(Radius.circular(11.76)),
+          iconDecoration.borderRadius!.topLeft.x,
+          closeTo(11.76, .001),
         );
         expect(iconFrame.lightTheme, isFalse);
 

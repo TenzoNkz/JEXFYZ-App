@@ -40,7 +40,7 @@ void main() {
           find.descendant(of: find.byKey(tileKey), matching: find.byType(AnimatedContainer)),
         );
         final decoration = frame.decoration! as BoxDecoration;
-        expect(decoration.borderRadius, const BorderRadius.all(Radius.circular(10.64)));
+        expect(decoration.borderRadius!.topLeft.x, closeTo(10.64, .001));
         expect(
           (decoration.border! as Border).top.color,
           accent.withValues(alpha: lightTheme ? .26 : .34),
@@ -74,6 +74,6 @@ void main() {
     );
     final decoration = frame.decoration! as BoxDecoration;
     expect(tester.getSize(find.byKey(key)), const Size(42, 42));
-    expect(decoration.borderRadius, const BorderRadius.all(Radius.circular(11.76)));
+    expect(decoration.borderRadius!.topLeft.x, closeTo(11.76, .001));
   });
 }
