@@ -1,6 +1,6 @@
 ## Owner-directed restoration to screenshot 2 / legacy Home icon visuals — 2026-12-09
 
-**Status: IMPLEMENTATION IN PROGRESS.** The owner explicitly rejected the handcrafted ten-kind icon-engine appearance in the installed application and supplied a two-image comparison. Screenshot 2 is the required visual target; restore the earlier JEX Signal painter construction rather than inventing another icon design.
+**Status: RESTORATION IMPLEMENTED; source-level validation and Flutter golden review passed.** The owner explicitly rejected the handcrafted ten-kind icon-engine appearance in the installed application and supplied a two-image comparison. Screenshot 2 is the required visual target; the earlier JEX Signal painter construction has been restored without rolling back the application.
 
 - Historical source reference: commit `f457549fcd4285b61c7317d1f6aae324d7aef8a3`; retain its legacy `_JexIconPainter` case geometry and helpers while preserving the current state/controller prefix and public `JexAnimatedIcon` API.
 - Home Settings must use the earlier static Phosphor outline gear again. The handcrafted Settings painter is no longer the Home icon target. Phosphor remains an existing dependency and may continue to serve other static action icons.
@@ -11,7 +11,7 @@
 - This owner direction supersedes the visual intent of `JE-APP-HANDCRAFTED-ICON-ENGINE-009`; task 009 and its signed Release remain immutable completed history. The restoration is a distinct implementation/build task.
 ## Second-pass handcrafted JEX Signal icon reconstruction — 2026-12-09
 
-**Status: IMPLEMENTATION IN PROGRESS.** The owner rejected the installed-app appearance after the first ten-kind custom-painter refresh. This is a new quality pass, not a duplicate of the completed JEX Signal task or a library swap.
+**Status: SUPERSEDED BY THE OWNER-DIRECTED SCREENSHOT-2 RESTORATION ABOVE.** The owner rejected this handcrafted visual direction after installed-app comparison. Keep this section as historical design context only; its Home-specific shape and Settings-cog requirements are no longer approved.
 
 - The seven Home metrics must be individually authored vector constructions on the existing 24-unit canvas: segmented thermal battery pack, industrial thermocouple/probe, layered tall Voltage bolt with internal energy, directional adaptive flow controller, split-plate thermoelectric module, three-blade rotor, and graduated tachometer.
 - LED, Bluetooth, and generic signal glyphs remain part of the same ten-kind manual family. The Home Settings gear is also a bespoke Canvas glyph. The Home metric/settings surface must not use Phosphor/Material/Lucide/Font Awesome/other icon-font glyphs as fallback symbols.
@@ -25,7 +25,7 @@
 
 ## Owner-approved JEX Signal icon and motion-system rework — 2026-12-09
 
-**Status: SOURCE VALIDATED AND SIGNED RELEASE PUBLISHED.** The exact-SHA unified Validation Only passed and the signed APK/source ZIP are published on `jexfyz-latest`; physical Android/OEM screenshot review remains VISUAL NOT VERIFIED. The owner reported that the Voltage-only restoration still looked unchanged in the supplied installed-app screenshot and explicitly requested a full rework of every icon and animation.
+**Status: HISTORICAL RELEASE 009 PRESERVED; HOME VISUAL DIRECTION SUPERSEDED.** The signed APK/source ZIP remain immutable on `jexfyz-latest`, but the owner later rejected this handcrafted icon appearance in the installed app and selected screenshot 2 as the approved Home visual target. The separate restoration now uses the historical painter geometry while retaining the current animation/state layer. Android/OEM screenshot acceptance of the restored build remains VISUAL NOT VERIFIED.
 
 ### Visual language
 
