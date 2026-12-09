@@ -378,7 +378,9 @@ Future<void> _emitHomeGoldenCapture(WidgetTester tester, String theme) async {
     final encoded = base64Encode(bytes);
     print('JE_HOME_GOLDEN_${theme}_BEGIN');
     for (var offset = 0; offset < encoded.length; offset += 3000) {
-      final end = (offset + 3000).clamp(0, encoded.length);
+      final end = offset + 3000 < encoded.length
+          ? offset + 3000
+          : encoded.length;
       print('JE_HOME_GOLDEN_${theme}_CHUNK_${offset ~/ 3000}:');
       print(encoded.substring(offset, end));
     }
@@ -506,8 +508,8 @@ Widget _homeMetricRasterSurface({
               child: RepaintBoundary(
                 key: const ValueKey<String>('home-metric-raster-boundary'),
                 child: SizedBox(
-                  width: kind == JexAnimatedIconKind.voltage ? 32 : 26,
-                  height: kind == JexAnimatedIconKind.voltage ? 32 : 26,
+                  width: 26,
+                  height: 26,
                   child: glyph,
                 ),
               ),
