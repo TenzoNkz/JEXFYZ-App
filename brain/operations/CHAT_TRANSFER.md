@@ -14,11 +14,12 @@
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-STATUS-ICON-SCALE-011 — Larger and cleaner seven-icon Home status family
 
-- Status: IN_PROGRESS — owner-authorized implementation and regression work is underway; unified validation is pending.
+- Status: COMPLETED — Home status icon sizing/alignment implemented; actual Dark/Light goldens updated; unified Validation Only run `48333636349`, job `148408578974` completed SUCCESS on exact source SHA `870367bb9299aca0774433490df70a9519576b8d`.
+- Source validation provenance: source commit `870367bb9299aca0774433490df70a9519576b8d`; recursive source tree `b9814d1d9ce1312bbfb1f246b8a6f6541099c6d0`; Flutter 3.47.2 / Dart 3.13.2; locked dependencies, formatter, analyzer, full Flutter tests, repository/task-slot and Markdown checks all SUCCESS.
 - Owner authorization reference: direct owner request in this JE conversation on 2026-12-09.
 - Objective: enlarge all seven Home metric glyphs from 26 dp to 30 dp and frames from 38 dp to 42 dp, inside a 45 dp icon column and unchanged 45 dp metric row; preserve the 6 dp frame-to-label gap, glyph silhouettes, accents and state semantics.
 - Execution baseline: use latest live `main` and fetch target files before each write. No owner-supplied SHA, issue or manual workflow identifier is required.
-- Autonomous completion: finish implementation, actual Dark/Light golden capture, in-scope fixes and repeat unified Validation Only until SUCCESS or a concrete blocker remains. Only then create the linked signed Release task.
+- Autonomous completion: implementation and source validation are complete on the exact SHA recorded above. The linked signed Build App task `JE-APP-HOME-STATUS-ICON-SCALE-011-RELEASE-001` now owns official signed APK/source-archive delivery and evidence-backed in-domain App repair under DEC-BRAIN-024.
 - Exact allowed paths and operations:
   - MODIFY `app/lib/dashboard_home_tab.dart`
   - MODIFY `app/lib/jex_design_tokens.dart`
@@ -51,8 +52,8 @@
 - **Normal result:** Code Full validates approved implementation/source tests on exact SHA until clean. Build App owns the existing signed Release pipeline end-to-end and, under the owner-authorized `APP_REPAIR_DOMAIN_V2`, self-repairs any evidenced App-delivery failure across App source/tests, Android/native build, necessary dependencies/toolchain, guarded workflow definitions, repository build scripts/tests and limited task metadata. It revalidates each repair SHA and uses a fresh owner-authored issue until existing `jexfyz-latest` Release plus both downloaded assets verify or a genuine protected/external blocker remains. No separate Debug APK is mandatory.
 - **Previous Code task:** `JE-DEBUG-STATUS-ROW-CONTRACT-TEST-001` is SUPERSEDED_BY `JE-APP-FULL-REBUILD-001`. Its test-only commit and Documentation Validation history are retained. No old task/issue is revived.
 - **Previous Build task:** `JE-DEBUG-APK-LATEST-003` remains terminal BLOCKED; run 47701429020 / job 146246137307 failed preflight step 3, steps 4–17 skipped, zero artifacts. Issues #52/#53/#54 remain consumed immutable history. Do not rerun or reuse them.
-- **Current CODE_WORK_PACKAGE slot:** IN_PROGRESS — JE-APP-HOME-STATUS-ICON-SCALE-011. Enlarge all seven Home metric icons uniformly at 30 dp / 42 dp while retaining 45 dp rows and screenshot-2 painter geometry.
-- **Historical signed tasks:** Voltage and screenshot-2 icon restoration packages remain immutable history; screenshot-2 Release `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001` completed in Build App run `48320913242`. **Current BUILD_APP_TASK slot:** NONE until the new Home status-icon scale package passes unified validation.
+- **Current CODE_WORK_PACKAGE slot:** COMPLETED — `JE-APP-HOME-STATUS-ICON-SCALE-011`; exact source validation succeeded on `870367bb9299aca0774433490df70a9519576b8d`.
+- **Historical signed tasks:** Voltage and screenshot-2 icon restoration packages remain immutable history; screenshot-2 Release `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001` completed in Build App run `48320913242`. **Current BUILD_APP_TASK slot:** READY_FOR_BUILD_COMMAND — `JE-APP-HOME-STATUS-ICON-SCALE-011-RELEASE-001`.
 
 
 ### COMPLETED CODE_WORK_PACKAGE — JE-APP-HOME-VOLTAGE-INNER-ENERGY-005 — Classic Voltage bolt with internal energy flow
@@ -2100,8 +2101,36 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Rollback: revert only the bounded icon painter/Home gear/test/golden/task-note patch if acceptance fails; keep prior signed Release and completed task 009 immutable.
 - Evidence boundary: Flutter-rendered goldens validate source-level geometry only. Device/OEM screenshot acceptance remains VISUAL NOT VERIFIED until the newly published APK is installed and screenshot 2 comparison is reviewed.
 
-### BUILD_APP_TASK — NONE
-- Status: `NONE`
+### BUILD_APP_TASK — JE-APP-HOME-STATUS-ICON-SCALE-011-RELEASE-001 — Signed GitHub Release for enlarged Home status icons
+
+- Status: READY_FOR_BUILD_COMMAND
+- Autonomous completion: execute the complete linked signed Build/Release and V2 repair loop through verified existing Release assets or a genuine blocker. Do not ask the owner for a second prompt for any fixable in-domain failure.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: 870367bb9299aca0774433490df70a9519576b8d
+- Exact recursive source tree SHA: b9814d1d9ce1312bbfb1f246b8a6f6541099c6d0
+- Source Validation run/job/result: 48333636349 / 148408578974 / SUCCESS
+- Source Validation exact SHA: 870367bb9299aca0774433490df70a9519576b8d
+- Documentation Validation run/job/result: 48333636349 / 148408578974 / SUCCESS
+- Documentation Validation exact SHA: 870367bb9299aca0774433490df70a9519576b8d
+- REPAIR_BASE_SHA: 870367bb9299aca0774433490df70a9519576b8d
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-APP-HOME-STATUS-ICON-SCALE-011-RELEASE-001-REPAIR
+- Failing step record: NONE
+
+- Release objective: build the official signed Android APK and matching source archive from the exact validated Home status-icon sizing source; publish only to the existing GitHub Release/tag `jexfyz-latest`.
+- Expected artifacts: exactly `JEXFYZ-release.apk` and `JEXFYZ-corresponding-source.zip`; verify signing certificate V1/V2/V3, application ID `com.horizontalzzz.jexfyz`, App version `1.0.0+3`, source/tree identity, exact tag target, downloaded asset counts, sizes, SHA-256 and byte-for-byte equality.
+- Validation provenance: the unified Validation Only run verifies Flutter 3.47.2 / Dart 3.13.2, locked dependencies, canonical Dart formatting, analyzer, full Flutter tests, all repository Python/task-slot checks and Markdown links on one exact source SHA. Both Source Validation and Documentation Validation fields intentionally refer to this same unified run/job and source SHA.
+- Product scope: seven Home status glyphs at 30 dp within 42 dp frames, 45 dp icon column and 45 dp rows; existing 6 dp label gap preserved. Painter silhouettes, colours, telemetry, connection behavior, animations, Home illustration/layout and other UI remain unchanged.
+- Repair contract: only the fixed `APP_REPAIR_DOMAIN_V2` domain applies; preserve all exclusions for BLE/P1, OTA, Firmware/hardware, App identity, signer, credentials, Android permissions, protected source files and physical/device operations. Repair only evidence-backed App build/QC failures without weakening any gate.
+- Task/status invariant: this packet is the unique active signed Release task; the BUILD_APP_TASK status row must remain `READY_FOR_BUILD_COMMAND — `JE-APP-HOME-STATUS-ICON-SCALE-011-RELEASE-001`` until the build is dispatched, and all task status/source metadata must remain exact.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
