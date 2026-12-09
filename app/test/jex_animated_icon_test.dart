@@ -378,12 +378,15 @@ void main() {
   );
 }
 
-
 class _HomeGoldenCaptureComparator implements GoldenFileComparator {
   _HomeGoldenCaptureComparator(this._delegate, {required this.theme});
 
   final GoldenFileComparator _delegate;
   final String theme;
+
+  @override
+  Uri getTestUri(Uri key, int? version) =>
+      _delegate.getTestUri(key, version);
 
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
@@ -466,9 +469,8 @@ class _HomeMetricRasterComparator extends LocalFileComparator {
           (maxX + 1) / pixelsPerDp,
           (maxY + 1) / pixelsPerDp,
         );
-        // Peer glyphs are measured in their 26 dp viewports. Voltage uses its
-        // approved 32 dp viewport; the 38 dp tile is measured separately so the
-        // border and surface cannot inflate foreground glyph bounds.
+        // All Home glyphs use their production 26 dp viewports. The 38 dp tile
+        // is measured separately so borders and surface cannot inflate bounds.
         boundsByKind[kind] = bounds;
         debugPrint(
           'HOME_PEER_RASTER theme=${dark ? 'dark' : 'light'} dpr=1.0 '
@@ -523,11 +525,7 @@ Widget _homeMetricRasterSurface({
             child: Center(
               child: RepaintBoundary(
                 key: const ValueKey<String>('home-metric-raster-boundary'),
-                child: SizedBox(
-                  width: 26,
-                  height: 26,
-                  child: glyph,
-                ),
+                child: SizedBox(width: 26, height: 26, child: glyph),
               ),
             ),
           ),
@@ -782,3 +780,5 @@ Widget _homeIconFixture({
     ),
   );
 }
+Formatted 1 file (1 changed) in 0.02 seconds.
+
