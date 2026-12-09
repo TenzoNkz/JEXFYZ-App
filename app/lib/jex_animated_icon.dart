@@ -408,8 +408,8 @@ Path jexVoltageBoltCorePath(double size) => Path()
   ..lineTo(size * .495, size * .485)
   ..lineTo(size * .445, size * .805)
   ..lineTo(size * .685, size * .405)
-  ..lineTo(size * .555, size * .405)
-  ..lineTo(size * .535, size * .285)
+  ..lineTo(size * .53, size * .405)
+  ..lineTo(size * .51, size * .285)
   ..close();
 
 /// A single open zig-zag filament inset within the bolt body; the painter clips
