@@ -1169,52 +1169,35 @@ void main() {
     }
   });
 
-  test('Core indicator family shares a luminous core with distinct telemetry motion', () {
+  test('Core JEX Signal glyph family uses one rounded vector stroke language', () {
     final homeSource = File('lib/dashboard_home_tab.dart').readAsStringSync();
-    final controlSource = File('lib/dashboard_control_tabs.dart')
-        .readAsStringSync();
-    final animationSource = File('lib/jex_animated_icon.dart')
-        .readAsStringSync();
-    final painterStart = animationSource.indexOf(
-      'class _JexIconPainter extends CustomPainter {',
-    );
-    final painterEnd = animationSource.length;
+    final controlSource = File('lib/dashboard_control_components.dart').readAsStringSync();
+    final animationSource = File('lib/jex_animated_icon.dart').readAsStringSync();
+    final glyphSource = File('lib/jex_animated_glyph.dart').readAsStringSync();
+    final painterStart = animationSource.indexOf('class _JexIconPainter extends CustomPainter {');
     expect(painterStart, isNonNegative);
-    expect(painterEnd, greaterThan(painterStart));
-    final painter = animationSource.substring(painterStart, painterEnd);
-    // Normalize layout so this source-contract test accepts intentional multiline painter calls.
-    final normalizedPainter = painter
-        .replaceAll(RegExp(r'\(\s+'), '(')
-        .replaceAll(RegExp(r'\s+'), ' ');
-
-    for (final feature in [
-      'void _drawGlow(',
-      '_drawGlow(canvas, rotor, mainColor',
-      '_drawGlow(canvas, crystal, mainColor',
-      '_drawGlow(canvas, needle, mainColor',
-      'final arcPath = Path()..addArc(orbit, start, sweep);',
-      'final activeArc = Path()..addArc(gauge, start, sweep * safeLevel);',
+    final painter = animationSource.substring(painterStart);
+    for (final method in <String>[
+      '_drawBattery(', '_drawHotside(', '_drawVoltage(', '_drawAdaptive(',
+      '_drawPeltier(', '_drawFan(', '_drawSpeed(', '_drawLed(',
+      '_drawBluetooth(', '_drawGeneric(',
     ]) {
-      expect(
-        normalizedPainter,
-        contains(feature),
-        reason: 'Missing shared icon finish: $feature',
-      );
+      expect(painter, contains(method), reason: method);
     }
-
-    expect(painter, contains('void _drawThermalBurstParticles('));
-    expect(painter, contains('void _drawVoltageEnergyPulse('));
-    expect(painter, isNot(contains('void _drawThermalFlames(')));
-    expect(painter, isNot(contains('void _drawFallingFlameParticles(')));
-    expect(painter, isNot(contains('Path _fallingFlameDropPath(')));
-    expect(painter, contains('for (var i = 0; i < 3; i++)'));
-    expect(homeSource, contains('JexAnimatedIconKind.adaptive'));
-    expect(controlSource, contains('JexAnimatedIconKind.peltier'));
-    expect(homeSource, contains('JexAnimatedIconKind.speed'));
+    expect(painter, contains('Paint _line('));
+    expect(painter, contains('StrokeCap.round'));
+    expect(painter, contains('StrokeJoin.round'));
+    expect(painter, isNot(contains('MaskFilter.blur')));
+    expect(painter, isNot(contains('_drawGlow(')));
+    expect(painter, contains('valueKnown'));
+    expect(painter, contains('warningStrength'));
+    expect(painter, contains('jexVoltageEnergyPulsePath('));
+    expect(painter, contains('fanCoasting'));
+    expect(glyphSource, contains('class JexStatusIconTile'));
+    expect(homeSource, contains('JexStatusIconTile('));
+    expect(controlSource, contains('JexStatusIconTile('));
     expect(animationSource, contains('jexIconAnimationPermitted('));
-    expect(animationSource, contains('valueKnown'));
   });
-
   test(
     'Default Home keeps a dark header with a light lower content surface',
     () {
@@ -1368,526 +1351,75 @@ void main() {
     expect((312.0 - 14.0 - 10.0) / 6.0, 48.0);
   });
 
-  test('Home indicator painter receives Light Mode theme tokens and repaints on changes', () {
-    final source = File('lib/main.dart').readAsStringSync();
-    final componentSource = File('lib/dashboard_control_components.dart')
-        .readAsStringSync();
-    final dashboardPresentationSource = '$source\n$componentSource';
+  test('JEX Signal shared frame uses Light/Dark semantic surface roles', () {
     final homeSource = File('lib/dashboard_home_tab.dart').readAsStringSync();
-    final animationSource = File('lib/jex_animated_icon.dart')
-        .readAsStringSync();
-    final widgetStart = animationSource.indexOf(
-      'class JexAnimatedIcon extends StatefulWidget {',
-    );
-    final widgetEnd = animationSource.indexOf(
-      'class _JexFanRotationSimulation',
-      widgetStart,
-    );
-    expect(widgetStart, isNonNegative);
-    expect(widgetEnd, greaterThan(widgetStart));
-    final widget = animationSource.substring(widgetStart, widgetEnd);
-    expect(widget, contains('final bool lightTheme;'));
-    expect(widget, contains('final Color lightSurfaceColor;'));
-    expect(widget, contains('final Color lightOutlineColor;'));
-
-    final metricStart = homeSource.indexOf('Widget _homeMetric(');
-    final metricEnd = homeSource.indexOf('Widget _homeStateChip(', metricStart);
-    final metric = homeSource.substring(metricStart, metricEnd);
-    expect(metric, contains('lightTheme: !homeDark'));
-    expect(
-      metric,
-      contains('jexHomeHeaderUsesDarkPalette(appThemeNotifier.value)'),
-    );
-    expect(metric, contains('lightSurfaceColor: theme.colorScheme.jexSurface'));
-    expect(dashboardPresentationSource, contains('scheme.jexSurface'));
-    expect(dashboardPresentationSource, contains('scheme.jexMutedForeground'));
-    expect(dashboardPresentationSource, contains('scheme.jexElevatedSurface'));
-    expect(dashboardPresentationSource, contains('scheme.jexOutline'));
-    expect(dashboardPresentationSource, contains('scheme.jexAccent'));
-    expect(
-      dashboardPresentationSource,
-      isNot(contains('scheme.surfaceContainerHighest')),
-    );
-    expect(
-      dashboardPresentationSource,
-      isNot(contains('scheme.onSurfaceVariant')),
-    );
-    expect(
-      dashboardPresentationSource,
-      isNot(contains('scheme.outlineVariant')),
-    );
-    expect(
-      containsDartFragment(
-        metric,
-        'lightOutlineColor: theme.colorScheme.jexMutedForeground',
-      ),
-      isTrue,
-    );
-
-    final painterStart = animationSource.indexOf(
-      'class _JexIconPainter extends CustomPainter {',
-    );
-    final painterEnd = animationSource.length;
-    final painter = animationSource.substring(painterStart, painterEnd);
-    expect(painter, contains('_depthPaintColor('));
-    expect(painter, contains('_cavityPaintColor('));
-    expect(
-      painter,
-      contains('? lightOutlineColor.withValues(alpha: lightAlpha)'),
-    );
-    expect(painter, contains('lightTheme ? lightSurfaceColor'));
-    expect(painter, contains('oldDelegate.lightTheme != lightTheme'));
-    expect(
-      painter,
-      contains('oldDelegate.lightSurfaceColor != lightSurfaceColor'),
-    );
-    expect(
-      painter,
-      contains('oldDelegate.lightOutlineColor != lightOutlineColor'),
-    );
-    expect(painter, contains('darkColor.withValues(alpha: darkAlpha)'));
-    expect(painter, isNot(contains('const Color(0xFF090C12).withValues')));
-    expect(painter, isNot(contains('const Color(0xFF060A10).withValues')));
-
-    final adaptiveStart = painter.indexOf('void _drawAdaptiveFlow');
-    final adaptiveEnd = painter.indexOf(
-      'Path _crystalSilhouette',
-      adaptiveStart,
-    );
-    expect(adaptiveStart, isNonNegative);
-    expect(adaptiveEnd, greaterThan(adaptiveStart));
-    final adaptive = painter.substring(adaptiveStart, adaptiveEnd);
-    expect(adaptive, contains('darkAlpha: .76'));
-    expect(adaptive, contains('lightAlpha: .42'));
-    expect(adaptive, contains('darkAlpha: .90'));
-    expect(adaptive, contains('lightAlpha: .52'));
-
-    final hotsideStart = painter.indexOf('case JexAnimatedIconKind.hotside:');
-    final voltageStart = painter.indexOf(
-      'case JexAnimatedIconKind.voltage:',
-      hotsideStart,
-    );
-    expect(hotsideStart, isNonNegative);
-    expect(voltageStart, greaterThan(hotsideStart));
-    final hotside = painter.substring(hotsideStart, voltageStart);
-    expect(hotside, contains('darkAlpha: .72'));
-    expect(hotside, contains('lightAlpha: .46'));
+    final controlSource = File('lib/dashboard_control_components.dart').readAsStringSync();
+    final iconSource = File('lib/jex_animated_icon.dart').readAsStringSync();
+    final glyphSource = File('lib/jex_animated_glyph.dart').readAsStringSync();
+    expect(glyphSource, contains('class JexStatusIconTile'));
+    expect(glyphSource, contains('final bool lightTheme;'));
+    expect(glyphSource, contains('final Color accent;'));
+    expect(glyphSource, contains('lightTheme ? const Color(0xFFF3F6FA)'));
+    expect(glyphSource, contains('const Color(0xFF161E2A)'));
+    expect(glyphSource, contains('size * .28'));
+    expect(glyphSource, contains('accent.withValues(alpha: lightTheme ? .26 : .34)'));
+    expect(homeSource, contains('JexStatusIconTile('));
+    expect(homeSource, contains('lightTheme: !homeDark'));
+    expect(homeSource, contains('lightSurfaceColor: theme.colorScheme.jexSurface'));
+    expect(controlSource, contains('JexStatusIconTile('));
+    expect(iconSource, contains('oldDelegate.lightTheme != lightTheme'));
+    expect(iconSource, contains('oldDelegate.lightSurfaceColor != lightSurfaceColor'));
+    expect(iconSource, contains('oldDelegate.lightOutlineColor != lightOutlineColor'));
   });
-
-  test('Indicator glyphs retain detailed static geometry while disconnected or unknown', () {
+  test('JEX Signal glyphs preserve clean poses when telemetry is missing', () {
     final homeSource = File('lib/dashboard_home_tab.dart').readAsStringSync();
-    final animationSource = File('lib/jex_animated_icon.dart')
-        .readAsStringSync();
-    final painterStart = animationSource.indexOf(
-      'class _JexIconPainter extends CustomPainter {',
-    );
-    final painterEnd = animationSource.length;
-    expect(painterStart, isNonNegative);
-    expect(painterEnd, greaterThan(painterStart));
-    final painter = animationSource.substring(painterStart, painterEnd);
-    final normalizedPainter = painter
-        .replaceAll(RegExp(r'\(\s+'), '(')
-        .replaceAll(RegExp(r'\s+'), ' ');
-    expect(animationSource, contains('Path jexVoltageEnergyPath(double size)'));
-
-    for (final feature in [
-      'shell.shift(Offset(s * .014, s * .018))',
-      '_cavityPaintColor(const Color(0xFF09121A), darkAlpha: .92)',
-      'lightTheme ? lightSurfaceColor : darkColor.withValues(alpha: darkAlpha)',
-      'if (!valueKnown)',
-      'if (valueKnown && fluidHeight > 0)',
-      '_depthPaintColor(const Color(0xFF070B12), darkAlpha: .74, lightAlpha: .46,',
-      's * (.135 + .010 * wave)',
-      'if (!moving || strength <= .005) return;',
-      'final crystalWidth = s * (.058 + .006 * frostPower)',
-      '_fanBladeHighlightPath(s, angle, blade)',
-      'const tickCount = 11',
-      'if (valueKnown)',
-    ]) {
-      expect(
-        normalizedPainter,
-        contains(feature),
-        reason: 'Missing static icon finish: $feature',
-      );
-    }
-
-    final speedStart = painter.indexOf('case JexAnimatedIconKind.speed:');
-    final speedEnd = painter.indexOf(
-      'case JexAnimatedIconKind.led:',
-      speedStart,
-    );
-    expect(speedStart, isNonNegative);
-    expect(speedEnd, greaterThan(speedStart));
-    final speed = painter.substring(speedStart, speedEnd);
-    expect(speed, contains('if (valueKnown)'));
-    expect(speed, contains('final needleAngle = start + sweep * safeLevel;'));
-    expect(speed, contains('_depthPaintColor('));
-    expect(speed, contains('darkAlpha: .96,'));
-    expect(speed, contains('lightAlpha: .52,'));
-    expect(speed, contains('const tickCount = 11'));
-
-    final batteryStart = painter.indexOf('case JexAnimatedIconKind.battery:');
-    final hotStart = painter.indexOf(
-      'case JexAnimatedIconKind.hotside:',
-      batteryStart,
-    );
-    final battery = painter.substring(batteryStart, hotStart);
-    expect(
-      battery.indexOf('_drawThermalBurstParticles('),
-      lessThan(battery.indexOf('canvas.drawPath(')),
-    );
-    expect(battery, contains('bounds: Rect.fromLTWH(0, 0, s, s)'));
-    expect(battery, contains('foregroundSilhouette: shell'));
-    expect(
-      battery,
-      contains('quiet thermal emblem completes the unknown-state battery'),
-    );
-    expect(battery, isNot(contains('final breath')));
-    expect(homeSource, contains('double iconSize = 26,'));
-    expect(homeSource, contains('size: iconSize,'));
-    expect(homeSource, isNot(contains('iconSize: 32,')));
-  });
-
-  test('Thermal icons use oval ember bursts, Voltage uses internal energy pulses, and other icons keep their signatures', () {
-    final controlSource = File('lib/dashboard_control_tabs.dart')
-        .readAsStringSync();
-    final homeSource = File('lib/dashboard_home_tab.dart').readAsStringSync();
-    final animationSource = File('lib/jex_animated_icon.dart')
-        .readAsStringSync();
-    final shellStart = animationSource.indexOf(
-      'Path _hotsideSilhouette(double s)',
-    );
-    final shellEnd = animationSource.indexOf(
-      'void _drawAdaptiveArrowHead',
-      shellStart,
-    );
-    expect(shellStart, isNonNegative);
-    expect(shellEnd, greaterThan(shellStart));
-    final hotsideShell = animationSource.substring(shellStart, shellEnd);
-    expect(hotsideShell, contains('..cubicTo('));
-    expect(hotsideShell, isNot(contains('..addRRect(')));
-    expect(hotsideShell, isNot(contains('..addOval(')));
-    expect(
-      animationSource,
-      contains('Rect.fromLTWH(s * .455, s * .09, s * .09, s * .53)'),
-    );
-
-    final painterStart = animationSource.indexOf(
-      'class _JexIconPainter extends CustomPainter {',
-    );
-    final painterEnd = animationSource.length;
-    final painter = animationSource.substring(painterStart, painterEnd);
-    for (final effect in [
-      'final sheenRect',
-      'final bulbRadius',
-      '_drawAdaptiveFlow(canvas, s, active ? angle : 0.0, mainColor, strength)',
-      'final branchPulse',
-      'void _drawVoltageEnergyPulse(',
-      'jexVoltageEnergyPulsePath(',
-      'Path _flameTonguePath(',
-      'void _drawSnowflake(',
-      'jexParticleBoundaryFade(',
-      'final radius = s * (.080 + .012 * strength)',
-      'final crystalRotation = active ? math.sin(angle) * .035 : 0.0',
-      'final rotor = _fanSilhouette(s, angle)',
-      'final needleAngle = start + sweep * safeLevel',
-      'final warningBlend = active',
-      'warningStrength > .005',
-      'Connection status is represented by colour, not Bluetooth-icon motion.',
-    ]) {
-      expect(
-        painter,
-        contains(effect),
-        reason: 'Missing refined effect: $effect',
-      );
-    }
-    expect(
-      animationSource,
-      contains('late final AnimationController warningTransitionController;'),
-    );
-    expect(
-      animationSource,
-      contains(
-        'warningTransitionController.duration = const Duration(milliseconds: 280)',
-      ),
-    );
-    expect(
-      animationSource,
-      contains(
-        'JexAnimatedIconKind.battery => const Duration(milliseconds: 1500)',
-      ),
-    );
-    expect(
-      animationSource,
-      contains(
-        'JexAnimatedIconKind.hotside => const Duration(milliseconds: 1650)',
-      ),
-    );
-    expect(
-      animationSource,
-      contains(
-        'JexAnimatedIconKind.peltier => const Duration(milliseconds: 2100)',
-      ),
-    );
-    expect(
-      animationSource,
-      contains('_retargetWarningLevel(widget.connected && widget.warning)'),
-    );
-    expect(animationSource, contains('TickerFuture _retargetFanRotation('));
-    expect(
-      animationSource,
-      contains('jexNormalizedFanProgress(fanPhaseController.value)'),
-    );
-    expect(painter, isNot(contains('_adaptiveLoop(s, angle)')));
-    expect(
-      painter,
-      isNot(
-        contains(
-          'inner.left - sheenWidth + (inner.width + sheenWidth * 2) * p',
-        ),
-      ),
-    );
-    expect(painter, isNot(contains('final idleGlintX')));
-    expect(painter, isNot(contains('valueKnown ? .82 + .10 * pulse : .60')));
-    expect(painter, isNot(contains('final electricalSpine = Path()')));
-    expect(
-      painter,
-      contains('final dotX = active ? s * (-.06 + 1.12 * p) : s * .12;'),
-    );
-    expect(painter, contains('canvas.clipRect(Rect.fromLTWH(0, 0, s, s));'));
-    expect(painter, isNot(contains('final flowAngle = phase * 2 + .6;')));
-    expect(painter, isNot(contains('final sweepRect = Rect.fromLTWH')));
-    expect(painter, isNot(contains('final glintStart = start + sweep * p;')));
-    expect(painter, isNot(contains('jexFanSpeedNeedleWobble')));
-
-    final adaptiveStart = painter.indexOf('void _drawAdaptiveFlow');
-    final adaptiveEnd = painter.indexOf(
-      'Path _crystalSilhouette',
-      adaptiveStart,
-    );
-    final adaptive = painter.substring(adaptiveStart, adaptiveEnd);
-    expect(adaptive, isNot(contains('flowAngle')));
-    expect(adaptive, isNot(contains('Offset(center.dx + math.cos(flowAngle)')));
-
-    final thermalStart = painter.indexOf('void _drawThermalBurstParticles(');
-    final thermalEnd = painter.indexOf('void _drawSnowflake', thermalStart);
-    expect(thermalStart, isNonNegative);
-    expect(thermalEnd, greaterThan(thermalStart));
-    final thermal = painter.substring(thermalStart, thermalEnd);
-    expect(thermal, contains('canvas.drawOval'));
-    expect(thermal, contains('final flameShape = Path()'));
-    expect(thermal, contains('final flameCore = Path()'));
-    expect(thermal, contains('final hotCore = Path()'));
-    expect(thermal, contains('final fall = (cycle + i / lanes.length) % 1.0'));
-    expect(thermal, contains('final y = bounds.top - s * .12'));
-    expect(thermal, contains('travel * fallDistance'));
-    expect(thermal, contains('const Color(0xFFFF7828)'));
-    expect(thermal, contains('const Color(0xFFFFEDB5)'));
-    expect(thermal, isNot(contains('final rise =')));
-    expect(thermal, isNot(contains('sourceY - rise')));
-    expect(thermal, contains('jexMotionSmoothStep(fall)'));
-    expect(
-      thermal,
-      contains('jexParticleBoundaryFade(fall, fadeIn: .18, fadeOut: .22)'),
-    );
-    expect(thermal, contains('required bool thermometer'));
-    expect(thermal, contains('required Path foregroundSilhouette'));
-    expect(thermal, contains('final fireBackdrop = Path.combine('));
-    expect(thermal, contains('PathOperation.difference'));
-    expect(thermal, contains('final roundedFrame = RRect.fromRectAndRadius('));
-    expect(thermal, contains('Path()..addRRect(roundedFrame)'));
-    expect(thermal, contains('canvas.clipRRect(roundedFrame)'));
-    expect(thermal, isNot(contains('Path()..addRect(bounds)')));
-    expect(thermal, contains('canvas.clipPath(fireBackdrop)'));
-    expect(thermal, isNot(contains('ClipOp.difference')));
-    expect(thermal, isNot(contains('clipPath: shell')));
-    expect(thermal, isNot(contains('_flameTonguePath')));
-    expect(thermal, isNot(contains('_fallingFlameDropPath')));
-    expect(thermal, isNot(contains('canvas.drawLine')));
-    expect(painter, isNot(contains('void _drawThermalFlames(')));
-    expect(painter, isNot(contains('void _drawFallingFlameParticles(')));
-    expect(painter, isNot(contains('Path _fallingFlameDropPath(')));
-
-    final hotsideStart = painter.indexOf('case JexAnimatedIconKind.hotside:');
-    final hotsideEnd = painter.indexOf(
-      'case JexAnimatedIconKind.voltage:',
-      hotsideStart,
-    );
-    final hotside = painter.substring(hotsideStart, hotsideEnd);
-    expect(
-      hotside.indexOf('_drawThermalBurstParticles('),
-      lessThan(hotside.indexOf('canvas.drawPath(')),
-    );
-    expect(hotside, contains('bounds: Rect.fromLTWH(0, 0, s, s)'));
-    expect(hotside, contains('foregroundSilhouette: shell'));
-
-    final energyStart = painter.indexOf('void _drawVoltageEnergyPulse(');
-    final energyEnd = painter.indexOf('Path _batterySilhouette', energyStart);
-    expect(energyStart, isNonNegative);
-    expect(energyEnd, greaterThan(energyStart));
-    final energyPulse = painter.substring(energyStart, energyEnd);
-    expect(energyPulse, contains('_JexVoltageBoltGeometry? geometry'));
-    expect(energyPulse, contains('geometry?.energyPath'));
-    expect(energyPulse, contains('geometry?.energyMetric'));
-    expect(energyPulse, contains('jexVoltageEnergyPulsePath('));
-    expect(energyPulse, isNot(contains('.computeMetrics(')));
-    final pulseHelperStart = animationSource.indexOf(
-      'Path? jexVoltageEnergyPulsePath({',
-    );
-    final pulseHelperEnd = animationSource.indexOf(
-      'Path jexVoltageBoltPath(double size)',
-      pulseHelperStart,
-    );
-    expect(pulseHelperStart, isNonNegative);
-    expect(pulseHelperEnd, greaterThan(pulseHelperStart));
-    final pulseHelper = animationSource.substring(
-      pulseHelperStart,
-      pulseHelperEnd,
-    );
-    expect(pulseHelper, contains('math.cos(phase * math.pi * 2)'));
-    expect(pulseHelper, contains('metric.extractPath(start, end)'));
-    expect(pulseHelper, contains('if (!start.isFinite || !end.isFinite'));
-    expect(energyPulse, isNot(contains('electricalSpine')));
-
-    final snowStart = painter.indexOf('void _drawSnowflake');
-    final snowEnd = painter.indexOf('void _drawFanAirflow', snowStart);
-    final snow = painter.substring(snowStart, snowEnd);
-    expect(snow, contains('branchAngle'));
-    expect(snow, contains('fall * 1.24'));
-    expect(snow, isNot(contains('canvas.drawCircle')));
-
-    final airflowStart = painter.indexOf('void _drawFanAirflow');
-    final airflowEnd = painter.indexOf('@override\n  void paint', airflowStart);
-    expect(airflowStart, isNonNegative);
-    expect(airflowEnd, greaterThan(airflowStart));
-    final airflow = painter.substring(airflowStart, airflowEnd);
-    expect(
-      airflow,
-      contains('Three fixed airflow ribbons stay behind the rotor'),
-    );
-    expect(airflow, contains('for (var i = 0; i < 3; i++)'));
-    expect(airflow, contains('final startAngle = -math.pi * .83'));
-    expect(airflow, contains('math.sin(startAngle)'));
-    expect(airflow, isNot(contains('phase')));
-    expect(airflow, isNot(contains('voltageClass')));
-    expect(airflow, isNot(contains('pwmLevel')));
-    expect(airflow, isNot(contains('airflowPower')));
-    expect(airflow, isNot(contains('streakCount')));
-
-    final peltierStart = painter.indexOf('case JexAnimatedIconKind.peltier:');
-    final peltierEnd = painter.indexOf(
-      'case JexAnimatedIconKind.fan:',
-      peltierStart,
-    );
-    final peltier = painter.substring(peltierStart, peltierEnd);
-    expect(
-      peltier.indexOf('_drawFrostParticles('),
-      lessThan(peltier.indexOf('canvas.drawPath(')),
-    );
-    expect(peltier, contains('canvas.rotate(crystalRotation)'));
-    expect(peltier, contains('moving: active'));
-    expect(
-      peltier.indexOf('_drawFrostParticles'),
-      lessThan(peltier.indexOf('canvas.rotate(crystalRotation)')),
-      reason: 'Snowflakes should be drawn behind the rotating crystal.',
-    );
-
-    final voltageStart = painter.indexOf('case JexAnimatedIconKind.voltage:');
-    final voltageEnd = painter.indexOf(
-      'case JexAnimatedIconKind.adaptive:',
-      voltageStart,
-    );
-    final voltage = painter.substring(voltageStart, voltageEnd);
-    expect(voltage, contains('voltageBoltGeometry'));
-    expect(voltage, isNot(contains('electricalSpine')));
-    expect(voltage, contains('canvas.clipPath(bolt)'));
-    expect(voltage, contains('_drawVoltageEnergyPulse('));
-    expect(voltage, contains('canvas.restore()'));
-    expect(voltage, isNot(contains('voltageBoltGeometry?.metric')));
-    expect(voltage, isNot(contains('_drawGlow(canvas, bolt')));
-
-    final energyPathStart = animationSource.indexOf(
-      'Path jexVoltageEnergyPath(double size)',
-    );
-    final energyPathEnd = animationSource.indexOf(
-      'class _JexVoltageBoltGeometry',
-      energyPathStart,
-    );
-    expect(energyPathStart, isNonNegative);
-    expect(energyPathEnd, greaterThan(energyPathStart));
-    final energyPath = animationSource.substring(
-      energyPathStart,
-      energyPathEnd,
-    );
-    expect(energyPath, contains('..moveTo(size * .565, size * .205)'));
-    expect(energyPath, contains('..lineTo(size * .425, size * .465)'));
-    expect(energyPath, contains('..lineTo(size * .55, size * .465)'));
-    expect(energyPath, contains('..lineTo(size * .435, size * .765)'));
-
-    final fanStart = painter.indexOf('case JexAnimatedIconKind.fan:');
-    final fanEnd = painter.indexOf('case JexAnimatedIconKind.speed:', fanStart);
-    final fan = painter.substring(fanStart, fanEnd);
-    expect(
-      fan.indexOf('_drawFanAirflow'),
-      lessThan(fan.indexOf('final rotor = _fanSilhouette')),
-      reason: 'Airflow must be painted behind the fan rotor.',
-    );
-    expect(fan, contains('final airflowProgress = active'));
-    expect(fan, contains('fanCoasting'));
-    final rotorStart = painter.indexOf(
-      'Path _fanSilhouette(double s, double angle)',
-    );
-    final rotorEnd = painter.indexOf('Path _flameTonguePath(', rotorStart);
-    expect(rotorStart, isNonNegative);
-    expect(rotorEnd, greaterThan(rotorStart));
-    final rotorGeometry = painter.substring(rotorStart, rotorEnd);
-    expect(rotorGeometry, contains('for (var i = 0; i < 3; i++)'));
-    expect(rotorGeometry, contains('i * math.pi * 2 / 3'));
-    expect(rotorGeometry, contains('Exactly three broad swept blades'));
+    final iconSource = File('lib/jex_animated_icon.dart').readAsStringSync();
+    final stateStart = iconSource.indexOf('class _JexAnimatedIconState');
+    final painterStart = iconSource.indexOf('class _JexIconPainter');
+    expect(stateStart, isNonNegative);
+    expect(painterStart, greaterThan(stateStart));
+    final state = iconSource.substring(stateStart, painterStart);
+    final painter = iconSource.substring(painterStart);
+    expect(state, contains('_stopAnimationsForDisconnect()'));
+    expect(state, contains('_applyReducedMotionState()'));
+    expect(state, contains('WidgetsBindingObserver'));
+    expect(state, contains('void dispose()'));
+    expect(painter, contains('if (activity <= .005'));
     expect(painter, contains('valueKnown'));
-    expect(painter, contains('const start = math.pi;'));
-    expect(painter, contains('const sweep = math.pi;'));
-    expect(
-      containsDartFragment(
-        homeSource,
-        'active: connected && (animationActive ?? active)',
-      ),
-      isTrue,
-    );
+    expect(painter, contains('if (known)'));
+    expect(homeSource, contains("final voltageValue = connected && voltage != '--' ? voltage : '--';"));
+    expect(homeSource, contains('connected && (animationActive ?? active)'));
     expect(homeSource, contains('continuousLoop: continuousLoop'));
-    final homeStart = homeSource.lastIndexOf(
-      'Widget _buildHomeArea(double height)',
-    );
-    final home = homeSource.substring(homeStart);
-    for (final kind in ['battery', 'hotside']) {
-      expect(
-        home,
-        contains(
-          'animatedKind: JexAnimatedIconKind.$kind,\n'
-          '                                continuousLoop: false,',
-        ),
-      );
-    }
-    expect(
-      home,
-      contains(
-        'animatedKind: JexAnimatedIconKind.voltage,\n'
-        '                                continuousLoop: true,',
-      ),
-    );
-    expect(home, isNot(contains('iconSize: 32,')));
-    expect(
-      home,
-      contains(
-        "final voltageValue = connected && voltage != '--' ? voltage : '--';",
-      ),
-    );
-    expect(
-      controlSource,
-      contains('active: connected && runtimeOutputsKnown && fanOn'),
-    );
+    expect(painter, isNot(contains('AnimationController(')));
   });
-
+  test('JEX Signal motion is telemetry-driven and uses calm, distinct cadences', () {
+    final homeSource = File('lib/dashboard_home_tab.dart').readAsStringSync();
+    final controlSource = File('lib/dashboard_control_tabs.dart').readAsStringSync();
+    final iconSource = File('lib/jex_animated_icon.dart').readAsStringSync();
+    expect(iconSource, contains('_retargetFanRotation('));
+    expect(iconSource, contains('fanPhaseController.animateWith(simulation)'));
+    expect(iconSource, contains('unawaited(_coastFanToStop())'));
+    expect(iconSource, contains('jexNormalizedFanProgress(fanPhaseController.value)'));
+    expect(iconSource, contains('jexVoltageEnergyPulsePath('));
+    expect(iconSource, contains('warningStrength'));
+    expect(iconSource, contains('valueKnown'));
+    expect(homeSource, contains('jexThermalBatteryLevel(batteryValue)'));
+    expect(homeSource, contains('jexTemperatureIndicatorLevel('));
+    expect(homeSource, contains('jexVoltageEnergyLevel(voltageValue)'));
+    expect(homeSource, contains('continuousLoop: true'));
+    expect(controlSource, contains('jexIconAnimationPermitted('));
+    expect(controlSource, contains('JexAnimatedIconKind.speed'));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.battery), const Duration(milliseconds: 2400));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.hotside), const Duration(milliseconds: 2300));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.voltage), const Duration(milliseconds: 1800));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.adaptive), const Duration(milliseconds: 3600));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.peltier), const Duration(milliseconds: 3200));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 5), const Duration(milliseconds: 2600));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 9), const Duration(milliseconds: 1250));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 12), const Duration(milliseconds: 620));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.speed), const Duration(milliseconds: 1800));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.led), const Duration(milliseconds: 2800));
+  });
   testWidgets(
     'tamper screen explains official-build verification failure and opens developer contact',
     (tester) async {
@@ -2009,37 +1541,25 @@ void main() {
     },
   );
 
-  test('Dashboard indicators use integrated 2D silhouettes instead of stacked ornaments', () {
-    final animationSource = File('lib/jex_animated_icon.dart')
-        .readAsStringSync();
-    final start = animationSource.indexOf(
-      'class _JexIconPainter extends CustomPainter {',
-    );
-    final end = animationSource.length;
-    expect(start, greaterThanOrEqualTo(0));
-    expect(end, greaterThan(start));
-    final painter = animationSource.substring(start, end);
-    expect(painter, contains('Path _batterySilhouette'));
-    expect(painter, contains('Path _hotsideSilhouette'));
-    expect(painter, contains('void _drawAdaptiveFlow'));
-    expect(painter, contains('void _drawAdaptiveArrowHead'));
-    expect(painter, contains('Path _crystalSilhouette'));
-    expect(painter, contains('Path _fanSilhouette'));
-    expect(painter, contains('final warningBlend ='));
-    // Soft shared-core glow is part of the approved finish; silhouettes must still stay integrated.
-    expect(painter, contains('void _drawGlow('));
-    expect(painter, contains('_drawThermalBurstParticles'));
-    expect(painter, contains('_drawFrostParticles'));
-    expect(painter, contains('_drawFanAirflow'));
-    expect(painter, isNot(contains('_drawFanBlade')));
-    expect(painter, isNot(contains('sparkCount')));
-    // Smooth particle drift uses a deterministic periodic angle derived from normalized fall progress.
-    expect(
-      painter,
-      contains('final particleAngle = fall * math.pi * 2 + seed;'),
-    );
+  test('Dashboard uses one integrated vector painter for every status kind', () {
+    final source = File('lib/jex_animated_icon.dart').readAsStringSync();
+    final start = source.indexOf('class _JexIconPainter extends CustomPainter {');
+    expect(start, isNonNegative);
+    final painter = source.substring(start);
+    for (final method in <String>[
+      'void _drawBattery(', 'void _drawHotside(', 'void _drawVoltage(',
+      'void _drawAdaptive(', 'void _drawPeltier(', 'void _drawFan(',
+      'void _drawSpeed(', 'void _drawLed(', 'void _drawBluetooth(',
+      'void _drawGeneric(',
+    ]) {
+      expect(painter, contains(method));
+    }
+    expect(painter, contains('Paint _line('));
+    expect(painter, contains('Paint _fill('));
+    expect(painter, contains('StrokeCap.round'));
+    expect(painter, contains('StrokeJoin.round'));
+    expect(painter, isNot(contains('MaskFilter')));
   });
-
   test('BLE session protocol gate accepts only P1', () {
     expect(isSupportedP1Protocol('P1'), isTrue);
     expect(isSupportedP1Protocol(' p1 '), isTrue);
@@ -3540,20 +3060,19 @@ void main() {
     expect(jexNormalizedFanProgress(math.pi), closeTo(.5, 1e-9));
   });
 
-  test('Home indicator glyph fits a larger drawable area without changing tile layout', () {
+  test('Home metric uses the shared JEX Signal frame at production size', () {
     final homeSource = File('lib/dashboard_home_tab.dart').readAsStringSync();
     final homeStart = homeSource.indexOf('Widget _homeMetric(');
-    final homeEnd = homeSource.indexOf('\n  Widget ', homeStart + 20);
+    final homeEnd = homeSource.indexOf('Widget _homeStateChip(', homeStart);
     expect(homeStart, isNonNegative);
     expect(homeEnd, greaterThan(homeStart));
-    final homeMetric = homeSource.substring(homeStart, homeEnd);
-    expect(homeMetric, contains('width: 38,'));
-    expect(homeMetric, contains('height: 38,'));
-    expect(homeMetric, contains('double iconSize = 26,'));
-    expect(homeMetric, contains('size: iconSize,'));
-    expect(homeMetric, isNot(contains('size: 22,')));
+    final metric = homeSource.substring(homeStart, homeEnd);
+    expect(metric, contains('JexStatusIconTile('));
+    expect(metric, contains('size: 38'));
+    expect(metric, contains('double iconSize = 26'));
+    expect(metric, contains('size: iconSize'));
+    expect(homeSource, contains('height: 45'));
   });
-
   test(
     'Fan Speed level retargeting eases between values without abrupt jumps',
     () {
@@ -3799,53 +3318,18 @@ void main() {
     },
   );
 
-  test('Dashboard animation cadences are tuned for legible fluid motion', () {
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.battery),
-      const Duration(milliseconds: 1500),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.hotside),
-      const Duration(milliseconds: 1650),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.voltage),
-      const Duration(milliseconds: 1000),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.adaptive),
-      const Duration(milliseconds: 2300),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.peltier),
-      const Duration(milliseconds: 2100),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 5),
-      const Duration(milliseconds: 2600),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 9),
-      const Duration(milliseconds: 1250),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 12),
-      const Duration(milliseconds: 620),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.speed),
-      const Duration(milliseconds: 1800),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.adaptive).inMilliseconds,
-      inInclusiveRange(1800, 2600),
-    );
-    expect(
-      jexIconAnimationDuration(JexAnimatedIconKind.peltier).inMilliseconds,
-      inInclusiveRange(1600, 2400),
-    );
+  test('JEX Signal motion cadences are distinct and tuned for legibility', () {
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.battery), const Duration(milliseconds: 2400));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.hotside), const Duration(milliseconds: 2300));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.voltage), const Duration(milliseconds: 1800));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.adaptive), const Duration(milliseconds: 3600));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.peltier), const Duration(milliseconds: 3200));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 5), const Duration(milliseconds: 2600));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 9), const Duration(milliseconds: 1250));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.fan, voltageLevel: 12), const Duration(milliseconds: 620));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.speed), const Duration(milliseconds: 1800));
+    expect(jexIconAnimationDuration(JexAnimatedIconKind.led), const Duration(milliseconds: 2800));
   });
-
   test('LED color palette has 60 hue-ordered presets with localized names', () {
     expect(ledColorPalette, hasLength(60));
     expect(ledColorDisplayName('#FF1744', AppLanguage.english), 'Candy Red');
@@ -4183,30 +3667,22 @@ void main() {
     expect(JexText.of('ledModeComet', AppLanguage.indonesia), 'Komet');
   });
 
-  test('Fan rotor keeps one integrated silhouette and smooth phase-controlled motion', () {
-    final animationSource = File('lib/jex_animated_icon.dart')
-        .readAsStringSync();
-    final painterStart = animationSource.indexOf(
-      'class _JexIconPainter extends CustomPainter {',
-    );
-    final painterEnd = animationSource.length;
-    final stateStart = animationSource.indexOf('class _JexAnimatedIconState');
-    final stateEnd = animationSource.indexOf(
-      'class _JexIconPainter',
-      stateStart,
-    );
-    expect(painterStart, isNonNegative);
-    expect(painterEnd, greaterThan(painterStart));
-    final painter = animationSource.substring(painterStart, painterEnd);
-    final state = animationSource.substring(stateStart, stateEnd);
-    expect(painter, contains('final rotor = _fanSilhouette(s, angle);'));
-    expect(painter, contains('canvas.drawPath(rotor, _fill('));
-    expect(painter, isNot(contains('_drawFanBlade')));
+  test('Fan uses one three-blade vector and keeps phase-continuous coast', () {
+    final source = File('lib/jex_animated_icon.dart').readAsStringSync();
+    final painterStart = source.indexOf('class _JexIconPainter extends CustomPainter {');
+    final stateStart = source.indexOf('class _JexAnimatedIconState');
+    expect(stateStart, isNonNegative);
+    expect(painterStart, greaterThan(stateStart));
+    final painter = source.substring(painterStart);
+    final state = source.substring(stateStart, painterStart);
+    expect(painter, contains('void _drawFan('));
+    expect(painter, contains('for (var blade = 0; blade < 3; blade++)'));
+    expect(painter, contains('final bladePath = Path()'));
+    expect(painter, contains('fanCoasting'));
     expect(state, contains('fanPhaseController.animateWith(simulation)'));
     expect(state, contains('_retargetFanRotation('));
-    expect(state, contains('unawaited(_coastFanToStop());'));
+    expect(state, contains('unawaited(_coastFanToStop())'));
   });
-
   test('Fan voltage/PWM retarget integrates angular velocity without a phase reset', () {
     final animationSource = File('lib/jex_animated_icon.dart')
         .readAsStringSync();

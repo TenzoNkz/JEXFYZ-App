@@ -1,6 +1,35 @@
-## Owner-approved Home Voltage visual restoration — 2026-12-09
+## Owner-approved JEX Signal icon and motion-system rework — 2026-12-09
 
-**Status: OWNER-APPROVED / IMPLEMENTATION IN PROGRESS.** The latest two-image comparison supersedes the 32 dp optical-size exception. The intended target is the prior APK shown in owner image 2, not the most recent APK shown in image 1.
+**Status: IMPLEMENTED IN SOURCE / GOLDEN AND RELEASE VALIDATION IN PROGRESS.** The owner reported that the Voltage-only restoration still looked unchanged in the supplied installed-app screenshot and explicitly requested a full rework of every icon and animation.
+
+### Visual language
+
+- One 24-unit vector grid for every status glyph, centered in its viewport. Shared round caps/joins and consistent optical stroke weight; no extruded 3D treatment, thick blur glow or arbitrary stacked highlights.
+- Semantic accent stays on the glyph; a single reusable `JexStatusIconTile` provides the neutral dark/light surface, subtle accent edge, soft elevation and proportional radius. Home uses 38 dp frames and 26 dp glyphs; output control rows use 42 dp frames and 22 dp glyphs.
+- The family contains distinct, immediately recognizable forms: segmented Battery, fluid Thermometer, inner-filament Voltage bolt, directional Adaptive loop, six-arm Peltier crystal, three-blade Fan, semi-circle Speed gauge, LED lens, Bluetooth rune and neutral Generic spark.
+- Dark and light variants use the same geometry and deliberate optical weight; only semantic contrast/surface roles change.
+
+### Motion and telemetry language
+
+- Battery and Hotside move only while connected with valid temperature telemetry; thermal level and warning intensity remain the sole source for their fill/indicator.
+- Voltage retains 5V red / 9V green / 12V blue; the bolt stays stationary while its inner energy pulse travels on the clipped internal filament.
+- Adaptive and LED motion only when their firmware output is confirmed active. Peltier frost intensity and particle count remain visual-only, voltage-level derived and connected/active gated.
+- Fan remains a single three-blade rotor whose angular velocity follows the existing voltage/PWM policy, with phase-continuous retarget and coast to rest. Speed gauge follows only the confirmed/smoothed PWM level and never runs a decorative loop.
+- Bluetooth is static and connection-coloured; Generic remains a static neutral mark.
+- Disconnected/unknown and OFF states settle to clean, legible static poses. MediaQuery/platform reduced motion disables autonomous loops; state updates remain visible. Existing controller disposal, ticker cancellation, disconnect reset and widget retarget semantics remain authoritative.
+
+### Acceptance and evidence
+
+- All ten status kinds are captured in actual Flutter dark/light atlas goldens, in addition to the actual Home dark/light family goldens.
+- Home and output rows consume the same shared tile implementation. Regression tests cover frame geometry/theme, all-kind rendering, centered/clipped glyphs, value-state presentation, voltage pulse, fan phase continuity/coast, reduced-motion, disconnect and lifecycle.
+- Unified Validation Only must pass formatter, analyzer, all Flutter tests, repository/task-slot and Markdown checks on one exact source SHA before a linked V2 signed Release is created.
+- This source-level CI evidence is not a substitute for the installed Android/OEM screen: actual package installation and device screenshot review remain **VISUAL NOT VERIFIED**.
+
+---
+
+## Completed historical Home Voltage visual restoration — 2026-12-09
+
+**Status: COMPLETED; SUPERSEDED VISUALLY BY THE TEN-KIND JEX SIGNAL REWORK.** The latest two-image comparison supersedes the 32 dp optical-size exception. The intended target is the prior APK shown in owner image 2, not the most recent APK shown in image 1.
 
 - **Visual target:** restore the tall, slender lightning-bolt silhouette with its inset pink/red relief and layered depth. The current broad, flat solid bolt is not the approved appearance.
 - **Home size contract:** render Voltage at 26 × 26 dp, matching the other six Home metric glyphs. Keep the 38 × 38 dp tile and 45 dp metric row unchanged.

@@ -1552,97 +1552,46 @@ echo 'Gradle 9.3.1'
 
 
 
-class VoltagePeerRasterContractTests(unittest.TestCase):
-    def test_voltage_legacy_glyph_contract_remains_complete_and_guarded(self):
-        """Protect the restored Home-size contract, tall bolt geometry and both goldens."""
+class JexSignalIconSystemContractTests(unittest.TestCase):
+    def test_all_ten_status_glyphs_share_the_jex_signal_system(self):
         root = Path(__file__).resolve().parents[2]
-        app_test_path = root / "app" / "test" / "jex_animated_icon_test.dart"
-        app_test = app_test_path.read_text(encoding="utf-8")
-
-        test_title = (
-            "  testWidgets(\n"
-            "    'Voltage 26 dp rendered bounds are centered and preserve the tall bolt optical ratio',"
-        )
-        self.assertIn(test_title, app_test)
-        test_body = app_test.split(test_title, 1)[1].split(
-            "\n  test('Voltage bolt restores the tall legacy silhouette", 1
-        )[0]
-        expected_metrics = {
-            "battery", "hotside", "voltage", "adaptive", "peltier", "fan", "speed"
-        }
-        for variable, expected in (
-            ("metricKinds", expected_metrics),
-            ("peerKinds", expected_metrics - {"voltage"}),
-        ):
-            match = re.search(
-                rf"const {variable} = <JexAnimatedIconKind>\[(.*?)\];",
-                test_body,
-                re.DOTALL,
-            )
-            self.assertIsNotNone(match, f"{variable} must enumerate its peer set.")
-            self.assertSetEqual(expected, set(re.findall(r"JexAnimatedIconKind\.(\w+)", match.group(1))))
-
-        self.assertIn("for (final dark in <bool>[true, false])", test_body)
-        self.assertIn("const Size(38, 38)", test_body)
-        self.assertIn("const viewportSize = 26.0;", test_body)
-        self.assertIn("final voltageTileBounds = voltageBounds.shift(const Offset(6, 6));", test_body)
-        self.assertIn("inInclusiveRange(0.65, 0.95)", test_body)
-        self.assertIn("inInclusiveRange(0.95, 1.30)", test_body)
-        for boundary in (
-            "voltageBounds.left",
-            "voltageBounds.top",
-            "voltageBounds.right",
-            "voltageBounds.bottom",
-            "voltageTileBounds.center.dx",
-            "voltageTileBounds.center.dy",
-        ):
-            self.assertIn(boundary, test_body)
-
-        comparator = app_test.split(
-            "class _HomeMetricRasterComparator", 1
-        )[1].split("\ndouble _medianMetric(", 1)[0]
-        self.assertIn("ui.ImageByteFormat.rawRgba", comparator)
-        self.assertIn("if (alpha <= 12) continue;", comparator)
-        self.assertIn("boundsByKind[kind] = bounds;", comparator)
-
-        surface = app_test.split(
-            "Widget _homeMetricRasterSurface({", 1
-        )[1].split("\nJexAnimatedIcon _homeMetricRasterGlyph", 1)[0]
-        self.assertIn("width: 26,", surface)
-        self.assertIn("height: 26,", surface)
-        self.assertIn("disableAnimations: true", surface)
-        self.assertIn("dark ? backgroundDark : backgroundLight", surface)
-
         icon_source = (root / "app" / "lib" / "jex_animated_icon.dart").read_text(encoding="utf-8")
-        self.assertIn("Path jexVoltageBoltPath(double size)", icon_source)
-        self.assertIn("Path jexVoltageBoltCorePath(double size)", icon_source)
-        self.assertIn("canvas.drawPath(innerCore, _fill(Colors.white.withValues(alpha: .14)))", icon_source)
-        self.assertIn("jexVoltageEnergyPulsePath(", icon_source)
+        painter = icon_source.split("class _JexIconPainter extends CustomPainter {", 1)[1]
+        kinds = {"battery", "hotside", "voltage", "adaptive", "peltier", "fan", "speed", "led", "bluetooth", "generic"}
+        enum_block = icon_source.split("enum JexAnimatedIconKind {", 1)[1].split("}", 1)[0]
+        self.assertSetEqual(kinds, set(re.findall(r"^\s*(\w+),?$", enum_block, re.MULTILINE)))
+        for method in ("_drawBattery(", "_drawHotside(", "_drawVoltage(", "_drawAdaptive(", "_drawPeltier(", "_drawFan(", "_drawSpeed(", "_drawLed(", "_drawBluetooth(", "_drawGeneric("):
+            self.assertIn(method, painter)
+        self.assertIn("Paint _line(Color tint, double width)", painter)
+        self.assertIn("StrokeCap.round", painter)
+        self.assertIn("StrokeJoin.round", painter)
+        self.assertNotIn("MaskFilter.blur", painter)
+        self.assertNotIn("_drawGlow(", painter)
+        self.assertIn("valueKnown", painter)
+        self.assertIn("warningStrength", painter)
+        self.assertIn("jexVoltageEnergyPulsePath(", painter)
+        self.assertIn("fanCoasting", painter)
 
+        glyph_source = (root / "app" / "lib" / "jex_animated_glyph.dart").read_text(encoding="utf-8")
+        self.assertIn("class JexStatusIconTile", glyph_source)
+        self.assertIn("size * .28", glyph_source)
+        self.assertIn("accent.withValues(alpha: lightTheme ? .26 : .34)", glyph_source)
         home_source = (root / "app" / "lib" / "dashboard_home_tab.dart").read_text(encoding="utf-8")
+        control_source = (root / "app" / "lib" / "dashboard_control_components.dart").read_text(encoding="utf-8")
+        self.assertIn("JexStatusIconTile(", home_source)
+        self.assertIn("JexStatusIconTile(", control_source)
         self.assertIn("double iconSize = 26,", home_source)
-        self.assertIn("size: iconSize,", home_source)
-        self.assertNotIn("iconSize: 32,", home_source)
-        widget_source = (root / "app" / "test" / "widget_test.dart").read_text(encoding="utf-8")
-        self.assertIn("isNot(contains('iconSize: 32,'))", widget_source)
+        self.assertIn("animatedKind: JexAnimatedIconKind.battery,\n                                continuousLoop: true", home_source)
+        self.assertIn("animatedKind: JexAnimatedIconKind.hotside,\n                                continuousLoop: true", home_source)
 
-        for theme in ("dark", "light"):
-            golden = f"home_status_icons_{theme}.png"
-            self.assertIn(f"matchesGoldenFile('goldens/{golden}')", app_test)
-            self.assertTrue(
-                (root / "app" / "test" / "goldens" / golden).is_file(),
-                f"The {theme} Home icon-family golden must remain checked in.",
-            )
-
-        source_workflow = (
-            root / ".github" / "workflows" / "jexfyz-app-validation.yml"
-        ).read_text(encoding="utf-8")
-        docs_workflow = (
-            root / ".github" / "workflows" / "documentation-validation.yml"
-        ).read_text(encoding="utf-8")
-        self.assertIn('"tests/repository/**"', source_workflow)
-        self.assertIn("workflow_dispatch:", docs_workflow)
-        self.assertNotIn("push:", docs_workflow)
+        tile_test = (root / "app" / "test" / "jex_status_icon_tile_test.dart").read_text(encoding="utf-8")
+        self.assertIn("JexStatusIconTile", tile_test)
+        app_test = (root / "app" / "test" / "jex_animated_icon_test.dart").read_text(encoding="utf-8")
+        for golden in ("home_status_icons_dark.png", "home_status_icons_light.png", "jex_signal_icon_atlas_dark.png", "jex_signal_icon_atlas_light.png"):
+            self.assertIn(golden, app_test)
+            self.assertTrue((root / "app" / "test" / "goldens" / golden).is_file())
+        self.assertIn("JexAnimatedIconKind.values", app_test)
+        self.assertIn("_jexSignalAtlasFixture", app_test)
 
 
 if __name__ == "__main__":
