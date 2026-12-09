@@ -1,6 +1,6 @@
 ## Owner-approved JEX Signal icon and motion-system rework — 2026-12-09
 
-**Status: IMPLEMENTED IN SOURCE / GOLDEN AND RELEASE VALIDATION IN PROGRESS.** The owner reported that the Voltage-only restoration still looked unchanged in the supplied installed-app screenshot and explicitly requested a full rework of every icon and animation.
+**Status: SOURCE VALIDATED AND SIGNED RELEASE PUBLISHED.** The exact-SHA unified Validation Only passed and the signed APK/source ZIP are published on `jexfyz-latest`; physical Android/OEM screenshot review remains VISUAL NOT VERIFIED. The owner reported that the Voltage-only restoration still looked unchanged in the supplied installed-app screenshot and explicitly requested a full rework of every icon and animation.
 
 ### Visual language
 
