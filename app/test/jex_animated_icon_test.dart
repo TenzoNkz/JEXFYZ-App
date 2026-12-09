@@ -215,10 +215,15 @@ void main() {
     final relief = jexVoltageBoltCorePath(size);
     expect(relief.computeMetrics(), isNotEmpty);
     final source = File('lib/jex_animated_icon.dart').readAsStringSync();
-    final painterStart = source.indexOf('class _JexIconPainter extends CustomPainter {');
+    final painterStart = source.indexOf(
+      'class _JexIconPainter extends CustomPainter {',
+    );
     final painter = source.substring(painterStart);
     final voltageStart = painter.indexOf('case JexAnimatedIconKind.voltage:');
-    final voltageEnd = painter.indexOf('case JexAnimatedIconKind.adaptive:', voltageStart);
+    final voltageEnd = painter.indexOf(
+      'case JexAnimatedIconKind.adaptive:',
+      voltageStart,
+    );
     final voltage = painter.substring(voltageStart, voltageEnd);
     expect(voltage, contains('canvas.clipPath(bolt)'));
     expect(voltage, contains('canvas.drawPath(innerCore'));

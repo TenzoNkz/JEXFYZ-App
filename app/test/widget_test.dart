@@ -1430,7 +1430,9 @@ void main() {
     expect(painter, contains('case JexAnimatedIconKind.bluetooth:'));
     expect(
       homeSource,
-      contains("final voltageValue = connected && voltage != '--' ? voltage : '--';"),
+      contains(
+        "final voltageValue = connected && voltage != '--' ? voltage : '--';",
+      ),
     );
     expect(homeSource, contains('connected && (animationActive ?? active)'));
     expect(homeSource, contains('continuousLoop: continuousLoop'));
@@ -3210,7 +3212,9 @@ void main() {
         'class _JexIconPainter extends CustomPainter {',
       );
       final painter = source.substring(painterStart);
-      final paintStart = painter.indexOf('void paint(Canvas canvas, Size size)');
+      final paintStart = painter.indexOf(
+        'void paint(Canvas canvas, Size size)',
+      );
       final speedStart = painter.indexOf('case JexAnimatedIconKind.speed:');
       final speedEnd = painter.indexOf(
         'case JexAnimatedIconKind.led:',
@@ -3221,6 +3225,10 @@ void main() {
       expect(speedEnd, greaterThan(speedStart));
       final speed = painter.substring(speedStart, speedEnd);
       final paintSetup = painter.substring(paintStart, speedStart);
+      expect(
+        paintSetup,
+        contains('final safeLevel = level.clamp(0.0, 1.0).toDouble();'),
+      );
       expect(speed, contains('const tickCount = 11'));
       expect(speed, contains('final needleAngle = start + sweep * safeLevel;'));
       expect(speed, contains('if (valueKnown)'));
@@ -3896,7 +3904,9 @@ void main() {
       );
       final state = source.substring(stateStart, painterStart);
       final painter = source.substring(painterStart);
-      final paintStart = painter.indexOf('void paint(Canvas canvas, Size size)');
+      final paintStart = painter.indexOf(
+        'void paint(Canvas canvas, Size size)',
+      );
       final speedStart = painter.indexOf('case JexAnimatedIconKind.speed:');
       final speedEnd = painter.indexOf(
         'case JexAnimatedIconKind.led:',
