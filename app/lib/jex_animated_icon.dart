@@ -2007,10 +2007,10 @@ class _JexIconPainter extends CustomPainter {
         false,
         _line(tint.withValues(alpha: .98 * opacity), s * .064),
       );
-      final angle = start + sweep * normalized;
-      final tip = _polar(center, radius * .77, angle);
-      final baseLeft = _polar(center, s * .052, angle + math.pi / 2);
-      final baseRight = _polar(center, s * .052, angle - math.pi / 2);
+      final needleAngle = start + sweep * normalized;
+      final tip = _polar(center, radius * .77, needleAngle);
+      final baseLeft = _polar(center, s * .052, needleAngle + math.pi / 2);
+      final baseRight = _polar(center, s * .052, needleAngle - math.pi / 2);
       final needle = Path()
         ..moveTo(baseLeft.dx, baseLeft.dy)
         ..lineTo(tip.dx, tip.dy)

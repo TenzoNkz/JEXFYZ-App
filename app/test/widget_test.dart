@@ -3216,7 +3216,7 @@ void main() {
       );
       expect(speed, contains('if (known)'));
       expect(speed, contains('canvas.drawLine('));
-      expect(speed, contains('const tickCount = 7'));
+      expect(speed, contains('const tickCount = 9'));
       expect(speed, isNot(contains('jexFanSpeedNeedleWobble')));
       expect(speed, isNot(contains('glintStart')));
       expect(
@@ -3679,10 +3679,15 @@ void main() {
       expect(bluetooth, contains('final path = Path()'));
       expect(
         bluetooth,
-        contains('canvas.drawPath(path, _line(tint, s * .073))'),
+        contains('canvas.drawPath(path, _line(tint.withValues(alpha: .94), s * .070))'),
       );
       expect(bluetooth, isNot(contains('drawArc')));
-      expect(bluetooth, isNot(contains('drawCircle')));
+      expect(
+        bluetooth,
+        contains('canvas.drawCircle(point, u * .54, _fill(tint))'),
+      );
+      expect(bluetooth, isNot(contains('phase')));
+      expect(bluetooth, isNot(contains('activity')));
     },
   );
   test('LED phase helper wraps elapsed time from the firmware sync anchor', () {
@@ -3905,7 +3910,12 @@ void main() {
     final bluetooth = painter.substring(bluetoothStart, bluetoothEnd);
     expect(bluetooth, contains('final path = Path()'));
     expect(bluetooth, contains('canvas.drawPath(path'));
-    expect(bluetooth, isNot(contains('drawCircle')));
+    expect(
+        bluetooth,
+        contains('canvas.drawCircle(point, u * .54, _fill(tint))'),
+      );
+      expect(bluetooth, isNot(contains('phase')));
+      expect(bluetooth, isNot(contains('activity')));
     expect(bluetooth, isNot(contains('drawArc')));
   });
   test(
@@ -3948,7 +3958,7 @@ void main() {
         contains('final normalized = value.clamp(0.0, 1.0).toDouble();'),
       );
       expect(speed, contains('if (known)'));
-      expect(speed, contains('const tickCount = 7'));
+      expect(speed, contains('const tickCount = 9'));
       expect(speed, isNot(contains('glintStart')));
       expect(speed, isNot(contains('jexFanSpeedNeedleWobble')));
       expect(speed, contains('canvas.drawLine('));
