@@ -305,20 +305,12 @@ extension _DashboardHomeTabBuilder on _DashboardScreenState {
       curve: Curves.easeInOutCubic,
       builder: (context, animatedColor, child) {
         final indicatorColor = animatedColor ?? color;
-        final lightAccentOpacity = active ? .12 : .09;
-        final lightOutlineOpacity = active ? .50 : .36;
         final lightTextAccent = homeDark
             ? indicatorColor
             : lightThemeAccentText(
                 indicatorColor,
                 background: theme.colorScheme.jexSurface,
               );
-        final indicatorFill = homeDark
-            ? indicatorColor.withValues(alpha: .12)
-            : indicatorColor.withValues(alpha: lightAccentOpacity);
-        final indicatorBorder = homeDark
-            ? indicatorColor.withValues(alpha: .52)
-            : indicatorColor.withValues(alpha: lightOutlineOpacity);
 
         return Padding(
           padding: EdgeInsets.zero,

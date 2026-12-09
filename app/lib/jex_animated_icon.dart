@@ -1473,29 +1473,15 @@ class _JexIconPainter extends CustomPainter {
       innerCore,
       _fill(tint.withValues(alpha: .16 + .10 * activity)),
     );
-    final energyPath = geometry?.energyPath ?? jexVoltageEnergyPath(s);
-    canvas.drawPath(
-      energyPath,
-      _line(ink.withValues(alpha: .26), s * .040),
+    _drawVoltageEnergyPulse(
+      canvas,
+      geometry,
+      s,
+      phase,
+      tint,
+      activity * strength,
+      ink,
     );
-    final metric = geometry?.energyMetric;
-    if (activity > .005 && metric != null) {
-      final pulse = jexVoltageEnergyPulsePath(
-        metric: metric,
-        progress: phase,
-        strength: strength,
-      );
-      if (pulse != null) {
-        canvas.drawPath(
-          pulse,
-          _line(tint.withValues(alpha: .92 * activity), s * .095),
-        );
-        canvas.drawPath(
-          pulse,
-          _line(ink.withValues(alpha: .72 * activity), s * .032),
-        );
-      }
-    }
     canvas.restore();
   }
 
@@ -1759,7 +1745,6 @@ class _JexIconPainter extends CustomPainter {
   ) {
     final center = Offset(s * .50, s * .405);
     final radius = s * .225;
-    final lens = Rect.fromCircle(center: center, radius: radius);
     final strength = brightness.clamp(0.0, 1.0).toDouble();
     final pulse = activity > .005
         ? .72 + .20 * math.sin(phase * math.pi * 2)
