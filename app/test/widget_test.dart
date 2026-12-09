@@ -3679,7 +3679,9 @@ void main() {
       expect(bluetooth, contains('final path = Path()'));
       expect(
         bluetooth,
-        contains('canvas.drawPath(path, _line(tint.withValues(alpha: .94), s * .070))'),
+        contains(
+          'canvas.drawPath(path, _line(tint.withValues(alpha: .94), s * .070))',
+        ),
       );
       expect(bluetooth, isNot(contains('drawArc')));
       expect(
@@ -3911,11 +3913,11 @@ void main() {
     expect(bluetooth, contains('final path = Path()'));
     expect(bluetooth, contains('canvas.drawPath(path'));
     expect(
-        bluetooth,
-        contains('canvas.drawCircle(point, u * .54, _fill(tint))'),
-      );
-      expect(bluetooth, isNot(contains('phase')));
-      expect(bluetooth, isNot(contains('activity')));
+      bluetooth,
+      contains('canvas.drawCircle(point, u * .54, _fill(tint))'),
+    );
+    expect(bluetooth, isNot(contains('phase')));
+    expect(bluetooth, isNot(contains('activity')));
     expect(bluetooth, isNot(contains('drawArc')));
   });
   test(
