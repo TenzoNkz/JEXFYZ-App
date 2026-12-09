@@ -1607,6 +1607,7 @@ class _JexIconPainter extends CustomPainter {
     double phase,
     double activity,
     bool coasting,
+    Color ink,
   ) {
     final center = Offset(s * .50, s * .50);
     final rotorAngle = phase * math.pi * 2;
@@ -1979,6 +1980,7 @@ class _JexIconPainter extends CustomPainter {
           phase,
           activityStrength,
           fanCoasting,
+          ink,
         );
         break;
       case JexAnimatedIconKind.speed:

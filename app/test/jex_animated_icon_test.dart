@@ -471,6 +471,122 @@ class _HomeMetricRasterComparator extends LocalFileComparator {
   }
 }
 
+Widget _jexSignalAtlasFixture({required bool dark}) {
+  const backgroundDark = Color(0xFF0E1520);
+  const backgroundLight = Color(0xFFF4F6FA);
+  final background = dark ? backgroundDark : backgroundLight;
+  final kinds = JexAnimatedIconKind.values;
+
+  Color accent(JexAnimatedIconKind kind) => switch (kind) {
+    JexAnimatedIconKind.battery => jexThermalBatteryColor('35°C'),
+    JexAnimatedIconKind.hotside => jexHotsideTemperatureColor(
+      '38°C',
+      hotLimit: 55,
+    ),
+    JexAnimatedIconKind.voltage => jexVoltageIndicatorColor('12V'),
+    JexAnimatedIconKind.adaptive => const Color(0xFFC05BFF),
+    JexAnimatedIconKind.peltier => const Color(0xFF18DFFF),
+    JexAnimatedIconKind.fan => const Color(0xFF38E3AD),
+    JexAnimatedIconKind.speed => const Color(0xFFFFCD38),
+    JexAnimatedIconKind.led => const Color(0xFFFFA94A),
+    JexAnimatedIconKind.bluetooth => const Color(0xFF4D8CFF),
+    JexAnimatedIconKind.generic => const Color(0xFF91A3BA),
+  };
+
+  double level(JexAnimatedIconKind kind) => switch (kind) {
+    JexAnimatedIconKind.battery => jexThermalBatteryLevel('35°C'),
+    JexAnimatedIconKind.hotside => jexTemperatureIndicatorLevel(
+      '38°C',
+      minC: 30,
+      maxC: 55,
+      fallback: 0,
+    ),
+    JexAnimatedIconKind.voltage => jexVoltageEnergyLevel('12V'),
+    JexAnimatedIconKind.fan || JexAnimatedIconKind.speed => .72,
+    _ => 1.0,
+  };
+
+  return MaterialApp(
+    theme: dark
+        ? ThemeData.dark(useMaterial3: false)
+        : ThemeData.light(useMaterial3: false),
+    home: Scaffold(
+      backgroundColor: background,
+      body: MediaQuery(
+        data: const MediaQueryData(
+          size: Size(360, 208),
+          devicePixelRatio: 1,
+          disableAnimations: true,
+        ),
+        child: Center(
+          child: RepaintBoundary(
+            key: const ValueKey<String>('jex-signal-icon-atlas'),
+            child: Container(
+              width: 340,
+              color: background,
+              padding: const EdgeInsets.all(8),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 6,
+                runSpacing: 6,
+                children: kinds.map((kind) {
+                  final tint = accent(kind);
+                  final active = kind != JexAnimatedIconKind.bluetooth &&
+                      kind != JexAnimatedIconKind.generic;
+                  return SizedBox(
+                    width: 60,
+                    height: 76,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        JexStatusIconTile(
+                          size: 48,
+                          accent: tint,
+                          lightTheme: !dark,
+                          child: JexAnimatedIcon(
+                            kind: kind,
+                            color: tint,
+                            size: 30,
+                            connected: true,
+                            active: active,
+                            continuousLoop: true,
+                            valueKnown: true,
+                            level: level(kind),
+                            voltageLevel: 12,
+                            lightTheme: !dark,
+                            lightSurfaceColor: background,
+                            lightOutlineColor: dark
+                                ? const Color(0xFF75869A)
+                                : const Color(0xFF424B57),
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          kind.name.toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.clip,
+                          style: TextStyle(
+                            color: dark
+                                ? const Color(0xFFD1D9E5)
+                                : const Color(0xFF34404E),
+                            fontSize: 7,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: .15,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(growable: false),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 Widget _homeMetricRasterSurface({
   required JexAnimatedIconKind kind,
   required bool dark,

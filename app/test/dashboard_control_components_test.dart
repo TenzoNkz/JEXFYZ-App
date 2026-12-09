@@ -220,7 +220,7 @@ void main() {
         final iconAnimation = tester.widget<AnimatedContainer>(animated.at(1));
         final iconDecoration = iconAnimation.decoration! as BoxDecoration;
         expect(
-          iconDecoration.borderRadius!.topLeft.x,
+          (iconDecoration.borderRadius! as BorderRadius).topLeft.x,
           closeTo(11.76, .001),
         );
         expect(iconFrame.lightTheme, isFalse);
