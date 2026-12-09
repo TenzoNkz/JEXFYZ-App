@@ -134,8 +134,50 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 
 **Code task closeout — verified.** Unified Validation Only run 48164102854 / job 147824167339 completed SUCCESS on exact source SHA 977e306bd0e934c260961b7a4bc5a7798c7a6a52; recursive source tree 17740c4ccdc7218c7cb74df66437ec044c291349. Flutter toolchain, locked dependencies, read-only Dart formatter, analyzer, complete Flutter test suite, repository/task-slot tests and Markdown checks all passed. The two Home icon-family goldens were captured from Flutter test rendering and are checked in. Voltage foreground bounds: 26×26 dp in Dark and 26×25 dp in Light; the six-peer median is 20.5×20 dp; width/height ratios are 1.2683×1.3000 Dark and 1.2683×1.2500 Light. Voltage is centered and not clipped. No APK, signing, Release publication, device/OEM visual capture or hardware operation occurred during source validation.
 
-### CODE_WORK_PACKAGE — NONE
-- Status: `NONE`
+### CODE_WORK_PACKAGE — JE-APP-SIGNAL-ICON-SYSTEM-REWORK-008 — Full JEX Signal icon and motion-system redesign
+
+- Status: IN_PROGRESS
+- Owner authorization: Direct owner instruction in this conversation on 2026-12-09 — full rework / rebuild of all icons and animations after review of the installed-app screenshot.
+- Objective: Replace the inconsistent mixed-style device/status glyphs with one cohesive, modern, professional JEX Signal icon language across all ten `JexAnimatedIconKind` values. Redesign every glyph geometry, its active/inactive presentation and its telemetry-driven animation while preserving the current application/device state contract.
+- Execution baseline: automatically use the latest live `main` and exact target-file contents; never request or require owner-provided SHA/blob identifiers.
+- Autonomous completion: this owner instruction authorizes implementation, focused test/contract updates, actual Flutter golden regeneration, unified exact-SHA validation, in-scope root-cause repairs and a signed APK/source ZIP release. Continue through routine in-scope failures until terminal success or a concrete blocker.
+- Exact allowed paths and operations:
+  - MODIFY `app/lib/jex_animated_icon.dart` — replace the complete private `_JexIconPainter` drawing system; redesign battery, hotside, voltage, adaptive, peltier, fan, speed, LED, Bluetooth and generic glyphs; revise phase rhythm only where necessary; preserve the public widget/helper API and existing animation-controller lifecycle, state transition, fan phase continuity, coast, value retarget, reduced-motion, disconnect reset and disposal semantics.
+  - MODIFY `app/lib/jex_animated_glyph.dart` — add one reusable `JexStatusIconTile` surface/frame primitive for a unified icon background, accent edge, radius, optical centering and dark/light contrast; preserve the existing static Phosphor action-glyph API.
+  - MODIFY `app/lib/dashboard_home_tab.dart` — apply the shared tile to all seven Home metric icons; enable the designed subtle Battery/Hotside telemetry motion when connected and valid; preserve all seven 26 dp glyph viewports, 38 × 38 dp tiles, 45 dp rows, existing metric order/copy/color mappings and Home layout.
+  - MODIFY `app/lib/dashboard_control_components.dart` — apply the same shared tile primitive to dashboard power/output switch-row icons without changing switch geometry, confirmation/semantics or command behavior.
+  - MODIFY `app/test/jex_animated_icon_test.dart` — replace Voltage-only visual acceptance with full ten-kind family geometry, raster balance, all-state rendering, active animation, voltage pulse containment/continuity, fan phase continuity, value retargeting, reduced-motion and disconnect/lifecycle regression coverage; capture Flutter-rendered Home dark/light goldens and icon-atlas dark/light goldens.
+  - MODIFY `app/test/dashboard_control_components_test.dart` — update shared icon-frame assertions while preserving the existing switch-state, lock and accessibility semantics.
+  - ADD `app/test/jex_status_icon_tile_test.dart` — verify shared frame dimensions, centering, radius, semantic accent treatment and light/dark contrast.
+  - MODIFY `app/test/widget_test.dart` — update Home icon/tile source contracts only as necessary for the shared frame and all-seven metric family.
+  - MODIFY `app/test/goldens/home_status_icons_dark.png` and `app/test/goldens/home_status_icons_light.png` — regenerate from actual Flutter-rendered Home fixture images.
+  - ADD `app/test/goldens/jex_signal_icon_atlas_dark.png` and `app/test/goldens/jex_signal_icon_atlas_light.png` — actual Flutter-rendered atlas for all ten icon kinds in both themes.
+  - MODIFY `tests/repository/test_je_app_workflow_contract.py` — replace the retired one-icon/optical-fit repository contract with the new ten-kind JEX Signal family and frame/motion invariants.
+  - MODIFY `docs/design/DESIGN_NOTES.md` — record the JEX Signal visual and motion specification, screenshot diagnosis, acceptance evidence and preserved behavior.
+  - MODIFY `brain/operations/CHAT_TRANSFER.md` and `brain/operations/00_WORK_STATUS.md` — maintain exact task, validation and release provenance.
+- Dependencies and preconditions: Flutter 3.47.2 / Dart 3.13.2; current custom painter `JexAnimatedIcon`, static Phosphor action-glyph wrapper and shared Dashboard layout; latest verified APK screenshot supplied by the owner.
+- Product and safety invariants:
+  - Keep every Home status glyph at 26 × 26 dp inside the existing 38 × 38 dp tile and 45 dp row; keep the control-row icon tile at 42 × 42 dp and its existing 22 dp glyph.
+  - Preserve all ten `JexAnimatedIconKind` values and existing call-site API. Do not invent telemetry or use visual intensity as an actual temperature/ice/power measurement.
+  - Preserve Voltage 5V/9V/12V semantic colors; preserve Battery/Hotside/Voltage sensor-level and warning mappings; Adaptive and LED motion remains confirmed-state gated; Peltier frost intensity remains visual-only and voltage-level driven; Fan rotor speed continues to follow the existing voltage/PWM simulation with phase continuity and coast; Speed gauge/needle follows the real smoothed PWM value and never gets a decorative autonomous loop.
+  - A disconnected/unknown device renders a clean, legible, static glyph and no live-value animation. OFF renders a stable OFF pose. Reduced-motion disables autonomous loops while keeping event-driven values immediately readable. Preserve ticker cancellation, reconnect, widget retarget and disposal.
+  - No BLE/GATT, P1 frame/ACK/command, telemetry validity, firmware, OTA, security, permissions, app identity, Firebase, signing or physical-device behavior changes.
+- Acceptance criteria:
+  1. All ten glyph kinds use one normalized 24-unit drawing grid, consistent optical weight, rounded caps/joins and a restrained accent/track treatment; no mix of glossy 3D fan, heavy extruded snowflake, broad voltage fill and unrelated line weights.
+  2. The seven Home metric glyphs read as one deliberate family at 26 dp, with consistent negative space and centering; the existing semantic color mapping remains recognizable.
+  3. Battery temperature, Hotside thermal level/warning, Voltage energy, Adaptive flow, Peltier frost, Fan rotation/airflow, Speed needle, LED light pulse and Bluetooth connected-state visuals are distinct, subtle and data/state-driven. No ungrounded or endless idle motion.
+  4. Shared `JexStatusIconTile` gives Home and output switch rows the same neutral/tinted surface language, accent edge, proportional radius and contrast in dark/light themes.
+  5. All ten kinds render without exception at compact, Home and control sizes; all active/off/disconnected/unknown states, fan coast, voltage path clipping, rapid retarget, reduced-motion and lifecycle tests pass.
+  6. Flutter-rendered Home and full ten-kind atlas goldens pass for dark and light themes; raster checks assert centered, unclipped and optically balanced glyphs without forcing one symbol shape/width onto another.
+  7. Unified Validation Only passes locked dependencies, read-only formatter, analyzer, full Flutter suite, repository/task-slot checks and Markdown links on one exact final source SHA.
+  8. A linked signed-release task automatically builds, signs V1/V2/V3, verifies APK signature, packages exact corresponding source ZIP, publishes exactly the expected two GitHub Release assets and verifies downloaded sizes/digests.
+  9. Installed Android/OEM screenshot status remains VISUAL NOT VERIFIED until an actual package-installed capture is reviewed.
+- Required verification: run the full Flutter suite including painter, atlas/Home goldens and control semantics; run `dart format --output=none --set-exit-if-changed lib test`, `flutter analyze --no-fatal-infos` and full `flutter test`; require terminal SUCCESS from unified Validation Only on the exact final source SHA; run the guarded signed Build App workflow and verify APK V1/V2/V3 signature, source ZIP integrity, exact release/tag/source provenance and downloaded asset SHA-256.
+- Exclusions: no `app/lib/main.dart`, `app_settings.dart`, BLE/GATT/P1/session/ACK/telemetry contract/transport/state/persistence, Android native code/resources/manifest/permissions, dependencies or lockfiles, firmware, OTA, security, identity, Firebase, approved product imagery, signing keys/certificates/identity, workflow definitions/release tooling, device/serial/GPIO/flashing/physical operations. No LOGOS S10 change.
+- Stop conditions: stop only if the needed behavior requires a protected telemetry/protocol/safety change, changes hardware semantics, requires a protected path/secret, or a concrete external signing/runner permission blocker prevents completion. Never weaken tests or bypass a production security gate to achieve visual acceptance.
+- Rollback/containment: keep all changes inside this exact allowlist; retain current verified release until the new APK/source pair passes all publisher integrity checks. Revert only the failed glyph/tile change if it contaminates another component, then repeat full validation.
+- Cross-repository findings: NOT APPLICABLE — JE X FYZ only; LOGOS S10 remains untouched.
+
 
 ### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 — Signed GitHub Release for Home Voltage 32 dp optical-fit correction
 
