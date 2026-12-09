@@ -1819,7 +1819,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 
 ### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-GLYPH-RESTORE-007-RELEASE-001 — Signed Release for restored legacy Voltage glyph
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: COMPLETED
 - Autonomous completion: one task activation authorizes the full signed Android App build, QC, signer checks, corresponding source ZIP generation, publication and downloaded asset verification on the existing JE X FYZ GitHub Release. Continue all repairable in-domain failures through the V2 repair loop without requesting a new owner trigger.
 - Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
@@ -1855,6 +1855,18 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Initial task state note: retry remains NO, failure record remains NONE and repair cycles remain 0. The prior metadata handoff validation run 48227432874 failed because these field values had explanatory suffixes; preflight did not build or publish anything. This packet contains exact parser field values.
 - Scope notes: preserve Home Voltage's restored 26 dp tall/slender red bolt and inset relief, the 38 dp tile and 45 dp row; maintain all six peer icons, BLE/P1, controls, state/animation safety, app identity, permissions, Firebase and signer identity. No Firmware, OTA, physical-device, serial/GPIO/flashing, protected security, identity, permission, key/certificate or approved production asset edits.
 - Release notes: publish only to the existing GitHub Release/tag jexfyz-latest with exactly JEXFYZ-release.apk and matching JEXFYZ-corresponding-source.zip from the validated source commit be19c10f7a326ed3fdf5340e60a5a1b411f16910. No AAB, Play Store, Firebase App Distribution or alternate channel.
+
+- Final signed Build App workflow: run 48228548396 (workflow run #235), terminal SUCCESS. Exact main handoff commit: `99bfcccee374bf69124bf36f67f6c2ab5263e08a`; recursive tree SHA: `47188ef1561aa044e4e03a7b24e8458800442be2`.
+- Job results: preflight `148046264639` SUCCESS; build `148046390952` SUCCESS; publish `148048629979` SUCCESS. Every build and publisher step completed successfully.
+- Source provenance: application implementation, tests and Flutter goldens were validated at source commit `be19c10f7a326ed3fdf5340e60a5a1b411f16910` / tree `b45369fb5f269ec2d4eff8fc91a42bbdb3ba8e5a` on run/job `48227026716/148041193197` SUCCESS. The release build was performed from validated main handoff descendant `99bfcccee374bf69124bf36f67f6c2ab5263e08a`; the delta from the validated app source contained only the two approved task/status provenance files. The released source ZIP and release tag point to that exact handoff commit.
+- GitHub Release: [jexfyz-latest](https://github.com/TenzoNkz/JEXFYZ-App/releases/tag/jexfyz-latest), Release ID `403010611`, target commit `99bfcccee374bf69124bf36f67f6c2ab5263e08a`; exactly two expected assets are uploaded.
+- APK asset: `JEXFYZ-release.apk`, 56,279,131 bytes; SHA-256 `0f2fc9144154d42118c550b6cd216ff2ecb1c168a51e32fcb2dec7b0741796cc`.
+- Matching source asset: `JEXFYZ-corresponding-source.zip`, 3,371,208 bytes; SHA-256 `33779025288e2b7c3b18548e3a1947b0913249bf38b7399f3402b5af7a7dd5d9`.
+- Publisher verified the complete signed payload, reconfirmed current main, published both assets, re-downloaded both GitHub Release assets, matched downloaded bytes/sizes/digests to build-local payload, verified APK V1/V2/V3 signature and source ZIP integrity. The final `Verify downloaded GitHub Release asset` step is SUCCESS.
+- Signed delivery task is closed. Repair cycles used: 0. Retry: NO. Failing step record: NONE.
+- Remaining evidence boundary: actual package installation and Android/OEM screenshot verification are still **VISUAL NOT VERIFIED** until a real device capture is supplied and reviewed.
+### BUILD_APP_TASK — NONE
+- Status: `NONE`
 <!-- ACTIVE_CHECKPOINT_END -->
 
 
