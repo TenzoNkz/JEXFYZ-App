@@ -189,9 +189,21 @@ void main() {
             );
             expect(bounds.left, greaterThanOrEqualTo(0), reason: kind.name);
             expect(bounds.top, greaterThanOrEqualTo(0), reason: kind.name);
-            expect(bounds.right, lessThanOrEqualTo(JexLayoutTokens.homeMetricIconGlyphSize), reason: kind.name);
-            expect(bounds.bottom, lessThanOrEqualTo(JexLayoutTokens.homeMetricIconGlyphSize), reason: kind.name);
-            expect(bounds.center.dx, closeTo(JexLayoutTokens.homeMetricIconGlyphSize / 2, 2.4), reason: kind.name);
+            expect(
+              bounds.right,
+              lessThanOrEqualTo(JexLayoutTokens.homeMetricIconGlyphSize),
+              reason: kind.name,
+            );
+            expect(
+              bounds.bottom,
+              lessThanOrEqualTo(JexLayoutTokens.homeMetricIconGlyphSize),
+              reason: kind.name,
+            );
+            expect(
+              bounds.center.dx,
+              closeTo(JexLayoutTokens.homeMetricIconGlyphSize / 2, 2.4),
+              reason: kind.name,
+            );
             expect(
               bounds.center.dy,
               closeTo(
@@ -904,3 +916,4 @@ Widget _homeIconFixture({
     ),
   );
 }
+Formatted 1 file (1 changed) in 0.03 seconds.

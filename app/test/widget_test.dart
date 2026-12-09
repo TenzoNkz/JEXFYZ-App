@@ -2795,10 +2795,16 @@ void main() {
     expect(JexLayoutTokens.homeMetricIconFrameSize, 42.0);
     expect(JexLayoutTokens.homeMetricIconGlyphSize, 30.0);
     expect(metric, contains('height: JexLayoutTokens.homeMetricRowHeight'));
-    expect(metric, contains('width: JexLayoutTokens.homeMetricIconColumnWidth'));
+    expect(
+      metric,
+      contains('width: JexLayoutTokens.homeMetricIconColumnWidth'),
+    );
     expect(metric, contains('JexStatusIconTile('));
     expect(metric, contains('size: JexLayoutTokens.homeMetricIconFrameSize'));
-    expect(metric, contains('double iconSize = JexLayoutTokens.homeMetricIconGlyphSize'));
+    expect(
+      metric,
+      contains('double iconSize = JexLayoutTokens.homeMetricIconGlyphSize'),
+    );
   });
   test('Live cooling telemetry clears stale command errors only in a healthy state', () {
     expect(
@@ -3175,8 +3181,14 @@ void main() {
     final metric = homeSource.substring(homeStart, homeEnd);
     expect(metric, contains('JexStatusIconTile('));
     expect(metric, contains('size: JexLayoutTokens.homeMetricIconFrameSize'));
-    expect(metric, contains('double iconSize = JexLayoutTokens.homeMetricIconGlyphSize'));
-    expect(metric, contains('width: JexLayoutTokens.homeMetricIconColumnWidth'));
+    expect(
+      metric,
+      contains('double iconSize = JexLayoutTokens.homeMetricIconGlyphSize'),
+    );
+    expect(
+      metric,
+      contains('width: JexLayoutTokens.homeMetricIconColumnWidth'),
+    );
     expect(metric, contains('size: iconSize'));
     expect(homeSource, contains('JexLayoutTokens.homeMetricRowHeight'));
     expect(JexLayoutTokens.homeMetricRowHeight, 45.0);
@@ -4844,3 +4856,4 @@ void main() {
     expect(sheet, isNot(contains('Duration(milliseconds: 650)')));
   });
 }
+Formatted 1 file (1 changed) in 0.13 seconds.
