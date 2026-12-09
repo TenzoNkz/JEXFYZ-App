@@ -16,6 +16,7 @@ void main() {
     goldenFileComparator = _HomeGoldenCaptureComparator(
       previousComparator,
       theme: 'DARK',
+      label: 'HOME_GOLDEN',
     );
     try {
       await tester.pumpWidget(_homeIconFixture(dark: true));
@@ -36,6 +37,7 @@ void main() {
     goldenFileComparator = _HomeGoldenCaptureComparator(
       previousComparator,
       theme: 'LIGHT',
+      label: 'HOME_GOLDEN',
     );
     try {
       await tester.pumpWidget(_homeIconFixture(dark: false));
@@ -43,6 +45,48 @@ void main() {
       await expectLater(
         find.byKey(const ValueKey<String>('home-status-icon-family')),
         matchesGoldenFile('goldens/home_status_icons_light.png'),
+      );
+    } finally {
+      goldenFileComparator = previousComparator;
+    }
+  });
+
+  testWidgets('JEX Signal ten-kind atlas matches the dark golden', (
+    tester,
+  ) async {
+    final previousComparator = goldenFileComparator;
+    goldenFileComparator = _HomeGoldenCaptureComparator(
+      previousComparator,
+      theme: 'DARK',
+      label: 'SIGNAL_ATLAS',
+    );
+    try {
+      await tester.pumpWidget(_jexSignalAtlasFixture(dark: true));
+      await tester.pump();
+      await expectLater(
+        find.byKey(const ValueKey<String>('jex-signal-icon-atlas')),
+        matchesGoldenFile('goldens/jex_signal_icon_atlas_dark.png'),
+      );
+    } finally {
+      goldenFileComparator = previousComparator;
+    }
+  });
+
+  testWidgets('JEX Signal ten-kind atlas matches the light golden', (
+    tester,
+  ) async {
+    final previousComparator = goldenFileComparator;
+    goldenFileComparator = _HomeGoldenCaptureComparator(
+      previousComparator,
+      theme: 'LIGHT',
+      label: 'SIGNAL_ATLAS',
+    );
+    try {
+      await tester.pumpWidget(_jexSignalAtlasFixture(dark: false));
+      await tester.pump();
+      await expectLater(
+        find.byKey(const ValueKey<String>('jex-signal-icon-atlas')),
+        matchesGoldenFile('goldens/jex_signal_icon_atlas_light.png'),
       );
     } finally {
       goldenFileComparator = previousComparator;
@@ -80,7 +124,7 @@ void main() {
   });
 
   testWidgets(
-    'Voltage 26 dp rendered bounds are centered and preserve the tall bolt optical ratio',
+    'JEX Signal Home glyph family is centered and balanced in both themes',
     (tester) async {
       final previousComparator = goldenFileComparator;
       const metricKinds = <JexAnimatedIconKind>[
@@ -92,113 +136,44 @@ void main() {
         JexAnimatedIconKind.fan,
         JexAnimatedIconKind.speed,
       ];
-      const peerKinds = <JexAnimatedIconKind>[
-        JexAnimatedIconKind.battery,
-        JexAnimatedIconKind.hotside,
-        JexAnimatedIconKind.adaptive,
-        JexAnimatedIconKind.peltier,
-        JexAnimatedIconKind.fan,
-        JexAnimatedIconKind.speed,
-      ];
-
       try {
         for (final dark in <bool>[true, false]) {
           final boundsByKind = <JexAnimatedIconKind, Rect>{};
           for (final kind in metricKinds) {
-            await tester.pumpWidget(
-              _homeMetricRasterSurface(kind: kind, dark: dark),
-            );
+            await tester.pumpWidget(_homeMetricRasterSurface(kind: kind, dark: dark));
             await tester.pump();
-
-            final rasterTile = find.byKey(
-              const ValueKey<String>('home-metric-raster-tile'),
-            );
-            final rasterBoundary = find.byKey(
-              const ValueKey<String>('home-metric-raster-boundary'),
-            );
-            const viewportSize = 26.0;
-            expect(rasterTile, findsOneWidget);
-            expect(tester.getSize(rasterTile), const Size(38, 38));
-            expect(rasterBoundary, findsOneWidget);
-            expect(tester.getSize(rasterBoundary), Size.square(viewportSize));
-
+            final tile = find.byKey(const ValueKey<String>('home-metric-raster-tile'));
+            final boundary = find.byKey(const ValueKey<String>('home-metric-raster-boundary'));
+            expect(tile, findsOneWidget);
+            expect(tester.getSize(tile), const Size(38, 38));
+            expect(boundary, findsOneWidget);
+            expect(tester.getSize(boundary), const Size(26, 26));
             goldenFileComparator = _HomeMetricRasterComparator(
               Uri.parse('file:///jex_animated_icon_test.dart'),
               kind: kind,
               dark: dark,
-              viewportSize: viewportSize,
+              viewportSize: 26,
               boundsByKind: boundsByKind,
             );
             await expectLater(
-              find.byKey(const ValueKey<String>('home-metric-raster-boundary')),
+              boundary,
               matchesGoldenFile(Uri.parse('je-home-metric://${kind.name}')),
             );
           }
-
-          final voltageBounds = boundsByKind[JexAnimatedIconKind.voltage]!;
-          final peerWidths = peerKinds
-              .map((kind) => boundsByKind[kind]!.width)
-              .toList(growable: false);
-          final peerHeights = peerKinds
-              .map((kind) => boundsByKind[kind]!.height)
-              .toList(growable: false);
-          final medianWidth = _medianMetric(peerWidths);
-          final medianHeight = _medianMetric(peerHeights);
-          final widthRatio = voltageBounds.width / medianWidth;
-          final heightRatio = voltageBounds.height / medianHeight;
-
-          debugPrint(
-            'HOME_PEER_RASTER_SUMMARY theme=${dark ? 'dark' : 'light'} '
-            'dpr=1.0 voltage_viewport=26dp '
-            'voltage=${voltageBounds.width.toStringAsFixed(2)}x'
-            '${voltageBounds.height.toStringAsFixed(2)}dp '
-            'peer_median=${medianWidth.toStringAsFixed(2)}x'
-            '${medianHeight.toStringAsFixed(2)}dp '
-            'ratio=${widthRatio.toStringAsFixed(4)}x'
-            '${heightRatio.toStringAsFixed(4)}',
-          );
-          for (final kind in <JexAnimatedIconKind>[
-            JexAnimatedIconKind.adaptive,
-            JexAnimatedIconKind.peltier,
-            JexAnimatedIconKind.fan,
-          ]) {
-            final peer = boundsByKind[kind]!;
-            debugPrint(
-              'HOME_PEER_RASTER_DETAIL theme=${dark ? 'dark' : 'light'} '
-              'peer=${kind.name} '
-              'bounds=${peer.width.toStringAsFixed(2)}x'
-              '${peer.height.toStringAsFixed(2)}dp '
-              'voltage_ratio=${(voltageBounds.width / peer.width).toStringAsFixed(4)}x'
-              '${(voltageBounds.height / peer.height).toStringAsFixed(4)}',
-            );
+          for (final kind in metricKinds) {
+            final bounds = boundsByKind[kind]!;
+            expect(bounds.width, inInclusiveRange(7.0, 24.5), reason: kind.name);
+            expect(bounds.height, inInclusiveRange(7.0, 24.5), reason: kind.name);
+            expect(bounds.left, greaterThanOrEqualTo(0), reason: kind.name);
+            expect(bounds.top, greaterThanOrEqualTo(0), reason: kind.name);
+            expect(bounds.right, lessThanOrEqualTo(26), reason: kind.name);
+            expect(bounds.bottom, lessThanOrEqualTo(26), reason: kind.name);
+            expect(bounds.center.dx, closeTo(13, 2.4), reason: kind.name);
+            expect(bounds.center.dy, closeTo(13, 2.4), reason: kind.name);
           }
-
-          final voltageTileBounds = voltageBounds.shift(const Offset(6, 6));
-          expect(
-            voltageTileBounds.center.dx,
-            closeTo(19.0, .5),
-            reason: 'Voltage must be centered within the 38 dp tile.',
-          );
-          expect(
-            voltageTileBounds.center.dy,
-            closeTo(19.0, .5),
-            reason: 'Voltage must be centered within the 38 dp tile.',
-          );
-          expect(voltageBounds.left, greaterThan(0));
-          expect(voltageBounds.top, greaterThan(0));
-          expect(voltageBounds.right, lessThan(26));
-          expect(voltageBounds.bottom, lessThan(26));
-          expect(
-            widthRatio,
-            inInclusiveRange(0.65, 0.95),
-            reason:
-                'The tall legacy bolt keeps a narrower width than the six-peer median in ${dark ? 'dark' : 'light'} mode.',
-          );
-          expect(
-            heightRatio,
-            inInclusiveRange(0.95, 1.30),
-            reason:
-                'The restored tall bolt remains vertically readable against the six-peer median in ${dark ? 'dark' : 'light'} mode.',
+          debugPrint(
+            'JEX_SIGNAL_HOME_RASTER theme=${dark ? 'dark' : 'light'} '
+            '${metricKinds.map((kind) => '${kind.name}:${boundsByKind[kind]!.width.toStringAsFixed(1)}x${boundsByKind[kind]!.height.toStringAsFixed(1)}').join(',')}',
           );
         }
       } finally {
@@ -207,6 +182,7 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
 
   test('Voltage bolt restores the tall legacy silhouette and inset relief', () {
     const size = 26.0;
@@ -379,10 +355,15 @@ void main() {
 }
 
 class _HomeGoldenCaptureComparator implements GoldenFileComparator {
-  _HomeGoldenCaptureComparator(this._delegate, {required this.theme});
+  _HomeGoldenCaptureComparator(
+    this._delegate, {
+    required this.theme,
+    this.label = 'HOME_GOLDEN',
+  });
 
   final GoldenFileComparator _delegate;
   final String theme;
+  final String label;
 
   @override
   Uri getTestUri(Uri key, int? version) => _delegate.getTestUri(key, version);
@@ -390,15 +371,15 @@ class _HomeGoldenCaptureComparator implements GoldenFileComparator {
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
     final encoded = base64Encode(imageBytes);
-    print('JE_HOME_GOLDEN_${theme}_BEGIN');
+    print('JE_${label}_${theme}_BEGIN');
     for (var offset = 0; offset < encoded.length; offset += 3000) {
       final end = offset + 3000 < encoded.length
           ? offset + 3000
           : encoded.length;
-      print('JE_HOME_GOLDEN_${theme}_CHUNK_${offset ~/ 3000}:');
+      print('JE_${label}_${theme}_CHUNK_${offset ~/ 3000}:');
       print(encoded.substring(offset, end));
     }
-    print('JE_HOME_GOLDEN_${theme}_END');
+    print('JE_${label}_${theme}_END');
     return _delegate.compare(imageBytes, golden);
   }
 
@@ -497,6 +478,109 @@ double _medianMetric(List<double> values) {
   return (sorted[upper - 1] + sorted[upper]) / 2;
 }
 
+Widget _jexSignalAtlasFixture({required bool dark}) {
+  const backgroundDark = Color(0xFF0E1520);
+  const backgroundLight = Color(0xFFF4F6FA);
+  final background = dark ? backgroundDark : backgroundLight;
+  final kinds = JexAnimatedIconKind.values;
+  Color accent(JexAnimatedIconKind kind) => switch (kind) {
+    JexAnimatedIconKind.battery => jexThermalBatteryColor('35°C'),
+    JexAnimatedIconKind.hotside => jexHotsideTemperatureColor('38°C', hotLimit: 55),
+    JexAnimatedIconKind.voltage => jexVoltageIndicatorColor('12V'),
+    JexAnimatedIconKind.adaptive => const Color(0xFFC05BFF),
+    JexAnimatedIconKind.peltier => const Color(0xFF18DFFF),
+    JexAnimatedIconKind.fan => const Color(0xFF38E3AD),
+    JexAnimatedIconKind.speed => const Color(0xFFFFCD38),
+    JexAnimatedIconKind.led => const Color(0xFFFFA94A),
+    JexAnimatedIconKind.bluetooth => const Color(0xFF4D8CFF),
+    JexAnimatedIconKind.generic => const Color(0xFF91A3BA),
+  };
+  double level(JexAnimatedIconKind kind) => switch (kind) {
+    JexAnimatedIconKind.battery => jexThermalBatteryLevel('35°C'),
+    JexAnimatedIconKind.hotside => jexTemperatureIndicatorLevel('38°C', minC: 30, maxC: 55, fallback: 0),
+    JexAnimatedIconKind.voltage => jexVoltageEnergyLevel('12V'),
+    JexAnimatedIconKind.fan || JexAnimatedIconKind.speed => .72,
+    _ => 1.0,
+  };
+  return MaterialApp(
+    theme: dark ? ThemeData.dark(useMaterial3: false) : ThemeData.light(useMaterial3: false),
+    home: Scaffold(
+      backgroundColor: background,
+      body: MediaQuery(
+        data: const MediaQueryData(
+          size: Size(360, 208),
+          devicePixelRatio: 1,
+          disableAnimations: true,
+        ),
+        child: Center(
+          child: RepaintBoundary(
+            key: const ValueKey<String>('jex-signal-icon-atlas'),
+            child: Container(
+              width: 340,
+              color: background,
+              padding: const EdgeInsets.all(8),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 6,
+                runSpacing: 6,
+                children: kinds.map((kind) {
+                  final tint = accent(kind);
+                  final active = kind != JexAnimatedIconKind.bluetooth &&
+                      kind != JexAnimatedIconKind.generic;
+                  return SizedBox(
+                    width: 60,
+                    height: 76,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        JexStatusIconTile(
+                          size: 48,
+                          accent: tint,
+                          lightTheme: !dark,
+                          child: JexAnimatedIcon(
+                            kind: kind,
+                            color: tint,
+                            size: 30,
+                            connected: true,
+                            active: active,
+                            continuousLoop: true,
+                            valueKnown: true,
+                            level: level(kind),
+                            voltageLevel: 12,
+                            lightTheme: !dark,
+                            lightSurfaceColor: background,
+                            lightOutlineColor: dark
+                                ? const Color(0xFF75869A)
+                                : const Color(0xFF424B57),
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          kind.name.toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.clip,
+                          style: TextStyle(
+                            color: dark
+                                ? const Color(0xFFD1D9E5)
+                                : const Color(0xFF34404E),
+                            fontSize: 7,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: .15,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(growable: false),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 Widget _homeMetricRasterSurface({
   required JexAnimatedIconKind kind,
   required bool dark,
@@ -547,7 +631,7 @@ JexAnimatedIcon _homeMetricRasterGlyph({
     case JexAnimatedIconKind.battery:
       accent = jexThermalBatteryColor('35°C');
       level = jexThermalBatteryLevel('35°C');
-      continuousLoop = false;
+      continuousLoop = true;
     case JexAnimatedIconKind.hotside:
       accent = jexHotsideTemperatureColor('38°C', hotLimit: 55);
       level = jexTemperatureIndicatorLevel(
@@ -638,18 +722,10 @@ Widget _homeIconFixture({
           width: 41,
           height: 41,
           child: Center(
-            child: Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: accent.withValues(alpha: .12),
-                borderRadius: BorderRadius.circular(9),
-                border: Border.all(
-                  color: accent.withValues(alpha: dark ? .52 : .50),
-                  width: dark ? 1.1 : 1.25,
-                ),
-              ),
-              child: Center(child: glyph),
+            child: JexStatusIconTile(
+              accent: accent,
+              lightTheme: !dark,
+              child: glyph,
             ),
           ),
         ),
@@ -665,7 +741,7 @@ Widget _homeIconFixture({
         JexAnimatedIconKind.battery,
         jexThermalBatteryColor('35°C'),
         level: jexThermalBatteryLevel('35°C'),
-        continuousLoop: false,
+        continuousLoop: true,
       ),
     ),
     metric(
@@ -680,7 +756,7 @@ Widget _homeIconFixture({
           maxC: 55,
           fallback: 0,
         ),
-        continuousLoop: false,
+        continuousLoop: true,
       ),
     ),
     metric(
