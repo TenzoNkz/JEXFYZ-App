@@ -40,3 +40,12 @@ A fixable in-domain failure is corrected in the same owner conversation. No hand
 ## Historical routing notes
 
 The former Diskusi → Code Full → Build App handoffs, individual lane counters and manually owner-authored issue triggers are retained only as historical audit context. Future JE work follows DEC-JE-026 in one conversation.
+
+
+## Historical DEC-JE-026 execution contract — superseded for future owner routing
+
+DEC-JE-026 previously described one owner-facing conversation and the Perbaiki! starter. That language remains immutable context for the completed one-conversation delivery automation. It is not the current ChatGPT workspace topology after Parent DEC-BRAIN-026 / DEC-BRAIN-027 adoption.
+
+The historical signed-delivery guarantees remain: APP_REPAIR_DOMAIN_V2 is a frozen, fail-closed repair domain; the owner never creates manual issues or copies SHA identifiers; fixable App-delivery failures are not handed back to another chat. These release, source-validation, signer, ancestry, asset-integrity, and security gates remain effective even though the current owner routing is now three independent Child workspaces.
+
+The owner does not create manual GitHub issues and does not paste SHA/tree/blob/run/job IDs. GitHub provenance is executor-maintained. Fixable, authorized failures are not handed back to another chat; only genuine external, owner, security, scope, or safety blockers stop execution.

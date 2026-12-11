@@ -1,6 +1,6 @@
 # Repository Load Manifest — JE X FYZ
 
-Fetch live main and the complete recursive Git tree; require truncated=false. Read the Parent Brain Master Prompt Standard, local AGENTS.md, Master Policy, Operating Model, Chat Rules, status/checkpoint, three canonical starters, memory index, project state, handover, Parent integration, relevant problem records, requirements, source, tests, workflows and product/safety evidence.
+Fetch live main and the complete recursive Git tree; require truncated=false. Read `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md), the Parent Brain Master Prompt Standard, local AGENTS.md, Master Policy, Operating Model, Chat Rules, status/checkpoint, three canonical starters, memory index, project state, handover, Parent integration, relevant problem records, requirements, source, tests, workflows and product/safety evidence.
 
 ## Diskusi!
 

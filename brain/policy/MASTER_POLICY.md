@@ -37,10 +37,17 @@ Consumes exactly one live READY CODE_WORK_PACKAGE. It implements only its exact 
 Consumes only the linked live READY BUILD_APP_TASK. It runs formatter/analyzer/tests, Android Debug build/QC and artifact verification. Any repair is limited to the exact WRITE_OBJECTIVE / WRITE_SCOPE, the task-specific marker, retry evidence and declared cycle budget. WRITE_SCOPE=NONE is run-only. JE's existing production signed Release and APP_REPAIR_DOMAIN_V2 remain separately governed; adoption of three chats does not broaden release authority.
 
 ### Automatic Master Prompt compilation
-Every ordinary owner message is internally compiled into a role-aware Master Prompt before substantive work, using the canonical Parent Master Prompt Standard: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. It preserves the owner's intent, derives objective/scope/invariants/acceptance from live context, and does not change the active chat, task slot, allowlist, permissions or safety boundaries. No special prefix is required.
+Every ordinary owner message is internally compiled into a role-aware Master Prompt before substantive work, using the canonical Parent Master Prompt Standard at `brain/operations/MASTER_PROMPT_STANDARD.md`: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. It preserves the owner's intent, derives objective/scope/invariants/acceptance from live context, and does not change the active chat, task slot, allowlist, permissions or safety boundaries. No special prefix is required.
 
 ### Counters and history
 Each of the three Child conversations has its own independent 10-owner-message counter. Assistant/tool activity is excluded. A fresh conversation starts at 1/10; an unverifiable counter remains UNVERIFIED. Former DEC-JE-026 single-workspace routing is historical and superseded for future JE work by this adoption. Preserve its task/run/issue evidence and all previous signed Release/security decisions.
+
+
+## Historical DEC-JE-026 execution contract — superseded for future owner routing
+
+DEC-JE-026 previously described one owner-facing conversation and the Perbaiki! starter. That language remains immutable context for the completed one-conversation delivery automation. It is not the current ChatGPT workspace topology after Parent DEC-BRAIN-026 / DEC-BRAIN-027 adoption.
+
+The historical signed-delivery guarantees remain: APP_REPAIR_DOMAIN_V2 is a frozen, fail-closed repair domain; the owner never creates manual issues or copies SHA identifiers; fixable App-delivery failures are not handed back to another chat. These release, source-validation, signer, ancestry, asset-integrity, and security gates remain effective even though the current owner routing is now three independent Child workspaces.
 
 
 ## 2A. Per-interaction status lifecycle

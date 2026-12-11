@@ -1,6 +1,6 @@
 ## Current JE Child workspace model — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
 
-JE has three independent Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!. Each has a dedicated starter and 10-owner-message counter. Every ordinary request is compiled internally into a role-aware Master Prompt against Parent standard b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b. See AGENTS.md, CHAT_RULES.md, OPERATING_MODEL.md, CHAT_TRANSFER_PROMPTS.md and brain/integration/PARENT_BRAIN.md. Legacy DEC-JE-026 one-workspace wording is historical and superseded for future work; preserve its security/release and task evidence.
+JE has three independent Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!. Each has a dedicated starter and 10-owner-message counter. Every ordinary request is compiled internally into a role-aware Master Prompt against `brain/operations/MASTER_PROMPT_STANDARD.md` (Parent standard b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b). See AGENTS.md, CHAT_RULES.md, OPERATING_MODEL.md, CHAT_TRANSFER_PROMPTS.md and brain/integration/PARENT_BRAIN.md. Legacy DEC-JE-026 one-workspace wording is historical and superseded for future work; preserve its security/release and task evidence.
 
 ## Historical JE execution model — DEC-JE-026 single-workspace — superseded 2026-12-11
 
@@ -235,3 +235,6 @@ The Problem Memory index is the discovery authority for JE-local incidents; each
 
 ## DEC-BRAIN-019 — Parent-led reset and task-scoped Child Build App
 Parent Diskusi is global coordination for exact Parent package paths; Parent Eksekusi handles enumerated cross-repository implementation and does not perform App builds. Under DEC-JE-026, JE owner interaction is one conversation; internal App delivery still uses BUILD_APP_TASK and the fixed V2 repair domain. WRITE_SCOPE=NONE remains run-only.
+
+
+Historical reference: DEC-BRAIN-024 / DEC-JE-026 records the former one owner-facing conversation and Perbaiki! automation model. It is superseded for future JE routing; preserve the former task/run/issue, APP_REPAIR_DOMAIN_V2 and signed Release evidence as history.

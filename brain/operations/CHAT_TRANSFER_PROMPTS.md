@@ -1,6 +1,8 @@
 # JE X FYZ — Canonical Child Transfer Prompts
 
-All three conversations use the canonical Parent Brain Master Prompt Standard and local JE product/security/safety contracts. The first non-empty line of each block is its exact bare role token.
+All three conversations use the canonical Parent Brain Master Prompt Standard at `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md) and local JE product/security/safety contracts. Each independent workspace has its own 10-owner-message counter. The first non-empty line of each active role block is its exact bare role token.
+
+The owner does not create manual GitHub issues and does not paste SHA/tree/blob/run/job IDs. The assistant resolves all current Git/Actions identifiers from live GitHub. The legacy Perbaiki! one-conversation starter is superseded for future routing; its APP_REPAIR_DOMAIN_V2 signed-release safeguards remain binding.
 
 ## 1. Diskusi!
 

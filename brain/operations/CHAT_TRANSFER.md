@@ -2,6 +2,8 @@
 
 ## CURRENT CHILD ROUTE — DEC-BRAIN-026 / DEC-BRAIN-027 — THREE INDEPENDENT WORKSPACES — 2026-12-11
 
+- Canonical compilation standard: `brain/operations/MASTER_PROMPT_STANDARD.md` — https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Every ordinary owner request is compiled internally before substantive work.
+
 - JE adopts three distinct Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; each has a separate canonical starter and independent 10-owner-message counter.
 - Diskusi owns requirements, decisions, memory and exact READY task preparation only. It does not implement App/Firmware source, App-owned tests or CI/workflow source.
 - Code Full owns one READY CODE_WORK_PACKAGE and exact path/operation implementation plus source validation and bounded autonomous recovery.

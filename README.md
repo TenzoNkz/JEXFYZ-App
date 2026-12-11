@@ -24,3 +24,12 @@ JE uses three separate owner-facing conversations: Diskusi!, Eksekusi Code Full!
 - Parent Brain packages remain the single authorization for exact enumerated cross-repository paths. JE product, BLE/P1, OTA, Firmware, security, signing, Release and physical-safety controls remain binding.
 
 Read AGENTS.md, then the live load manifest, Master Policy and active checkpoint before starting.
+
+
+## Historical DEC-JE-026 execution contract — superseded for future owner routing
+
+DEC-JE-026 previously described one owner-facing conversation and the Perbaiki! starter. That language remains immutable context for the completed one-conversation delivery automation. It is not the current ChatGPT workspace topology after Parent DEC-BRAIN-026 / DEC-BRAIN-027 adoption.
+
+The historical signed-delivery guarantees remain: APP_REPAIR_DOMAIN_V2 is a frozen, fail-closed repair domain; the owner never creates manual issues or copies SHA identifiers; fixable App-delivery failures are not handed back to another chat. These release, source-validation, signer, ancestry, asset-integrity, and security gates remain effective even though the current owner routing is now three independent Child workspaces.
+
+The owner does not need to create manual GitHub issues or paste SHA/tree/blob/run/job IDs. The assistant resolves Git and Actions provenance internally. Routine, evidenced failures inside an active task's exact scope are not handed back to Diskusi; protected release/security and physical blockers remain separate.

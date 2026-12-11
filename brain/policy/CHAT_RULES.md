@@ -27,3 +27,12 @@ Every ordinary owner request is compiled internally into a role-aware Master Pro
 Preserve BLE/P1 protocol and command semantics, official-App identity gap as NOT IMPLEMENTED until a trusted enrollment/backend/Firmware scheme passes, frozen OTA state machine, firmware safe-output/thermal/timing invariants, App identity/version, production signing identity, Release gates, data and permissions. No secret/private-key access, device/serial/GPIO operation, flashing, OTA execution, energized loads or physical tests are implied.
 
 The former DEC-JE-026 single-workspace route is historical and superseded for future JE work. Its task/run/issue evidence, the current V2 signed-release authority, and all completed Release records remain immutable.
+
+
+## Historical DEC-JE-026 execution contract — superseded for future owner routing
+
+DEC-JE-026 previously described one owner-facing conversation and the Perbaiki! starter. That language remains immutable context for the completed one-conversation delivery automation. It is not the current ChatGPT workspace topology after Parent DEC-BRAIN-026 / DEC-BRAIN-027 adoption.
+
+The historical signed-delivery guarantees remain: APP_REPAIR_DOMAIN_V2 is a frozen, fail-closed repair domain; the owner never creates manual issues or copies SHA identifiers; fixable App-delivery failures are not handed back to another chat. These release, source-validation, signer, ancestry, asset-integrity, and security gates remain effective even though the current owner routing is now three independent Child workspaces.
+
+The owner does not need to open manual GitHub issues or paste SHA/tree/blob/run/job IDs. Routine in-scope failures are repaired in their assigned execution workspace and are not handed back to another chat. Protected APP_REPAIR_DOMAIN_V2, signer, release and physical-safety gates remain unchanged.
