@@ -1,25 +1,29 @@
-# JE X FYZ — Single-Workspace Chat Rules
+# JE X FYZ — Child Chat Rules
 
-Authority: DEC-JE-026 (2026-12-09), superseding future owner-facing lane switches and per-lane counters.
+Authority: Parent DEC-BRAIN-026 / DEC-BRAIN-027 adopted 2026-12-11. Canonical Master Prompt specification: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md.
 
-1. **One conversation only.** The owner stays in this JE project conversation for discussion, implementation, validation, build, release and follow-up. Do not ask them to switch to Diskusi, Code Full or Build App chats.
-2. **One instruction.** A natural-language request or Perbaiki! is enough. Continue through all authorized steps, fixes and checks without another routine prompt.
-3. **No manual IDs.** Never ask the owner to find, copy, compare or paste SHA/tree/blob IDs, Actions run/job IDs, task IDs, issue numbers or trigger markers. Resolve them from live GitHub data.
-4. **No manual build issue.** The unified Validation Only workflow automatically starts the guarded signed release only after a successful workflow_run on main and a deliberate active-task metadata update. No issue is created/reopened by the owner.
-5. **One validation gate.** Flutter formatter/analyzer/tests, repository tests, task-slot validation and Markdown links run in the same Validation Only workflow/job. The separate Documentation Validation workflow is manual-only and is not a second required gate.
-6. **Keep provenance internal.** CI must still check the exact current source and ensure the APK is built from the validated revision. This is an automated integrity control, not an owner responsibility. Show raw IDs only when requested or necessary to explain a true blocker.
-7. **Repair, do not bounce.** Fix formatter, analyzer, App/Firmware source/test, script, workflow, Android build and APP_REPAIR_DOMAIN_V2 failures within the approved bounded scope. Do not hand fixable failures to another chat or ask for a new command.
-8. **Ask once only when necessary.** If an essential requirement, product choice, permission or safety authorization is missing, ask one short question. Do not ask for information already recorded.
-9. **Keep the boundaries.** Preserve BLE/P1, OTA, data, localization, App identity/version, signing, security and Firmware safety. No device, serial, GPIO, flashing, OTA execution, actuator or physical operation by default.
-10. **Report outcomes, not machinery.** State what changed, which gates passed, whether a signed APK/Release is available, link the verified artifact and identify only genuine residual blockers. Do not call unverified hardware/OEM behavior verified.
-11. **One counter.** Only owner messages in this conversation increment PROMPT n/10. Tool/assistant activity does not. Retire separate Code Full and Build App counters for future work.
-12. **Durable memory.** Update canonical problem, checkpoint, status, decision, handover and evidence records as required. Preserve history; do not store private reasoning or transcripts.
+## Three separate conversations
+
+1. Diskusi! — research, requirements, design, decisions, durable memory and complete READY task packets. It does not implement App/Firmware source, App-owned tests or source CI/workflow code.
+2. Eksekusi Code Full! — consumes one exact READY CODE_WORK_PACKAGE; implements only its allowlist; adds/maintains regression coverage; runs exact-SHA source and documentation checks; autonomously repairs ordinary, evidence-backed in-scope failures.
+3. Eksekusi Build App! — consumes the linked exact READY BUILD_APP_TASK; performs Flutter/Android validation, Debug APK build/QC and artifact verification. Repairs are only permitted under task-specific WRITE_OBJECTIVE / WRITE_SCOPE, marker, retry evidence and cycle budget. WRITE_SCOPE=NONE is run-only.
+
+Each conversation has its own canonical starter and independent 10-owner-message counter. Assistant messages and tool calls do not count. A genuinely new conversation begins at 1/10; do not borrow another conversation's counter.
+
+## Automatic Master Prompt
+
+Every ordinary owner request is compiled internally into a role-aware Master Prompt before substantive action. Use the live Parent standard and local JE product authority, preserve intent, define exact scope/invariants/acceptance, and do not switch lane or infer authorization. No special prefix or prompt template is required from the owner.
 
 ## Status language
 
-- IN_PROGRESS: implementation or verification is underway.
-- VALIDATION_FAILED: an actual check failed; inspect and fix it.
-- WAITING_FOR_OWNER: only an essential decision/authorization is missing.
-- BLOCKED_EXTERNAL: a concrete service/runner/credential/permission dependency prevents progress.
-- RELEASE_VERIFIED: signed Release/tag and both downloaded assets have passed every gate.
-- FIX_APPLIED_NOT_VERIFIED: source changed but required automated or physical evidence remains incomplete.
+- IN_PROGRESS: authorized implementation or verification is underway.
+- VALIDATION_FAILED: an actual check failed; inspect logs and repair its evidenced cause inside scope.
+- BLOCKED: concrete source, safety, permission or external dependency.
+- WAITING_OWNER: an essential owner decision/authorization or physical evidence is missing.
+- NOT RUN / NOT VERIFIED: no matching evidence exists.
+
+## Preserved JE boundaries
+
+Preserve BLE/P1 protocol and command semantics, official-App identity gap as NOT IMPLEMENTED until a trusted enrollment/backend/Firmware scheme passes, frozen OTA state machine, firmware safe-output/thermal/timing invariants, App identity/version, production signing identity, Release gates, data and permissions. No secret/private-key access, device/serial/GPIO operation, flashing, OTA execution, energized loads or physical tests are implied.
+
+The former DEC-JE-026 single-workspace route is historical and superseded for future JE work. Its task/run/issue evidence, the current V2 signed-release authority, and all completed Release records remain immutable.

@@ -2,14 +2,17 @@
 
 Load the complete recursive tree from live main and require truncated=false. Read brain/maps/REPOSITORY_LOAD_MANIFEST.md, the Master Policy, Operating Model, Chat Rules, current status/checkpoint, one owner starter, memory index, project state, handover, Parent integration and relevant skills. Always inspect matching unresolved problem records before diagnosing or resuming a short request.
 
-## Current owner route — DEC-JE-026
+## Current Child workspaces — DEC-BRAIN-026 / DEC-BRAIN-027
 
-- There is one owner-facing JE conversation. It owns discussion, requirements, task scope, implementation, tests, workflow repair, validation, signed build/release and result reporting.
-- The owner can say Perbaiki!, Diskusi!, Lanjutkan! or describe the requested outcome naturally in the same conversation. These are not separate chat/workspace switches.
-- Do not ask the owner to paste or reconcile commit/tree/blob SHA, Actions run/job ID, issue number, task marker, status field or build trigger. Resolve all identifiers and provenance directly from live GitHub.
-- Internal CODE_WORK_PACKAGE and BUILD_APP_TASK records remain for clear scope, automation and audit. They do not require separate owner-facing executor chats.
-- The unified Validation Only workflow runs Flutter dependencies, formatter, analyzer, complete Flutter tests, repository Python tests, task-slot checks and Markdown reference checks in one run/job. A successful validated task-record commit automatically starts the guarded signed release; no manually created issue is required.
-- The signed pipeline autonomously verifies current main, the successful validation event, active task, source ancestry and fixed V2 repair scope before build/sign/publish. Any fixable in-scope failure is repaired in this same owner conversation and automatically revalidated.
+JE adopts the Parent Brain's current three-workspace Child model. This is distinct from Brain-Memory Parent's two conversations.
+
+- Diskusi! owns requirements, investigation, planning, decision records, memory and complete task packets. It does not implement App/Firmware source, App-owned tests or CI/workflow repairs for this product family.
+- Eksekusi Code Full! consumes one live READY CODE_WORK_PACKAGE; it owns task-scoped Flutter App/App-owned tests, Firmware sketch implementation and exact repository/tooling work. It autonomously repairs routine evidence-backed failures inside the package's exact path/operation envelope.
+- Eksekusi Build App! consumes its linked live READY BUILD_APP_TASK; it owns Flutter/Android validation, Debug APK/QC and artifact verification. It performs only evidence-backed repairs explicitly allowed by that task's exact WRITE_OBJECTIVE / WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Production Release remains a separately authorized JE lifecycle and must preserve the existing V2/signing controls.
+- These are three separate ChatGPT conversations, each with its own starter and independent 10-owner-message counter. A starter or ordinary command does not itself create a task or grant scope. A current READY task is the only execution authority.
+- Before substantive work, each role compiles ordinary owner language into an internal role-aware Master Prompt using the canonical Parent Master Prompt Standard: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. The compiler preserves owner intent and never switches roles, expands a task allowlist or bypasses safety/effective permissions.
+- DEC-JE-026's former one-conversation interaction model is superseded for future JE work by the Parent's owner-approved DEC-BRAIN-026/027 adoption. Its independent historical task/run/issue records remain immutable.
+
 
 ## Implementation and protection
 

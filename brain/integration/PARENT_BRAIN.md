@@ -1,5 +1,14 @@
 # Brain-Memory Integration — JE X FYZ
 
+## Latest Parent adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
+
+- Parent repository: TenzoNkz/Brain-Memory; adopted Master Prompt Standard revision b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b (brain/operations/MASTER_PROMPT_STANDARD.md). Parent execution metadata at adoption: e7bc64f35608f047c008e002addf5381cf371a55.
+- JE uses three separate Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!, each with a role-specific starter and independent 10-owner-message counter. Parent's two-chat topology is Parent-only.
+- Ordinary owner requests are internally compiled into role-aware Master Prompts. The compiler preserves intent but grants no new authorization, lane switch, path or safety exception.
+- Diskusi prepares exact task packets and memory; Code Full consumes one READY CODE_WORK_PACKAGE; Build App consumes the linked READY BUILD_APP_TASK for validation/Debug/QC/artifact work with only its exact repair scope. Existing JE signed Release authorization and APP_REPAIR_DOMAIN_V2 remain unchanged.
+- Parent adoption is local governance only. JE remains canonical for Flutter, ESP32-C3, BLE/P1, OTA, signer/security, product and physical evidence. Legacy product sources were not modified by this Parent package.
+
+
 - Parent Brain: [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory)
 - Adopted Parent policy commit: `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`
 - Canonical branch: `main`

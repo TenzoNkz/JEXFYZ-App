@@ -23,48 +23,25 @@ A READY Parent Brain package may authorize exact, enumerated paths across JE and
 
 At each substantive JE task, inspect live Brain main and relevant advisories newer than the pinned policy revision in `BRAIN_MEMORY.md`. A pinned SHA is a reproducible adoption record, not a reason to ignore newer global intelligence. Keep the pointer unchanged until an actual local adoption commit and read-back are complete.
 
-## 2. One owner-facing conversation — DEC-JE-026
+## 2. Three dedicated Child workspaces — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
 
-JE uses one owner-facing project conversation. The owner may use ordinary language, Diskusi!, Perbaiki!, Lanjutkan! or describe the desired result; these are requests in the same workspace, not switches between separate execution chats. The current conversation owns the task from understanding through verified delivery.
+Brain-Memory is the Parent authority for global policy and cross-repository work orders. JE X FYZ is a Child product body and adopts three independent owner-facing conversations. This does not copy Parent's two-conversation topology into the Child.
 
-### Owner-facing contract
+### Diskusi!
+Owns product discovery, requirements, investigation, architecture/UX decisions, memory, governance and preparation of complete READY CODE_WORK_PACKAGE / dependent BUILD_APP_TASK records. For JE Cooler X / JEXFYZ under DEC-BRAIN-026, it does not implement App/Firmware source, App-owned tests or source-quality CI/workflow code.
 
-- The owner states the desired outcome once. The assistant resolves repository state, scopes the work, records internal task data, implements approved App/Firmware changes, runs checks, repairs fixable failures and completes the authorized delivery chain without asking the owner to move chats or repeat the command.
-- Ask one concise clarification only when a genuinely essential product choice, requirement, permission or safety decision is missing. Never ask the owner to supply or reconcile commit SHA, tree SHA, blob SHA, Actions run/job ID, issue number, workflow marker, task-slot field or internal status string.
-- The assistant owns all repository IDs, Git identifiers, workflow runs/jobs, task packets and automation inputs. Keep technical provenance in GitHub/checkpoint evidence; expose it only when it materially explains a blocker or the owner asks for audit details.
-- CODE_WORK_PACKAGE and BUILD_APP_TASK remain internal, structured authorization/evidence records. They are not owner-facing handoffs and do not require separate chat sessions. Maintain their consistency automatically.
-- One owner-message counter and one current workspace status apply to this project conversation. Do not maintain separate Code Full or Build App owner counters for future work.
-- There is no manual issue trigger. Do not create an owner-authored issue or ask the owner to paste an expected SHA to start a build. A successful unified Validation Only run on main automatically starts the signed-release pipeline only when the same validated commit deliberately updates the active build-task checkpoint and status records. Other successful validation runs are no-ops.
-- Keep existing owner-authorized publication limited to the existing jexfyz-latest GitHub Release/tag. Do not publish to Play Store, AAB, Firebase App Distribution or another channel.
+### Eksekusi Code Full!
+Consumes exactly one live READY CODE_WORK_PACKAGE. It implements only its exact repository/path/operation allowlist, includes regression coverage, runs the required exact-SHA source/documentation validation and autonomously repairs ordinary evidence-backed failures inside its pre-authorized envelope. It does not initiate Build App, sign or publish a production Release.
 
-### Internal completion stages — not separate conversations
+### Eksekusi Build App!
+Consumes only the linked live READY BUILD_APP_TASK. It runs formatter/analyzer/tests, Android Debug build/QC and artifact verification. Any repair is limited to the exact WRITE_OBJECTIVE / WRITE_SCOPE, the task-specific marker, retry evidence and declared cycle budget. WRITE_SCOPE=NONE is run-only. JE's existing production signed Release and APP_REPAIR_DOMAIN_V2 remain separately governed; adoption of three chats does not broaden release authority.
 
-1. Understand and scope: load current live repository and problem records; resolve acceptance, allowed paths, product invariants and safety boundaries. Record internal task scope only where useful.
-2. Implement: perform the approved App, Firmware, test, repository-tooling or documentation changes in this same conversation. Inspect current callers/configuration and relevant failure evidence before editing.
-3. Unified validation: the single .github/workflows/jexfyz-app-validation.yml workflow runs locked Flutter dependencies, formatter, analyzer, the complete Flutter suite, all repository Python tests, task-slot checks and Markdown reference checks. This is one run/job and one result for the full automated quality gate. The separate Documentation Validation workflow is manual-only and is not a second required handoff.
-4. Automatic signed delivery: once the internal Build App task is active and the unified validation succeeds after its checkpoint/status handoff, .github/workflows/jexfyz-app-build-trigger.yml verifies the successful workflow event and current main, then runs the existing signed build and publisher. No issue or owner-entered SHA is used.
-5. Autonomous repair: within APP_REPAIR_DOMAIN_V2, inspect real failing logs, correct the root cause, add regression coverage and continue automatically after the next successful unified validation. Do not hand a fixable App-delivery failure to another chat. Preserve the existing signer, App identity, release assets and all protected invariants.
-6. Report: provide the result, actual validation/build outcome, Release/APK link when available, and any genuine unresolved blocker. Distinguish CI evidence from device/OEM/Firmware/hardware evidence.
+### Automatic Master Prompt compilation
+Every ordinary owner message is internally compiled into a role-aware Master Prompt before substantive work, using the canonical Parent Master Prompt Standard: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. It preserves the owner's intent, derives objective/scope/invariants/acceptance from live context, and does not change the active chat, task slot, allowlist, permissions or safety boundaries. No special prefix is required.
 
-### Internal provenance and SHA handling
+### Counters and history
+Each of the three Child conversations has its own independent 10-owner-message counter. Assistant/tool activity is excluded. A fresh conversation starts at 1/10; an unverifiable counter remains UNVERIFIED. Former DEC-JE-026 single-workspace routing is historical and superseded for future JE work by this adoption. Preserve its task/run/issue evidence and all previous signed Release/security decisions.
 
-- Exact commit/tree/run/job identifiers remain necessary for reproducibility, ancestry checks, signed-source identity and security. They are resolved and compared by GitHub Actions and the assistant.
-- Never turn these internal controls into owner action items. The owner does not copy SHAs between tasks, reconcile two workflow dashboards, open trigger issues or edit technical provenance fields.
-- The release preflight accepts only the successful unified validation workflow on current main, verifies the active task state and its approved metadata handoff, confirms the validated source ancestry and rejects unapproved source changes. A validation result for stale or changed source never authorizes signing.
-- Source, repository and documentation results for an active continuous signed-release task must refer to the same combined validation run/job and exact source revision.
-- Keep Git history append-only. Re-fetch live main and target blobs before writes, use a non-forced expected-head update, review the complete diff and read back every changed path. These are executor controls, never owner-supplied inputs.
-
-### Scope and protected boundaries
-
-- The single conversation may implement approved Flutter App code/tests, Firmware source/tests, repository code/tooling, workflows and project documentation as required by the task. Use exact task scope and relevant contracts; do not broaden unrelated work.
-- Preserve JE product requirements, BLE/P1 protocol and App identity security, protected OTA, Firmware safe-output/thermal/timing behavior, App identity/version, permissions, signer/certificate identity, persisted data, localization and release guards.
-- CI success does not claim ArduinoDroid compilation, Firmware binary identity, flashing, device/BLE/OTA runtime, Android/OEM visual acceptance or physical safety. Those remain explicitly unverified until corresponding owner-controlled evidence is supplied.
-- No device/serial/GPIO access, flashing, OTA execution, actuator operation, energized load or physical test is authorized by a normal software-fix request.
-- Genuine blockers are limited to a missing essential owner decision/authority, protected boundary, unavailable owner-controlled secret/certificate/permission or actual external runner/network/service failure. Routine test, formatter, analyzer, App build, workflow and V2-domain failures are repaired in this same task.
-
-### Supersession
-
-DEC-JE-026 supersedes the owner-facing three-conversation model, lane switching, per-lane owner counters and manual issue/SHA handoffs introduced by older JE routing notes, including the conversational mechanics of DEC-BRAIN-024 / DEC-JE-025. Their technical release authority, task-scope contracts, APP_REPAIR_DOMAIN_V2 restrictions and immutable historical records remain in force unless explicitly changed here. Parent/Child roles outside this JE project are unaffected; LOGOS S10 is unaffected.
 
 ## 2A. Per-interaction status lifecycle
 

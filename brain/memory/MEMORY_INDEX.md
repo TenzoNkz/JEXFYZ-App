@@ -1,4 +1,8 @@
-## Current JE execution model — DEC-JE-026 — 2026-12-09
+## Current JE Child workspace model — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
+
+JE has three independent Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!. Each has a dedicated starter and 10-owner-message counter. Every ordinary request is compiled internally into a role-aware Master Prompt against Parent standard b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b. See AGENTS.md, CHAT_RULES.md, OPERATING_MODEL.md, CHAT_TRANSFER_PROMPTS.md and brain/integration/PARENT_BRAIN.md. Legacy DEC-JE-026 one-workspace wording is historical and superseded for future work; preserve its security/release and task evidence.
+
+## Historical JE execution model — DEC-JE-026 single-workspace — superseded 2026-12-11
 
 - One owner-facing JE conversation covers requirements, implementation, tests, workflow repair, unified validation, signed Release and follow-up. Future requests do not switch between Diskusi / Code Full / Build App chats.
 - Unified Validation Only runs Flutter dependencies, formatter, analyzer, all Flutter tests, repository Python/task-slot tests and Markdown links in one run/job. Documentation Validation is optional/manual only.

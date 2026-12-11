@@ -1,10 +1,15 @@
 # JE X FYZ — Current Work Status
 
-Last updated: 2026-12-09 Asia/Jakarta
+## DEC-BRAIN-026 / DEC-BRAIN-027 — three Child workspaces adopted — 2026-12-11
 
-| Field | Value |
-|---|---|
-| Transfer load manifest | `brain/maps/REPOSITORY_LOAD_MANIFEST.md` — recursive role-based path map; full main tree verified. |
+- Parent Brain's Master Prompt Standard and three-role Child topology are adopted. JE has separate Diskusi!, Eksekusi Code Full! and Eksekusi Build App! conversations with independent counters.
+- Diskusi is planning/task preparation only; Code Full owns the exact READY CODE_WORK_PACKAGE; Build App owns the linked READY BUILD_APP_TASK and only exact task-authorized Debug/QC/artifact work.
+- Ordinary owner language is internally compiled into a role-aware Master Prompt using Parent standard revision b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b; this does not expand authorization.
+- Former DEC-JE-026 single-workspace routing is superseded. Existing BLE/P1, OTA, APP_REPAIR_DOMAIN_V2, signer, release, firmware and physical-safety decisions remain unchanged.
+- Current legacy task slots: CODE_WORK_PACKAGE = COMPLETED — JE-APP-HOME-STATUS-ICON-SCALE-011; BUILD_APP_TASK = NONE. This Parent work order changes governance only; no legacy App/Firmware source, tests, dependencies, workflows, build, issue or Release was changed or triggered.
+- The new Child role conversations are distinct from Parent Eksekusi. Their local counters are UNVERIFIED until recovered in their own chats.
+
+
 | Validated source baseline before task handoff | Validated App source 870367bb9299aca0774433490df70a9519576b8d / tree b9814d1d9ce1312bbfb1f246b8a6f6541099c6d0; Validation Only run/job 48333636349/148408578974 SUCCESS. APK built from metadata-only descendant 49453d180c075e3c4005e088361ac6f18af69054; no App code changed after validation. |
 | Session status | SINGLE_WORKSPACE / PROCESS_SIMPLIFICATION_IN_PROGRESS — DEC-JE-026 consolidates discussion, implementation, unified validation and signed delivery in one owner-facing conversation. |
 | Current delivery model | One Validation Only run/job covers Flutter, repository, task-slot and Markdown checks. Successful validation after both task metadata files are deliberately updated automatically starts the guarded signed workflow. No owner issue or pasted SHA. |

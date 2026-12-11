@@ -1,15 +1,15 @@
 <!-- ACTIVE_CHECKPOINT_START -->
 
-## CURRENT OWNER ROUTE — DEC-JE-026 — ONE CONVERSATION / AUTOMATED DELIVERY — 2026-12-09
+## CURRENT CHILD ROUTE — DEC-BRAIN-026 / DEC-BRAIN-027 — THREE INDEPENDENT WORKSPACES — 2026-12-11
 
-- The owner stays in one JE conversation from request through implementation, validation, signed build/release and repair. The old Diskusi → Code Full → Build App chat switches and per-lane counters are superseded for future work.
-- CODE_WORK_PACKAGE and BUILD_APP_TASK remain internal task/authorization records only. No manual handoff chat, owner-authored build issue, pasted SHA/tree/blob/run/job ID or manual two-workflow comparison is required.
-- One Validation Only workflow/job covers Flutter dependencies, formatter, analyzer, all Flutter tests, repository Python tests, task-slot checks and Markdown references. Documentation Validation is optional/manual only.
-- The signed Build workflow starts automatically from a successful Validation Only workflow_run on main when the validated commit deliberately updates both CHAT_TRANSFER.md and 00_WORK_STATUS.md with one active signed-release task. It reads the current task and SHA internally; unrelated validations are no-ops.
-- Preserve exact-source/ancestry checks as automatic integrity controls, APP_REPAIR_DOMAIN_V2, official signing identity, APK/source-archive parity, BLE/P1, OTA, Firmware, security and physical-safety boundaries. SHA is a machine/audit control, never an owner action item.
-- The Voltage internal-energy task JE-APP-HOME-VOLTAGE-INNER-ENERGY-005, optical-fit task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006 and linked signed Release task JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 are completed history. The signed release run 48165086308 published and verified the APK/source pair; the 32 dp shape/size direction is now superseded by the owner's latest two-image comparison.
-- Previous Code Work Package `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010` and linked signed Release `JE-APP-RESTORE-REFERENCE-ICON-STYLE-010-RELEASE-001` are COMPLETED. Unified Validation Only `48319629183 / 148358291546` passed; signed Build App run `48320913242` published and verified the APK/source pair. The current owner request opens Home metric size correction `JE-APP-HOME-STATUS-ICON-SCALE-011`. Do not reuse consumed task IDs/issues. LOGOS S10 is unaffected.
-- Preserve historical task packets, old prompts, runs and consumed issues. Do not reopen or reuse #52/#53/#54. LOGOS S10 is unaffected.
+- JE adopts three distinct Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; each has a separate canonical starter and independent 10-owner-message counter.
+- Diskusi owns requirements, decisions, memory and exact READY task preparation only. It does not implement App/Firmware source, App-owned tests or CI/workflow source.
+- Code Full owns one READY CODE_WORK_PACKAGE and exact path/operation implementation plus source validation and bounded autonomous recovery.
+- Build App owns the linked READY BUILD_APP_TASK, Flutter/Android Debug/QC/artifact verification and minimum evidence-led repairs only where the task's exact WRITE_OBJECTIVE / WRITE_SCOPE permits. Production signing/Release remains a separate preserved JE authorization.
+- Ordinary owner messages are internally compiled into a role-aware Master Prompt under the Parent standard. Compilation does not switch lanes or expand task scope.
+- DEC-JE-026's one-conversation route is superseded. Preserve all completed work, V2 repair state, signed release, task, issue and workflow evidence.
+- Current task slots remain CODE_WORK_PACKAGE = COMPLETED — JE-APP-HOME-STATUS-ICON-SCALE-011; BUILD_APP_TASK = NONE. This Parent work order is governance-only; no legacy App/Firmware/build task is dispatched.
+- Latest adopted Parent Master Prompt Standard revision: b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b. JE product evidence remains local.
 
 
 ### CODE_WORK_PACKAGE — JE-APP-HOME-STATUS-ICON-SCALE-011 — Larger and cleaner seven-icon Home status family

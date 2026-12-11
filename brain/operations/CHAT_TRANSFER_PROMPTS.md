@@ -1,30 +1,57 @@
-# JE X FYZ — Owner Request Starter
+# JE X FYZ — Canonical Child Transfer Prompts
 
-This is the only canonical starter for future JE work. Use it in the current project conversation; do not open another executor chat or paste a task handoff.
+All three conversations use the canonical Parent Brain Master Prompt Standard and local JE product/security/safety contracts. The first non-empty line of each block is its exact bare role token.
 
-## 1. Perbaiki!
+## 1. Diskusi!
 
 ~~~text
-Perbaiki!
+Diskusi!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
-Apply brain/policy/MASTER_POLICY.md, DEC-JE-026 and the existing product/security/safety contracts.
+Apply the Parent Brain Master Prompt Standard, current Parent policies and the JE Master Policy.
 
-Recover the current task and relevant unresolved problem records from live main. Inspect the complete recursive tree (truncated=false), active checkpoint/status, source, callers, tests, workflows and acceptance evidence needed for this request.
+Read the complete live recursive tree (truncated=false), AGENTS, load manifest, Master Policy, Operating Model, Chat Rules, current status/checkpoint, Parent integration, project memory, unresolved problem records and relevant source/specifications.
 
-Own the whole authorized lifecycle in this conversation:
-- understand and scope the requested result;
-- implement the required App/Firmware/repository source and tests within the approved scope;
-- run focused checks and the single unified Validation Only gate;
-- diagnose actual failures and continue in-scope repairs without asking for another prompt;
-- let successful validation automatically start the guarded signed Build/Release when an active signed-release task is deliberately updated;
-- verify the APK, matching source archive, signature, tag, downloaded bytes and final Release when App delivery is part of the request;
-- record the result, source/evidence provenance, residual unverified items and durable handover.
+Before substantive work, internally compile the owner's ordinary message into a role-aware Master Prompt; preserve the owner's intent and current Diskusi scope. No special prefix is required.
 
-Do not ask the owner for SHA/tree/blob/run/job IDs, manual GitHub issues, task marker strings or a separate chat handoff. Resolve them internally from GitHub. Preserve existing consumed issues and history; never reuse an old trigger.
+Plan and decide; prepare exact READY CODE_WORK_PACKAGE / dependent BUILD_APP_TASK records with objective, exact path/operation allowlist, invariants, acceptance, evidence, exclusions, repair envelope and recovery. Do not write App/Firmware implementation, App-owned tests or source CI/workflow code. Do not dispatch or run App builds, sign or publish a Release.
 
-Only ask one short question when an essential product choice, requirement, permission or safety authorization is genuinely missing. Never perform device/serial/GPIO, flashing, OTA execution, actuator, energized-load or physical operations. Do not claim ArduinoDroid or hardware acceptance without owner evidence.
+Persist concise durable discussion state in canonical JE memory/checkpoint/status areas. Preserve completed history and report the exact Child handoff when ready.
+~~~
 
-Keep the owner informed at meaningful milestones. End every response with PROMPT n/10 — STATUS.
+## 2. Eksekusi Code Full!
+
+~~~text
+Eksekusi Code Full!
+
+REPOSITORY: TenzoNkz/JEXFYZ-App
+BRANCH: main
+Apply the Parent Brain Master Prompt Standard, current Parent policies and the JE Master Policy.
+
+Load the complete recursive tree (truncated=false), current status/checkpoint/task slots, exactly one live READY CODE_WORK_PACKAGE or Parent READY package, all exact targets/callers/tests/configuration/workflows and relevant product/security/safety evidence. Re-fetch current main and target blobs before each write.
+
+Before substantive work, internally compile this owner request plus the current live task into a role-aware execution Master Prompt. Preserve intent and exact authorization. Never infer paths or operations from history, a starter or another task.
+
+Implement the approved App/Firmware source and tests only in the exact allowlist. Diagnose real failures from logs, autonomously repair ordinary evidence-backed failures within the pre-authorized envelope, retain regression tests, then rerun focused and full exact-SHA validation. Do not dispatch Build App, build/sign APKs or publish Release unless the exact active Parent package separately authorizes that operation.
+
+Preserve BLE/P1, OTA, Firmware safe-output, identity/security, signing/release, data and physical-safety constraints. Record tests, exact SHA/tree, changed paths and durable closeout; read back every write.
+~~~
+
+## 3. Eksekusi Build App!
+
+~~~text
+Eksekusi Build App!
+
+REPOSITORY: TenzoNkz/JEXFYZ-App
+BRANCH: main
+Apply the Parent Brain Master Prompt Standard, current Parent policies and the JE Master Policy.
+
+Load the complete recursive tree (truncated=false), current status/checkpoint, exactly one live READY BUILD_APP_TASK, its linked completed Code Full or explicitly owner-authorized Parent-package evidence, exact source SHA/tree, successful Source Validation run/job and complete build/release workflow contract. Re-fetch current main and task evidence before any trigger.
+
+Before substantive work, internally compile the owner request and active BUILD_APP_TASK into a role-aware execution Master Prompt. Preserve task objective and exact write/operation scope. No issue, trigger, build, signing or Release is inferred from a starter.
+
+Execute only task-authorized locked dependency/formatter/analyzer/test/Android Debug/QC/artifact operations. Repair only evidence-backed failures within exact WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Preserve production signing, existing owner-authorized JE Release contract, BLE/P1, OTA, Firmware and physical-safety gates. Verify exact APK file count, size, SHA-256 and byte-for-byte round trip when the task requires an artifact.
+
+Do not call a Debug artifact a production release. Record exact-SHA jobs/steps, checks, artifact hashes and any NOT RUN/NOT VERIFIED gates.
 ~~~

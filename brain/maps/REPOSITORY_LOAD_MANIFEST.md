@@ -1,12 +1,19 @@
 # Repository Load Manifest — JE X FYZ
 
-The owner has one project conversation. That conversation reads the complete recursive Git tree from live main and requires truncated=false. Load content progressively only after the full inventory is verified. Read the Master Policy, Operating Model, Chat Rules, current status/checkpoint, one starter, memory index, project state, handover, Parent integration, layout profile and relevant skills.
+Fetch live main and the complete recursive Git tree; require truncated=false. Read the Parent Brain Master Prompt Standard, local AGENTS.md, Master Policy, Operating Model, Chat Rules, status/checkpoint, three canonical starters, memory index, project state, handover, Parent integration, relevant problem records, requirements, source, tests, workflows and product/safety evidence.
 
-## Single JE workspace
+## Diskusi!
 
-Read all repository areas, source, tests, policies, docs, scripts, workflows, evidence and hardware/safety records. Always read brain/registries/problems/README.md, then every unresolved record matching the owner request or active task. Recover context from those records without asking the owner to repeat known symptoms.
+Load all relevant product requirements, design, architecture, policy, memory, unresolved problem records, task templates and source dependencies. Diskusi prepares decisions and complete READY task packets only. Under DEC-BRAIN-026, JE Diskusi does not write App/Firmware implementation, App-owned tests or source CI/workflow code.
 
-The same conversation owns approved requirements, task scope, App/Firmware source and tests, repository tooling/workflows, CI diagnosis, signed App delivery and durable memory. Use CODE_WORK_PACKAGE / BUILD_APP_TASK only as internal scope/provenance records; they are not chat handoffs. Implement only the approved objective and protect all unrelated domains.
+## Eksekusi Code Full!
+
+Load the complete recursive tree and the active CODE_WORK_PACKAGE plus every caller/dependency/test/configuration/workflow and product/security/safety record needed for its exact scope. Implement and repair only the task or Parent-package allowlist. Revalidate current main, full diff, regression tests and exact SHA after every correction.
+
+## Eksekusi Build App!
+
+Load the complete recursive tree, linked READY BUILD_APP_TASK, App sources, Gradle/Android config, exact source validation evidence and guarded workflows. Run only the checks/build/QC/artifact operations named by the task. Minimum repairs are permitted only within exact WRITE_OBJECTIVE / WRITE_SCOPE, task marker, retry evidence and cycle budget. WRITE_SCOPE=NONE is run-only.
+
 
 ## Automated validation and delivery
 

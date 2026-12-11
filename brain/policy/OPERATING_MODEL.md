@@ -2,26 +2,18 @@
 
 Last reconciled: 2026-12-09 (Asia/Jakarta). Authority: owner decision DEC-JE-026; preserve DEC-BRAIN-024 release authority and APP_REPAIR_DOMAIN_V2 technical controls.
 
-## One owner-facing conversation
+## Three dedicated Child workspaces — DEC-BRAIN-026 / DEC-BRAIN-027
 
-The owner stays in one JE project conversation from request to result. Natural-language requests, Diskusi!, Perbaiki! and Lanjutkan! do not switch execution roles. The assistant owns all task setup, coding, tests, workflow recovery, validation, signed build, release and report steps. A routine failure never requires a new owner prompt or a different conversation.
+JE has three separate conversations with independent starters and 10-owner-message counters:
 
-Owner does not need to:
-- paste a repository SHA, tree/blob ID, Actions run/job ID or issue number;
-- compare two validation dashboards or copy a value from one task packet to another;
-- create or reopen a GitHub issue to start a build;
-- manually route a task from discussion to implementation or build.
+1. Diskusi! — requirements, research, design decisions, durable memory and complete task preparation. It does not implement App/Firmware source, App-owned tests or source CI/workflow repair.
+2. Eksekusi Code Full! — consumes one live READY CODE_WORK_PACKAGE; implements and repairs only its exact allowlist and pre-authorized recovery envelope.
+3. Eksekusi Build App! — consumes the linked READY BUILD_APP_TASK; performs Flutter/Android validation, Debug APK/QC and artifact verification. Repair is task-scoped; WRITE_SCOPE=NONE is run-only.
 
-The assistant resolves these values from live GitHub data and keeps their evidence in the repository. Mention them in the response only when the owner asks or a genuine blocker requires a precise explanation.
+Every ordinary owner request is compiled internally into a role-aware Master Prompt using the canonical Parent Master Prompt Standard: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Preserve intent, exact source context, scope, invariants, autonomous recovery, acceptance and GitHub memory. Compilation never changes the active lane or adds authorization.
 
-## Internal completion chain
+Parent Brain still uses its own two distinct conversations. JE's former DEC-JE-026 single-workspace route is superseded for future work. Its legacy automation, signed Release authority, APP_REPAIR_DOMAIN_V2 and product-security/physical constraints remain independently binding.
 
-1. **Understand:** recover relevant problem records, inspect current live main, resolve the requirement and acceptance, and define the minimal allowed scope. Ask only for a genuinely essential missing owner decision.
-2. **Implement:** change the approved App/Firmware source, tests, repository tools, workflow or documentation directly in this conversation. Review relevant callers, contracts and safety requirements. Do not stop at a task packet when the owner asked for a fix.
-3. **Validate once:** .github/workflows/jexfyz-app-validation.yml is the single automatic quality workflow. Its one job runs locked Flutter dependency resolution, read-only formatter, analyzer, the full Flutter test suite, repository Python tests, task-slot checks and Markdown link checks. One successful run/job on the exact commit is the source, repository and documentation quality result.
-4. **Build automatically:** a successful workflow_run from Validation Only on main starts the existing signed-release workflow only when the validated commit deliberately updates both active task metadata records. The workflow reads task ID and current revision from GitHub. Unrelated successful validation runs are no-ops; no manual issue is required.
-5. **Repair automatically:** on a genuine failure, inspect the run/job/step logs and repair the root cause. The signed-release V2 task keeps its original repair base and checks the full diff against the fixed classifier. After the correction is pushed, a successful unified validation automatically continues the same task; no fresh issue or pasted SHA is needed.
-6. **Close:** existing jexfyz-latest is updated only after production signing, APK/source archive parity, signature verification, tag identity, exact asset count and downloaded-byte checks pass. Report the verified artifact and residual non-CI acceptance clearly.
 
 ## Unified validation contract
 

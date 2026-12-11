@@ -201,3 +201,11 @@ Keep all prior three-lane handovers and run/issue records immutable for audit. D
 - No new APK exists. Build App issue #64 / run `48066582226` failed preflight before Android build because post-validation commits changed `brain/memory/CHANGELOG.md` and other paths outside the two permitted descendants. Previous Release #63 is unchanged.
 - New Code WP `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004` protects the current App peer-raster test via a repository-level regression and reruns Documentation + Source Validation on current main. After validation, only checkpoint/status paths may change before the fresh Build App task.
 - New Build App task after Code Full closeout: `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004-RELEASE-001`. Issue #64 remains blocked/consumed and cannot be reused.
+
+
+## 2026-12-11 — Parent Master Prompt and three Child workspaces adopted
+
+- Current execution route: Diskusi! → exact READY CODE_WORK_PACKAGE → Eksekusi Code Full! → exact-SHA source closeout → linked READY BUILD_APP_TASK → Eksekusi Build App! (Debug/QC/artifact scope).
+- All three are independent conversations/starters/counters. Ordinary owner requests are internally compiled using Parent Master Prompt Standard revision b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b.
+- DEC-JE-026 one-workspace interaction is superseded for future JE work. Its release authority, V2 repair boundary and immutable task/run/issue evidence remain preserved.
+- Current slots: Code Full COMPLETED — JE-APP-HOME-STATUS-ICON-SCALE-011; Build App NONE. No active Child build or Firmware task is dispatched by this governance adoption.

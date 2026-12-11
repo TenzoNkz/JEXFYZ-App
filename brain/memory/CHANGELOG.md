@@ -1,3 +1,11 @@
+## 2026-12-11 — Adopt Parent DEC-BRAIN-026 / DEC-BRAIN-027 Master Prompt and Child lanes
+
+- Adopted Parent Master Prompt Standard revision b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b.
+- Replaced the active DEC-JE-026 single-workspace interaction route with three separate Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!, with independent starters and counters.
+- Added role-aware automatic request compilation to the local authority, load manifest, chat rules and all three starters. Existing JE product/security/release protections remain.
+- Updated current checkpoint, status, Parent integration, memory index, project state and handover. App/Firmware source, dependency manifests, tests outside the governance contract, workflows, build, signer, issue and Release were not changed or triggered.
+- Added deterministic adoption regression coverage at tests/repository/test_brain_master_prompt_adoption.py.
+
 ## 2026-12-09 — JE single-workspace execution and automatic delivery — DEC-JE-026
 
 - Owner requested simplification because separate Diskusi/Code Full/Build App conversations, copied SHA/run/job data and manual trigger issues made normal work unnecessarily complicated.

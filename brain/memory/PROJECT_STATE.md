@@ -22,3 +22,11 @@ Exact source/tree/Actions run/job identifiers remain necessary to verify source 
 Preserve App identity/version, signer/certificate, Android permissions, persisted data, localization, BLE/P1, protected OTA, Firmware safe-output/thermal/timing, approved assets and release gates. No secret/private signing material, device/serial/GPIO access, flashing, OTA execution, actuators, energized loads or physical tests are authorized by this process refactor.
 
 CI does not prove ArduinoDroid compilation, Firmware BIN identity, Android/OEM visual acceptance, BLE/OTA hardware runtime or physical safety. Record each independently.
+
+
+## Parent Brain governance adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
+
+- Adopted Parent Master Prompt Standard revision b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b.
+- JE owner interaction is three independent Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!; the former DEC-JE-026 one-workspace route is superseded.
+- Each conversation internally compiles ordinary owner requests into role-aware Master Prompts and remains bound to its own task slot, counter, exact allowlist and safety controls.
+- Current legacy task slots are unchanged: Code Full COMPLETED (JE-APP-HOME-STATUS-ICON-SCALE-011); Build App NONE. This adoption does not modify Flutter App/Firmware source or trigger a build/release.
