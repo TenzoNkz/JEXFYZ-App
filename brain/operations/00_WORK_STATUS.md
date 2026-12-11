@@ -1,5 +1,13 @@
 # JE X FYZ — Current Work Status
 
+## Parent package BRAIN-JE-LOGOS-UNIFIED-MIGRATION-001 — execution evidence — 2026-12-11
+
+- Legacy governance adoption and Parent standard integration are present in the exact Parent allowlist paths; the new deterministic test `tests/repository/test_brain_master_prompt_adoption.py` is present.
+- Live main/source commit: `2f0cf670375b76c99dc32d38140c80573ba2bc04`; complete recursive tree was verified (`truncated=false`, 369 entries).
+- Unified JE Validation Only run `48802970996`, job `150045680382`, exact SHA `2f0cf670375b76c99dc32d38140c80573ba2bc04`: locked dependencies PASS; formatter PASS (65 files, 0 changed); analyzer PASS; all Flutter tests PASS. Repository unit tests: 135 total, 127 PASS and 8 FAIL.
+- The eight failures are stale repository contract assertions in `tests/repository/test_check_task_slots.py` and `tests/repository/test_je_app_workflow_contract.py` that require the superseded single-chat `Perbaiki!` route and its retired slot/status shape. These App/workflow contract test files are outside the Parent package's exact legacy-JE allowlist. The new adoption test passes. No out-of-scope tests, workflow definitions, App/Firmware source, build, issue, APK, signer or Release were changed or triggered.
+- Disposition: PARTIAL / BLOCKED BY WRITE SCOPE. Preserve this evidence; a separate explicit allowlist amendment is required to reconcile the stale tests with DEC-BRAIN-026/027. Do not edit old product tests or alter APP_REPAIR_DOMAIN_V2 guards under this package.
+
 Current adoption: DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11 (Parent-approved three Child workspaces and automatic Master Prompt compilation).
 
 Last updated: 2026-12-11 Asia/Jakarta
