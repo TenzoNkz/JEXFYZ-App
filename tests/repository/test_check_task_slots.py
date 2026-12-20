@@ -160,7 +160,7 @@ class TaskSlotContractTests(unittest.TestCase):
     def test_starter_with_added_prefix_is_rejected(self):
         starters = STARTERS.replace(
             "~~~text\nDiskusi!\n~~~",
-            "~~~text\\n@Thinking Diskusi!\\n~~~",
+            "~~~text\n@Thinking Diskusi!\n~~~",
             1,
         )
         errors = validate(status(), none_packets(), starters)
