@@ -1,3 +1,8 @@
+## 2026-12-21 — JE legacy validation follow-up
+
+- Validation Only run 50678215726 on `0682989649468f3173dc310cb9fcaff88a7d79c9`: dependency resolution, formatter, analyzer and Flutter tests PASS; repository tests exposed four regression assertion/fixture failures. The run is retained as FAILED history; no unchanged retry was made.
+- Corrected the starter fixture's newline contract, preserved the three exact role starters, and aligned the signed-release contract test to canonical no-manual-issue/no-handback Operating Model authority. Legacy Build App remains NONE; no APK or Release was triggered.
+
 ## 2026-12-21 — Parent-authorized JE legacy governance recovery
 
 - Corrected the live Operating Model to identify the three adopted Child workspaces and keep DEC-JE-026 as historical routing only.

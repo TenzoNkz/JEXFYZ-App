@@ -2,6 +2,9 @@
 
 ## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — JE legacy governance recovery — 2026-12-21
 
+- Legacy recovery commit `0682989649468f3173dc310cb9fcaff88a7d79c9` passed dependency resolution, formatting, analyzer and full Flutter tests, but repository contracts had four follow-on assertion failures. Run `50678215726` is retained as FAILURE history, not retried.
+- The failures were exact starter fixture escape/heading assumptions and a test that demanded no-handback/no-manual-issue language in every policy file instead of the canonical operating authority. The successor repair fixes only tests and the already-allowlisted Operating Model. Fresh Validation Only will run on the resulting final SHA.
+
 - Owner confirmed Parent Eksekusi takeover. Parent-authorized work is bounded to the exact legacy governance and successor repository paths in the current READY-for-resumption package.
 - Current legacy `CODE_WORK_PACKAGE = COMPLETED`; `BUILD_APP_TASK = NONE`. The active checkpoint contains exactly one `BUILD_APP_TASK — NONE` placeholder with the required backticked status.
 - Reconcile the three active role starters and task-slot validator; preserve APP_REPAIR_DOMAIN_V2, completed signed Release evidence, and all App/Firmware/workflow/security/physical exclusions.

@@ -13,6 +13,7 @@
 - Current task slots remain CODE_WORK_PACKAGE = COMPLETED — JE-APP-HOME-STATUS-ICON-SCALE-011; BUILD_APP_TASK = NONE. This Parent work order is governance-only; no legacy App/Firmware/build task is dispatched.
 - Latest adopted Parent Master Prompt Standard revision: b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b. JE product evidence remains local.
 - Parent execution package BRAIN-JE-LOGOS-UNBLOCK-002 is the sole current cross-repository authority. Parent Eksekusi is executing the explicitly amended recovery scope; legacy JE Build App remains NONE.
+- Parent execution verification: commit `0682989649468f3173dc310cb9fcaff88a7d79c9` fixed the original eight stale assertions. Validation run `50678215726` on that exact SHA failed four new regression assertions; Flutter tests and dependency/format/analyzer gates passed. The distinct test-fixture/semantics causes are corrected in the next source commit; no retry of run `50678215726`.
 
 ## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — execution update — 2026-12-20
 
