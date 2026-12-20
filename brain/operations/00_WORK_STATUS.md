@@ -1,5 +1,12 @@
 # JE X FYZ — Current Work Status
 
+## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — JE legacy governance recovery — 2026-12-21
+
+- Owner confirmed Parent Eksekusi takeover. Parent-authorized work is bounded to the exact legacy governance and successor repository paths in the current READY-for-resumption package.
+- Current legacy `CODE_WORK_PACKAGE = COMPLETED`; `BUILD_APP_TASK = NONE`. The active checkpoint contains exactly one `BUILD_APP_TASK — NONE` placeholder with the required backticked status.
+- Reconcile the three active role starters and task-slot validator; preserve APP_REPAIR_DOMAIN_V2, completed signed Release evidence, and all App/Firmware/workflow/security/physical exclusions.
+- Unified Validation Only is required on the final source SHA; no legacy Build App, APK, issue trigger, signing or Release is authorized.
+
 ## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — JE legacy governance reconciliation — 2026-12-20
 
 - Live JE main baseline: 772de1c2ddbca7ad2941a2a16433ee9e5baef812; complete recursive tree: 369 entries, truncated=false.

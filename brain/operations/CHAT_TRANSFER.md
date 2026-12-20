@@ -12,6 +12,7 @@
 - DEC-JE-026's one-conversation route is superseded. Preserve all completed work, V2 repair state, signed release, task, issue and workflow evidence.
 - Current task slots remain CODE_WORK_PACKAGE = COMPLETED — JE-APP-HOME-STATUS-ICON-SCALE-011; BUILD_APP_TASK = NONE. This Parent work order is governance-only; no legacy App/Firmware/build task is dispatched.
 - Latest adopted Parent Master Prompt Standard revision: b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b. JE product evidence remains local.
+- Parent execution package BRAIN-JE-LOGOS-UNBLOCK-002 is the sole current cross-repository authority. Parent Eksekusi is executing the explicitly amended recovery scope; legacy JE Build App remains NONE.
 
 ## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — execution update — 2026-12-20
 
@@ -2120,7 +2121,7 @@ Stop on any need to alter BLE/P1, authoritative telemetry, Firmware/safety, depe
 - Evidence boundary: Flutter-rendered goldens validate source-level geometry only. Device/OEM screenshot acceptance remains VISUAL NOT VERIFIED until the newly published APK is installed and screenshot 2 comparison is reviewed.
 
 ### BUILD_APP_TASK — NONE
-- Status: NONE
+- Status: `NONE`
 
 <!-- ACTIVE_CHECKPOINT_END -->
 

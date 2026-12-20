@@ -1,3 +1,11 @@
+## 2026-12-21 — Parent-authorized JE legacy governance recovery
+
+- Corrected the live Operating Model to identify the three adopted Child workspaces and keep DEC-JE-026 as historical routing only.
+- Updated the fail-closed task-slot validator and regression contracts to require exactly three bare role starters and reject the retired Perbaiki! starter.
+- Added the missing canonical Parent Master Prompt Standard URL, corrected the live Parent-main review pointer, and normalized the active Build App NONE placeholder.
+- Preserved APP_REPAIR_DOMAIN_V2, DEC-BRAIN-024 signed Release history, all completed task/issue/run evidence, and the independent Build App NONE state.
+- No JE App/Firmware source, dependency, release workflow, signing secret, issue, build, APK, Release or physical operation was changed or triggered.
+
 ## 2026-12-20 — Parent BRAIN-JE-LOGOS-UNBLOCK-002 legacy governance reconciliation
 
 - Re-read current Parent main, the READY package, and live JE Child routing and test contracts.

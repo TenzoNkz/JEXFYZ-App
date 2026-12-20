@@ -109,9 +109,6 @@ Eksekusi Code Full!
 ~~~text
 Eksekusi Build App!
 ~~~
-## 1. Perbaiki! — RETIRED VALIDATOR COMPATIBILITY TOKEN (NOT AN ACTIVE ROLE)
-~~~text
-Perbaiki!
 """
 
 
@@ -161,9 +158,15 @@ class TaskSlotContractTests(unittest.TestCase):
         self.assertEqual(validate(status(), none_packets(), STARTERS), [])
 
     def test_starter_with_added_prefix_is_rejected(self):
-        starters = STARTERS.replace("Perbaiki!\n", "@Thinking Perbaiki!\n")
+        starters = STARTERS.replace("Diskusi!\n", "@Thinking Diskusi!\n", 1)
         errors = validate(status(), none_packets(), starters)
-        self.assertTrue(any("exact bare command" in error for error in errors))
+        self.assertTrue(any("exact bare command Diskusi!" in error for error in errors))
+
+    def test_retired_perbaiki_starter_is_rejected(self):
+        retired = STARTERS + "## 4. Perbaiki! — RETIRED\\n~~~text\\nPerbaiki!\\n~~~\\n"
+        errors = validate(status(), none_packets(), retired)
+        self.assertTrue(any("Exactly three active role starter blocks" in error for error in errors))
+        self.assertTrue(any("Retired Perbaiki!" in error for error in errors))
 
     def test_draft_task_requires_exact_provenance_and_write_scope(self):
         errors = validate(

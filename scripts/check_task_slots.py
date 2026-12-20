@@ -208,17 +208,22 @@ def _none_placeholder(active: str, name: str) -> list[str]:
 
 def _starter_errors(starters: str) -> list[str]:
     errors: list[str] = []
-    required = (
-        (1, "Perbaiki!", "Perbaiki!"),
-    )
-    for number, heading, command in required:
-        match = re.search(
-            rf"^##\s*{number}\.\s*{re.escape(heading)}[^\n]*\n\s*~~~text\n([^\n]+)",
+    required = ((1, "Diskusi!"), (2, "Eksekusi Code Full!"), (3, "Eksekusi Build App!"))
+    for number, role in required:
+        matches = re.findall(
+            rf"^##\s*{number}\.\s*{re.escape(role)}\s*\n\s*~~~text\s*\n([^\n]+)",
             starters,
             re.M,
         )
-        if not match or match.group(1).strip() != command:
-            errors.append(f"{heading} starter must begin with the exact bare command {command}.")
+        if len(matches) != 1:
+            errors.append(f"{role} starter heading/block must exist exactly once; found {len(matches)}.")
+        elif matches[0].strip() != role:
+            errors.append(f"{role} starter must begin with the exact bare command {role}.")
+    blocks = re.findall(r"(?ms)^~~~text\s*\n([^\n]+)\n.*?^~~~\s*$", starters)
+    if len(blocks) != 3:
+        errors.append(f"Exactly three active role starter blocks are required; found {len(blocks)}.")
+    if any(line.strip() == "Perbaiki!" for line in blocks):
+        errors.append("Retired Perbaiki! must not be published as an active starter.")
     return errors
 
 

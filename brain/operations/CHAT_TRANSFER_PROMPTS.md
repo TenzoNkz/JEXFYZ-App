@@ -59,10 +59,3 @@ Do not call a Debug artifact a production release. Record exact-SHA jobs/steps, 
 ~~~
 
 
-## 1. Perbaiki! — RETIRED VALIDATOR COMPATIBILITY TOKEN (NOT AN ACTIVE ROLE)
-
-The legacy checker still recognizes this historical command as a compatibility marker. It is not a current starter and must not be used to route owner work. The three active role starters above remain authoritative.
-
-~~~text
-Perbaiki!
-~~~

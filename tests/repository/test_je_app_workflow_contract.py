@@ -1526,12 +1526,15 @@ echo 'Gradle 9.3.1'
     def test_three_short_role_starters_are_published_and_legacy_route_is_not_active(self):
         root = Path(__file__).resolve().parents[2]
         starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
-        active = starter.split("## 1. Perbaiki! — RETIRED VALIDATOR COMPATIBILITY TOKEN", 1)[0]
         roles = ("Diskusi!", "Eksekusi Code Full!", "Eksekusi Build App!")
+        blocks = re.findall(r"(?ms)^~~~text\s*\n([^\n]+)\n.*?^~~~\s*$", starter)
+        self.assertEqual(3, len(blocks), "Exactly three active role starter blocks must be published.")
+        self.assertEqual(list(roles), [block.splitlines()[0] for block in blocks])
         for number, role in enumerate(roles, start=1):
-            self.assertIn(f"## {number}. {role}", active)
-            self.assertIn("~~~text" + chr(10) + role + chr(10) + "~~~", active)
-        self.assertIn("## 1. Perbaiki! — RETIRED VALIDATOR COMPATIBILITY TOKEN", starter)
+            self.assertIn(f"## {number}. {role}", starter)
+            self.assertIn("~~~text" + chr(10) + role + chr(10), starter)
+        self.assertNotRegex(starter, r"(?m)^##\s*\d+\.\s*Perbaiki!")
+        self.assertNotRegex(starter, r"(?m)^Perbaiki!$")
         self.assertIn("manual GitHub issues", starter)
         self.assertIn("SHA/tree/blob/run/job IDs", starter)
 

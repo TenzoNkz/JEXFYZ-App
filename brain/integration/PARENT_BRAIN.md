@@ -2,7 +2,7 @@
 
 ## Latest Parent adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
 
-- Parent repository: TenzoNkz/Brain-Memory; adopted Master Prompt Standard revision b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b (brain/operations/MASTER_PROMPT_STANDARD.md). Parent execution metadata at adoption: e7bc64f35608f047c008e002addf5381cf371a55.
+- Parent repository: TenzoNkz/Brain-Memory; adopted Master Prompt Standard revision b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b (brain/operations/MASTER_PROMPT_STANDARD.md). Canonical Standard URL: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Parent execution metadata at adoption: e7bc64f35608f047c008e002addf5381cf371a55.
 - JE uses three separate Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!, each with a role-specific starter and independent 10-owner-message counter. Parent's two-chat topology is Parent-only.
 - Ordinary owner requests are internally compiled into role-aware Master Prompts. The compiler preserves intent but grants no new authorization, lane switch, path or safety exception.
 - Diskusi prepares exact task packets and memory; Code Full consumes one READY CODE_WORK_PACKAGE; Build App consumes the linked READY BUILD_APP_TASK for validation/Debug/QC/artifact work with only its exact repair scope. Existing JE signed Release authorization and APP_REPAIR_DOMAIN_V2 remain unchanged.
@@ -20,9 +20,9 @@
 - Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/registries/tools/TOOL_PLUGIN_REGISTRY.md)
 - Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/brain/registries/projects/ADOPTION_MATRIX.md)
 - Last reconciled: 2026-12-03 (Asia/Jakarta)
-## Latest Parent main review — 2026-12-20
+## Latest Parent main review — 2026-12-21
 
-- Latest live Brain-Memory main: 2358024df0bc7167b8290fb48aeeca9871db6504; complete recursive tree: 161 entries, truncated=false.
+- Latest live Brain-Memory main consumed for this execution: d63ad4b4d1828cec522452e664dc8175598118c4; complete recursive tree: 161 entries, truncated=false.
 - Re-read the current Parent Master Policy, Operating Model, Chat Rules, Master Prompt Standard, active Parent execution package/checkpoint/status, architecture standard, project registry and relevant decision records.
 - The adopted JE Master Prompt Standard pin remains b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b; metadata-only Parent main changes do not silently alter the adopted policy revision.
 - The current Parent package BRAIN-JE-LOGOS-UNBLOCK-002 explicitly identifies JE legacy governance paths and does not authorize product, App/Firmware, workflow, signer, release or physical changes in this repository.

@@ -1,10 +1,10 @@
-# JE X FYZ — Single-Workspace Operating Model
+# JE X FYZ — Three-Workspace Operating Model
 
-Last reconciled: 2026-12-09 (Asia/Jakarta). Authority: owner decision DEC-JE-026; preserve DEC-BRAIN-024 release authority and APP_REPAIR_DOMAIN_V2 technical controls.
+Last reconciled: 2026-12-21 (Asia/Jakarta). Authority: Parent decisions DEC-BRAIN-026 / DEC-BRAIN-027; preserve DEC-BRAIN-024 Release authority and APP_REPAIR_DOMAIN_V2 technical controls.
 
 ## Three dedicated Child workspaces — DEC-BRAIN-026 / DEC-BRAIN-027
 
-JE has three separate conversations with independent starters and 10-owner-message counters:
+Three separate conversations form JE's current Child workspace model, each with an independent starter and 10-owner-message counter:
 
 1. Diskusi! — requirements, research, design decisions, durable memory and complete task preparation. It does not implement App/Firmware source, App-owned tests or source CI/workflow repair.
 2. Eksekusi Code Full! — consumes one live READY CODE_WORK_PACKAGE; implements and repairs only its exact allowlist and pre-authorized recovery envelope.
@@ -27,7 +27,7 @@ Parent Brain still uses its own two distinct conversations. JE's former DEC-JE-0
 
 The continuous signed-release task retains WRITE_SCOPE=APP_REPAIR_DOMAIN_V2, MAX_REPAIR_CYCLES=UNBOUNDED and the original REPAIR_BASE_SHA. The checker and signed workflow enforce matching frozen allow/deny rules, per-commit markers, monotonic implementation repair count, protected-step manifests, pinned actions, least-privilege permissions, official certificate, App identity and exact artifact integrity. This is a fixed internal repair boundary, not unrestricted repository access.
 
-A fixable in-domain failure is corrected in the same owner conversation. No handback to another chat occurs. Firmware and protected device/security domains are not included in the App V2 envelope.
+A fixable in-domain failure is corrected autonomously in the active authorized execution workspace. There is no handback to another chat for a fixable, in-scope V2 failure. The owner does not create manual issues or paste SHA/run/job identifiers; GitHub provenance is executor-maintained. Firmware and protected device/security domains are not included in the App V2 envelope.
 
 ## Preserved safety and evidence limits
 
@@ -39,7 +39,7 @@ A fixable in-domain failure is corrected in the same owner conversation. No hand
 
 ## Historical routing notes
 
-The former Diskusi → Code Full → Build App handoffs, individual lane counters and manually owner-authored issue triggers are retained only as historical audit context. Future JE work follows DEC-JE-026 in one conversation.
+The former Diskusi → Code Full → Build App handoffs and DEC-JE-026 one-conversation route are retained only as historical audit context. Future JE work follows the three independent Child workspaces adopted under DEC-BRAIN-026 / DEC-BRAIN-027: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Their counters remain independent.
 
 
 ## Historical DEC-JE-026 execution contract — superseded for future owner routing
