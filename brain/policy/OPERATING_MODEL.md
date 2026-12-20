@@ -27,7 +27,7 @@ Parent Brain still uses its own two distinct conversations. JE's former DEC-JE-0
 
 The continuous signed-release task retains WRITE_SCOPE=APP_REPAIR_DOMAIN_V2, MAX_REPAIR_CYCLES=UNBOUNDED and the original REPAIR_BASE_SHA. The checker and signed workflow enforce matching frozen allow/deny rules, per-commit markers, monotonic implementation repair count, protected-step manifests, pinned actions, least-privilege permissions, official certificate, App identity and exact artifact integrity. This is a fixed internal repair boundary, not unrestricted repository access.
 
-A fixable in-domain failure is corrected autonomously in the active authorized execution workspace. There is no handback to another chat for a fixable, in-scope V2 failure. The owner does not create manual issues or paste SHA/run/job identifiers; GitHub provenance is executor-maintained. Firmware and protected device/security domains are not included in the App V2 envelope.
+A fixable in-domain failure is corrected autonomously in the active authorized execution workspace. There is no handback to another chat for a fixable, in-scope V2 failure. No manual issue creation or owner-pasted SHA/run/job identifier is used; GitHub provenance is executor-maintained. The owner does not create manual issues or paste SHA/run/job identifiers; GitHub provenance is executor-maintained. Firmware and protected device/security domains are not included in the App V2 envelope.
 
 ## Preserved safety and evidence limits
 

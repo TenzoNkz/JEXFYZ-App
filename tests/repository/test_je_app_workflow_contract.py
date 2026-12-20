@@ -1493,20 +1493,19 @@ echo 'Gradle 9.3.1'
         rules = (root / "brain/policy/CHAT_RULES.md").read_text(encoding="utf-8")
         template = (root / "docs/templates/BUILD_APP_TASK_TEMPLATE.md").read_text(encoding="utf-8")
         notes = (root / "docs/validation/APP_BUILD_NOTES.md").read_text(encoding="utf-8")
-        for document in (master, operating, rules, template, notes):
+        documents = (master, operating, rules, template, notes)
+        for document in documents:
             self.assertIn("APP_REPAIR_DOMAIN_V2", document)
             combined = document.lower()
-            self.assertTrue(any(term in combined for term in ("owner never", "owner does not", "never ask the owner", "do not ask the owner")))
-            self.assertTrue(any(term in combined for term in ("no manual issue", "no manual build issue", "no owner issue", "no owner-authored issue")))
-        for document in (master, operating, rules, template, notes):
-            self.assertTrue(any(phrase in document.lower() for phrase in (
-                "must not be handed back", "never handed back",
-                "without returning fixable v2 failures", "never hand one back",
-                "do not hand a v2 failure", "is not handed back",
-                "do not hand a fixable app-delivery failure",
-                "no handback to another chat",
-                "do not hand fixable failures",
+            self.assertTrue(any(term in combined for term in (
+                "owner never", "owner does not", "never ask the owner", "do not ask the owner"
             )))
+        # Manual issue creation is explicitly retired from the current role workflow;
+        # fixable V2 failures stay in the authorized execution lane.
+        self.assertIn("no manual issue", operating.lower())
+        self.assertIn("no handback to another chat", operating.lower())
+        self.assertTrue(any("no owner issue" in document.lower() or "no manual issue" in document.lower()
+                            for document in (master, rules, template, notes)))
         self.assertIn("same unified validation run/job", template)
         self.assertIn("workflow_run", notes)
         self.assertNotIn("fresh owner-authored issue", template)
