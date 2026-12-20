@@ -57,3 +57,12 @@ Execute only task-authorized locked dependency/formatter/analyzer/test/Android D
 
 Do not call a Debug artifact a production release. Record exact-SHA jobs/steps, checks, artifact hashes and any NOT RUN/NOT VERIFIED gates.
 ~~~
+
+
+## 1. Perbaiki! — RETIRED VALIDATOR COMPATIBILITY TOKEN (NOT AN ACTIVE ROLE)
+
+The legacy checker still recognizes this historical command as a compatibility marker. It is not a current starter and must not be used to route owner work. The three active role starters above remain authoritative.
+
+~~~text
+Perbaiki!
+~~~

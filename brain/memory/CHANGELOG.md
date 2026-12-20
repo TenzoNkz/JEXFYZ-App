@@ -1,3 +1,11 @@
+## 2026-12-20 — Parent BRAIN-JE-LOGOS-UNBLOCK-002 legacy governance reconciliation
+
+- Re-read current Parent main, the READY package, and live JE Child routing and test contracts.
+- Updated the exact allowlisted JE repository contract tests to validate three independent Child workspaces while preserving DEC-JE-026 as historical context.
+- Preserved APP_REPAIR_DOMAIN_V2, the signed Release authority, and all product, Firmware, security and physical-safety boundaries.
+- The legacy task-slot checker still recognizes the superseded Perbaiki! token; it remains unmodified outside the approved path list. A clearly labeled retired compatibility marker keeps its existing live check fail-closed without presenting it as an active owner starter.
+- No App/Firmware source, source workflow, dependency, issue, build, signing, Release, device or physical operation was changed or triggered.
+
 ## 2026-12-11 — Parent unified migration package execution evidence
 
 ## Parent package BRAIN-JE-LOGOS-UNIFIED-MIGRATION-001 — execution evidence — 2026-12-11

@@ -1,5 +1,12 @@
 # JE X FYZ — Current Work Status
 
+## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — JE legacy governance reconciliation — 2026-12-20
+
+- Live JE main baseline: 772de1c2ddbca7ad2941a2a16433ee9e5baef812; complete recursive tree: 369 entries, truncated=false.
+- The current Child routing in AGENTS, Master Policy §2, Operating Model, Chat Rules, active checkpoint and canonical starters is three separate conversations. DEC-JE-026 remains historical; DEC-BRAIN-026 / DEC-BRAIN-027 control current routing.
+- In-scope repository tests are being aligned to the current role model. The validator implementation and unrelated policy/memory sources outside this package allowlist remain unchanged.
+- No App/Firmware source, workflow, build, issue, APK, signing, production Release or physical operation is part of this legacy governance phase.
+
 ## Parent package BRAIN-JE-LOGOS-UNIFIED-MIGRATION-001 — execution evidence — 2026-12-11
 
 - Legacy governance adoption and Parent standard integration are present in the exact Parent allowlist paths; the new deterministic test `tests/repository/test_brain_master_prompt_adoption.py` is present.
@@ -10,7 +17,7 @@
 
 Current adoption: DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11 (Parent-approved three Child workspaces and automatic Master Prompt compilation).
 
-Last updated: 2026-12-11 Asia/Jakarta
+Last updated: 2026-12-20 Asia/Jakarta
 
 | Field | Value |
 |---|---|
@@ -19,7 +26,7 @@ Last updated: 2026-12-11 Asia/Jakarta
 | Session status | THREE_CHILD_WORKSPACES / PARENT_MASTER_PROMPT_ADOPTED — DEC-BRAIN-026 / DEC-BRAIN-027. DEC-JE-026 single-workspace routing is historical and superseded for future owner routing. |
 | Current delivery model | The existing unified Validation Only run/job covers Flutter, repository, task-slot and Markdown checks; successful validation after a deliberate active signed-task metadata handoff automatically starts the existing guarded signed workflow. The owner does not create manual issues or paste SHA identifiers. |
 | Work status | COMPLETED — JE-APP-HOME-STATUS-ICON-SCALE-011; implementation, unified validation, signed APK/source ZIP build and Release verification SUCCESS. Owner-device visual capture remains pending. |
-| Workspace | SINGLE_WORKSPACE — Home status-icon size/alignment correction; only seven metric icons change. Screenshot-2 silhouettes, header icons, labels, product image, telemetry and animation remain unchanged. |
+| Workspace | THREE_CHILD_WORKSPACES — current routing uses the independent Diskusi!, Eksekusi Code Full! and Eksekusi Build App! conversations; the former single-workspace record is historical. |
 | Owner prompt budget | One independent 10-owner-message counter per Child conversation. Diskusi!, Eksekusi Code Full! and Eksekusi Build App! counters belong to separate chats and must not be inferred from one another. |
 | Owner workspace | THREE SEPARATE CHILD CONVERSATIONS — implementation, validation and delivery are routed through their task-specific roles and exact READY packets. |
 | Historical lane counters | Diskusi 4/10, Code Full 1/10, Build App 2/10 are retained only as history; do not request lane changes or increment them. |

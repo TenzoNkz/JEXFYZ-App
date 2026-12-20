@@ -1462,7 +1462,7 @@ echo 'Gradle 9.3.1'
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
 
 
-    def test_single_conversation_owns_the_complete_implementation_to_release_flow(self):
+    def test_three_child_workspaces_own_their_independent_execution_phases(self):
         root = Path(__file__).resolve().parents[2]
         master = (root / "brain/policy/MASTER_POLICY.md").read_text(encoding="utf-8")
         operating = (root / "brain/policy/OPERATING_MODEL.md").read_text(encoding="utf-8")
@@ -1472,12 +1472,13 @@ echo 'Gradle 9.3.1'
         checkpoint = (root / "brain/operations/CHAT_TRANSFER.md").read_text(encoding="utf-8")
         decision_index = (root / "brain/registries/decisions/README.md").read_text(encoding="utf-8")
 
-        self.assertIn("DEC-JE-026", master)
-        self.assertIn("one owner-facing conversation", master.lower())
-        self.assertIn("Perbaiki!", starter)
-        self.assertNotIn("Eksekusi Code Full!", starter)
-        self.assertNotIn("Eksekusi Build App!", starter)
+        self.assertIn("DEC-BRAIN-026", master)
+        self.assertIn("Three dedicated Child workspaces", master)
+        self.assertIn("DEC-JE-026", master)  # Retained as historical routing evidence.
+        self.assertIn("Three separate conversations", operating)
         for document in (master, operating, rules, starter):
+            for role in ("Diskusi!", "Eksekusi Code Full!", "Eksekusi Build App!"):
+                self.assertIn(role, document)
             combined = document.lower()
             self.assertTrue(any(term in combined for term in ("owner does not", "never ask the owner", "do not ask the owner")))
             self.assertIn("SHA", document)
@@ -1522,17 +1523,19 @@ echo 'Gradle 9.3.1'
             self.assertIn("A workflow defect by itself is not a blocker", document)
             self.assertIn("exact failing run/job/step", document.lower())
 
-    def test_only_one_short_owner_starter_is_published(self):
+    def test_three_short_role_starters_are_published_and_legacy_route_is_not_active(self):
         root = Path(__file__).resolve().parents[2]
         starter = (root / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
-        self.assertIn("## 1. Perbaiki!", starter)
-        self.assertIn("~~~text" + chr(10) + "Perbaiki!", starter)
-        self.assertNotIn("Eksekusi Code Full!", starter)
-        self.assertNotIn("Eksekusi Build App!", starter)
+        active = starter.split("## 1. Perbaiki! — RETIRED VALIDATOR COMPATIBILITY TOKEN", 1)[0]
+        roles = ("Diskusi!", "Eksekusi Code Full!", "Eksekusi Build App!")
+        for number, role in enumerate(roles, start=1):
+            self.assertIn(f"## {number}. {role}", active)
+            self.assertIn("~~~text" + chr(10) + role + chr(10) + "~~~", active)
+        self.assertIn("## 1. Perbaiki! — RETIRED VALIDATOR COMPATIBILITY TOKEN", starter)
         self.assertIn("manual GitHub issues", starter)
         self.assertIn("SHA/tree/blob/run/job IDs", starter)
 
-    def test_current_project_memory_points_to_dec_je_026_single_conversation(self):
+    def test_project_memory_preserves_dec_je_026_history_and_current_three_lane_route(self):
         root = Path(__file__).resolve().parents[2]
         memory = (root / "brain/memory/MEMORY_INDEX.md").read_text(encoding="utf-8")
         state = (root / "brain/memory/PROJECT_STATE.md").read_text(encoding="utf-8")
@@ -1543,11 +1546,11 @@ echo 'Gradle 9.3.1'
         self.assertIn("DEC-JE-026", state)
         self.assertIn("JE-APP-HOME-VOLTAGE-INNER-ENERGY-005", state)
         self.assertIn("APP_REPAIR_DOMAIN_V2", state)
-        self.assertIn("single owner-facing conversation", changelog.lower())
+        self.assertIn("three separate Child conversations", changelog)
+        self.assertIn("single owner-facing conversation", changelog.lower())  # Historical decision remains immutable.
         self.assertIn("workflow_run", changelog.lower())
         self.assertIn("No fixable V2 failure is returned to Code Full or Diskusi.", handover)
         self.assertNotIn("BUILD_APP_TASK = NONE", handover.split("## Latest Diskusi revalidation", 1)[0])
-
 
 
 

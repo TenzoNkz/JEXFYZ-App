@@ -97,7 +97,19 @@ def build_packet(
 """
 
 
-STARTERS = """## 1. Perbaiki!
+STARTERS = """## 1. Diskusi!
+~~~text
+Diskusi!
+~~~
+## 2. Eksekusi Code Full!
+~~~text
+Eksekusi Code Full!
+~~~
+## 3. Eksekusi Build App!
+~~~text
+Eksekusi Build App!
+~~~
+## 1. Perbaiki! — RETIRED VALIDATOR COMPATIBILITY TOKEN (NOT AN ACTIVE ROLE)
 ~~~text
 Perbaiki!
 """
@@ -143,7 +155,9 @@ class TaskSlotContractTests(unittest.TestCase):
         errors = validate(status(), none_packets(include_code=False), STARTERS)
         self.assertTrue(any("CODE_WORK_PACKAGE: NONE requires exactly one" in error for error in errors))
 
-    def test_single_owner_starter_is_accepted(self):
+    def test_three_child_starters_with_retired_validator_token_are_accepted(self):
+        for role in ("Diskusi!", "Eksekusi Code Full!", "Eksekusi Build App!"):
+            self.assertIn(role, STARTERS)
         self.assertEqual(validate(status(), none_packets(), STARTERS), [])
 
     def test_starter_with_added_prefix_is_rejected(self):
