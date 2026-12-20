@@ -15,6 +15,10 @@
 - Parent execution package BRAIN-JE-LOGOS-UNBLOCK-002 is the sole current cross-repository authority. Parent Eksekusi is executing the explicitly amended recovery scope; legacy JE Build App remains NONE.
 - Parent execution verification: commit `0682989649468f3173dc310cb9fcaff88a7d79c9` fixed the original eight stale assertions. Validation run `50678215726` on that exact SHA failed four new regression assertions; Flutter tests and dependency/format/analyzer gates passed. The distinct test-fixture/semantics causes are corrected in the next source commit; no retry of run `50678215726`.
 
+## Current owner route: DEC-JE-026 one-conversation automated delivery (2026-12-09)
+
+Historical reference only — DEC-JE-026's one-conversation route is superseded for current JE work by the three independent Child workspaces adopted under Parent DEC-BRAIN-026 / DEC-BRAIN-027. This heading remains as a stable link target for historical decision indexes; it grants no current role, task or execution authority.
+
 ## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — execution update — 2026-12-20
 
 - Revalidated live main, the complete 369-entry repository tree and the current Parent Brain policy/checkpoint.

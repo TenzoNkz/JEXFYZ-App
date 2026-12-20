@@ -1,3 +1,9 @@
+## 2026-12-21 — Restore historical DEC-JE-026 link target for JE legacy validation
+
+- Validation Only run 50679001463 / job 156380083038 on exact SHA b5dd34f2884c58d2616464fc9e72c21ca2ae1748 passed Flutter dependency, formatter, analyzer, Flutter tests and all 136 repository tests. The only failure was one historical Markdown fragment link to the retired one-conversation route.
+- Restored the exact fragment heading in the allowlisted active checkpoint and labeled it historical-only/superseded by DEC-BRAIN-026 / DEC-BRAIN-027. The out-of-scope decision index was not modified.
+- No task, Issue, build, APK, signing, Release, Firmware or physical operation was created or triggered.
+
 ## 2026-12-21 — JE legacy validation follow-up
 
 - Validation Only run 50678215726 on `0682989649468f3173dc310cb9fcaff88a7d79c9`: dependency resolution, formatter, analyzer and Flutter tests PASS; repository tests exposed four regression assertion/fixture failures. The run is retained as FAILED history; no unchanged retry was made.

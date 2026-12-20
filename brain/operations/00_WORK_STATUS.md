@@ -2,8 +2,8 @@
 
 ## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — JE legacy governance recovery — 2026-12-21
 
-- Legacy recovery commit `0682989649468f3173dc310cb9fcaff88a7d79c9` passed dependency resolution, formatting, analyzer and full Flutter tests, but repository contracts had four follow-on assertion failures. Run `50678215726` is retained as FAILURE history, not retried.
-- The failures were exact starter fixture escape/heading assumptions and a test that demanded no-handback/no-manual-issue language in every policy file instead of the canonical operating authority. The successor repair fixes only tests and the already-allowlisted Operating Model. Fresh Validation Only will run on the resulting final SHA.
+- Legacy JE commits: `0682989649468f3173dc310cb9fcaff88a7d79c9` (initial role/validator reconciliation), `b22d4429ad3ddbbbbb758462eaf91d2f2eb4355a` (follow-up assertions), `fc25d7c3428305fb43b326476ee1811db7cbb78a` (fixture/semantics repair), `b5dd34f2884c58d2616464fc9e72c21ca2ae1748` (starter-prefix fixture correction). Earlier failures are immutable and not retried.
+- Validation run `50679001463` / job `156380083038` on exact SHA `b5dd34f2884c58d2616464fc9e72c21ca2ae1748`: Flutter dependencies, formatter, analyzer, Flutter tests and all 136 repository tests PASS; final Markdown-link check found one historical link to the superseded DEC-JE-026 heading. The allowlisted Parent checkpoint now restores that exact anchor explicitly as historical-only, without editing the out-of-scope decision index. A fresh push validation is required on the resulting SHA.
 
 - Owner confirmed Parent Eksekusi takeover. Parent-authorized work is bounded to the exact legacy governance and successor repository paths in the current READY-for-resumption package.
 - Current legacy `CODE_WORK_PACKAGE = COMPLETED`; `BUILD_APP_TASK = NONE`. The active checkpoint contains exactly one `BUILD_APP_TASK — NONE` placeholder with the required backticked status.
