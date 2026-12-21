@@ -36,3 +36,8 @@ DEC-JE-026 previously described one owner-facing conversation and the Perbaiki! 
 The historical signed-delivery guarantees remain: APP_REPAIR_DOMAIN_V2 is a frozen, fail-closed repair domain; the owner never creates manual issues or copies SHA identifiers; fixable App-delivery failures are not handed back to another chat. These release, source-validation, signer, ancestry, asset-integrity, and security gates remain effective even though the current owner routing is now three independent Child workspaces.
 
 The owner does not need to open manual GitHub issues or paste SHA/tree/blob/run/job IDs. Routine in-scope failures are repaired in their assigned execution workspace and are not handed back to another chat. Protected APP_REPAIR_DOMAIN_V2, signer, release and physical-safety gates remain unchanged.
+
+## DEC-BRAIN-031 — local JEXFYZ Agent entry
+
+Use one Agent chat bound only to TenzoNkz/JEXFYZ-App with internal Diskusi, Code Full, Build App and local Firmware modes as applicable. Prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`. No role Agent subchats or cross-repository identity. Parent Agent delegation requires one exact READY Parent package. ChatGPT's three Child chats and their separate maximum-10 counters remain unchanged. Initial Agent state: CHAT_CREATED=false / NOT STARTED / 0 / NONE; no chat is created here.
+
