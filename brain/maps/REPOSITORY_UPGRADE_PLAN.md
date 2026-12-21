@@ -1307,3 +1307,6 @@ The Firmware-safety and hardware/power skills are retained as protected project 
 | [tests/repository/test_check_repository_inventory.py](../../tests/repository/test_check_repository_inventory.py) | Tracked repository file; authoritative content remains at this canonical path. | TRACKED |
 | [tests/repository/test_check_repository_layout.py](../../tests/repository/test_check_repository_layout.py) | Canonical tracked path; consult the file for authoritative project content. | TRACKED |
 | [tests/repository/test_je_app_workflow_contract.py](../../tests/repository/test_je_app_workflow_contract.py) | Tracked repository file; authoritative content remains at this canonical path. | TRACKED |
+
+| [brain/operations/AI_AGENT_MASTER_PROMPT.md](../../brain/operations/AI_AGENT_MASTER_PROMPT.md) | Local JEXFYZ-App Agent prompt; internal Child roles are repository-bound. | TRACKED |
+| [brain/operations/AI_AGENT_SESSION_STATE.md](../../brain/operations/AI_AGENT_SESSION_STATE.md) | Local JEXFYZ-App Agent state/counter; independent from other repositories and ChatGPT. | TRACKED |
