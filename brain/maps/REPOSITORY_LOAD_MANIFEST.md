@@ -41,3 +41,8 @@ No device/serial/GPIO access, flashing, OTA execution, actuator operation, energ
 - archive/: immutable historical records.
 
 Git identifiers are resolved by the assistant. Before every write, re-fetch live main and target blob, use expected-head protection, review the full diff and read back exact content. All role and load guidance is subject to DEC-JE-026; former three-chat sections are historical only.
+
+
+## DEC-BRAIN-031 — local Agent loading
+
+Load `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md` in addition to the full local task, source, test, workflow and evidence context. This Agent represents JEXFYZ-App only. Internal local modes do not create extra Agent chats. Parent delegation is valid only through an exact current READY Parent package naming this repository and the exact operations. Preserve all local task slots and product/security/safety gates. ChatGPT's three separate Child chats remain unchanged.
