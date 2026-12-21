@@ -22,7 +22,7 @@ Read this repository's live `main`, complete recursive tree (`truncated=false`),
 
 ## JE product and security invariants
 
-JEXFYZ-App is the legacy JE source authority. Preserve current Flutter App behavior and all local product records. Protected contracts include BLE/GATT, P1 identity and protocol, authentication/authorization, production Firebase boundaries, OTA trust, App identity/version, signer/certificate and `APP_REPAIR_DOMAIN_V2`. Never infer device readings or successful physical operation from simulator/source evidence. Keep Firmware's safe-output, thermal, timing and wiring invariants. No signing/release, secrets/permissions change, device/serial/GPIO/energized load or physical action without its separate explicit authority and safety evidence.
+JEXFYZ-App is the legacy JE source authority. Preserve current Flutter App behavior and all local product records. Protected contracts include BLE/P1 (BLE/GATT, P1 identity and protocol), authentication/authorization, production Firebase boundaries, OTA trust, App identity/version, signer/certificate and `APP_REPAIR_DOMAIN_V2`. Never infer device readings or successful physical operation from simulator/source evidence. Keep Firmware's safe-output, thermal, timing and wiring invariants. No signing/release, secrets/permissions change, device/serial/GPIO/energized load or physical action without its separate explicit authority and safety evidence.
 
 ## Recovery, validation and state
 
