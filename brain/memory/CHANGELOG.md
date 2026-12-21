@@ -1,3 +1,9 @@
+## 2026-12-21 — Repository-scoped JE legacy Agent — DEC-BRAIN-031
+
+- Added one JEXFYZ-App-bound Agent prompt and local session state; Diskusi, Code Full, Build App and applicable local Firmware roles remain internal modes in one repository chat.
+- Preserved the three existing Child ChatGPT starters/counters, existing task slots, BLE/P1, OTA, APP_REPAIR_DOMAIN_V2, signer, Firmware and physical controls.
+- Initial Agent state is CHAT_CREATED=false / NOT STARTED / 0 / NONE. No Agent chat, task, workflow, issue, build or artifact was created.
+
 ## 2026-12-21 — Restore historical DEC-JE-026 link target for JE legacy validation
 
 - Validation Only run 50679001463 / job 156380083038 on exact SHA b5dd34f2884c58d2616464fc9e72c21ca2ae1748 passed Flutter dependency, formatter, analyzer, Flutter tests and all 136 repository tests. The only failure was one historical Markdown fragment link to the retired one-conversation route.
