@@ -54,5 +54,17 @@ class BrainMasterPromptAdoptionTests(unittest.TestCase):
                 self.assertIn(invariant, policy)
 
 
+    def test_repository_scoped_agent_is_local_and_chatgpt_roles_remain_three(self):
+        prompt = read_repo_file("brain/operations/AI_AGENT_MASTER_PROMPT.md")
+        state = read_repo_file("brain/operations/AI_AGENT_SESSION_STATE.md")
+        starters = read_repo_file("brain/operations/CHAT_TRANSFER_PROMPTS.md")
+        self.assertIn("TenzoNkz/JEXFYZ-App", prompt)
+        self.assertIn("BLE/P1", prompt)
+        self.assertIn("CHAT_CREATED | false", state)
+        self.assertIn("PROMPT_COUNTER | 0", state)
+        self.assertIn("ACTIVE_MODE | NONE", state)
+        self.assertEqual(3, starters.count("~~~text"))
+        self.assertIn("DEC-BRAIN-031", read_repo_file("AGENTS.md"))
+
 if __name__ == "__main__":
     unittest.main()
