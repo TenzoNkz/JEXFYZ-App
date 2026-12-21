@@ -1,3 +1,10 @@
+## DEC-BRAIN-031 — repository-scoped JEXFYZ Agent projection
+
+- Local Agent prompt/state added: `brain/operations/AI_AGENT_MASTER_PROMPT.md` / `AI_AGENT_SESSION_STATE.md`.
+- Initial Agent session: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat was created.
+- Existing local CODE_WORK_PACKAGE remains COMPLETED and BUILD_APP_TASK remains NONE. Do not revive consumed build triggers or task history.
+- The three Child ChatGPT conversations, their starters/counters, and JE BLE/P1, OTA, APP_REPAIR_DOMAIN_V2, signer, Firmware and physical controls remain unchanged.
+
 # JE X FYZ — Current Work Status
 
 ## Parent package BRAIN-JE-LOGOS-UNBLOCK-002 — JE legacy governance recovery — 2026-12-21
