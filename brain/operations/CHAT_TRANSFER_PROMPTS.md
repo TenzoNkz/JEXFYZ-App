@@ -4,6 +4,11 @@ All three conversations use the canonical Parent Brain Master Prompt Standard at
 
 The owner does not create manual GitHub issues and does not paste SHA/tree/blob/run/job IDs. The assistant resolves all current Git/Actions identifiers from live GitHub. The legacy Perbaiki! one-conversation starter is superseded for future routing; its APP_REPAIR_DOMAIN_V2 signed-release safeguards remain binding.
 
+
+## DEC-BRAIN-031 — separate repository Agent
+
+The three role blocks below remain the unchanged ChatGPT starters. JEXFYZ-App also has one independent local Agent chat with internal role modes; use `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md` for that repository only. Do not create role-based Agent subchats or treat this as a global Agent. Agent counter is independent from all three ChatGPT counters.
+
 ## 1. Diskusi!
 
 ~~~text
