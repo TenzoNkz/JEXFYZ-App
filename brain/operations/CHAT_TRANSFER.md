@@ -15,6 +15,11 @@
 - Parent execution package BRAIN-JE-LOGOS-UNBLOCK-002 is the sole current cross-repository authority. Parent Eksekusi is executing the explicitly amended recovery scope; legacy JE Build App remains NONE.
 - Parent execution verification: commit `0682989649468f3173dc310cb9fcaff88a7d79c9` fixed the original eight stale assertions. Validation run `50678215726` on that exact SHA failed four new regression assertions; Flutter tests and dependency/format/analyzer gates passed. The distinct test-fixture/semantics causes are corrected in the next source commit; no retry of run `50678215726`.
 
+
+## DEC-BRAIN-031 — current repository-scoped Agent preface
+
+JEXFYZ-App has one local Agent conversation, scoped only to this legacy repository, with internal Diskusi / Code Full / Build App / local Firmware modes as applicable. Prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`. CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. This adoption does not create the chat. The Parent Agent may act here only through an exact READY Parent package. Existing ChatGPT starters/counters and all task history remain unchanged.
+
 ## Current owner route: DEC-JE-026 one-conversation automated delivery (2026-12-09)
 
 Historical reference only — DEC-JE-026's one-conversation route is superseded for current JE work by the three independent Child workspaces adopted under Parent DEC-BRAIN-026 / DEC-BRAIN-027. This heading remains as a stable link target for historical decision indexes; it grants no current role, task or execution authority.
