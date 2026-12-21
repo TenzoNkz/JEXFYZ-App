@@ -22,6 +22,7 @@
 - Last reconciled: 2026-12-03 (Asia/Jakarta)
 ## Latest Parent main review — 2026-12-21
 
+- Exact Parent-main revision reviewed for this execution package: `6bb806655ed54b5bd8efbfd089582c77b1a50316`. This live review pointer is separate from the adopted JE policy pin `b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b`.
 - Latest live Brain-Memory main consumed for this execution: d63ad4b4d1828cec522452e664dc8175598118c4; complete recursive tree: 161 entries, truncated=false.
 - Re-read the current Parent Master Policy, Operating Model, Chat Rules, Master Prompt Standard, active Parent execution package/checkpoint/status, architecture standard, project registry and relevant decision records.
 - The adopted JE Master Prompt Standard pin remains b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b; metadata-only Parent main changes do not silently alter the adopted policy revision.
