@@ -8,7 +8,7 @@ Authority: Parent DEC-BRAIN-026 / DEC-BRAIN-027 adopted 2026-12-11. Canonical Ma
 2. Eksekusi Code Full! — consumes one exact READY CODE_WORK_PACKAGE; implements only its allowlist; adds/maintains regression coverage; runs exact-SHA source and documentation checks; autonomously repairs ordinary, evidence-backed in-scope failures.
 3. Eksekusi Build App! — consumes the linked exact READY BUILD_APP_TASK; performs Flutter/Android validation, Debug APK build/QC and artifact verification. Repairs are only permitted under task-specific WRITE_OBJECTIVE / WRITE_SCOPE, marker, retry evidence and cycle budget. WRITE_SCOPE=NONE is run-only.
 
-Each conversation has its own canonical starter and independent 10-owner-message counter. Assistant messages and tool calls do not count. A genuinely new conversation begins at 1/10; do not borrow another conversation's counter.
+Each conversation has its own canonical starter and independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` and `Eksekusi Build App!` 5. Assistant messages and tool calls do not count. A genuinely new conversation begins at 1/10; do not borrow another conversation's counter.
 
 ## Automatic Master Prompt
 
@@ -41,3 +41,13 @@ The owner does not need to open manual GitHub issues or paste SHA/tree/blob/run/
 
 Use one Agent chat bound only to TenzoNkz/JEXFYZ-App with internal Diskusi, Code Full, Build App and local Firmware modes as applicable. Prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`. No role Agent subchats or cross-repository identity. Parent Agent delegation requires one exact READY Parent package. ChatGPT's three Child chats and their separate maximum-10 counters remain unchanged. Initial Agent state: CHAT_CREATED=false / NOT STARTED / 0 / NONE; no chat is created here.
 
+
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+Counters are never reset, truncated or borrowed on adoption. An execution conversation verified below 5 keeps that count under the `n/5` denominator; one at or above 5 closes at the next safe response with a complete handoff. The local Agent counter stays monotonic and uncapped.

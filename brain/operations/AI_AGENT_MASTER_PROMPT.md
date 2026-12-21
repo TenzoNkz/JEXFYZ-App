@@ -30,6 +30,18 @@ Treat BLOCKED, FAILED, ERROR, SKIPPED and timeout as diagnostic triggers. Inspec
 
 Maintain this repository's independent monotonic Agent counter in `AI_AGENT_SESSION_STATE.md`; count each owner message once across local modes. There is no fixed 10-message Agent cap, subject to platform limits. Never borrow or merge another repository's Agent counter.
 
-ChatGPT remains separate and unchanged: this Child retains Diskusi, Eksekusi Code Full and Eksekusi Build App conversations, each with its own existing starter and maximum-10 counter. Do not switch a ChatGPT chat in place.
+ChatGPT remains separate and unchanged: this Child retains Diskusi, Eksekusi Code Full and Eksekusi Build App conversations, each with its own existing starter and the role-specific maximum of DEC-BRAIN-032 (see the handoff budget below). Do not switch a ChatGPT chat in place.
 
 Commit only exact authorized paths, review the whole diff, fetch every changed blob back, validate the final full tree and record concise durable task/evidence state. Never store private reasoning, transcripts, credentials or secrets.
+
+## ChatGPT handoff budget — DEC-BRAIN-032
+
+This Agent is not a ChatGPT role chat and its counter stays monotonic and uncapped. ChatGPT destinations use:
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+A handoff records the source count, exact SHAs, task state, evidence and one next action; the destination re-fetches live GitHub state and starts at its own prompt 1. Counters are never reset, truncated, borrowed or merged across surfaces.

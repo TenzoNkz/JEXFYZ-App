@@ -40,7 +40,7 @@ Consumes only the linked live READY BUILD_APP_TASK. It runs formatter/analyzer/t
 Every ordinary owner message is internally compiled into a role-aware Master Prompt before substantive work, using the canonical Parent Master Prompt Standard at `brain/operations/MASTER_PROMPT_STANDARD.md`: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. It preserves the owner's intent, derives objective/scope/invariants/acceptance from live context, and does not change the active chat, task slot, allowlist, permissions or safety boundaries. No special prefix is required.
 
 ### Counters and history
-Each of the three Child conversations has its own independent 10-owner-message counter. Assistant/tool activity is excluded. A fresh conversation starts at 1/10; an unverifiable counter remains UNVERIFIED. Former DEC-JE-026 single-workspace routing is historical and superseded for future JE work by this adoption. Preserve its task/run/issue evidence and all previous signed Release/security decisions.
+Each of the three Child conversations has its own independent role-specific owner-message counter under DEC-BRAIN-032: `Diskusi!` 10, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. Assistant/tool activity is excluded. A fresh conversation starts at 1/10; an unverifiable counter remains UNVERIFIED. Former DEC-JE-026 single-workspace routing is historical and superseded for future JE work by this adoption. Preserve its task/run/issue evidence and all previous signed Release/security decisions.
 
 
 ## Historical DEC-JE-026 execution contract — superseded for future owner routing
@@ -337,16 +337,16 @@ JE has one owner-facing conversation. Perbaiki! is the canonical full-task start
 Flutter is the required default framework for Android/mobile companion Apps in registered Tenzo Child repositories. A non-Flutter framework requires explicit owner approval and a documented JE-local exception with product rationale and compatibility evidence. Flutter/Dart and package versions remain pinned and validated locally. This rule does not convert ESP32-C3 Firmware, embedded interfaces, non-mobile components or platform-native interop required by a Flutter App. JE's BLE/P1, localization, product design, persisted schema, OTA, Android version and release/security contracts remain authoritative and unchanged.
 
 
-## Conversation prompt budget — Parent decision adopted 2026-12-01
+## Conversation prompt budget — DEC-BRAIN-032 role-specific budgets (supersedes the 2026-12-01 universal ten-message limit)
 
-This project follows Parent decision `DEC-BRAIN-012` from Brain-Memory policy commit `506b79c6103b28f1f14631dcb5d94bce321fd02d`. Every individual project conversation has a maximum operating budget of **10 owner/user messages**.
+This project follows Parent decision `DEC-BRAIN-012` from Brain-Memory policy commit `506b79c6103b28f1f14631dcb5d94bce321fd02d`. Owner-message budgets are role-specific under Parent `DEC-BRAIN-032`: **`Diskusi!` 10**, **`Eksekusi Code Full!` 5** and **`Eksekusi Build App!` 5**.
 
 - Count each separately submitted owner message once, even if it bundles multiple questions or actions. Assistant replies and tool operations do not count.
-- Under DEC-JE-026, one owner-message counter applies to the single JE conversation. Separate historical Diskusi/Code Full/Build App counters are not used for new work. A Parent discussion about this project increments the Parent counter only.
-- The user message that pastes this conversation's complete starter is `1/10`.
-- Append `PROMPT n/10 — STATUS` at the end of every assistant response. Prompts 1–7 are NORMAL; 8 is WARNING; 9 is TRANSFER REQUIRED; 10 is LIMIT REACHED.
-- At 8/10 warn. At 9/10 prepare a complete ready-to-paste Transfer Prompt immediately, preserving task slot/state, exact repository pointers, finished work, blockers, evidence and next authorized action. At 10/10 close only the current bounded request, provide the final handoff and do not start another scope in this conversation.
-- A new conversation begins at 1/10. The transfer should record the source conversation's final count for traceability; never carry the old count into the new chat.
+- JE uses three independent Child conversations with their own counters: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. DEC-JE-026's single-conversation counter is historical and grants no current routing. A Parent discussion about this project increments the Parent counter only.
+- The user message that pastes a complete starter is `1/10` for `Diskusi!` and `1/5` for `Eksekusi Code Full!` or `Eksekusi Build App!`.
+- Append `PROMPT n/10 — STATUS` at the end of every `Diskusi!` response and `PROMPT n/5 — STATUS` at the end of every execution response. For `Diskusi!`, prompts 1–7 are NORMAL, 8 is WARNING, 9 is TRANSFER REQUIRED and 10 is LIMIT REACHED. For an execution role, 1–3 are NORMAL, 4 is WARNING and 5 is LIMIT REACHED.
+- Warn at the role's WARNING threshold. At TRANSFER REQUIRED, prepare a complete ready-to-paste Transfer Prompt immediately, preserving task slot/state, exact repository pointers, finished work, blockers, evidence and next authorized action. At LIMIT REACHED, close only the current bounded request, provide the final handoff and do not start another scope in this conversation.
+- A new conversation begins at 1/10 for `Diskusi!` and 1/5 for an execution role. The transfer should record the source conversation's final count for traceability; never carry the old count into the new chat.
 - If the current count cannot be verified from the visible conversation or last marker, report UNVERIFIED rather than guessing.
 - This is a workflow limit intended to control context growth, not a platform-enforced quota or a guarantee against lag, stalls or force-close.
 

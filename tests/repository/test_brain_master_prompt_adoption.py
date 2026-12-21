@@ -34,7 +34,7 @@ class BrainMasterPromptAdoptionTests(unittest.TestCase):
             with self.subTest(role=role):
                 self.assertIn(role, content)
         self.assertEqual(content.count("~~~text"), 3)
-        self.assertIn("independent 10-owner-message counter", content)
+        self.assertIn("independent role-specific owner-message counter", content)
 
     def test_active_authority_compiles_ordinary_requests_without_switching_scope(self):
         agents = read_repo_file("AGENTS.md")
@@ -65,6 +65,43 @@ class BrainMasterPromptAdoptionTests(unittest.TestCase):
         self.assertIn("ACTIVE_MODE | NONE", state)
         self.assertEqual(3, starters.count("~~~text"))
         self.assertIn("DEC-BRAIN-031", read_repo_file("AGENTS.md"))
+    def test_dec_brain_032_role_specific_prompt_budgets(self):
+        policy = read_repo_file("brain/policy/MASTER_POLICY.md")
+        rules = read_repo_file("brain/policy/CHAT_RULES.md")
+        operating = read_repo_file("brain/policy/OPERATING_MODEL.md")
+        agents = read_repo_file("AGENTS.md")
+        starters = read_repo_file("brain/operations/CHAT_TRANSFER_PROMPTS.md")
+        state = read_repo_file("brain/memory/PROJECT_STATE.md")
+        agent_prompt = read_repo_file("brain/operations/AI_AGENT_MASTER_PROMPT.md")
+
+        for path, text in (
+            ("brain/policy/MASTER_POLICY.md", policy),
+            ("brain/policy/CHAT_RULES.md", rules),
+            ("brain/policy/OPERATING_MODEL.md", operating),
+            ("AGENTS.md", agents),
+            ("brain/memory/PROJECT_STATE.md", state),
+        ):
+            with self.subTest(path=path):
+                self.assertIn("DEC-BRAIN-032", text)
+
+        self.assertIn("`Diskusi!` 10", policy)
+        self.assertIn("`Eksekusi Code Full!` 5", policy)
+        self.assertIn("`Eksekusi Build App!` 5", policy)
+        self.assertIn("PROMPT n/5", policy)
+
+        for role, counter in (
+            ("Diskusi!", "COUNTER: 1/10."),
+            ("Eksekusi Code Full!", "COUNTER: 1/5."),
+            ("Eksekusi Build App!", "COUNTER: 1/5."),
+        ):
+            with self.subTest(role=role):
+                block = starters.split(f"~~~text\n{role}\n", 1)[1]
+                self.assertIn(counter, block.split("~~~", 1)[0])
+
+        self.assertIn("no fixed 10-message Agent cap", agent_prompt)
+        self.assertIn("DEC-BRAIN-032", agent_prompt)
+        self.assertIn("three independent JE ChatGPT conversations", state)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 ## Current JE Child workspace model — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
 
-JE has three independent Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!. Each has a dedicated starter and 10-owner-message counter. Every ordinary request is compiled internally into a role-aware Master Prompt against `brain/operations/MASTER_PROMPT_STANDARD.md` (Parent standard b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b). See AGENTS.md, CHAT_RULES.md, OPERATING_MODEL.md, CHAT_TRANSFER_PROMPTS.md and brain/integration/PARENT_BRAIN.md. Legacy DEC-JE-026 one-workspace wording is historical and superseded for future work; preserve its security/release and task evidence.
+JE has three independent Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!. Each has a dedicated starter and an independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` and `Eksekusi Build App!` 5. Every ordinary request is compiled internally into a role-aware Master Prompt against `brain/operations/MASTER_PROMPT_STANDARD.md` (Parent standard b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b). See AGENTS.md, CHAT_RULES.md, OPERATING_MODEL.md, CHAT_TRANSFER_PROMPTS.md and brain/integration/PARENT_BRAIN.md. Legacy DEC-JE-026 one-workspace wording is historical and superseded for future work; preserve its security/release and task evidence.
 
 ## Historical JE execution model — DEC-JE-026 single-workspace — superseded 2026-12-11
 

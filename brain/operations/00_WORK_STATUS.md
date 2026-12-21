@@ -172,3 +172,10 @@ Last updated: 2026-12-20 Asia/Jakarta
 - The correction is not in a new APK because Build App issue #64 / run `48066582226` failed preflight before build, signing or publish. Previous `jexfyz-latest` issue #63 remains unchanged.
 - New Code WP `JE-APP-HOME-VOLTAGE-PEER-RECERTIFY-004` adds a repository-level regression protecting the Flutter peer-raster test, then reruns same-SHA Docs + Source Validation on current main. It must not redraw the Voltage icon or reuse issue #64.
 - After fresh exact-SHA handoff, the separate Build App task publishes and verifies the signed APK and matching source ZIP.
+
+## Current owner-prompt-budget projection — DEC-BRAIN-032 — 2026-12-21
+
+- ChatGPT budgets are role-specific: `Diskusi!` 10 owner messages (1–7 NORMAL, 8 WARNING, 9 TRANSFER REQUIRED, 10 LIMIT REACHED); `Eksekusi Code Full!` and `Eksekusi Build App!` 5 owner messages (1–3 NORMAL, 4 WARNING / complete handoff, 5 LIMIT REACHED).
+- Counters are independent per conversation and are never reset, truncated or borrowed on adoption. An execution conversation verified below 5 keeps that count under the `n/5` denominator; one at or above 5 closes at the next safe response with a complete handoff.
+- The local JEXFYZ Agent counter remains monotonic with no fixed 10-message cap. Task slots, repair envelopes, workflows, `APP_REPAIR_DOMAIN_V2`, signer, Release, Firmware and physical-safety controls are unchanged.
+- The dated 2026-12-01 DEC-BRAIN-012 adoption record above is preserved as history; DEC-BRAIN-032 supersedes only its universal ten-message maximum and 8/9/10 thresholds for the two execution roles.

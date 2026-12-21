@@ -55,4 +55,14 @@ The owner does not create manual GitHub issues and does not paste SHA/tree/blob/
 
 This repository has one independent Agent conversation with its own `AI_AGENT_MASTER_PROMPT.md`, `AI_AGENT_SESSION_STATE.md` and monotonic owner-message counter. Applicable Diskusi, Code Full, Build App and local Firmware modes are internal modes in this one local Agent chat; do not create role-based Agent subchats or emulate another repository. The Agent is confined to TenzoNkz/JEXFYZ-App. Parent work can enter this repository only through one exact current READY Parent package naming this repo and the exact task/phase/path/operation/gates. Preserve all local JE product, BLE/P1, OTA, `APP_REPAIR_DOMAIN_V2`, signer, Firmware and physical controls.
 
-Initial Agent state is `CHAT_CREATED=false`, `SESSION_STATUS=NOT STARTED`, `PROMPT_COUNTER=0`, `ACTIVE_MODE=NONE`; this adoption does not create a chat. The local Agent counter has no fixed 10-message cap, counts owner messages once and remains subject to platform limits. ChatGPT still uses the three existing Child conversations, starters and independent maximum-10 counters. DEC-BRAIN-030's single global Agent topology is superseded; its counter and cross-surface continuity rules remain.
+Initial Agent state is `CHAT_CREATED=false`, `SESSION_STATUS=NOT STARTED`, `PROMPT_COUNTER=0`, `ACTIVE_MODE=NONE`; this adoption does not create a chat. The local Agent counter has no fixed 10-message cap, counts owner messages once and remains subject to platform limits. ChatGPT still uses the three existing Child conversations and starters, with the role-specific counters of DEC-BRAIN-032: `Diskusi!` 10, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. DEC-BRAIN-030's single global Agent topology is superseded; its counter and cross-surface continuity rules remain.
+
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+Each conversation keeps its own counter; adoption never resets, truncates or borrows one. The local Agent counter remains monotonic and uncapped. Task slots, repair envelopes, workflows, source/docs validation, signing/Release, Firmware, hardware and physical-safety gates are unchanged.

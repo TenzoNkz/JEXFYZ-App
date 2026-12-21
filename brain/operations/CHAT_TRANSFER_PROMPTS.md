@@ -1,6 +1,6 @@
 # JE X FYZ — Canonical Child Transfer Prompts
 
-All three conversations use the canonical Parent Brain Master Prompt Standard at `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md) and local JE product/security/safety contracts. Each independent workspace has its own 10-owner-message counter. The three role starters each retain an independent 10-owner-message counter. The first non-empty line of each active role block is its exact bare role token.
+All three conversations use the canonical Parent Brain Master Prompt Standard at `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md) and local JE product/security/safety contracts. Each independent workspace has its own independent role-specific owner-message counter under DEC-BRAIN-032: `Diskusi!` 10, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. A new conversation starts at 1/10 or 1/5 for its own role. The first non-empty line of each active role block is its exact bare role token.
 
 The owner does not create manual GitHub issues and does not paste SHA/tree/blob/run/job IDs. The assistant resolves all current Git/Actions identifiers from live GitHub. The legacy Perbaiki! one-conversation starter is superseded for future routing; its APP_REPAIR_DOMAIN_V2 signed-release safeguards remain binding.
 
@@ -16,6 +16,7 @@ Diskusi!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
+COUNTER: 1/10. Role budget: 10 owner messages (DEC-BRAIN-032).
 Apply the Parent Brain Master Prompt Standard, current Parent policies and the JE Master Policy.
 
 Read the complete live recursive tree (truncated=false), AGENTS, load manifest, Master Policy, Operating Model, Chat Rules, current status/checkpoint, Parent integration, project memory, unresolved problem records and relevant source/specifications.
@@ -34,6 +35,7 @@ Eksekusi Code Full!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
+COUNTER: 1/5. Role budget: 5 owner messages; 4/5 WARNING, 5/5 LIMIT REACHED (DEC-BRAIN-032).
 Apply the Parent Brain Master Prompt Standard, current Parent policies and the JE Master Policy.
 
 Load the complete recursive tree (truncated=false), current status/checkpoint/task slots, exactly one live READY CODE_WORK_PACKAGE or Parent READY package, all exact targets/callers/tests/configuration/workflows and relevant product/security/safety evidence. Re-fetch current main and target blobs before each write.
@@ -52,6 +54,7 @@ Eksekusi Build App!
 
 REPOSITORY: TenzoNkz/JEXFYZ-App
 BRANCH: main
+COUNTER: 1/5. Role budget: 5 owner messages; 4/5 WARNING, 5/5 LIMIT REACHED (DEC-BRAIN-032).
 Apply the Parent Brain Master Prompt Standard, current Parent policies and the JE Master Policy.
 
 Load the complete recursive tree (truncated=false), current status/checkpoint, exactly one live READY BUILD_APP_TASK, its linked completed Code Full or explicitly owner-authorized Parent-package evidence, exact source SHA/tree, successful Source Validation run/job and complete build/release workflow contract. Re-fetch current main and task evidence before any trigger.

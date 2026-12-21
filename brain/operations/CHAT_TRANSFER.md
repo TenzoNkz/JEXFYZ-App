@@ -4,7 +4,7 @@
 
 - Canonical compilation standard: `brain/operations/MASTER_PROMPT_STANDARD.md` — https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Every ordinary owner request is compiled internally before substantive work.
 
-- JE adopts three distinct Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; each has a separate canonical starter and independent 10-owner-message counter.
+- JE adopts three distinct Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; each has a separate canonical starter and an independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. Execution starters are 1/5 with 4/5 WARNING and 5/5 LIMIT REACHED; counters are never reset, truncated or borrowed.
 - Diskusi owns requirements, decisions, memory and exact READY task preparation only. It does not implement App/Firmware source, App-owned tests or CI/workflow source.
 - Code Full owns one READY CODE_WORK_PACKAGE and exact path/operation implementation plus source validation and bounded autonomous recovery.
 - Build App owns the linked READY BUILD_APP_TASK, Flutter/Android Debug/QC/artifact verification and minimum evidence-led repairs only where the task's exact WRITE_OBJECTIVE / WRITE_SCOPE permits. Production signing/Release remains a separate preserved JE authorization.

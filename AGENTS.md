@@ -38,4 +38,14 @@ Historical DEC-BRAIN-021 / DEC-BRAIN-024 / DEC-JE-025 chat-lane instructions are
 
 This repository has one independent Agent conversation with its own `AI_AGENT_MASTER_PROMPT.md`, `AI_AGENT_SESSION_STATE.md` and monotonic owner-message counter. Applicable Diskusi, Code Full, Build App and local Firmware modes are internal modes in this one local Agent chat; do not create role-based Agent subchats or emulate another repository. The Agent is confined to TenzoNkz/JEXFYZ-App. Parent work can enter this repository only through one exact current READY Parent package naming this repo and the exact task/phase/path/operation/gates. Preserve all local JE product, BLE/P1, OTA, `APP_REPAIR_DOMAIN_V2`, signer, Firmware and physical controls.
 
-Initial Agent state is `CHAT_CREATED=false`, `SESSION_STATUS=NOT STARTED`, `PROMPT_COUNTER=0`, `ACTIVE_MODE=NONE`; this adoption does not create a chat. The local Agent counter has no fixed 10-message cap, counts owner messages once and remains subject to platform limits. ChatGPT still uses the three existing Child conversations, starters and independent maximum-10 counters. DEC-BRAIN-030's single global Agent topology is superseded; its counter and cross-surface continuity rules remain.
+Initial Agent state is `CHAT_CREATED=false`, `SESSION_STATUS=NOT STARTED`, `PROMPT_COUNTER=0`, `ACTIVE_MODE=NONE`; this adoption does not create a chat. The local Agent counter has no fixed 10-message cap, counts owner messages once and remains subject to platform limits. ChatGPT still uses the three existing Child conversations and starters, with the role-specific counters of DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. DEC-BRAIN-030's single global Agent topology is superseded; its counter and cross-surface continuity rules remain.
+
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+Counters are independent per conversation and are never reset, truncated or borrowed on adoption. An execution conversation verified below 5 keeps that count under the `n/5` denominator; one at or above 5 closes at the next safe response with a complete handoff. The local Agent counter stays monotonic and uncapped. Only the ChatGPT prompt budget changes; JE product, BLE/P1, OTA, `APP_REPAIR_DOMAIN_V2`, signer, Release, Firmware and physical-safety controls are unchanged.

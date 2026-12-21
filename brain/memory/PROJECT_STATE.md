@@ -4,7 +4,7 @@ Last reconciled: 2026-12-09 (Asia/Jakarta). Authority: JE Master Policy / DEC-JE
 
 ## Current owner workflow
 
-- **Owner interaction:** one JE conversation. Discussion, implementation, validation, build, release and repair are internal stages, not separate chat lanes.
+- **Owner interaction:** three independent JE ChatGPT conversations under DEC-BRAIN-026/027 — `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Each has its own counter and role budget under DEC-BRAIN-032: Diskusi 10 owner messages; Code Full and Build App 5 with 4/5 WARNING and 5/5 LIMIT REACHED. The former DEC-JE-026 one-conversation route is historical and grants no current routing. Discussion, implementation, validation, build, release and repair remain distinct stages inside their own lanes.
 - **Current process refactor:** unify Flutter, repository/task-slot and Markdown checks into one Validation Only workflow; automatically start the existing guarded signed Release when a successful validation event contains an active task handoff. No owner issue or pasted SHA.
 - **Historical task reference:** `JE-APP-HOME-VOLTAGE-INNER-ENERGY-005` preceded the current Home icon-size request; its source changes remain part of the released App history.
 - **Completed Home status-icon task:** `JE-APP-HOME-STATUS-ICON-SCALE-011` — all seven glyphs 30 dp in 42 dp frames; 45 dp icon column/row and 6 dp label gap preserved. Unified validation run/job `48333636349/148408578974` SUCCESS; signed Build App run `48335092405` and publisher SUCCESS.

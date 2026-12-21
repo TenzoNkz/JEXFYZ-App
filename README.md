@@ -15,7 +15,7 @@ JE X FYZ is the Flutter companion application and ESP32-C3 firmware repository.
 
 ## Three Child execution workspaces — DEC-BRAIN-026 / DEC-BRAIN-027
 
-JE uses three separate owner-facing conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each has its own starter, role boundary and independent 10-owner-message counter.
+JE uses three separate owner-facing conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each has its own starter, role boundary and independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` and `Eksekusi Build App!` 5.
 
 - Diskusi plans and prepares complete READY tasks; it does not implement App/Firmware source or App-owned tests.
 - Code Full implements exactly one READY CODE_WORK_PACKAGE, tests and autonomously repairs in-scope source failures.
