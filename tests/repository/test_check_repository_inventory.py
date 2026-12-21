@@ -1,9 +1,13 @@
 import unittest
 
-from check_repository_inventory import inventory_differences, parse_inventory
+from check_repository_inventory import REQUIRED_AGENT_PATHS, inventory_differences, missing_required_agent_paths, parse_inventory
 
 
 class RepositoryInventoryTests(unittest.TestCase):
+    def test_repository_agent_prompt_and_state_are_required(self):
+        self.assertEqual([], missing_required_agent_paths(list(REQUIRED_AGENT_PATHS)))
+        self.assertEqual(list(REQUIRED_AGENT_PATHS), missing_required_agent_paths([]))
+
     def test_parse_inventory_markdown_links(self):
         markdown = "\n".join([
             "## Tracked-file inventory",
