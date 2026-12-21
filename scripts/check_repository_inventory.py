@@ -11,6 +11,7 @@ from pathlib import Path
 INVENTORY_FILE = "brain/maps/REPOSITORY_UPGRADE_PLAN.md"
 SECTION_HEADING = "## Tracked-file inventory"
 INVENTORY_PARENT = "brain/maps"
+REQUIRED_AGENT_PATHS = ("brain/operations/AI_AGENT_MASTER_PROMPT.md", "brain/operations/AI_AGENT_SESSION_STATE.md")
 
 
 def parse_inventory(markdown: str) -> list[str]:
@@ -54,6 +55,10 @@ def inventory_differences(tracked: list[str], listed: list[str]) -> tuple[list[s
     return missing, stale, duplicates
 
 
+def missing_required_agent_paths(paths: list[str]) -> list[str]:
+    return sorted(set(REQUIRED_AGENT_PATHS) - set(paths))
+
+
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     inventory_path = root / INVENTORY_FILE
@@ -67,7 +72,10 @@ def main() -> int:
         print(f"Repository inventory check could not run: {exc}", file=sys.stderr)
         return 2
     missing, stale, duplicates = inventory_differences(tracked, listed)
-    if missing or stale or duplicates:
+    missing_agents = missing_required_agent_paths(tracked)
+    if missing or stale or duplicates or missing_agents:
+        for path in missing_agents:
+            print(f"Missing required Agent file: {path}", file=sys.stderr)
         for path in missing:
             print(f"Missing inventory row: {path}", file=sys.stderr)
         for path in stale:
