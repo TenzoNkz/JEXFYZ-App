@@ -144,7 +144,7 @@ The standalone `.github/workflows/jexfyz-app-debug-build.yml` remains available 
 
 The production release identity was rotated under DEC-BRAIN-035 before this rebuild. The previous certificate
 `dd6ca6bec4e8f4d594214730426048c06081c2e977dfd8f260606849c2c2e0e0` is retired; the workflow now pins
-`574ecb6f464a969219bade1f276a0c18d72ccb1e6abcedc63e38c7d2ef4d352f` with the unchanged subject
+`cd628ff604bb86e228b0b5be67ae8686e3c1109865d60445a50417d59ef24022` with the unchanged subject
 `CN=JE X FYZ, OU=JE X FYZ, O=JE X FYZ, L=Indonesia, ST=Central Java, C=ID` and a 4096-bit RSA key.
 
 - The new PKCS12 exists only in the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,

@@ -294,7 +294,7 @@ void main() {
       expect(
         workflow,
         contains(
-          'EXPECTED_SIGNING_CERT_SHA256: "574ecb6f464a969219bade1f276a0c18d72ccb1e6abcedc63e38c7d2ef4d352f"',
+          'EXPECTED_SIGNING_CERT_SHA256: "cd628ff604bb86e228b0b5be67ae8686e3c1109865d60445a50417d59ef24022"',
         ),
       );
     },
