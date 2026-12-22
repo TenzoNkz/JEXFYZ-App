@@ -36,3 +36,7 @@ Thumbs.db
 
 # EGM drafts and local agent scratch files; approved specifications are promoted separately.
 .dev/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
