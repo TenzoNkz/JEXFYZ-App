@@ -769,7 +769,7 @@ class IssueTriggeredBuildWorkflowContractTests(unittest.TestCase):
     def test_signed_release_integrity_gates_remain_present_after_job_split(self):
         content = WORKFLOW.read_text(encoding="utf-8")
         for required in (
-            'EXPECTED_SIGNING_CERT_SHA256: "dd6ca6bec4e8f4d594214730426048c06081c2e977dfd8f260606849c2c2e0e0"',
+            'EXPECTED_SIGNING_CERT_SHA256: "574ecb6f464a969219bade1f276a0c18d72ccb1e6abcedc63e38c7d2ef4d352f"',
             "EXPECTED_SIGNING_CERT_DN:",
             "Prepare production release signing",
             "Build latest release APK",
