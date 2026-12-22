@@ -290,13 +290,13 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 - Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
 - Repair domain activation state: ACTIVE
 - REPAIR_CYCLES_USED: 0
-- Exact source SHA: fee655f6d36c1699c564373ded25905a96bffd32
-- Exact recursive source tree SHA: 9371c01924439df37eddb3dd3e1f9fd6cc917272
-- Source Validation run/job/result: 51098656883 / 157787821773 / SUCCESS
-- Source Validation exact SHA: fee655f6d36c1699c564373ded25905a96bffd32
-- Documentation Validation run/job/result: 51098656883 / 157787821773 / SUCCESS
-- Documentation Validation exact SHA: fee655f6d36c1699c564373ded25905a96bffd32
-- REPAIR_BASE_SHA: fee655f6d36c1699c564373ded25905a96bffd32
+- Exact source SHA: af19cd6a27e836a061ee6887e2687b0cd5a41d86
+- Exact recursive source tree SHA: 5699d63fcb335f9edbaf936c8416980efb50bfab
+- Source Validation run/job/result: 51101528954 / 157797673959 / SUCCESS
+- Source Validation exact SHA: af19cd6a27e836a061ee6887e2687b0cd5a41d86
+- Documentation Validation run/job/result: 51101528954 / 157797673959 / SUCCESS
+- Documentation Validation exact SHA: af19cd6a27e836a061ee6887e2687b0cd5a41d86
+- REPAIR_BASE_SHA: af19cd6a27e836a061ee6887e2687b0cd5a41d86
 - WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — correct evidence-backed App source/test/native-build, validation-workflow, signed Build App workflow or delivery/QC failures without changing product requirements or weakening quality gates.
 - WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
 - MAX_REPAIR_CYCLES: UNBOUNDED
