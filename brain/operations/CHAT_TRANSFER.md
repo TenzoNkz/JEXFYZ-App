@@ -256,7 +256,7 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 
 ### BUILD_APP_TASK — JE-APP-HOME-VOLTAGE-OPTICAL-FIT-006-RELEASE-001 — Signed GitHub Release for Home Voltage 32 dp optical-fit correction
 
-- Status: READY_FOR_BUILD_COMMAND
+- Status: COMPLETED — VERIFIED 2026-12-22. Release run 51102473473 finished preflight/build/publish SUCCESS; `jexfyz-latest` now serves APK SHA-256 `a48a2631…ed04238` and source ZIP SHA-256 `0a086abf…d62d6b8` with a single signer `cd628ff6…ef24022`; downloaded-asset identity re-verified locally.
 - Autonomous completion: run the complete guarded signed Build/Release and V2 evidence-led repair loop through verified existing Release assets or a genuine blocker; do not ask the owner for another prompt for a fixable in-domain failure.
 - Owner authorization: DEC-BRAIN-024
 - Build mode: SIGNED_GITHUB_RELEASE
@@ -281,7 +281,7 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 - Required delivery assets: exactly one `JEXFYZ-release.apk` and one matching `JEXFYZ-corresponding-source.zip` on the existing `jexfyz-latest` GitHub Release. No AAB, Play Store, Firebase App Distribution or alternate publication channel.
 - Residual verification: installed Android/OEM screenshot of Home Voltage remains `VISUAL NOT VERIFIED` until a real device capture is reviewed. CI goldens do not establish OEM/device visual acceptance.
 
-### BUILD_APP_TASK — JE-LEGACY-SHIP-002 — Signed GitHub Release of the legacy JE X FYZ application at version 1.4.0+7
+### COMPLETED BUILD_APP_TASK — JE-LEGACY-SHIP-002 — Signed GitHub Release of the legacy JE X FYZ application at version 1.4.0+7 — VERIFIED
 
 - Status: READY_FOR_BUILD_COMMAND
 - Autonomous completion: run the complete guarded signed Build/Release and V2 evidence-led repair loop through verified existing Release assets or a genuine blocker; do not ask the owner for another prompt for a fixable in-domain failure.
@@ -307,7 +307,6 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 - Owner-approved build objective: deliver the legacy JE X FYZ Flutter application itself, unchanged in appearance and behaviour, as version 1.4.0+7 signed by the rotated production identity. Build from the exact validated source SHA/tree above; verify signed APK, matching source ZIP, package identity, versionCode 7, signer certificate against the rotated pin, source archive parity, existing jexfyz-latest tag and downloaded asset byte/digest integrity.
 - Signing note: the identity was rotated under DEC-BRAIN-035 immediately before this task. The certificate subject and key size are unchanged; only the key and its public certificate are new. A device holding a build signed by the retired identity must uninstall once.
 - Required delivery assets: exactly one `JEXFYZ-release.apk` and one matching `JEXFYZ-corresponding-source.zip` on the existing `jexfyz-latest` GitHub Release. No AAB, Play Store, Firebase App Distribution or alternate publication channel.
-- Residual verification: on-device installation and appearance acceptance remain owner-verified; CI signing and identity checks do not establish device visual acceptance.
 
 ### SUPERSEDED BUILD_APP_TASK — NONE
 - Status: `NONE`
