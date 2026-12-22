@@ -10,7 +10,7 @@
 - Build App owns the linked READY BUILD_APP_TASK, Flutter/Android Debug/QC/artifact verification and minimum evidence-led repairs only where the task's exact WRITE_OBJECTIVE / WRITE_SCOPE permits. Production signing/Release remains a separate preserved JE authorization.
 - Ordinary owner messages are internally compiled into a role-aware Master Prompt under the Parent standard. Compilation does not switch lanes or expand task scope.
 - DEC-JE-026's one-conversation route is superseded. Preserve all completed work, V2 repair state, signed release, task, issue and workflow evidence.
-- Current task slots remain CODE_WORK_PACKAGE = COMPLETED — JE-APP-HOME-STATUS-ICON-SCALE-011; BUILD_APP_TASK = NONE. This Parent work order is governance-only; no legacy App/Firmware/build task is dispatched.
+- Current task slots: CODE_WORK_PACKAGE = COMPLETED — JE-LEGACY-SHIP-001; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — `JE-LEGACY-SHIP-002`. This is the owner-authorized legacy ship order under DEC-BRAIN-035; the earlier governance-only note is historical.
 - Latest adopted Parent Master Prompt Standard revision: b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b. JE product evidence remains local.
 - Parent execution package BRAIN-JE-LOGOS-UNBLOCK-002 is the sole current cross-repository authority. Parent Eksekusi is executing the explicitly amended recovery scope; legacy JE Build App remains NONE.
 - Parent execution verification: commit `0682989649468f3173dc310cb9fcaff88a7d79c9` fixed the original eight stale assertions. Validation run `50678215726` on that exact SHA failed four new regression assertions; Flutter tests and dependency/format/analyzer gates passed. The distinct test-fixture/semantics causes are corrected in the next source commit; no retry of run `50678215726`.
@@ -280,6 +280,34 @@ The original signed-release task RELEASE-001 remains blocked historical evidence
 - Owner-approved build objective: deliver the existing JE X FYZ Android application with the Home Voltage 32 dp optical-fit correction. Build from the exact validated source SHA/tree above; verify signed APK, matching source ZIP, identity/version, signer certificate, source archive parity, existing jexfyz-latest tag and downloaded asset byte/digest integrity. Retain all protected BLE/P1, OTA, Firmware, identity/security, permissions, signer and physical-operation exclusions.
 - Required delivery assets: exactly one `JEXFYZ-release.apk` and one matching `JEXFYZ-corresponding-source.zip` on the existing `jexfyz-latest` GitHub Release. No AAB, Play Store, Firebase App Distribution or alternate publication channel.
 - Residual verification: installed Android/OEM screenshot of Home Voltage remains `VISUAL NOT VERIFIED` until a real device capture is reviewed. CI goldens do not establish OEM/device visual acceptance.
+
+### BUILD_APP_TASK — JE-LEGACY-SHIP-002 — Signed GitHub Release of the legacy JE X FYZ application at version 1.4.0+7
+
+- Status: READY_FOR_BUILD_COMMAND
+- Autonomous completion: run the complete guarded signed Build/Release and V2 evidence-led repair loop through verified existing Release assets or a genuine blocker; do not ask the owner for another prompt for a fixable in-domain failure.
+- Owner authorization: DEC-BRAIN-024
+- Build mode: SIGNED_GITHUB_RELEASE
+- Repair mode: CONTINUOUS_UNTIL_RELEASE_SUCCESS_OR_CONCRETE_BLOCKER
+- Repair domain activation state: ACTIVE
+- REPAIR_CYCLES_USED: 0
+- Exact source SHA: fee655f6d36c1699c564373ded25905a96bffd32
+- Exact recursive source tree SHA: 9371c01924439df37eddb3dd3e1f9fd6cc917272
+- Source Validation run/job/result: 51098656883 / 157787821773 / SUCCESS
+- Source Validation exact SHA: fee655f6d36c1699c564373ded25905a96bffd32
+- Documentation Validation run/job/result: 51098656883 / 157787821773 / SUCCESS
+- Documentation Validation exact SHA: fee655f6d36c1699c564373ded25905a96bffd32
+- REPAIR_BASE_SHA: fee655f6d36c1699c564373ded25905a96bffd32
+- WRITE_OBJECTIVE: REPAIR_APP_BUILD_OR_QC_FAILURES — correct evidence-backed App source/test/native-build, validation-workflow, signed Build App workflow or delivery/QC failures without changing product requirements or weakening quality gates.
+- WRITE_SCOPE: APP_REPAIR_DOMAIN_V2
+- MAX_REPAIR_CYCLES: UNBOUNDED
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: JE-LEGACY-SHIP-002-REPAIR
+- Failing step record: NONE
+- Task/status invariant: the active status row and this packet both identify JE-LEGACY-SHIP-002 with READY_FOR_BUILD_COMMAND. The source and documentation validation entries alias the same successful unified Validation Only run/job and exact source SHA. The metadata handoff commit that carries this packet is not the implementation source baseline.
+- Owner-approved build objective: deliver the legacy JE X FYZ Flutter application itself, unchanged in appearance and behaviour, as version 1.4.0+7 signed by the rotated production identity. Build from the exact validated source SHA/tree above; verify signed APK, matching source ZIP, package identity, versionCode 7, signer certificate against the rotated pin, source archive parity, existing jexfyz-latest tag and downloaded asset byte/digest integrity.
+- Signing note: the identity was rotated under DEC-BRAIN-035 immediately before this task. The certificate subject and key size are unchanged; only the key and its public certificate are new. A device holding a build signed by the retired identity must uninstall once.
+- Required delivery assets: exactly one `JEXFYZ-release.apk` and one matching `JEXFYZ-corresponding-source.zip` on the existing `jexfyz-latest` GitHub Release. No AAB, Play Store, Firebase App Distribution or alternate publication channel.
+- Residual verification: on-device installation and appearance acceptance remain owner-verified; CI signing and identity checks do not establish device visual acceptance.
 
 ### SUPERSEDED BUILD_APP_TASK — NONE
 - Status: `NONE`
