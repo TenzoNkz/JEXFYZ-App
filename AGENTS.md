@@ -6,7 +6,7 @@ Load the complete recursive tree from live main and require truncated=false. Rea
 
 JE adopts the Parent Brain's current three-workspace Child model. This is distinct from Brain-Memory Parent's two conversations.
 
-- Diskusi! owns requirements, investigation, planning, decision records, memory and complete task packets. It does not implement App/Firmware source, App-owned tests or CI/workflow repairs for this product family.
+- Diskusi! owns requirements, investigation, planning, decisions, memory and task packets, and may directly maintain non-App code: repository tooling, scripts, validators, generic tests, non-App CI/automation and Firmware source when the local task/safety controls permit. It must not modify product App source, App-owned tests, App build/packaging/release configuration or App validation/build workflows, and it must not execute Build App. It may not take paths owned by an active Code Full/Build App executor.
 - Eksekusi Code Full! consumes one live READY CODE_WORK_PACKAGE; it owns task-scoped Flutter App/App-owned tests, Firmware sketch implementation and exact repository/tooling work. It autonomously repairs routine evidence-backed failures inside the package's exact path/operation envelope.
 - Eksekusi Build App! consumes its linked live READY BUILD_APP_TASK; it owns Flutter/Android validation, Debug APK/QC and artifact verification. It performs only evidence-backed repairs explicitly allowed by that task's exact WRITE_OBJECTIVE / WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Production Release remains a separately authorized JE lifecycle and must preserve the existing V2/signing controls.
 - These are three separate ChatGPT conversations, each with its own starter and independent 10-owner-message counter. A starter or ordinary command does not itself create a task or grant scope. A current READY task is the only execution authority.
@@ -49,3 +49,8 @@ Initial Agent state is `CHAT_CREATED=false`, `SESSION_STATUS=NOT STARTED`, `PROM
 | `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 Counters are independent per conversation and are never reset, truncated or borrowed on adoption. An execution conversation verified below 5 keeps that count under the `n/5` denominator; one at or above 5 closes at the next safe response with a complete handoff. The local Agent counter stays monotonic and uncapped. Only the ChatGPT prompt budget changes; JE product, BLE/P1, OTA, `APP_REPAIR_DOMAIN_V2`, signer, Release, Firmware and physical-safety controls are unchanged.
+
+
+## DEC-BRAIN-043 — current ChatGPT three-lane route and Diskusi non-App code scope
+
+Use three separate ChatGPT chats with exact starters in `brain/operations/CHAT_TRANSFER_PROMPTS.md`: `Diskusi!` (10), `Eksekusi Code Full!` (5), `Eksekusi Build App!` (5). Diskusi may edit non-App repository code only, with exact paths, evidence, tests and read-back; App source/App-owned tests/App build workflows and Build App operations are excluded. Code Full implements the READY CODE_WORK_PACKAGE and source-validates. Build App consumes the linked BUILD_APP_TASK. The current owner of an already-active task remains its sole writer. Preserve APP_REPAIR_DOMAIN_V2, signing, BLE/P1, OTA, Firmware and physical-safety gates. Repository-scoped Agent topology and counters under DEC-BRAIN-031 remain unchanged.
