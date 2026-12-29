@@ -1,3 +1,10 @@
+## DEC-BRAIN-043 — ChatGPT three-lane adoption and Diskusi non-App code authority — 2026-12-29
+
+- Three independent ChatGPT roles: `Diskusi!` (10 owner messages), `Eksekusi Code Full!` (5), and `Eksekusi Build App!` (5). A 1/n starter is only for a genuinely new conversation; recovered chats use their own verified counter.
+- Diskusi may edit non-App code (repository tooling/scripts/validators/generic tests/non-App CI and locally permitted Firmware source), but not product App source, App-owned tests, App build/packaging/release config/workflows or Build App actions. It does not take over an active Code Full/Build App writer.
+- Current local READY Code Work Package `JE-APP-HOME-VOLTAGE-GLYPH-SCALE-002` remains assigned to its original Code Full lane; linked Build App task remains NONE until the task's Code Full closeout rules are satisfied. Existing signed-release task history and APP_REPAIR_DOMAIN_V2 remain immutable.
+- No App source/test/build workflow, APK/AAB, signing/Release, Firmware compile/flash, OTA, device/hardware or physical operation was performed by this governance update.
+
 ## DEC-BRAIN-031 — repository-scoped JEXFYZ Agent projection
 
 - Local Agent prompt/state added: `brain/operations/AI_AGENT_MASTER_PROMPT.md` / `AI_AGENT_SESSION_STATE.md`.
