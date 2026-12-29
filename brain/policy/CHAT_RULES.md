@@ -39,7 +39,7 @@ The owner does not need to open manual GitHub issues or paste SHA/tree/blob/run/
 
 ## DEC-BRAIN-031 — local JEXFYZ Agent entry
 
-Use one Agent chat bound only to TenzoNkz/JEXFYZ-App with internal Diskusi, Code Full, Build App and local Firmware modes as applicable. Prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`. No role Agent subchats or cross-repository identity. Parent Agent delegation requires one exact READY Parent package. ChatGPT has three Parent and three Child chats with independent role counters Diskusi 10 / Code Full 5 / Build App 5 under DEC-BRAIN-043. Initial Agent state: CHAT_CREATED=false / NOT STARTED / 0 / NONE; no chat is created here.
+Use one Agent chat bound only to TenzoNkz/JEXFYZ-App with internal Diskusi, Code Full, Build App and local Firmware modes as applicable. Prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`. No role Agent subchats or cross-repository identity. Parent Agent delegation requires one exact READY Parent package. Brain-Memory Parent has exactly two ChatGPT conversations under DEC-BRAIN-044 (`Diskusi!` 10 / `Eksekusi!` 5). Each registered Child repository, including this repo, retains three separate local conversations under DEC-BRAIN-043 (`Diskusi!` 10 / `Eksekusi Code Full!` 5 / `Eksekusi Build App!` 5). Initial Agent state: CHAT_CREATED=false / NOT STARTED / 0 / NONE; no chat is created here.
 
 
 ## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
@@ -56,3 +56,15 @@ Counters are never reset, truncated or borrowed on adoption. An execution conver
 ## DEC-BRAIN-043 — current Diskusi/code/build boundaries
 
 Diskusi may write non-App code only; App source/App-owned tests/App build workflows are Code Full/Build App domains. Code Full consumes READY CODE_WORK_PACKAGE, implements exact paths and runs source/docs validation; Build App consumes the linked BUILD_APP_TASK and performs only authorized build/QC/artifact actions. Preserve active single-writer tasks, APP_REPAIR_DOMAIN_V2, signing, release, firmware, BLE/P1/OTA and physical-safety controls. Agent modes/counters are separate and unchanged.
+
+## Mandatory response footer — all Child ChatGPT conversations
+
+Every assistant response in this Child repository's `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!` conversations must end with these two routing lines:
+
+```text
+Next: <the correct next chat/action, naming this Child repository and role>
+Prompt: n/10 — <STATUS>   # Diskusi!
+Prompt: n/5 — <STATUS>    # Code Full! or Build App!
+```
+
+Use the actual owner-message count for that one local Child conversation only. Assistant replies/tool calls do not increment it. Diskusi: 1–7 NORMAL, 8 WARNING, 9 TRANSFER REQUIRED, 10 LIMIT REACHED/close. Execution: 1–3 NORMAL, 4 WARNING/complete handoff, 5 LIMIT REACHED/close. Do not reset, borrow or infer counters; use UNVERIFIED when the live count is not proven. Name the Parent role when the next action returns to Brain-Memory, and include the Child repository/role when the next action remains local. Parent topology is separate: Parent has only Diskusi! and Eksekusi!; Child retains these three local chats.
