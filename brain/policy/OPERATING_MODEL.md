@@ -66,3 +66,8 @@ Initial Agent state is `CHAT_CREATED=false`, `SESSION_STATUS=NOT STARTED`, `PROM
 | `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 Each conversation keeps its own counter; adoption never resets, truncates or borrows one. The local Agent counter remains monotonic and uncapped. Task slots, repair envelopes, workflows, source/docs validation, signing/Release, Firmware, hardware and physical-safety gates are unchanged.
+
+
+## DEC-BRAIN-043 — ChatGPT three-lane routing
+
+The three independent Child ChatGPT chats remain `Diskusi!` (10), `Eksekusi Code Full!` (5) and `Eksekusi Build App!` (5). Code Full implements a live READY CODE_WORK_PACKAGE; Build App consumes its linked READY_BUILD_APP_TASK and repairs only task-authorized scope. Parent uses separate Code Full and Build App chats for the matching phases of one family-wide Parent package. The older Parent `Eksekusi!` chat, if still active on a consumed task, retains that task until closeout/handoff. The one Agent per repo and its internal modes/counter remain unchanged.
