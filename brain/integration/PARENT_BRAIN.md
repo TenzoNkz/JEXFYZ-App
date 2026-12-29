@@ -1,6 +1,6 @@
 # Brain-Memory Integration — JE X FYZ
 
-## Latest Parent adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
+## Historical Parent adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
 
 - Parent repository: TenzoNkz/Brain-Memory; adopted Master Prompt Standard revision b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b (brain/operations/MASTER_PROMPT_STANDARD.md). Canonical Standard URL: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Parent execution metadata at adoption: e7bc64f35608f047c008e002addf5381cf371a55.
 - JE uses three separate Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!, each with a role-specific starter and independent role-specific counter under DEC-BRAIN-032 (`Diskusi!` 10; `Eksekusi Code Full!` and `Eksekusi Build App!` 5). Parent's two-chat topology is Parent-only.
@@ -20,7 +20,7 @@
 - Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/registries/tools/TOOL_PLUGIN_REGISTRY.md)
 - Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/brain/registries/projects/ADOPTION_MATRIX.md)
 - Last reconciled: 2026-12-03 (Asia/Jakarta)
-## Latest Parent main review — 2026-12-21
+## Historical Parent main review — 2026-12-21
 
 - Exact Parent-main revision reviewed for this execution package: `6bb806655ed54b5bd8efbfd089582c77b1a50316`. This live review pointer is separate from the adopted JE policy pin `b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b`.
 - Latest live Brain-Memory main consumed for this execution: d63ad4b4d1828cec522452e664dc8175598118c4; complete recursive tree: 161 entries, truncated=false.
@@ -29,7 +29,7 @@
 - The current Parent package BRAIN-JE-LOGOS-UNBLOCK-002 explicitly identifies JE legacy governance paths and does not authorize product, App/Firmware, workflow, signer, release or physical changes in this repository.
 - This is a live review pointer, not a change to the adopted Parent policy pin.
 
-## Latest Parent main review — 2026-12-03
+## Historical Parent main review — 2026-12-03
 
 - Latest live Brain-Memory `main`: `7e6508e5d0186f217443964746d0f16f8dd5e92e`; recursive tree 156 entries, `truncated=false`. This is a live review pointer, not a change to JE's adopted policy pin.
 - Compared with JE's adopted Parent revision `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`, Parent main is 90 commits ahead. Reviewed current Parent Master Policy, Operating Model, Chat Rules, Sync Protocol, architecture/engineering standard, shared decisions, project adoption matrix, bug registry, tool/plugin registry, status and active checkpoint for relevant changes.
