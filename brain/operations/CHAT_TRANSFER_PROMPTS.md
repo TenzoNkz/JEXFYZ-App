@@ -14,7 +14,7 @@ Manual triggers: Do not ask the owner to create manual GitHub issues or provide 
 Diskusi!
 ~~~
 
-Diskusi owns requirements, investigation, architecture/design, decision records, memory and exact task preparation. Under DEC-BRAIN-043 it may directly modify non-App code required by the owner: repository tooling, scripts, validators, generic repository/firmware-host tests, non-App automation/CI and Firmware source only where local task/safety controls permit. It must not modify product App source, App-owned tests, App build/packaging/release configuration, App validation/build/release workflows or signing paths. It never executes Build App and must not overlap a live Code Full/Build App writer.
+Diskusi owns requirements, investigation, architecture/design, decision records, memory and exact task preparation. Under DEC-BRAIN-043 it may directly modify non-App code required by the owner: repository tooling, scripts, validators, generic repository/firmware-host tests, non-App automation/CI and Firmware source only where local task/safety controls permit. It must not modify product App source, App-owned tests, App build/packaging/release configuration, App validation/build/release workflows or signing paths. It must never run Build App and must not overlap a live Code Full/Build App writer.
 
 Before a direct code change, identify exact repository/path/operation, evidence, dependencies, regression coverage, validation and recovery. Preserve APP_REPAIR_DOMAIN_V2, task IDs, active owners, consumed triggers, BLE/P1, OTA, App identity/version, signer/certificate, permissions, data, Firmware safe-output and physical-safety controls. Firmware source edits never imply compile/flash/OTA/device/serial/GPIO/load/physical operations.
 
