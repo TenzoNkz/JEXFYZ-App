@@ -74,7 +74,7 @@ class BrainMasterPromptAdoptionTests(unittest.TestCase):
         for content in (agents, policy, manifest):
             self.assertIn("DEC-BRAIN-043", content)
             self.assertIn("non-App code", content)
-        diskusi = starters.split("~~~text\\nDiskusi!\\n", 1)[1].split("~~~", 1)[0]
+        diskusi = starters.split("~~~text\nDiskusi!\n", 1)[1].split("~~~", 1)[0]
         self.assertIn("validators", diskusi)
         self.assertIn("generic tests", diskusi)
         self.assertIn("must not modify product App source", diskusi)
