@@ -25,7 +25,7 @@ At each substantive JE task, inspect live Brain main and relevant advisories new
 
 ## 2. Three dedicated Child workspaces — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
 
-Brain-Memory is the Parent authority for global policy and cross-repository work orders. JE X FYZ is a Child product body and adopts three independent owner-facing conversations. This does not copy Parent's two-conversation topology into the Child.
+Brain-Memory is the Parent authority for global policy and cross-repository work orders. JE X FYZ is a Child product body. Parent and Child use three separate ChatGPT conversations under DEC-BRAIN-043; the previously active Parent Eksekusi! chat is legacy continuity for its already-consumed task only.
 
 ### Diskusi!
 Owns product discovery, requirements, investigation, architecture/UX decisions, memory, governance and preparation of complete READY CODE_WORK_PACKAGE / dependent BUILD_APP_TASK records. For JE Cooler X / JEXFYZ under DEC-BRAIN-026, it does not implement App/Firmware source, App-owned tests or source-quality CI/workflow code.
@@ -364,12 +364,12 @@ This current owner-approved rule supersedes any conflicting earlier wording.
 - New/modified text uses UTF-8 without BOM, LF, one final newline, consistent Markdown indentation/headings/tables and no trailing whitespace.
 
 
-## DEC-BRAIN-017 — current Child execution contract — adopted 2026-12-03
+## Historical DEC-BRAIN-017 — Child execution contract — updated by DEC-BRAIN-043
 
-This section is the current operative Child role policy and supersedes any conflicting older folder-based permission or Build App read-only wording in this file. Brain-Memory Parent retains its separate Diskusi!/Eksekusi! two-chat topology.
+This section is the current operative Child role policy and supersedes any conflicting older folder-based permission or Build App read-only wording in this file. Brain-Memory Parent now uses three separate ChatGPT chats under DEC-BRAIN-043. The old Parent Eksekusi! chat remains only for its already-consumed in-progress task.
 
 - All Child roles have full-repository read access. Folder loading is not a permission boundary.
-- Diskusi! is the decision, discussion, task-packet and durable-memory lane. It may write only canonical checkpoint/status/handover/memory/decision/task-packet records and performs no implementation or external build effect.
+- Diskusi! retains decision, discussion, task-packet and durable-memory duties and may also edit non-App code under DEC-BRAIN-043 (tooling, scripts, validators, generic tests, non-App automation/CI and locally permitted Firmware source). It must not modify App source, App-owned tests, App build/packaging/release configuration or App validation/build workflows, and never executes Build App.
 - The single JE conversation implements the exact task-scoped repository objective. It may write repository areas explicitly named by the internal CODE_WORK_PACKAGE or Parent global work order.
 - The signed App delivery stage consumes BUILD_APP_TASK internally and performs Flutter/Android checks, signed Release/QC and asset verification under the fixed task scope. WRITE_SCOPE=NONE remains run-only with MAX_REPAIR_CYCLES=0; DEC-BRAIN-024 signed-release V2 repair uses its fixed classifier.
 - A valid Parent global package is the single authorization for its exact enumerated cross-repository paths and operations. Do not demand duplicate Child-local approval or READY slots for those paths.
@@ -396,7 +396,7 @@ This section is the current operative Child role policy and supersedes any confl
 - Release is a later stage in this same Child Build App conversation and needs separate explicit owner authorization bound to the completed task/source/artifact, version/tag, notes/channel and signing gates. The JE production signed Release workflow remains separate and unchanged. No Debug Build or Code Full event may publish a Release.
 - Exclude dependency/lockfile and toolchain upgrades, secrets/signing, production publication, Firmware, BLE/P1, OTA, device/serial/GPIO, flashing and physical operations unless a separate owner decision explicitly authorizes them.
 
-## DEC-BRAIN-024 — JE simple three-lane App delivery and repair-to-release — owner decision 2026-12-07
+## DEC-BRAIN-024 — JE App delivery automation and repair-to-release — retained; ChatGPT routing superseded by DEC-BRAIN-043
 
 This JE-specific owner decision adopts Brain-Memory DEC-BRAIN-024 and supersedes the earlier JE lifecycle clauses only for JE X FYZ App work. It does not change LOGOS or JE Firmware authority.
 
