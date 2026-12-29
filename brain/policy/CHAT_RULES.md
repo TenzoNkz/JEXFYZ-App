@@ -4,11 +4,11 @@ Authority: Parent DEC-BRAIN-026 / DEC-BRAIN-027 adopted 2026-12-11. Canonical Ma
 
 ## Three separate conversations
 
-1. Diskusi! — research, requirements, design, decisions, durable memory and complete READY task packets. It does not implement App/Firmware source, App-owned tests or source CI/workflow code.
+1. Diskusi! — research, requirements, design, decisions, durable memory and task packets, and direct non-App code maintenance (repository tooling, scripts, validators, generic tests, non-App CI/automation and Firmware source if the task/local safety authority permits). It must not modify product App source, App-owned tests, App build/packaging/release config or App validation/build workflows; it never executes Build App and never overlaps a live execution writer.
 2. Eksekusi Code Full! — consumes one exact READY CODE_WORK_PACKAGE; implements only its allowlist; adds/maintains regression coverage; runs exact-SHA source and documentation checks; autonomously repairs ordinary, evidence-backed in-scope failures.
 3. Eksekusi Build App! — consumes the linked exact READY BUILD_APP_TASK; performs Flutter/Android validation, Debug APK build/QC and artifact verification. Repairs are only permitted under task-specific WRITE_OBJECTIVE / WRITE_SCOPE, marker, retry evidence and cycle budget. WRITE_SCOPE=NONE is run-only.
 
-Each conversation has its own canonical starter and independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` and `Eksekusi Build App!` 5. Assistant messages and tool calls do not count. A genuinely new conversation begins at 1/10; do not borrow another conversation's counter.
+Each actual ChatGPT conversation has its own canonical starter and independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` and `Eksekusi Build App!` 5. Assistant messages and tool calls do not count. A genuinely new conversation begins at 1/n; recovered chats use their own verified counter; never borrow another conversation's count.
 
 ## Automatic Master Prompt
 
@@ -51,3 +51,8 @@ Use one Agent chat bound only to TenzoNkz/JEXFYZ-App with internal Diskusi, Code
 | `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 Counters are never reset, truncated or borrowed on adoption. An execution conversation verified below 5 keeps that count under the `n/5` denominator; one at or above 5 closes at the next safe response with a complete handoff. The local Agent counter stays monotonic and uncapped.
+
+
+## DEC-BRAIN-043 — current Diskusi/code/build boundaries
+
+Diskusi may write non-App code only; App source/App-owned tests/App build workflows are Code Full/Build App domains. Code Full consumes READY CODE_WORK_PACKAGE, implements exact paths and runs source/docs validation; Build App consumes the linked BUILD_APP_TASK and performs only authorized build/QC/artifact actions. Preserve active single-writer tasks, APP_REPAIR_DOMAIN_V2, signing, release, firmware, BLE/P1/OTA and physical-safety controls. Agent modes/counters are separate and unchanged.
