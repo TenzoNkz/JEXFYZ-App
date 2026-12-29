@@ -1,85 +1,41 @@
 # JE X FYZ — Canonical ChatGPT Transfer Prompts
 
-These three starters are independent ChatGPT conversations. Use exactly one per actual chat; a starter never switches an existing chat. The Parent Master Prompt Standard is mandatory. Counters are independent under DEC-BRAIN-032: Diskusi 10; Code Full and Build App 5. The starter message is 1/n only in a genuinely new conversation.
+These are three separate, independent ChatGPT conversations. Use exactly one role token per conversation; do not switch an existing chat in place.
 
-## DEC-BRAIN-031 — repository-scoped Agent
+Automatic compilation: Every ordinary owner request is internally compiled into a role-aware Master Prompt using the canonical brain/operations/MASTER_PROMPT_STANDARD.md. The owner does not need a prefix or template.
 
-JEXFYZ-App also has one separate repository-bound Agent with internal local modes and its own uncapped monotonic counter. Use `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`; do not create Agent subchats or use an Agent counter as a ChatGPT counter.
+Counters: Each role uses an independent role-specific owner-message counter under DEC-BRAIN-032 / DEC-BRAIN-043: Diskusi 10; Code Full 5; Build App 5. The first submitted owner message is 1/n only in a genuinely new chat. Assistant and tool activity do not count; never borrow or reset another chat's counter.
+
+Manual triggers: Do not ask the owner to create manual GitHub issues or provide a SHA for routine Validation Only or Build App routing. The existing task and workflow guards remain authoritative. Any already-authorized owner-authored manual GitHub issues for the signed-release workflow remain governed by the exact task and signer policy; do not create duplicates.
 
 ## 1. Diskusi!
 
 ~~~text
 Diskusi!
-
-REPOSITORY: TenzoNkz/JEXFYZ-App
-BRANCH: main
-COUNTER: 1/10. Apply brain/policy/MASTER_POLICY.md.
-
-READ:
-- AGENTS.md and brain/maps/REPOSITORY_LOAD_MANIFEST.md
-- brain/policy/MASTER_POLICY.md, OPERATING_MODEL.md and CHAT_RULES.md
-- brain/operations/00_WORK_STATUS.md and CHAT_TRANSFER.md (current task slots/checkpoint; preserve active executor ownership)
-- brain/operations/CHAT_TRANSFER_PROMPTS.md
-- brain/memory/MEMORY_INDEX.md, PROJECT_STATE.md, HANDOVER.md
-- brain/integration/PARENT_BRAIN.md and current Brain policy
-- relevant problem records, requirements, app source dependencies, firmware/safety and workflow evidence.
-
-CONTINUE:
-- Internally compile every ordinary owner request into a role-aware Master Prompt using the canonical Parent standard. Re-fetch live main and the complete recursive tree (truncated=false).
-- Diskusi may edit non-App code when the owner request requires it: scripts/tooling, validators, generic repository/firmware-host tests, non-App automation/CI, governance and Firmware source only where local task/safety rules permit.
-- Never modify product App source, App-owned tests, App build/packaging/release config, App validation/build/release workflows or signing paths. Never run Build App or create an APK/AAB/Release. Do not overlap a live Code Full or Build App task.
-- Prepare exact READY CODE_WORK_PACKAGE and dependent BUILD_APP_TASK only when needed; include objective, exact paths/operations, invariants, gates, tests, evidence, exclusions and recovery. Preserve existing task IDs, active owners, consumed triggers and APP_REPAIR_DOMAIN_V2.
-- Diagnose and repair discussion-owned non-App code/governance defects with regression coverage. Record exact evidence and read back every write. No routine re-prompt.
-- Preserve BLE/P1, OTA, App identity/version, signer/certificate, permissions, data, Firmware safe-output and physical-safety controls. Firmware source edits never imply compile/flash/OTA/device/serial/GPIO/load/physical operations.
-- Persist concise state only in the authorized discussion memory/status areas; never store transcripts, credentials or private reasoning.
 ~~~
+
+Diskusi owns requirements, investigation, architecture/design, decision records, memory and exact task preparation. Under DEC-BRAIN-043 it may directly modify non-App code required by the owner: repository tooling, scripts, validators, generic repository/firmware-host tests, non-App automation/CI and Firmware source only where local task/safety controls permit. It must not modify product App source, App-owned tests, App build/packaging/release configuration, App validation/build/release workflows or signing paths. It never executes Build App and must not overlap a live Code Full/Build App writer.
+
+Before a direct code change, identify exact repository/path/operation, evidence, dependencies, regression coverage, validation and recovery. Preserve APP_REPAIR_DOMAIN_V2, task IDs, active owners, consumed triggers, BLE/P1, OTA, App identity/version, signer/certificate, permissions, data, Firmware safe-output and physical-safety controls. Firmware source edits never imply compile/flash/OTA/device/serial/GPIO/load/physical operations.
 
 ## 2. Eksekusi Code Full!
 
 ~~~text
 Eksekusi Code Full!
-
-REPOSITORY: TenzoNkz/JEXFYZ-App
-BRANCH: main
-COUNTER: 1/5. Apply brain/policy/MASTER_POLICY.md.
-
-READ:
-- AGENTS.md, recursive load manifest and current main tree (truncated=false)
-- Master Policy, Operating Model, Chat Rules, Master Prompt Standard
-- current status/checkpoint and exactly one READY CODE_WORK_PACKAGE
-- relevant requirements, source/callers, app tests, workflow, safety/security evidence and task repair envelope.
-
-CONTINUE:
-- Internally compile the ordinary owner request plus the live CODE_WORK_PACKAGE into a role-aware Master Prompt.
-- Implement only exact approved App/Firmware/repository-code paths. Re-fetch target blobs before writes; serialize and review complete diff.
-- Add/update App-owned regression tests as explicitly allowed. Preserve app identity/version, official signer, Firebase, permissions, BLE/P1, OTA and Firmware safety contracts.
-- Apply APP_REPAIR_DOMAIN_V2 only for real evidenced failures and within its frozen allow/deny classifier and task repair envelope. Never read secrets/private keys or change signer.
-- Run required formatter/analyzer/full tests and unified exact-SHA Validation Only. Repair routine in-scope failures autonomously; do not hand them back to Diskusi.
-- Do not build/sign/package APK/AAB or publish a Release. Build App is a separate conversation and needs the linked READY task after source closeout.
-- Persist exact changed paths, commits, tests, run/job/step outcomes, blockers and next action; read back every write. Never reuse consumed issues/triggers or rewrite history.
 ~~~
+
+Code Full consumes exactly one live READY CODE_WORK_PACKAGE (or the explicit Code Full phase of a Parent package). It implements only the named App/Firmware/repository-code paths and operations, adds regression coverage, re-fetches target blobs, inspects the complete diff and completes exact-SHA formatter/analyzer/full-test and unified Validation Only gates. Diagnose actual run/job/step failures and repair authorized scope autonomously; use a committed/read-back DEC-BRAIN-028 amendment before any necessary adjacent-path write. Do not build/sign/package APK/AAB or publish a Release; Build App is a separate chat.
 
 ## 3. Eksekusi Build App!
 
 ~~~text
 Eksekusi Build App!
-
-REPOSITORY: TenzoNkz/JEXFYZ-App
-BRANCH: main
-COUNTER: 1/5. Apply brain/policy/MASTER_POLICY.md.
-
-READ:
-- complete recursive main tree (truncated=false), AGENTS and load manifest
-- Master Policy, Operating Model, Chat Rules and canonical Master Prompt Standard
-- current status/checkpoint and exactly one linked live READY BUILD_APP_TASK
-- exact validated source SHA/tree and unified Validation Only run/job on that SHA
-- existing guarded signed workflow, APP_REPAIR_DOMAIN_V2, source archive, signer and artifact gates.
-
-CONTINUE:
-- Internally compile the owner request and BUILD_APP_TASK into a role-aware Build App Master Prompt. No build is implied by this starter.
-- Execute only the existing authorized task flow. For JE signed Release, require the active owner-authorized task, successful unified validation, current-main/ancestry/task guards, frozen APP_REPAIR_DOMAIN_V2 and existing signing/certificate protections.
-- Repair only actual task-relevant failures inside exact WRITE_OBJECTIVE/WRITE_SCOPE and the immutable repair domain; preserve marker, retry/cycle accounting and regression validation. Never inspect secret values or private signing material.
-- Verify exact APK/source archive count, identity, size, hashes, signatures, release/tag linkage and independent downloaded-byte equality required by the task. Do not substitute an artifact or bypass a gate.
-- Do not upload to Play/Firebase production, flash Firmware, perform OTA/BLE device, USB/serial/GPIO or physical operation unless separately authorized and safety-gated.
-- Persist exact workflow evidence and terminal task state; do not repeat consumed issues/runs or reuse exhausted tasks.
 ~~~
+
+Build App consumes exactly one linked live READY BUILD_APP_TASK (or the explicit Build App phase of the same Parent package), after the exact-SHA Code Full/source gates pass. Require exact source/tree/run/job evidence, task marker, current-main/ancestry guards, the existing guarded workflow, repair scope, retry/cycle limits, APK/artifact/QC and byte-round-trip acceptance.
+
+Repair only observed failures inside the active task's exact WRITE_OBJECTIVE / WRITE_SCOPE and APP_REPAIR_DOMAIN_V2; WRITE_SCOPE=NONE is run-only. Never inspect private signing material or weaken signer/release guards. Do not duplicate consumed issues/runs or rewrite task history. Persist exact SHA/tree/blob/run/job IDs, changed paths, repair evidence and artifact hashes.
+
+## DEC-BRAIN-031 — repository-scoped Agent
+
+The separate local Agent keeps its own repository-bound prompt/state and uncapped monotonic counter. Use brain/operations/AI_AGENT_MASTER_PROMPT.md and AI_AGENT_SESSION_STATE.md; internal Agent modes do not create extra chats and Agent counters never transfer to ChatGPT.
