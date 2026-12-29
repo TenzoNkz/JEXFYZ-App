@@ -330,7 +330,7 @@ Gemini and other AI review remain governed by Section 7: a second opinion can ch
 - Keep proposals distinct from owner-approved decisions. When user input is essential, ask only the single most important question.
 - Never imply background work, delayed delivery or tool access that is not available.
 
-## 12. Child executor and mobile-App framework standard — Parent decision adopted 2026-11-30
+## 12. Historical DEC-JE-026 single-workspace routing and mobile-App framework record — Parent decision adopted 2026-11-30
 
 JE has one owner-facing conversation. Perbaiki! is the canonical full-task starter, while normal natural-language requests continue in the same conversation. Implementation, unified validation, automatic signed delivery and V2 self-repair are internal stages, not chat switches. Internal CODE_WORK_PACKAGE / BUILD_APP_TASK records remain for authorization and audit. Exact Git/Actions provenance is system-maintained and never an owner action item. The old three-chat starters and independent counters are superseded. CODE_EXECUTION_TASK and APP_EXECUTION_TASK remain retired.
 

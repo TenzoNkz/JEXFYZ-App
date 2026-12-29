@@ -44,7 +44,8 @@ This Agent is not a ChatGPT role chat and its counter stays monotonic and uncapp
 | Child `Diskusi!` (this repo) | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
 | Parent `Eksekusi!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 | Child `Eksekusi Code Full!` (this repo) | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
-| Parent `Eksekusi Code Full!` | 5 | HISTORICAL — superseded for Parent by DEC-BRAIN-044 |
+| Historical Parent `Eksekusi Code Full!` | 5 | Superseded for Parent by DEC-BRAIN-044 |
+| Historical Parent `Eksekusi Build App!` | 5 | Superseded for Parent by DEC-BRAIN-044 |
 | Child `Eksekusi Build App!` (this repo) | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 A handoff records the source count, exact SHAs, task state, evidence and one next action; the destination re-fetches live GitHub state and starts at its own prompt 1. Counters are never reset, truncated, borrowed or merged across surfaces.
