@@ -6,13 +6,13 @@ Last reconciled: 2026-12-21 (Asia/Jakarta). Authority: Parent decisions DEC-BRAI
 
 Three separate conversations form JE's current Child workspace model, each with an independent starter and 10-owner-message counter:
 
-1. Diskusi! — requirements, research, design decisions, durable memory and complete task preparation. It does not implement App/Firmware source, App-owned tests or source CI/workflow repair.
+1. Diskusi! — requirements, research, design decisions, durable memory and task preparation, plus direct non-App code maintenance (repository tooling, scripts, validators, generic tests, non-App CI/automation and Firmware source where local task/safety controls permit). It must not modify product App source, App-owned tests, App build/packaging/release configuration or App validation/build workflows, and never executes Build App.
 2. Eksekusi Code Full! — consumes one live READY CODE_WORK_PACKAGE; implements and repairs only its exact allowlist and pre-authorized recovery envelope.
 3. Eksekusi Build App! — consumes the linked READY BUILD_APP_TASK; performs Flutter/Android validation, Debug APK/QC and artifact verification. Repair is task-scoped; WRITE_SCOPE=NONE is run-only.
 
 Every ordinary owner request is compiled internally into a role-aware Master Prompt using the canonical Parent Master Prompt Standard: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Preserve intent, exact source context, scope, invariants, autonomous recovery, acceptance and GitHub memory. Compilation never changes the active lane or adds authorization.
 
-Parent Brain still uses its own two distinct conversations. JE's former DEC-JE-026 single-workspace route is superseded for future work. Its legacy automation, signed Release authority, APP_REPAIR_DOMAIN_V2 and product-security/physical constraints remain independently binding.
+Parent Brain also uses three separate ChatGPT roles under DEC-BRAIN-043; only the already-consumed legacy Parent Eksekusi! chat remains active for its current task until closeout/handoff. JE's former DEC-JE-026 single-workspace route is superseded for future work. Its legacy automation, signed Release authority, APP_REPAIR_DOMAIN_V2 and product-security/physical constraints remain independently binding.
 
 
 ## Unified validation contract
