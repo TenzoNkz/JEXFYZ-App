@@ -78,3 +78,11 @@ Git repositories remain separate. A Brain commit does not automatically modify J
 - Firmware output remains a single .ino sketch for owner-manual ArduinoDroid compilation. Compilation, flashing and device validation are not claimed without owner evidence.
 - Existing JE Code/App slots remain NONE and the hardware/product hold remains PAUSED — WAITING_FOR_HARDWARE.
 - This is governance adoption only; no App/Firmware implementation, product tests, dependencies, workflows, build, release or physical operation was changed or performed.
+
+## Latest Parent governance review — DEC-BRAIN-044 — 2026-12-29
+
+- Current live Brain-Memory `main`: `13f50a3de3fa010a878ee3199c590288e2acbffb`; canonical tree `dbda9aabe7e7efc09a481089b697d7fcc306c97a`; 173 recursive entries, `truncated=false`.
+- Current Parent Master Prompt Standard blob on that revision: `40f5e08a319f3b5b28862df1079df19ddcd60308`. The earlier `b5aa9cf` entry remains the historical adopted pin from DEC-BRAIN-026/027; this review explicitly incorporates the newer Parent-only correction DEC-BRAIN-044.
+- Parent ChatGPT has exactly `Diskusi!` (10) and `Eksekusi!` (5). Parent Diskusi owns requested non-App file/code work; Parent Eksekusi owns App implementation/source validation and linked Build App/QC/artifact phases together in one exact Parent package.
+- This JE repository remains a Child with three independent local chats: `Diskusi!` (10), `Eksekusi Code Full!` (5), `Eksekusi Build App!` (5). No Child task slots, product source, BLE/P1, signed-delivery, Firmware or physical-safety authority is changed by this pointer update.
+- Continue treating an exact Parent package as the sole authorization for its listed cross-repository paths and operations; independent JE-local tasks remain separate.
