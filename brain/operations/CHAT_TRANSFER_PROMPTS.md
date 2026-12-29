@@ -12,7 +12,20 @@ Manual triggers: Do not ask the owner to create manual GitHub issues or provide 
 
 ~~~text
 Diskusi!
-Diskusi owns requirements, investigation, architecture/design, decision records, memory and exact task preparation. Under DEC-BRAIN-043 it may directly modify non-App code required by the owner: repository tooling, scripts, validators, generic repository/firmware-host tests, non-App automation/CI and Firmware source only where local task/safety controls permit. It must not modify product App source, App-owned tests, App build/packaging/release configuration, App validation/build/release workflows or signing paths. It must never run Build App and must not overlap a live Code Full/Build App writer.
+
+REPOSITORY: TenzoNkz/JEXFYZ-App
+BRANCH: main
+COUNTER: 1/10. Apply brain/policy/MASTER_POLICY.md.
+
+READ:
+- AGENTS.md and brain/maps/REPOSITORY_LOAD_MANIFEST.md
+- brain/policy/MASTER_POLICY.md, OPERATING_MODEL.md and CHAT_RULES.md
+- brain/operations/00_WORK_STATUS.md and CHAT_TRANSFER.md
+
+CONTINUE:
+- Compile ordinary owner messages using brain/operations/MASTER_PROMPT_STANDARD.md and preserve the active role.
+- Re-fetch live main, complete recursive tree, target blobs and exact task/checkpoint before writes.
+Diskusi owns requirements, investigation, architecture/design, decision records, memory and exact task preparation. Under DEC-BRAIN-043 it may directly modify non-App code required by the owner: repository tooling, scripts, validators, generic tests and repository/firmware-host tests, non-App automation/CI and Firmware source only where local task/safety controls permit. It must not modify product App source, App-owned tests, App build/packaging/release configuration, App validation/build/release workflows or signing paths. It must never run Build App and must not overlap a live Code Full/Build App writer.
 
 Before a direct code change, identify exact repository/path/operation, evidence, dependencies, regression coverage, validation and recovery. Preserve APP_REPAIR_DOMAIN_V2, task IDs, active owners, consumed triggers, BLE/P1, OTA, App identity/version, signer/certificate, permissions, data, Firmware safe-output and physical-safety controls. Firmware source edits never imply compile/flash/OTA/device/serial/GPIO/load/physical operations.
 ~~~
@@ -21,6 +34,19 @@ Before a direct code change, identify exact repository/path/operation, evidence,
 
 ~~~text
 Eksekusi Code Full!
+
+REPOSITORY: TenzoNkz/JEXFYZ-App
+BRANCH: main
+COUNTER: 1/5. Apply brain/policy/MASTER_POLICY.md.
+
+READ:
+- AGENTS.md and full recursive main tree (truncated=false)
+- brain/policy/MASTER_POLICY.md, OPERATING_MODEL.md, CHAT_RULES.md
+- the one live READY CODE_WORK_PACKAGE and exact source/test allowlist
+
+CONTINUE:
+- Compile ordinary owner messages using brain/operations/MASTER_PROMPT_STANDARD.md and preserve the active role.
+- Re-fetch live main, complete recursive tree, target blobs and exact task/checkpoint before writes.
 Code Full consumes exactly one live READY CODE_WORK_PACKAGE (or the explicit Code Full phase of a Parent package). It implements only the named App/Firmware/repository-code paths and operations, adds regression coverage, re-fetches target blobs, inspects the complete diff and completes exact-SHA formatter/analyzer/full-test and unified Validation Only gates. Diagnose actual run/job/step failures and repair authorized scope autonomously; use a committed/read-back DEC-BRAIN-028 amendment before any necessary adjacent-path write. Do not build/sign/package APK/AAB or publish a Release; Build App is a separate chat.
 ~~~
 
@@ -28,6 +54,19 @@ Code Full consumes exactly one live READY CODE_WORK_PACKAGE (or the explicit Cod
 
 ~~~text
 Eksekusi Build App!
+
+REPOSITORY: TenzoNkz/JEXFYZ-App
+BRANCH: main
+COUNTER: 1/5. Apply brain/policy/MASTER_POLICY.md.
+
+READ:
+- AGENTS.md and full recursive main tree (truncated=false)
+- current status/checkpoint and one linked READY BUILD_APP_TASK
+- exact source SHA/tree and matching successful Validation Only evidence
+
+CONTINUE:
+- Compile ordinary owner messages using brain/operations/MASTER_PROMPT_STANDARD.md and preserve the active role.
+- Re-fetch live main, complete recursive tree, target blobs and exact task/checkpoint before writes.
 Build App consumes exactly one linked live READY BUILD_APP_TASK (or the explicit Build App phase of the same Parent package), after the exact-SHA Code Full/source gates pass. Require exact source/tree/run/job evidence, task marker, current-main/ancestry guards, the existing guarded workflow, repair scope, retry/cycle limits, APK/artifact/QC and byte-round-trip acceptance.
 
 Repair only observed failures inside the active task's exact WRITE_OBJECTIVE / WRITE_SCOPE and APP_REPAIR_DOMAIN_V2; WRITE_SCOPE=NONE is run-only. Never inspect private signing material or weaken signer/release guards. Do not duplicate consumed issues/runs or rewrite task history. Persist exact SHA/tree/blob/run/job IDs, changed paths, repair evidence and artifact hashes.
