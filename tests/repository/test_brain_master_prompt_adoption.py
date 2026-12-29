@@ -44,7 +44,8 @@ class BrainMasterPromptAdoptionTests(unittest.TestCase):
             self.assertIn("DEC-BRAIN-026", content)
             self.assertIn("DEC-BRAIN-027", content)
             self.assertIn("role-aware Master Prompt", content)
-        self.assertIn("does not implement App/Firmware source", agents)
+        self.assertIn("must not modify product App source", agents)
+        self.assertIn("non-App code", agents)
         self.assertIn("WRITE_SCOPE=NONE", rules)
 
     def test_legacy_product_protections_remain_explicit(self):
@@ -65,6 +66,21 @@ class BrainMasterPromptAdoptionTests(unittest.TestCase):
         self.assertIn("ACTIVE_MODE | NONE", state)
         self.assertEqual(3, starters.count("~~~text"))
         self.assertIn("DEC-BRAIN-031", read_repo_file("AGENTS.md"))
+    def test_dec_brain_043_diskusi_non_app_code_authority(self):
+        agents = read_repo_file("AGENTS.md")
+        policy = read_repo_file("brain/policy/MASTER_POLICY.md")
+        manifest = read_repo_file("brain/maps/REPOSITORY_LOAD_MANIFEST.md")
+        starters = read_repo_file("brain/operations/CHAT_TRANSFER_PROMPTS.md")
+        for content in (agents, policy, manifest):
+            self.assertIn("DEC-BRAIN-043", content)
+            self.assertIn("non-App code", content)
+        diskusi = starters.split("~~~text\\nDiskusi!\\n", 1)[1].split("~~~", 1)[0]
+        self.assertIn("validators", diskusi)
+        self.assertIn("generic tests", diskusi)
+        self.assertIn("must not modify product App source", diskusi)
+        self.assertIn("never run Build App", diskusi)
+        self.assertEqual(3, starters.count("~~~text"))
+
     def test_dec_brain_032_role_specific_prompt_budgets(self):
         policy = read_repo_file("brain/policy/MASTER_POLICY.md")
         rules = read_repo_file("brain/policy/CHAT_RULES.md")
