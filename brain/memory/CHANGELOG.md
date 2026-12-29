@@ -1,3 +1,9 @@
+## 2026-12-29 — Close historical JE repository-contract test blocker
+
+- The 2026-12-11 eight-failure repository-contract result remains immutable historical evidence; its cause was stale assertions against the retired single-chat `Perbaiki!` route and old task/status shape.
+- On current Child `main` `0e41e8ce00fe59eabaebbaad907af76417671b78`, Validation Only run `52506985567` / job `162442931027` completed SUCCESS. All `141` repository tests passed, including task-slot and workflow-contract tests; dependency resolution, formatter, analyzer and the full Flutter test suite also passed.
+- The historical `BLOCKED BY WRITE SCOPE` disposition is superseded by this later exact-SHA evidence. No App/Firmware source, workflow, Build App action, issue, APK, Release or physical operation was changed or triggered.
+
 ## 2026-12-21 — Repository-scoped JE legacy Agent — DEC-BRAIN-031
 
 - Added one JEXFYZ-App-bound Agent prompt and local session state; Diskusi, Code Full, Build App and applicable local Firmware roles remain internal modes in one repository chat.
