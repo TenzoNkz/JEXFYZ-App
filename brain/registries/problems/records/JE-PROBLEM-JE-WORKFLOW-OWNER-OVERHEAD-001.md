@@ -1,9 +1,9 @@
 # JE-PROBLEM-JE-WORKFLOW-OWNER-OVERHEAD-001 — Owner-facing execution process too complicated
 
-- Status: FIX_APPLIED_NOT_VERIFIED.
+- Status: SUPERSEDED.
 - Category: PROCESS / CI / DEVELOPER-EXPERIENCE.
 - First reported: 2026-12-09 (Asia/Jakarta).
-- Last updated: 2026-12-09 (Asia/Jakarta).
+- Last updated: 2026-12-29 (Asia/Jakarta).
 - Reporter / source: USER-REPORTED.
 - Severity / priority: HIGH — repeated workflow friction blocks ordinary delivery.
 - Confidence: HIGH — the current prompts, task checker, validation workflows and signed-release trigger explicitly require multiple lane handoffs, separate validation evidence and owner-authored SHA-bearing issue events.
@@ -50,3 +50,11 @@ The owner reports that the JE workflow has become far too complicated. Routine c
 - The one-workspace policy, one starter, combined Validation Only workflow, workflow_run release trigger, checker changes, regression tests, documentation and memory updates have been prepared as one governance patch.
 - No App/Firmware implementation source, App-owned test/golden, APK, signing, Release, device or physical action is part of this process patch.
 - Status remains FIX_APPLIED_NOT_VERIFIED until the single unified Validation Only workflow reaches terminal SUCCESS on the committed main state. If it fails, correct the in-scope process/test/workflow root cause without returning the owner to a different chat.
+
+## Supersession disposition — DEC-BRAIN-043 / DEC-BRAIN-044 — 2026-12-29
+
+The original acceptance criterion requiring one owner-facing JE chat and one JE counter has been superseded by the owner's current model: Brain-Memory Parent uses `Diskusi!` and `Eksekusi!`; every JE/LOGOS Child retains `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Do not reactivate the retired one-JE-chat / `Perbaiki!` requirement.
+
+The independent automation objective remains verified on current pre-note JE main `0e41e8ce00fe59eabaebbaad907af76417671b78`: Validation Only run `52506985567` / job `162442931027` terminal SUCCESS. The workflow completed locked dependency resolution, formatter, analyzer, all Flutter tests and `141/141` repository/task-slot/Markdown tests (including the two historical failing test modules). The Debug Build workflow was SKIPPED because no active task metadata handoff existed.
+
+This record is retained as superseded process history. Any new friction under the selected three-Child-chat model must be filed against the current process rather than reopening this retired acceptance contract. No App/Firmware source, Build App configuration/workflow, issue, APK, signing, Release or physical operation changed as part of this disposition.
