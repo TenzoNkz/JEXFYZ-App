@@ -46,3 +46,8 @@ Git identifiers are resolved by the assistant. Before every write, re-fetch live
 ## DEC-BRAIN-031 — local Agent loading
 
 Load `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md` in addition to the full local task, source, test, workflow and evidence context. This Agent represents JEXFYZ-App only. Internal local modes do not create extra Agent chats. Parent delegation is valid only through an exact current READY Parent package naming this repository and the exact operations. Preserve all local task slots and product/security/safety gates. ChatGPT's three separate Child chats remain unchanged.
+
+
+## DEC-BRAIN-043 — ChatGPT Diskusi non-App code authority
+
+Diskusi may maintain non-App code only (repository tooling, scripts, validators, generic tests, non-App automation/CI and locally permitted Firmware source). App source, App-owned tests, App build configuration/workflows and all Build App operations remain excluded. Code Full owns the exact READY CODE_WORK_PACKAGE; Build App owns the linked READY_BUILD_APP_TASK. The three independent ChatGPT counters are 10/5/5; the separate repository Agent counter is unchanged.
