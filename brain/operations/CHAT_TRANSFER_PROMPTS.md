@@ -12,26 +12,22 @@ Manual triggers: Do not ask the owner to create manual GitHub issues or provide 
 
 ~~~text
 Diskusi!
-~~~
-
 Diskusi owns requirements, investigation, architecture/design, decision records, memory and exact task preparation. Under DEC-BRAIN-043 it may directly modify non-App code required by the owner: repository tooling, scripts, validators, generic repository/firmware-host tests, non-App automation/CI and Firmware source only where local task/safety controls permit. It must not modify product App source, App-owned tests, App build/packaging/release configuration, App validation/build/release workflows or signing paths. It must never run Build App and must not overlap a live Code Full/Build App writer.
 
 Before a direct code change, identify exact repository/path/operation, evidence, dependencies, regression coverage, validation and recovery. Preserve APP_REPAIR_DOMAIN_V2, task IDs, active owners, consumed triggers, BLE/P1, OTA, App identity/version, signer/certificate, permissions, data, Firmware safe-output and physical-safety controls. Firmware source edits never imply compile/flash/OTA/device/serial/GPIO/load/physical operations.
+~~~
 
 ## 2. Eksekusi Code Full!
 
 ~~~text
 Eksekusi Code Full!
-~~~
-
 Code Full consumes exactly one live READY CODE_WORK_PACKAGE (or the explicit Code Full phase of a Parent package). It implements only the named App/Firmware/repository-code paths and operations, adds regression coverage, re-fetches target blobs, inspects the complete diff and completes exact-SHA formatter/analyzer/full-test and unified Validation Only gates. Diagnose actual run/job/step failures and repair authorized scope autonomously; use a committed/read-back DEC-BRAIN-028 amendment before any necessary adjacent-path write. Do not build/sign/package APK/AAB or publish a Release; Build App is a separate chat.
+~~~
 
 ## 3. Eksekusi Build App!
 
 ~~~text
 Eksekusi Build App!
-~~~
-
 Build App consumes exactly one linked live READY BUILD_APP_TASK (or the explicit Build App phase of the same Parent package), after the exact-SHA Code Full/source gates pass. Require exact source/tree/run/job evidence, task marker, current-main/ancestry guards, the existing guarded workflow, repair scope, retry/cycle limits, APK/artifact/QC and byte-round-trip acceptance.
 
 Repair only observed failures inside the active task's exact WRITE_OBJECTIVE / WRITE_SCOPE and APP_REPAIR_DOMAIN_V2; WRITE_SCOPE=NONE is run-only. Never inspect private signing material or weaken signer/release guards. Do not duplicate consumed issues/runs or rewrite task history. Persist exact SHA/tree/blob/run/job IDs, changed paths, repair evidence and artifact hashes.
@@ -39,3 +35,5 @@ Repair only observed failures inside the active task's exact WRITE_OBJECTIVE / W
 ## DEC-BRAIN-031 — repository-scoped Agent
 
 The separate local Agent keeps its own repository-bound prompt/state and uncapped monotonic counter. Use brain/operations/AI_AGENT_MASTER_PROMPT.md and AI_AGENT_SESSION_STATE.md; internal Agent modes do not create extra chats and Agent counters never transfer to ChatGPT.
+~~~
+
