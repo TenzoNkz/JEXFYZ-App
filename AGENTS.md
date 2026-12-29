@@ -4,7 +4,7 @@ Load the complete recursive tree from live main and require truncated=false. Rea
 
 ## Current Child workspaces — DEC-BRAIN-026 / DEC-BRAIN-027
 
-JE and Brain-Memory Parent both use three separate ChatGPT roles under DEC-BRAIN-043: Diskusi!, Eksekusi Code Full!, and Eksekusi Build App!. The legacy Parent Eksekusi! conversation remains only for its already-consumed active task until closeout/handoff.
+Brain-Memory Parent has exactly two ChatGPT roles under DEC-BRAIN-044: Diskusi! and Eksekusi!. This JE repository retains three separate local Child roles under DEC-BRAIN-043: Diskusi!, Eksekusi Code Full!, and Eksekusi Build App!. Parent Eksekusi handles App implementation and linked Build App phases together in one package/chat.
 
 - Diskusi! owns requirements, investigation, planning, decisions, memory and task packets, and may directly maintain non-App code: repository tooling, scripts, validators, generic tests, non-App CI/automation and Firmware source when the local task/safety controls permit. It must not modify product App source, App-owned tests, App build/packaging/release configuration or App validation/build workflows, and it must not execute Build App. It may not take paths owned by an active Code Full/Build App executor.
 - Eksekusi Code Full! consumes one live READY CODE_WORK_PACKAGE; it owns task-scoped Flutter App/App-owned tests, Firmware sketch implementation and exact repository/tooling work. It autonomously repairs routine evidence-backed failures inside the package's exact path/operation envelope.

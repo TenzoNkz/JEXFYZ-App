@@ -21,7 +21,7 @@ JE uses three separate owner-facing conversations: Diskusi!, Eksekusi Code Full!
 - Code Full implements exactly one READY CODE_WORK_PACKAGE, tests and autonomously repairs in-scope source failures.
 - Build App consumes the linked READY BUILD_APP_TASK for Flutter/Android validation, Debug APK/QC and artifact verification; repairs require exact task scope and evidence.
 - Every ordinary request is compiled internally against the active role and the canonical Parent Master Prompt Standard: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. The prompt compiler adds no authority and does not silently switch conversations.
-- Parent Brain packages remain the single authorization for exact enumerated cross-repository paths. JE product, BLE/P1, OTA, Firmware, security, signing, Release and physical-safety controls remain binding.
+- Brain-Memory Parent has two chats (`Diskusi!`, `Eksekusi!`); this JE Child retains three local chats (`Diskusi!`, `Eksekusi Code Full!`, `Eksekusi Build App!`). Parent packages remain the single authorization for exact enumerated cross-repository paths. JE product, BLE/P1, OTA, Firmware, security, signing, Release and physical-safety controls remain binding.
 
 Read AGENTS.md, then the live load manifest, Master Policy and active checkpoint before starting.
 

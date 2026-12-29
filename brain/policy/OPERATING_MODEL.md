@@ -12,7 +12,7 @@ Three separate conversations form JE's current Child workspace model, each with 
 
 Every ordinary owner request is compiled internally into a role-aware Master Prompt using the canonical Parent Master Prompt Standard: https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Preserve intent, exact source context, scope, invariants, autonomous recovery, acceptance and GitHub memory. Compilation never changes the active lane or adds authorization.
 
-Parent Brain also uses three separate ChatGPT roles under DEC-BRAIN-043; only the already-consumed legacy Parent Eksekusi! chat remains active for its current task until closeout/handoff. JE's former DEC-JE-026 single-workspace route is superseded for future work. Its legacy automation, signed Release authority, APP_REPAIR_DOMAIN_V2 and product-security/physical constraints remain independently binding.
+Brain-Memory Parent uses exactly two ChatGPT roles under DEC-BRAIN-044: Diskusi! and Eksekusi!. Parent Eksekusi handles App implementation/source validation and linked Build App phases together in one conversation and package. JE retains three separate local Child chats under DEC-BRAIN-043. The former DEC-JE-026 single-workspace route remains historical; JE's APP_REPAIR_DOMAIN_V2, signing/Release and product-safety controls remain binding. JE's former DEC-JE-026 single-workspace route is superseded for future work. Its legacy automation, signed Release authority, APP_REPAIR_DOMAIN_V2 and product-security/physical constraints remain independently binding.
 
 
 ## Unified validation contract

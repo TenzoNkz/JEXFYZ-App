@@ -25,7 +25,7 @@ At each substantive JE task, inspect live Brain main and relevant advisories new
 
 ## 2. Three dedicated Child workspaces — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
 
-Brain-Memory is the Parent authority for global policy and cross-repository work orders. JE X FYZ is a Child product body. Parent and Child use three separate ChatGPT conversations under DEC-BRAIN-043; the previously active Parent Eksekusi! chat is legacy continuity for its already-consumed task only.
+Brain-Memory is the Parent authority for global policy and cross-repository work orders. JE X FYZ is a Child product body. Parent uses exactly Diskusi! and Eksekusi! under DEC-BRAIN-044; this JE repository retains three local Child conversations under DEC-BRAIN-043. Parent Eksekusi handles App implementation/source validation and linked Build App phases together in one package/chat.
 
 ### Diskusi!
 Owns product discovery, requirements, investigation, architecture/UX decisions, memory, governance and preparation of complete READY CODE_WORK_PACKAGE / dependent BUILD_APP_TASK records. For JE Cooler X / JEXFYZ under DEC-BRAIN-026, it does not implement App/Firmware source, App-owned tests or source-quality CI/workflow code.
@@ -366,7 +366,7 @@ This current owner-approved rule supersedes any conflicting earlier wording.
 
 ## Historical DEC-BRAIN-017 — Child execution contract — updated by DEC-BRAIN-043
 
-This section is the current operative Child role policy and supersedes any conflicting older folder-based permission or Build App read-only wording in this file. Brain-Memory Parent now uses three separate ChatGPT chats under DEC-BRAIN-043. The old Parent Eksekusi! chat remains only for its already-consumed in-progress task.
+This section is the current operative Child role policy and supersedes any conflicting older folder-based permission or Build App read-only wording in this file. Brain-Memory Parent now uses exactly two ChatGPT chats under DEC-BRAIN-044: Diskusi! (10) and Eksekusi! (5). This JE repository keeps its three independent Child chats under DEC-BRAIN-043: Diskusi! (10), Eksekusi Code Full! (5) and Eksekusi Build App! (5).
 
 - All Child roles have full-repository read access. Folder loading is not a permission boundary.
 - Diskusi! retains decision, discussion, task-packet and durable-memory duties and may also edit non-App code under DEC-BRAIN-043 (tooling, scripts, validators, generic tests, non-App automation/CI and locally permitted Firmware source). It must not modify App source, App-owned tests, App build/packaging/release configuration or App validation/build workflows, and never executes Build App.
@@ -379,7 +379,7 @@ This section is the current operative Child role policy and supersedes any confl
 ## DEC-BRAIN-019 — Parent global roles and Child task-scoped Build App write scope
 
 - Parent Diskusi is global Child-Diskusi equivalent across all named repositories, with role-relevant full READ/WRITE for discussion-owned requirements, research, specifications, decisions, governance, documentation, task packets, scripts/tooling and memory; no folder deny-list.
-- Parent Eksekusi Code Full and Parent Eksekusi Build App are separate conversations for corresponding phases in one exact Parent package. The old Parent Eksekusi! chat is legacy-only for its already-consumed active task. Parent Build App may build only after exact-SHA Code Full/source gates and only for an explicitly named linked Build App phase.
+- The single Parent Eksekusi! conversation handles both exact App implementation/source-validation and linked Build App phases in one Parent package, after the source gates pass. There is no separate Parent Code Full or Parent Build App chat. Child Code Full and Child Build App remain separate local conversations in each Child repository.
 - Child Build App is not universally read-only and remains Child-local. Each BUILD_APP_TASK must state WRITE_OBJECTIVE and WRITE_SCOPE. WRITE_SCOPE is NONE or exact semicolon-separated path/operation entries with no wildcards. NONE requires MAX_REPAIR_CYCLES=0; a non-empty scope requires a 1–3 cap (default 3), a task-specific repair marker, IN_PROGRESS/retry-enabled state and exact failing-step evidence before retry. The workflow validates the complete diff against WRITE_SCOPE.
 - Preserve JE BLE/P1, ESP32-C3, OTA, Firmware, localization, persisted data, security, release/signing and physical-safety constraints. No new dependency/lockfile, signing/secrets, permission escalation, release/publication, device/serial/GPIO, flashing or physical operation is implied.
 - This owner decision supersedes older active Parent/Child clauses and starter wording that make Parent Diskusi save-state-only or Child Build App universally repository-read-only. Historical records remain historical.
@@ -436,7 +436,7 @@ This JE-specific owner decision adopts Brain-Memory DEC-BRAIN-024 and supersedes
 
 This repository has one independent Agent conversation with its own `AI_AGENT_MASTER_PROMPT.md`, `AI_AGENT_SESSION_STATE.md` and monotonic owner-message counter. Applicable Diskusi, Code Full, Build App and local Firmware modes are internal modes in this one local Agent chat; do not create role-based Agent subchats or emulate another repository. The Agent is confined to TenzoNkz/JEXFYZ-App. Parent work can enter this repository only through one exact current READY Parent package naming this repo and the exact task/phase/path/operation/gates. Preserve all local JE product, BLE/P1, OTA, `APP_REPAIR_DOMAIN_V2`, signer, Firmware and physical controls.
 
-Initial Agent state is `CHAT_CREATED=false`, `SESSION_STATUS=NOT STARTED`, `PROMPT_COUNTER=0`, `ACTIVE_MODE=NONE`; this adoption does not create a chat. The local Agent counter has no fixed 10-message cap, counts owner messages once and remains subject to platform limits. ChatGPT now uses three Parent and three Child conversations with independent role budgets 10/5/5 under DEC-BRAIN-043. DEC-BRAIN-030's single global Agent topology is superseded; its counter and cross-surface continuity rules remain.
+Initial Agent state is `CHAT_CREATED=false`, `SESSION_STATUS=NOT STARTED`, `PROMPT_COUNTER=0`, `ACTIVE_MODE=NONE`; this adoption does not create a chat. The local Agent counter has no fixed 10-message cap, counts owner messages once and remains subject to platform limits. ChatGPT uses exactly two Parent conversations under DEC-BRAIN-044 (Diskusi 10 / Eksekusi 5), while this JE Child and each registered Child retain three local conversations under DEC-BRAIN-043 (Diskusi 10 / Code Full 5 / Build App 5). DEC-BRAIN-030's single global Agent topology is superseded; its counter and cross-surface continuity rules remain.
 
 
 ## DEC-BRAIN-043 — current ChatGPT role and Diskusi non-App code authority
