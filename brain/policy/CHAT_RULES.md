@@ -39,7 +39,7 @@ The owner does not need to open manual GitHub issues or paste SHA/tree/blob/run/
 
 ## DEC-BRAIN-031 — local JEXFYZ Agent entry
 
-Use one Agent chat bound only to TenzoNkz/JEXFYZ-App with internal Diskusi, Code Full, Build App and local Firmware modes as applicable. Prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`. No role Agent subchats or cross-repository identity. Parent Agent delegation requires one exact READY Parent package. ChatGPT's three Child chats and their separate maximum-10 counters remain unchanged. Initial Agent state: CHAT_CREATED=false / NOT STARTED / 0 / NONE; no chat is created here.
+Use one Agent chat bound only to TenzoNkz/JEXFYZ-App with internal Diskusi, Code Full, Build App and local Firmware modes as applicable. Prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`. No role Agent subchats or cross-repository identity. Parent Agent delegation requires one exact READY Parent package. ChatGPT has three Parent and three Child chats with independent role counters Diskusi 10 / Code Full 5 / Build App 5 under DEC-BRAIN-043. Initial Agent state: CHAT_CREATED=false / NOT STARTED / 0 / NONE; no chat is created here.
 
 
 ## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
