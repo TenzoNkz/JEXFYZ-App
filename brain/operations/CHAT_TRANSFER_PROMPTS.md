@@ -2,11 +2,11 @@
 
 These are three separate, independent ChatGPT conversations. Use exactly one role token per conversation; do not switch an existing chat in place.
 
-Automatic compilation: Every ordinary owner request is internally compiled into a role-aware Master Prompt using the canonical brain/operations/MASTER_PROMPT_STANDARD.md. The owner does not need a prefix or template.
+Automatic compilation: Every ordinary owner request is internally compiled into a role-aware Master Prompt using the canonical brain/operations/MASTER_PROMPT_STANDARD.md. The owner does not need a prefix or template. The canonical source file is brain/operations/MASTER_PROMPT_STANDARD.md.
 
-Counters: Each role uses an independent role-specific owner-message counter under DEC-BRAIN-032 / DEC-BRAIN-043: Diskusi 10; Code Full 5; Build App 5. The first submitted owner message is 1/n only in a genuinely new chat. Assistant and tool activity do not count; never borrow or reset another chat's counter.
+Counters: Each role uses an independent role-specific owner-message counter under DEC-BRAIN-032 / DEC-BRAIN-043: Diskusi 10; Code Full 5; Build App 5. These are independent role-specific owner-message counters for separate ChatGPT chats. The first submitted owner message is 1/n only in a genuinely new chat. Assistant and tool activity do not count; never borrow or reset another chat's counter.
 
-Manual triggers: Do not ask the owner to create manual GitHub issues or provide a SHA for routine Validation Only or Build App routing. The existing task and workflow guards remain authoritative. Any already-authorized owner-authored manual GitHub issues for the signed-release workflow remain governed by the exact task and signer policy; do not create duplicates.
+Manual triggers: Do not ask the owner to create manual GitHub issues or provide a SHA for routine Validation Only or Build App routing. The existing task and workflow guards remain authoritative; the owner does not supply a SHA or create a manual issue for routine validation. Every handoff records exact SHA/tree/blob/run/job IDs. Any already-authorized owner-authored manual GitHub issues for the signed-release workflow remain governed by the exact task and signer policy; do not create duplicates.
 
 ## 1. Diskusi!
 
