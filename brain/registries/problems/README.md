@@ -1,6 +1,6 @@
 # JE X FYZ — Problem Memory Index
 
-Last reconciled: 2026-12-09 (Asia/Jakarta).
+Last reconciled: 2026-12-29 (Asia/Jakarta).
 
 This is the canonical discovery index for JE project problems. Every distinct owner complaint, defect, regression, unwanted behavior, requirement conflict, workflow/build/test failure or safety concern that may need follow-up receives one standalone record under `records/`. The index stores a concise summary, lifecycle state and link; the individual record stores the durable diagnosis and recovery context.
 
@@ -8,7 +8,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
-| JE-PROBLEM-JE-WORKFLOW-OWNER-OVERHEAD-001 | PROCESS / CI / DEVELOPER-EXPERIENCE | FIX_APPLIED_NOT_VERIFIED | Three chat handoffs, separate validations and copied SHA/issue triggers made routine JE work unnecessarily complex; single-workspace and automatic-delivery refactor awaits unified CI. | [Open record](records/JE-PROBLEM-JE-WORKFLOW-OWNER-OVERHEAD-001.md) |
+
 | JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002 | UI-UX / APP | FIX_APPLIED_NOT_VERIFIED | Internal-energy painter/tests/goldens are present and exact-SHA Source Validation passed; same-SHA Documentation Validation and connected-device visual acceptance remain pending. | [Open record](records/JE-PROBLEM-HOME-VOLTAGE-BOLT-SHAPE-MOTION-002.md) |
 | JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001 | UI-UX / APP | FIX_APPLIED_NOT_VERIFIED | Peer-raster source fix passes; signed Release issue #65 / run `48082947610` verified. Installed-package lineage and owner-device peer-size acceptance remain unconfirmed. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICONS-VOLTAGE-RENDERING-001.md) |
 | JE-PROBLEM-HOME-STATUS-ICON-SCALE-002 | UI-UX / APP | FIX_APPLIED_NOT_DEVICE_VERIFIED | Seven Home glyphs resized and aligned; source validation and signed Release/assets verified. Owner-device Android/OEM screenshot remains pending. | [Open record](records/JE-PROBLEM-HOME-STATUS-ICON-SCALE-002.md) |
@@ -24,6 +24,7 @@ This is the canonical discovery index for JE project problems. Every distinct ow
 
 | Problem ID | Category | Status | Short summary | Canonical record |
 |---|---|---|---|---|
+| JE-PROBLEM-JE-WORKFLOW-OWNER-OVERHEAD-001 | PROCESS / CI / DEVELOPER-EXPERIENCE | SUPERSEDED | Original one-JE-chat target was superseded by owner-approved Parent two-chat / Child three-chat topology (DEC-BRAIN-044 / DEC-BRAIN-043); the unified Validation Only pipeline is independently verified. | [Open record](records/JE-PROBLEM-JE-WORKFLOW-OWNER-OVERHEAD-001.md) |
 | JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001 | CI / Build App workflow | SUPERSEDED | Debug-only preflight remediation is no longer on the DEC-BRAIN-024 normal signed-Release route; tasks 001/002/003 and issues #52/#53/#54 remain consumed history. | [Open record](records/JE-PROBLEM-DEBUG-BUILD-STATUS-ROW-001.md) |
 
 ## Resolved problems
