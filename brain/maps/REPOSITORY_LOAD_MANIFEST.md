@@ -2,9 +2,9 @@
 
 Fetch live main and the complete recursive Git tree; require truncated=false. Read `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md), the Parent Brain Master Prompt Standard, local AGENTS.md, Master Policy, Operating Model, Chat Rules, status/checkpoint, three canonical starters, memory index, project state, handover, Parent integration, relevant problem records, requirements, source, tests, workflows and product/safety evidence.
 
-## Diskusi!
+## Diskusi! — non-App code maintenance
 
-Load all relevant product requirements, design, architecture, policy, memory, unresolved problem records, task templates and source dependencies. Diskusi prepares decisions and complete READY task packets only. Under DEC-BRAIN-026, JE Diskusi does not write App/Firmware implementation, App-owned tests or source CI/workflow code.
+Load the complete recursive tree plus product requirements, design, architecture, policy, memory, unresolved problem records, task templates and source dependencies. Diskusi may maintain non-App repository code: tooling, scripts, validators, generic tests, non-App workflows/automation and Firmware source only when the local task/safety controls permit. It must not write product App source, App-owned tests, App build/packaging/release configuration or App validation/build workflows; it never dispatches or executes Build App and must not overlap a live Code Full/Build App writer.
 
 ## Eksekusi Code Full!
 
