@@ -36,15 +36,15 @@ Commit only exact authorized paths, review the whole diff, fetch every changed b
 
 ## ChatGPT handoff budget — DEC-BRAIN-032
 
-This Agent is not a ChatGPT role chat and its counter stays monotonic and uncapped. ChatGPT destinations use the three-lane roles in Parent and each Child repository:
+This Agent is not a ChatGPT role chat and its counter stays monotonic and uncapped. Brain-Memory Parent uses two chats under DEC-BRAIN-044; this JE Child uses three local chats under DEC-BRAIN-043:
 
 | ChatGPT conversation role | Maximum | Lifecycle |
 |---|---:|---|
 | Parent `Diskusi!` | 10 |
 | Child `Diskusi!` (this repo) | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
-| Parent `Eksekusi Code Full!` | 5 |
+| Parent `Eksekusi!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 | Child `Eksekusi Code Full!` (this repo) | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
-| Parent `Eksekusi Build App!` | 5 |
+| Parent `Eksekusi Code Full!` | 5 | HISTORICAL — superseded for Parent by DEC-BRAIN-044 |
 | Child `Eksekusi Build App!` (this repo) | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 A handoff records the source count, exact SHAs, task state, evidence and one next action; the destination re-fetches live GitHub state and starts at its own prompt 1. Counters are never reset, truncated, borrowed or merged across surfaces.
