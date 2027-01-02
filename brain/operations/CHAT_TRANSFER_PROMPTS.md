@@ -8,6 +8,14 @@ Counters: Each role uses an independent role-specific owner-message counter unde
 
 Manual triggers: Do not ask the owner to create manual GitHub issues or provide a SHA for routine Validation Only or Build App routing. The existing task and workflow guards remain authoritative; the owner does not supply a SHA or create a manual issue for routine validation. Every handoff records exact SHA/tree/blob/run/job IDs. Any already-authorized owner-authored manual GitHub issues for the signed-release workflow remain governed by the exact task and signer policy; do not create duplicates.
 
+## DEC-BRAIN-052 / DEC-BRAIN-055 — automatic activation and cross-repository work
+
+Canonical shared lease/CAS: https://github.com/TenzoNkz/Brain-Memory/blob/main/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+
+- Same-session reload is idempotent. A genuinely new same-repository, execution-equivalent role chat loading the canonical starter automatically continues only the same nonterminal task through two latest-main CAS commits; reuse an existing TRANSFER_READY generation unchanged.
+- The literal `Transfer Chat!` command is retired/historical only. No source-side closeout or extra command is required. A race loser, terminal predecessor or ambiguous role/state remains read-only. A separate exact owner-authorized READY package may be consumed only as a new generation-1 task after no-other-lease/side-effect preflight.
+- DEC-BRAIN-055 allows Agent and ChatGPT to work at the same time only across different repositories with committed, disjoint Parent workstream assignments. Within this JEXFYZ repository/task, keep one shared lease and one ACTIVE writer; coordinate by durable GitHub checkpoints, not direct messaging.
+
 ## 1. Diskusi!
 
 ~~~text

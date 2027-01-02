@@ -57,6 +57,17 @@ Counters are never reset, truncated or borrowed on adoption. An execution conver
 
 Diskusi may write non-App code only; App source/App-owned tests/App build workflows are Code Full/Build App domains. Code Full consumes READY CODE_WORK_PACKAGE, implements exact paths and runs source/docs validation; Build App consumes the linked BUILD_APP_TASK and performs only authorized build/QC/artifact actions. Preserve active single-writer tasks, APP_REPAIR_DOMAIN_V2, signing, release, firmware, BLE/P1/OTA and physical-safety controls. Agent modes/counters are separate and unchanged.
 
+## DEC-BRAIN-052 / DEC-BRAIN-055 — automatic activation and cross-repository collaboration
+
+Canonical shared lease/CAS protocol: [EXECUTION_TRANSFER_PROTOCOL.md](../operations/EXECUTION_TRANSFER_PROTOCOL.md).
+
+The literal `Transfer Chat!` command is retired and historical only; never request, require or execute it. A same-session reload is idempotent. A genuinely new same-repository, execution-equivalent role session loading its canonical starter automatically rehydrates the same nonterminal task. If the lease is ACTIVE, fence the old generation as REVOKED + TRANSFER_READY(Gn+1) in the first latest-main CAS, then claim that pending generation ACTIVE in the second CAS. Reuse an existing TRANSFER_READY generation unchanged. Use exact expected_sha, force=false and read-back. A CAS loser or ambiguous/permission-mismatched holder remains read-only.
+
+Terminal RELEASED/COMPLETED/FAILED/SUPERSEDED/BLOCKED tasks are never reactivated. Only after verifying no other ACTIVE/TRANSFER_READY lease or conflicting side effect exists may a separate exact owner-authorized READY package be consumed as a distinct generation-1 task. Preserve task IDs, phase, paths, counters, retries, consumed triggers and side-effect evidence. This is the required recovery procedure for unavailable/deleted chats; old source-side closeout is not required.
+
+DEC-BRAIN-055 permits Agent and ChatGPT work to run simultaneously only across different repositories when a committed READY Parent workstream matrix assigns distinct repositories, tasks, branches, exact path/operation scopes, lease IDs, gates and integrators. Within this repository/task there is one shared lease and one ACTIVE writer. Do not co-write, overlap paths, compete on branch mutations, or duplicate builds, artifacts, Releases or external side effects. Coordinate through committed GitHub checkpoints; do not assume direct Agent messaging, shared credentials or permissions. Preserve all local role/counter, product, security and safety rules.
+
+
 ## Mandatory response footer — all Child ChatGPT conversations
 
 Every assistant response in this Child repository's `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!` conversations must end with these two routing lines:
