@@ -49,3 +49,8 @@ This Agent is not a ChatGPT role chat and its counter stays monotonic and uncapp
 | Child `Eksekusi Build App!` (this repo) | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 A handoff records the source count, exact SHAs, task state, evidence and one next action; the destination re-fetches live GitHub state and starts at its own prompt 1. Counters are never reset, truncated, borrowed or merged across surfaces.
+
+
+## DEC-BRAIN-055 — parallel family workstreams
+
+The JEXFYZ Agent and ChatGPT may collaborate side by side with operators in other Git repositories when a current Brain-Memory READY Parent package assigns distinct repositories, tasks, exact path/operation scopes, lease IDs and integrators. Within this repository/task, retain one shared lease and one ACTIVE writer under DEC-BRAIN-052; no Agent/ChatGPT co-write, overlapping path, branch write or duplicate side effect is allowed. Coordinate through committed GitHub checkpoints, not assumed direct messages. Preserve the current legacy source, App/Firmware provenance and task slots; this governance note does not authorize App, Firmware, signing, OTA or physical changes.

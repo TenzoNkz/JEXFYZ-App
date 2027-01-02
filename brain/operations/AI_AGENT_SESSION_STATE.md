@@ -20,3 +20,8 @@ This state belongs only to JEXFYZ-App. Do not borrow or update Parent or another
 ## Session history
 
 - NOT STARTED. This package has not created or claimed an Agent chat.
+
+
+## DEC-BRAIN-055 — parallel family workstreams
+
+The JEXFYZ Agent and ChatGPT may collaborate side by side with operators in other Git repositories when a current Brain-Memory READY Parent package assigns distinct repositories, tasks, exact path/operation scopes, lease IDs and integrators. Within this repository/task, retain one shared lease and one ACTIVE writer under DEC-BRAIN-052; no Agent/ChatGPT co-write, overlapping path, branch write or duplicate side effect is allowed. Coordinate through committed GitHub checkpoints, not assumed direct messages. Preserve the current legacy source, App/Firmware provenance and task slots; this governance note does not authorize App, Firmware, signing, OTA or physical changes.

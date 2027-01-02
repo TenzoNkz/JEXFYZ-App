@@ -87,3 +87,8 @@ Prompt: n/5 — <STATUS>    # Code Full! or Build App!
 ```
 
 Use the actual owner-message count for that one local Child conversation only. Assistant replies/tool calls do not increment it. Diskusi: 1–7 NORMAL, 8 WARNING, 9 TRANSFER REQUIRED, 10 LIMIT REACHED/close. Execution: 1–3 NORMAL, 4 WARNING/complete handoff, 5 LIMIT REACHED/close. Do not reset, borrow or infer counters; use UNVERIFIED when the live count is not proven. Name the Parent role when the next action returns to Brain-Memory, and include the Child repository/role when the next action remains local. Parent topology is separate: Parent has only Diskusi! and Eksekusi!; Child retains these three local chats.
+
+
+## DEC-BRAIN-055 — parallel family workstreams
+
+The JEXFYZ Agent and ChatGPT may collaborate side by side with operators in other Git repositories when a current Brain-Memory READY Parent package assigns distinct repositories, tasks, exact path/operation scopes, lease IDs and integrators. Within this repository/task, retain one shared lease and one ACTIVE writer under DEC-BRAIN-052; no Agent/ChatGPT co-write, overlapping path, branch write or duplicate side effect is allowed. Coordinate through committed GitHub checkpoints, not assumed direct messages. Preserve the current legacy source, App/Firmware provenance and task slots; this governance note does not authorize App, Firmware, signing, OTA or physical changes.
