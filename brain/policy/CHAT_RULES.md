@@ -59,7 +59,7 @@ Diskusi may write non-App code only; App source/App-owned tests/App build workfl
 
 ## DEC-BRAIN-052 / DEC-BRAIN-055 — automatic activation and cross-repository collaboration
 
-Canonical shared lease/CAS protocol: [EXECUTION_TRANSFER_PROTOCOL.md](../operations/EXECUTION_TRANSFER_PROTOCOL.md).
+Canonical shared lease/CAS protocol: [Parent Execution Transfer Protocol](https://github.com/TenzoNkz/Brain-Memory/blob/main/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md) (`brain/operations/EXECUTION_TRANSFER_PROTOCOL.md`).
 
 The literal `Transfer Chat!` command is retired and historical only; never request, require or execute it. A same-session reload is idempotent. A genuinely new same-repository, execution-equivalent role session loading its canonical starter automatically rehydrates the same nonterminal task. If the lease is ACTIVE, fence the old generation as REVOKED + TRANSFER_READY(Gn+1) in the first latest-main CAS, then claim that pending generation ACTIVE in the second CAS. Reuse an existing TRANSFER_READY generation unchanged. Use exact expected_sha, force=false and read-back. A CAS loser or ambiguous/permission-mismatched holder remains read-only.
 
